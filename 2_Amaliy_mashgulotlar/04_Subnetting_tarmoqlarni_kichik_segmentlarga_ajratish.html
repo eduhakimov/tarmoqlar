@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-amaliy mashg‘ulot. Subnetting – tarmoqlarni kichik segmentlarga ajratish — Kompyuter tarmoqlari</title>
+<meta name="description" content="3-amaliyda tarmoqni teng bo‘laklarga bo‘ldik. Lekin hayotda bo‘limlar teng emas: kutubxona Wi-Fi’siga 300 ta manzil kerak, router–router kanaliga esa atigi 2 ta. Bu — subnettingning 2-mashg‘uloti: turli o‘lchamli subnetlar (VLSM), universitet binosi uchun real manzillar rejasi, nuqtadan-nuqtaga kana">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
+<meta name="theme-color" content="#F8FAFC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"⚡";position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"🐍";font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"👾 ";}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+
+/* «Metro xaritasi — paketlar sayohati» mavzusi */
+:root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Barlow Condensed","Segoe UI",system-ui,sans-serif;--f-body:"Barlow","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#E11D48;--accent-2:#0284C7;--accent-rgb:225,29,72;--bg:#F8FAFC;--bg-2:#EEF2F7;--text:#0F172A;--text-2:#3B4760;--muted:#6B7891;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(135deg,transparent 0 48%,rgba(225,29,72,.06) 48% 52%,transparent 52%) 0 0/120px 120px;background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"📦"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+h2{text-transform:uppercase;letter-spacing:.02em}
+
+</style>
+</head>
+<body data-prog="net">
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "net", "title": "Subnetting – tarmoqlarni kichik segmentlarga ajratish", "lead": "3-amaliyda tarmoqni <b>teng</b> bo‘laklarga bo‘ldik. Lekin hayotda bo‘limlar teng emas: kutubxona Wi-Fi’siga 300 ta manzil kerak, router–router kanaliga esa atigi 2 ta. Bu — <b>subnettingning 2-mashg‘uloti</b>: turli o‘lchamli subnetlar (<b>VLSM</b>), universitet binosi uchun real manzillar rejasi, nuqtadan-nuqtaga kanallar (/30, /31), Cisco uslubidagi router konsolida interfeyslarni sozlash va noto‘g‘ri niqob, shlyuz, ustma-ust tushgan subnetlar kabi nosozliklarni topish.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["FLSM va VLSM farqini tushuntirib, VLSM ning manzillarni tejashini hisob bilan ko‘rsata olasiz", "talablar ro‘yxatidan «kattasidan boshlab» qoidasi bo‘yicha VLSM rejasini tuza olasiz", "nuqtadan-nuqtaga kanallar uchun /30 va /31 subnetlarni qo‘llay olasiz", "router interfeyslariga VLSM rejasi bo‘yicha manzil berib, show ip interface brief va show ip route natijasini o‘qiy olasiz", "noto‘g‘ri niqob, boshqa subnetdagi shlyuz, tarmoq/broadcast manzilini xostga berish va ustma-ust subnetlar kabi xatolarni aniqlay olasiz", "VLSM rejalashtirish va tekshirishni Python dasturi bilan avtomatlashtira olasiz"], "plan": ["Subnetting – tarmoqlarni kichik segmentlarga ajratish"], "file": "04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Kompyuter tarmoqlari</span></a>
+  <span class="crumb">/ Amaliy mashg‘ulot / 4-amaliy mashg‘ulot</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Amaliy mashg‘ulot · Kompyuter tarmoqlari</span>
+  <h1>Subnetting – tarmoqlarni kichik segmentlarga ajratish</h1>
+  <p class="lead">3-amaliyda tarmoqni <b>teng</b> bo‘laklarga bo‘ldik. Lekin hayotda bo‘limlar teng emas: kutubxona Wi-Fi’siga 300 ta manzil kerak, router–router kanaliga esa atigi 2 ta. Bu — <b>subnettingning 2-mashg‘uloti</b>: turli o‘lchamli subnetlar (<b>VLSM</b>), universitet binosi uchun real manzillar rejasi, nuqtadan-nuqtaga kanallar (/30, /31), Cisco uslubidagi router konsolida interfeyslarni sozlash va noto‘g‘ri niqob, shlyuz, ustma-ust tushgan subnetlar kabi nosozliklarni topish.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>4-amaliy mashg‘ulot</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">🚇 <b>Paket simulyatorlari</b></span>
+    <span class="chip">⚡ Har bo‘limga — o‘z o‘lchami</span>
+  </div>
+  <div class="num">04</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>FLSM va VLSM farqini tushuntirib, VLSM ning manzillarni tejashini hisob bilan ko‘rsata olasiz</li><li>talablar ro‘yxatidan «kattasidan boshlab» qoidasi bo‘yicha VLSM rejasini tuza olasiz</li><li>nuqtadan-nuqtaga kanallar uchun /30 va /31 subnetlarni qo‘llay olasiz</li><li>router interfeyslariga VLSM rejasi bo‘yicha manzil berib, show ip interface brief va show ip route natijasini o‘qiy olasiz</li><li>noto‘g‘ri niqob, boshqa subnetdagi shlyuz, tarmoq/broadcast manzilini xostga berish va ustma-ust subnetlar kabi xatolarni aniqlay olasiz</li><li>VLSM rejalashtirish va tekshirishni Python dasturi bilan avtomatlashtira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Subnetting – tarmoqlarni kichik segmentlarga ajratish</li></ol></div></div><div class="pyto"><p>VLSM ning yagona oltin qoidasi: <b>eng katta talabdan boshlang</b>. Agar kichik subnetlarni avval joylasangiz, katta blok uchun «tekis» joy qolmasligi mumkin — xuddi chamadonga avval mayda narsalarni sochib, keyin kurtka sig‘dirolmagandek. 3-amaliydagi sehrli son va AND ko‘nikmasi bugun har qadamda kerak.</p></div></section>
+<div class="hook"><b class="q">2 ta manzilga 62 ta manzil berish — isrofmi?</b><p>Agar 3-amaliydagidek hamma subnet /26 bo‘lsa, ikki router orasidagi kanal ham 62 ta manzil oladi, ishlatiladigani esa 2 ta. 60 ta manzil «havoga» ketadi. Kutubxonadagi 300 ta qurilma esa umuman sig‘maydi! Real loyihalarda shuning uchun har bir bo‘limga <b>o‘z o‘lchamidagi</b> subnet beriladi. Bugun universitet binosi uchun shunday rejani tuzib, uni router konsolida «jonlantiramiz».</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"VLSM","d":"Variable Length Subnet Mask — bitta tarmoq ichida turli uzunlikdagi niqoblardan foydalanish: har bir subnet talabga mos o‘lchamda."},
+   {"t":"Manzillar rejasi (IP plan)","d":"Har bir bo‘lim, kanal va server uchun ajratilgan subnetlar, shlyuzlar va zaxira bloklar jadvali."},
+   {"t":"Nuqtadan-nuqtaga kanal (point-to-point)","d":"Faqat ikki qurilmani (masalan, ikki routerni) bog‘lovchi kanal. Odatda /30 (2 xost) yoki /31 (RFC 3021) beriladi."},
+   {"t":"Isrof (wasted addresses)","d":"Subnetga berilgan, lekin ishlatilmaydigan manzillar: blok − 2 − kerakli xostlar."},
+   {"t":"Ustma-ust tushish (overlap)","d":"Ikki subnet manzillari kesishishi. Router bunday interfeys sozlamasini rad etadi; marshrutlash buziladi."},
+   {"t":"Standart shlyuz (default gateway)","d":"Xost boshqa tarmoqqa paket yuboradigan router interfeysi. U xost bilan <b>bir subnetda</b> bo‘lishi shart (7-amaliy)."},
+   {"t":"show ip interface brief","d":"Cisco IOS buyrug‘i: interfeyslar, ularning IP manzili va holati (up/down) qisqa jadvali."},
+   {"t":"Bevosita ulangan tarmoq (connected)","d":"Router interfeysiga sozlangan subnet. show ip route da «C» harfi bilan ko‘rinadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p><b>3-amaliydan eslatma:</b> blok = 256 − niqob okteti; tarmoq = (oktet // blok) × blok; xostlar = 2<sup>h</sup> − 2; talabdan h: 2<sup>h</sup> − 2 ≥ H. Bugun shularga uchta yangi g‘oya qo‘shiladi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Kattasidan boshlang</h4><p>Talablarni xostlar soni bo‘yicha kamayish tartibida saralang va ketma-ket joylashtiring. Shunda har bir blok o‘z o‘lchamiga «tekislangan» manzildan boshlanadi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Kanallarga /30 yoki /31</h4><p>Router–router kanali uchun 2 ta manzil yetarli: /30 (4 manzil, 2 xost) yoki /31 (2 manzil, ikkalasi ham ishlatiladi, RFC 3021).</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Zaxira qoldiring</h4><p>Bo‘limlar o‘sadi. Rejada ~20–30% zaxira va oxirida bo‘sh blok qoldirish — yaxshi amaliyot.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">4.1-jadval. FLSM va VLSM: bir xil talablar, turli natija (asos: 10.20.0.0/22, 1024 manzil)</div>
+  <table><thead><tr><th>Talab</th><th>Xostlar</th><th>FLSM (hammasi eng kattasiga teng: /23)</th><th>VLSM</th><th>VLSM isrofi</th></tr></thead><tbody>
+    <tr><td>Kutubxona Wi-Fi</td><td>300</td><td>/23 (510 xost)</td><td>/23 (510)</td><td>210</td></tr>
+    <tr><td>Kompyuter sinflari</td><td>120</td><td>/23 (510)</td><td>/25 (126)</td><td>6</td></tr>
+    <tr><td>Kafedra xodimlari</td><td>50</td><td colspan="2" rowspan="5" style="text-align:center;vertical-align:middle">FLSM: /22 ichida faqat 2 ta /23 bor — <b>qolgan 5 ta talab sig‘maydi!</b><br>VLSM: hammasi sig‘adi va 10.20.2.248/29 + 10.20.3.0/24 bo‘sh qoladi</td><td>12</td></tr>
+    <tr><td>Dekanat</td><td>25</td><td>5</td></tr>
+    <tr><td>Serverlar</td><td>10</td><td>4</td></tr>
+    <tr><td>Kanal R1–R2</td><td>2</td><td>0</td></tr>
+    <tr><td>Kanal R1–ISP</td><td>2</td><td>0</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Subnetting: 2-mashg‘ulot" data-sub="4-amaliy">
+  <h2>Subnetting – tarmoqlarni kichik segmentlarga ajratish</h2>
+  <div class="callout info"><span class="ct">2-mashg‘ulot · murakkab holatlar</span><p>Bu — subnetting bo‘yicha ikki mashg‘ulotning <b>ikkinchisi</b>. Niqob, AND, sehrli son va teng subnetlar <b>3-amaliyda</b> o‘rganilgan — ular takrorlanmaydi, balki asbob sifatida ishlatiladi. Bugungi yangiliklar: VLSM, real loyiha rejasi, /30–/31 kanallar, router konsoli va nosozliklarni topish.</p></div>
+
+  <h3>Namunaviy topshiriq 1. Universitet binosi uchun VLSM rejasi</h3>
+  <p><b>Shart:</b> «Kompyuter injiniringi» binosiga provayder <code>10.20.0.0/22</code> blokini ajratdi. Talablar: kutubxona Wi-Fi — 300 xost, kompyuter sinflari — 120, kafedra xodimlari — 50, dekanat — 25, serverlar — 10, ikkita router kanali — har biri 2 xost.</p>
+  <ol class="steps">
+    <li><div class="st-title">Har talab uchun prefiks (3-amaliy formulasi)</div><p>300 → 2<sup>9</sup> − 2 = 510 → <b>/23</b>; 120 → 126 → <b>/25</b>; 50 → 62 → <b>/26</b>; 25 → 30 → <b>/27</b>; 10 → 14 → <b>/28</b>; 2 → 2 → <b>/30</b>.</p></li>
+    <li><div class="st-title">Sig‘ishini tekshiring</div><p>Bloklar yig‘indisi: 512 + 128 + 64 + 32 + 16 + 4 + 4 = 760 ≤ 1024 ✓.</p></li>
+    <li><div class="st-title">Kattasidan boshlab ketma-ket joylashtiring</div><p>Kutubxona 10.20.0.0/23 (0.0 – 1.255) → keyingi bo‘sh manzil 10.20.2.0. Kompyuter sinflari 10.20.2.0/25 → keyingisi .128. Kafedra .128/26 → .192. Dekanat .192/27 → .224. Serverlar .224/28 → .240. Kanallar .240/30 va .244/30.</p></li>
+    <li><div class="st-title">Shlyuzlarni belgilang</div><p>Kelishuv: har subnetning <b>birinchi xost manzili</b> — router interfeysi (shlyuz). Masalan, kompyuter sinflari uchun 10.20.2.1.</p></li>
+    <li><div class="st-title">Bo‘sh joyni hujjatlashtiring</div><p>10.20.2.248/29 va 10.20.3.0/24 — kelajakdagi bo‘limlar uchun zaxira.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">4.2-jadval. Yakuniy VLSM rejasi (keyingi router konsolida ishlatiladi)</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Subnet</th><th>Niqob</th><th>Shlyuz (1-xost)</th><th>Oxirgi xost</th><th>Broadcast</th><th>Router interfeysi</th></tr></thead><tbody>
+    <tr><td>Kutubxona Wi-Fi</td><td>10.20.0.0/23</td><td>255.255.254.0</td><td>10.20.0.1</td><td>10.20.1.254</td><td>10.20.1.255</td><td>R2 (boshqa router)</td></tr>
+    <tr><td>Kompyuter sinflari</td><td>10.20.2.0/25</td><td>255.255.255.128</td><td>10.20.2.1</td><td>10.20.2.126</td><td>10.20.2.127</td><td>R1 G0/0</td></tr>
+    <tr><td>Kafedra</td><td>10.20.2.128/26</td><td>255.255.255.192</td><td>10.20.2.129</td><td>10.20.2.190</td><td>10.20.2.191</td><td>R1 G0/1</td></tr>
+    <tr><td>Dekanat</td><td>10.20.2.192/27</td><td>255.255.255.224</td><td>10.20.2.193</td><td>10.20.2.222</td><td>10.20.2.223</td><td>R1 G0/2</td></tr>
+    <tr><td>Serverlar</td><td>10.20.2.224/28</td><td>255.255.255.240</td><td>10.20.2.225</td><td>10.20.2.238</td><td>10.20.2.239</td><td>R2</td></tr>
+    <tr><td>Kanal R1–ISP</td><td>10.20.2.240/30</td><td>255.255.255.252</td><td>10.20.2.241 (R1)</td><td>10.20.2.242 (ISP)</td><td>10.20.2.243</td><td>R1 S0/0/0</td></tr>
+    <tr><td>Kanal R1–R2</td><td>10.20.2.244/30</td><td>255.255.255.252</td><td>10.20.2.245 (R1)</td><td>10.20.2.246 (R2)</td><td>10.20.2.247</td><td>R1–R2</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya 1: VLSM rejalashtiruvchi</h3>
+  <p>Asos tarmoq va talablarni («nom xostlar» — har qatorda bittadan) o‘zgartiring. Rejalashtiruvchi talablarni saralaydi, subnetlarni joylashtiradi va pastdagi lentada asos blokning qanday to‘lganini ko‘rsatadi (to‘q rang — ishlatilgan xostlar, och rang — isrof). <b>Kattasidan boshlash</b> belgisini olib tashlab, tartib nima uchun muhimligini ko‘ring.</p>
+  <div class="card" id="a04-vlsm">
+    <style>
+      #a04-vlsm textarea,#a04-vlsm .a04-b{font:600 .9rem var(--f-mono);padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a04-vlsm textarea{width:100%;min-height:150px;resize:vertical}
+      #a04-vlsm .a04-g{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:12px;margin-top:8px}
+      @media (max-width:700px){#a04-vlsm .a04-g{grid-template-columns:1fr}}
+      #a04-vlsm table{width:100%;border-collapse:collapse;font-size:.82rem}
+      #a04-vlsm th,#a04-vlsm td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;font-family:var(--f-mono)}
+      #a04-vlsm th{font-family:var(--f-body);color:var(--muted);font-weight:600}
+      #a04-vlsm .a04-tape{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:12px;border:1px solid var(--line-2);background:repeating-linear-gradient(45deg,var(--surface-2) 0 6px,transparent 6px 12px)}
+      #a04-vlsm .a04-tape div{height:100%;position:relative;border-right:1px solid rgba(255,255,255,.6);overflow:hidden}
+      #a04-vlsm .a04-tape div i{position:absolute;left:0;top:0;bottom:0}
+      #a04-vlsm .a04-sum{margin-top:8px;font-size:.9rem}
+      #a04-vlsm .a04-err{color:var(--bad);font-weight:600}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: VLSM rejalashtiruvchi</h4>
+    <div class="row"><span>Asos tarmoq:</span><input class="a04-b" value="10.20.0.0/22" aria-label="asos tarmoq" style="width:12em"><label><input type="checkbox" class="a04-sort" checked> Kattasidan boshlash</label><button class="btn sm primary a04-go" type="button">Rejalashtirish ▶</button></div>
+    <div class="a04-g">
+      <textarea class="a04-req" aria-label="talablar">Kutubxona 300
+Komp_sinflari 120
+Kafedra 50
+Dekanat 25
+Serverlar 10
+Kanal_ISP 2
+Kanal_R2 2</textarea>
+      <div style="overflow-x:auto"><table><thead><tr><th>Bo‘lim</th><th>Xost</th><th>Subnet</th><th>Shlyuz</th><th>Broadcast</th><th>Isrof</th></tr></thead><tbody class="a04-tb"></tbody></table></div>
+    </div>
+    <div class="a04-tape"></div>
+    <div class="a04-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-vlsm'); if(!w) return;
+    var COL=['#E11D48','#0284C7','#059669','#D97706','#7C3AED','#0891B2','#DB2777','#65A30D','#9333EA','#EA580C'];
+    function toInt(s){ var a=s.split('.'); if(a.length!==4) return null; var v=0; for(var i=0;i<4;i++){ if(!/^\d{1,3}$/.test(a[i])||+a[i]>255) return null; v=v*256+(+a[i]); } return v; }
+    function toS(v){ return [v>>>24,(v>>>16)&255,(v>>>8)&255,v&255].join('.'); }
+    function run(){
+      var tb=w.querySelector('.a04-tb'), tape=w.querySelector('.a04-tape'), sum=w.querySelector('.a04-sum');
+      tb.innerHTML=''; tape.innerHTML=''; sum.innerHTML='';
+      var bm=w.querySelector('.a04-b').value.trim().split('/'), base=toInt(bm[0]||''), bp=+bm[1];
+      if(base===null||!(bp>=8&&bp<=30)){ sum.innerHTML='<span class="a04-err">Asos tarmoqni «10.20.0.0/22» ko‘rinishida yozing (prefiks 8–30).</span>'; return; }
+      var size=Math.pow(2,32-bp); base=base-(base%size);
+      var req=[]; w.querySelector('.a04-req').value.split('\n').forEach(function(l,i){ var m=l.trim().match(/^(\S+)\s+(\d+)$/); if(m) req.push({n:m[1],h:+m[2],i:i}); });
+      if(!req.length){ sum.innerHTML='<span class="a04-err">Talablarni «Nom 50» ko‘rinishida yozing.</span>'; return; }
+      if(w.querySelector('.a04-sort').checked) req.sort(function(a,b){ return b.h-a.h||a.i-b.i; });
+      var cur=base, end=base+size, used=0, waste=0, k=0, bad=false;
+      req.forEach(function(r){
+        var h=2; while(Math.pow(2,h)-2<r.h) h++; var blk=Math.pow(2,h), p=32-h;
+        var start=Math.ceil((cur-base)/blk)*blk+base, gap=start-cur;
+        var tr=document.createElement('tr');
+        if(start+blk>end){ tr.innerHTML='<td>'+r.n+'</td><td>'+r.h+'</td><td colspan="4" class="a04-err">Sig‘maydi (/'+p+' kerak)</td>'; tb.appendChild(tr); bad=true; return; }
+        if(gap>0){ var g=document.createElement('div'); g.style.width=(gap/size*100)+'%'; g.title='tekislash uchun tashlab ketilgan: '+gap+' manzil'; g.style.background='repeating-linear-gradient(-45deg,#94A3B8 0 4px,transparent 4px 8px)'; tape.appendChild(g); }
+        var c=COL[k%COL.length]; k++;
+        tr.innerHTML='<td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+c+';margin-right:6px"></span>'+r.n+'</td><td>'+r.h+'</td><td>'+toS(start)+'/'+p+'</td><td>'+toS(start+1)+'</td><td>'+toS(start+blk-1)+'</td><td>'+(blk-2-r.h)+'</td>';
+        tb.appendChild(tr);
+        var d=document.createElement('div'); d.style.width=(blk/size*100)+'%'; d.style.background=c+'55'; d.title=r.n+' '+toS(start)+'/'+p;
+        var fi=document.createElement('i'); fi.style.width=((r.h+2)/blk*100)+'%'; fi.style.background=c; d.appendChild(fi); tape.appendChild(d);
+        used+=blk; waste+=blk-2-r.h; if(gap>0) waste+=0; cur=start+blk;
+      });
+      var free=end-cur;
+      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: Ba’zi talablar sig‘madi.</span> ':':ik-ok: Barcha talablar joylashdi. ')+'Bloklarga berildi: <b>'+used+'</b> / '+size+' manzil; bloklar ichidagi isrof: <b>'+waste+'</b>; oxirida bo‘sh: <b>'+free+'</b> manzil'+(free>0?' (birinchi bo‘sh manzil '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' Kul rang chiziqli bo‘laklar — tartib buzilgani uchun «tekislash» natijasida tashlab ketilgan manzillar.':'');
+    }
+    w.querySelector('.a04-go').addEventListener('click',run);
+    w.querySelector('.a04-sort').addEventListener('change',run);
+    run();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Nuqtadan-nuqtaga kanallar: /30 yoki /31</h3>
+  <ol class="steps">
+    <li><div class="st-title">/30 — klassik usul</div><p>4 ta manzil: tarmoq, 2 ta xost, broadcast. 10.20.2.240/30 → R1 = .241, ISP = .242. Bitta /24 dan 64 ta kanal chiqadi.</p></li>
+    <li><div class="st-title">/31 — tejamkor usul (RFC 3021)</div><p>2 ta manzil, ikkalasi ham interfeyslarga beriladi, chunki ikki qurilmali kanalda broadcast kerak emas. 10.20.2.240/31 → .240 va .241. Bitta /24 dan 128 ta kanal.</p></li>
+    <li><div class="st-title">Qaysi birini tanlash?</div><p>Zamonaviy routerlar /31 ni qo‘llab-quvvatlaydi; o‘quv laboratoriyalarida va eski qurilmalarda ko‘pincha /30 ishlatiladi. Rejada bir xil uslubni saqlang.</p></li>
+  </ol>
+
+  <h3>Laboratoriya 2: router konsoli (Cisco IOS uslubida)</h3>
+  <p>Endi 4.2-jadvaldagi rejani <b>R1</b> routerida jonlantiring. Vazifa: G0/0, G0/1, G0/2 va S0/0/0 interfeyslariga rejadagi <b>shlyuz manzillarini</b> va to‘g‘ri niqoblarni bering hamda ularni yoqing. Konsol haqiqiy IOS kabi xatolarga javob beradi: noto‘g‘ri niqob, tarmoq yoki broadcast manzili, ustma-ust subnet. <code>?</code> — buyruqlar ro‘yxati, ↑ — oldingi buyruq. Yakunda <b>«Vazifani tekshirish»</b>ni bosing.</p>
+  <div class="term" style="margin-bottom:6px"><div class="tbar"><i></i><i></i><i></i><span>namuna: bitta interfeysni sozlash</span></div><pre>ADU-R1&gt; enable
+ADU-R1# configure terminal
+ADU-R1(config)# interface GigabitEthernet0/0
+ADU-R1(config-if)# ip address 10.20.2.1 255.255.255.128
+ADU-R1(config-if)# no shutdown
+ADU-R1(config-if)# exit</pre></div>
+  <div class="card" id="a04-cli">
+    <style>
+      #a04-cli .a04-scr{background:#05080F;color:#CFFFE3;font:13.5px/1.5 var(--f-mono);border-radius:12px;padding:12px 14px;height:330px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+      #a04-cli .a04-scr .er{color:#FCA5A5} #a04-cli .a04-scr .sy{color:#FDE68A} #a04-cli .a04-scr .ok{color:#86EFAC}
+      #a04-cli .a04-line{display:flex;align-items:center;gap:6px;background:#05080F;border-radius:0 0 12px 12px;padding:6px 14px 10px;margin-top:-6px}
+      #a04-cli .a04-pr{color:#7DD3FC;font:600 13.5px var(--f-mono);white-space:nowrap}
+      #a04-cli .a04-cmd{flex:1;background:transparent;border:0;outline:0;color:#fff;font:13.5px var(--f-mono)}
+      #a04-cli .a04-chk{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none}
+      #a04-cli .a04-chk li{margin:3px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-terminal: ADU-R1 konsoli</h4>
+    <div class="a04-scr" aria-live="polite"></div>
+    <div class="a04-line"><span class="a04-pr">ADU-R1&gt;</span><input class="a04-cmd" aria-label="router buyrug‘i" autocomplete="off" spellcheck="false"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04-ver" type="button">:ik-tekshir: Vazifani tekshirish</button><button class="btn sm a04-rst" type="button">↺ Routerni qayta yuklash</button><button class="btn sm a04-hint" type="button">Shpargalka</button></div>
+    <div class="a04-chk"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-cli'); if(!w) return;
+    var scr=w.querySelector('.a04-scr'), inp=w.querySelector('.a04-cmd'), pr=w.querySelector('.a04-pr');
+    var NAMES={g00:'GigabitEthernet0/0',g01:'GigabitEthernet0/1',g02:'GigabitEthernet0/2',s000:'Serial0/0/0'};
+    var GOAL={g00:['10.20.2.1','255.255.255.128'],g01:['10.20.2.129','255.255.255.192'],g02:['10.20.2.193','255.255.255.224'],s000:['10.20.2.241','255.255.255.252']};
+    var R, hist=[], hi=0;
+    function reset(){ R={host:'ADU-R1',mode:'user',cur:null,ifs:{}}; Object.keys(NAMES).forEach(function(k){ R.ifs[k]={ip:null,mask:null,up:false}; });
+      scr.innerHTML=''; out('ADU-R1 o‘quv simulyatori (Cisco IOS uslubida). Interfeyslar: G0/0, G0/1, G0/2, S0/0/0.\nBoshlash uchun: enable','sy'); prompt(); }
+    function out(t,c){ var d=document.createElement('div'); if(c) d.className=c; d.textContent=t; scr.appendChild(d); scr.scrollTop=scr.scrollHeight; }
+    function prompt(){ var m={user:'>',priv:'#',conf:'(config)#',cif:'(config-if)#'}[R.mode]; pr.textContent=R.host+m; }
+    function toInt(s){ var a=(s||'').split('.'); if(a.length!==4) return null; var v=0; for(var i=0;i<4;i++){ if(!/^\d{1,3}$/.test(a[i])||+a[i]>255) return null; v=v*256+(+a[i]); } return v; }
+    function toS(v){ return [v>>>24,(v>>>16)&255,(v>>>8)&255,v&255].join('.'); }
+    function plen(m){ var b=(m>>>0).toString(2); b=('0'.repeat(32)+b).slice(-32); return b.indexOf('01')>=0?-1:(b.match(/1/g)||[]).length; }
+    function ifkey(s){ s=s.toLowerCase().replace(/\s+/g,''); var m=s.match(/^(g|gi|gig|giga|gigabit|gigabitethernet)(0\/[0-2])$/); if(m) return 'g0'+m[2].slice(2);
+      m=s.match(/^(s|se|ser|serial)(0\/0\/0)$/); if(m) return 's000'; return null; }
+    function inv(c){ out('% Invalid input detected at \'^\' marker.','er'); }
+    function brief(){ out('Interface              IP-Address      OK? Method Status                Protocol');
+      Object.keys(NAMES).forEach(function(k){ var f=R.ifs[k], st=f.up?'up':'administratively down', pt=f.up?'up':'down';
+        out((NAMES[k]+'                       ').slice(0,23)+((f.ip?toS(f.ip):'unassigned')+'                ').slice(0,16)+'YES '+(f.ip?'manual':'unset ')+' '+(st+'                      ').slice(0,22)+pt); }); }
+    function route(){ out('Codes: L - local, C - connected, S - static, R - RIP, O - OSPF\n\nGateway of last resort is not set\n');
+      var any=false; Object.keys(NAMES).forEach(function(k){ var f=R.ifs[k]; if(f.ip&&f.up){ any=true; var p=plen(f.mask), n=(f.ip&f.mask)>>>0;
+        out('C        '+toS(n)+'/'+p+' is directly connected, '+NAMES[k]); out('L        '+toS(f.ip)+'/32 is directly connected, '+NAMES[k]); } });
+      if(!any) out('(bevosita ulangan tarmoqlar yo‘q — interfeyslarga manzil bering va no shutdown qiling)','sy'); }
+    function run(){ out('Building configuration...\n!\nhostname '+R.host+'\n!');
+      Object.keys(NAMES).forEach(function(k){ var f=R.ifs[k]; out('interface '+NAMES[k]); out(f.ip?' ip address '+toS(f.ip)+' '+toS(f.mask):' no ip address'); if(!f.up) out(' shutdown'); out('!'); }); out('end'); }
+    function ping(a){ var v=toInt(a); if(v===null){ inv(); return; }
+      out('Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to '+a+', timeout is 2 seconds:');
+      var own=Object.keys(NAMES).some(function(k){ var f=R.ifs[k]; return f.up&&f.ip===v; });
+      if(own){ out('!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms','ok'); return; }
+      var con=Object.keys(NAMES).some(function(k){ var f=R.ifs[k]; return f.up&&f.ip&&((v&f.mask)>>>0)===((f.ip&f.mask)>>>0); });
+      out('.....\nSuccess rate is 0 percent (0/5)','er');
+      out(con?'(Izoh: bu subnet routerga ulangan, lekin simulyatorda bu manzilda qurilma yo‘q.)':'(Izoh: bu manzilga marshrut yo‘q — u hech bir ulangan subnetda emas.)','sy'); }
+    function exec(line){
+      var t=line.trim(); if(!t) return; var lo=t.toLowerCase(), a=lo.split(/\s+/);
+      if(lo==='?'){ out({user:'enable  ping  show',priv:'configure terminal  show ip interface brief  show ip route  show running-config  ping  disable',conf:'interface <nom>  hostname <nom>  do <buyruq>  exit  end',cif:'ip address <IP> <niqob>  no ip address  no shutdown  shutdown  exit  end'}[R.mode]); return; }
+      if(a[0]==='do'&&(R.mode==='conf'||R.mode==='cif')){ var m0=R.mode; R.mode='priv'; exec(t.slice(2)); R.mode=m0; return; }
+      if(/^(sh|sho|show)$/.test(a[0])){
+        if(R.mode!=='priv'&&R.mode!=='user'){ inv(); return; }
+        var r=a.slice(1).join(' ');
+        if(/^ip\s+int(erface)?\s+br(ief)?$/.test(r)||/^ip int br$/.test(r)) brief();
+        else if(/^ip\s+ro(ute)?$/.test(r)) route();
+        else if(/^run(ning-config)?$/.test(r)){ if(R.mode!=='priv'){ inv(); return; } run(); }
+        else inv(); return; }
+      if(a[0]==='ping'){ ping(a[1]); return; }
+      if(R.mode==='user'){ if(/^en(able)?$/.test(a[0])){ R.mode='priv'; } else inv(); return; }
+      if(/^(exit)$/.test(a[0])){ R.mode=R.mode==='cif'?'conf':R.mode==='conf'?'priv':'user'; if(R.mode!=='cif') R.cur=null; return; }
+      if(lo==='end'){ if(R.mode==='conf'||R.mode==='cif'){ R.mode='priv'; R.cur=null; out('%SYS-5-CONFIG_I: Configured from console by console','sy'); } else inv(); return; }
+      if(R.mode==='priv'){
+        if(/^conf(igure)?$/.test(a[0])&&(a[1]==='t'||a[1]==='terminal')){ out('Enter configuration commands, one per line.  End with CNTL/Z.'); R.mode='conf'; }
+        else if(/^disable$/.test(a[0])) R.mode='user';
+        else inv(); return; }
+      if(/^int(erface)?$/.test(a[0])){ var k=ifkey(a.slice(1).join('')); if(!k){ inv(); return; } R.mode='cif'; R.cur=k; return; }
+      if(R.mode==='conf'){ if(a[0]==='hostname'&&a[1]){ R.host=t.split(/\s+/)[1]; } else inv(); return; }
+      var f=R.ifs[R.cur];
+      if(a[0]==='ip'&&/^add(ress)?$/.test(a[1]||'')){
+        var ip=toInt(a[2]), m=toInt(a[3]);
+        if(ip===null||m===null){ out('% Incomplete or invalid command.','er'); return; }
+        var p=plen(m); if(p<0||p>31||p<8){ out('% Inconsistent address and mask','er'); return; }
+        var n=(ip&m)>>>0, b=(n|(~m>>>0))>>>0;
+        if(p<31&&(ip===n||ip===b)){ out('Bad mask 0x'+('00000000'+(m>>>0).toString(16).toUpperCase()).slice(-8)+' for address '+toS(ip),'er'); return; }
+        for(var k2 in R.ifs){ if(k2===R.cur) continue; var o=R.ifs[k2]; if(!o.ip) continue;
+          var om=o.mask, sm=(plen(om)<p?om:m)>>>0; if(((o.ip&sm)>>>0)===((ip&sm)>>>0)){ out('% '+toS(n)+' overlaps with '+NAMES[k2],'er'); return; } }
+        f.ip=ip; f.mask=m; return; }
+      if(lo==='no ip address'||lo==='no ip add'){ f.ip=null; f.mask=null; return; }
+      if(/^no\s+sh(ut(down)?)?$/.test(lo)){ if(!f.up){ f.up=true; out('%LINK-5-CHANGED: Interface '+NAMES[R.cur]+', changed state to up','sy'); out('%LINEPROTO-5-UPDOWN: Line protocol on Interface '+NAMES[R.cur]+', changed state to up','sy'); } return; }
+      if(/^sh(ut(down)?)?$/.test(lo)){ if(f.up){ f.up=false; out('%LINK-5-CHANGED: Interface '+NAMES[R.cur]+', changed state to administratively down','sy'); } return; }
+      inv();
+    }
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ var v=inp.value; out(pr.textContent+' '+v); if(v.trim()){ hist.push(v); hi=hist.length; } inp.value=''; exec(v); prompt(); }
+      else if(e.key==='ArrowUp'){ if(hi>0){ hi--; inp.value=hist[hi]; } e.preventDefault(); }
+      else if(e.key==='ArrowDown'){ if(hi<hist.length-1){ hi++; inp.value=hist[hi]; } else { hi=hist.length; inp.value=''; } e.preventDefault(); }
+    });
+    scr.addEventListener('click',function(){ inp.focus(); });
+    w.querySelector('.a04-rst').addEventListener('click',reset);
+    w.querySelector('.a04-hint').addEventListener('click',function(){ out('Shpargalka:\n enable → configure terminal → interface g0/1 → ip address 10.20.2.129 255.255.255.192 → no shutdown → exit\n Tekshirish: end → show ip interface brief → show ip route → show running-config','sy'); });
+    w.querySelector('.a04-ver').addEventListener('click',function(){
+      var c=w.querySelector('.a04-chk'), ok=0, li='';
+      Object.keys(GOAL).forEach(function(k){ var f=R.ifs[k], g=GOAL[k], e=[];
+        if(!f.ip) e.push('manzil berilmagan'); else { if(toS(f.ip)!==g[0]) e.push('manzil '+toS(f.ip)+' (kutilgan: rejadagi shlyuz '+g[0]+')'); if(toS(f.mask)!==g[1]) e.push('niqob '+toS(f.mask)+' (kutilgan '+g[1]+')'); }
+        if(!f.up) e.push('interfeys o‘chiq (no shutdown kerak)');
+        if(!e.length) ok++;
+        li+='<li>'+(e.length?':ik-xato: ':':ik-ok: ')+'<b>'+NAMES[k]+'</b> — '+(e.length?e.join('; '):'to‘g‘ri sozlangan')+'</li>'; });
+      c.style.display='block';
+      c.innerHTML='<b>Natija: '+ok+' / 4</b><ul style="margin:6px 0 0">'+li+'</ul>'+(ok===4?'<p style="margin:6px 0 0">:ik-tabrik: Ajoyib! Endi <code>show ip route</code> ni bajaring — 4 ta «C» (connected) tarmoq 4.2-jadval bilan aynan mos kelishini tekshiring.</p>':'');
+    });
+    reset();
+  })();
+  </script>
+
+  <h3>Nosozliklarni topish: tergovchi rejimi</h3>
+  <p>Real ishda subnetting xatolari «Internet yo‘q» shikoyati bilan keladi. Har bir holatda <code>ipconfig</code> natijasini 4.2-jadval bilan solishtirib, sababini toping.</p>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>1-holat · Kafedra kompyuteri</span></div><pre>   IPv4 Address. . . . . . . . . . . : 10.20.2.170
+   Subnet Mask . . . . . . . . . . . : 255.255.255.224
+   Default Gateway . . . . . . . . . : 10.20.2.129
+
+C:\&gt; ping 10.20.2.129
+Reply from 10.20.2.170: Destination host unreachable.</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>2-holat · Dekanat kompyuteri (Windows sozlamasi)</span></div><pre>   IP address:      10.20.2.223
+   Subnet mask:     255.255.255.224
+   Default gateway: 10.20.2.193
+
+[Microsoft TCP/IP] The combination of IP address and subnet mask is invalid.</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>3-holat · Kompyuter sinfi</span></div><pre>   IPv4 Address. . . . . . . . . . . : 10.20.2.77
+   Subnet Mask . . . . . . . . . . . : 255.255.255.128
+   Default Gateway . . . . . . . . . : 10.20.2.1
+
+C:\&gt; ping 10.20.2.150
+Request timed out.</pre></div>
+  <div class="w-trials" data-title="Tergov: sababni toping"><script type="application/json">
+  [{"t":"1-holat: ping shlyuzga ham o‘tmaydi","task":"<p>IP 10.20.2.170, niqob 255.255.255.224, shlyuz 10.20.2.129. Rejaga ko‘ra kafedra — 10.20.2.128/26.</p>","predict":{"q":"Sabab nima?","o":["Niqob noto‘g‘ri: /27 bilan kompyuter o‘zini 10.20.2.160/27 da deb hisoblaydi, shlyuz esa boshqa subnetda qoladi","Shlyuz manzili rejada noto‘g‘ri","Kabel uzilgan","DNS server yo‘q"],"a":0},"result":"Niqob /26 (255.255.255.192) bo‘lishi kerak","why":"170 ni /27 (blok 32) bilan hisoblasak: 160–191 subnet. Shlyuz .129 — 128–159 da. Kompyuter shlyuzni «boshqa tarmoqda» deb biladi va unga yetolmaydi.","more":"«Destination host unreachable» — javobni kompyuterning o‘zi (10.20.2.170) qaytargan: u paketni qayerga yuborishni bilmadi."},
+   {"t":"2-holat: Windows manzilni qabul qilmaydi","task":"<p>IP 10.20.2.223/27, shlyuz 10.20.2.193.</p>","predict":{"q":"Nega «invalid»?","o":["10.20.2.223 — 10.20.2.192/27 subnetining broadcast manzili","Shlyuz noto‘g‘ri","/27 niqobi mavjud emas","IP band"],"a":0},"result":"Broadcast manzilini xostga berib bo‘lmaydi","why":"192 + 32 − 1 = 223 — broadcast. Dekanat uchun yaroqli xostlar: .194 – .222 (.193 — shlyuz).","more":"Router ham shunday manzilga «Bad mask … for address» deb javob beradi — konsolda sinab ko‘ring."},
+   {"t":"3-holat: boshqa bo‘limga ping o‘tmaydi","task":"<p>Kompyuter sinfidagi 10.20.2.77/25 kafedradagi 10.20.2.150 ga ping qilmoqda. Ikkalasining sozlamalari to‘g‘ri, routerda interfeyslar up.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Subnetting xatosi — manzillar bir subnetda","Qabul qiluvchi kompyuterda tarmoqlararo ekran (firewall) ICMP ni bloklayapti yoki kompyuter o‘chiq","Ikki manzil bir xil","Niqob /25 ishlamaydi"],"a":1},"result":"Subnetting to‘g‘ri — muammo boshqa joyda","why":"10.20.2.77 — 10.20.2.0/25, 10.20.2.150 — 10.20.2.128/26: turli subnetlar, paket shlyuz orqali to‘g‘ri yo‘lga chiqadi. «Request timed out» — javob kelmadi: ko‘pincha Windows firewall yoki qurilma o‘chiq.","more":"Tartib: avval o‘z shlyuzingizga ping, so‘ng qarshi tomon shlyuziga, keyin qurilmaning o‘ziga — muammo qayerda ekanini «bo‘lib» topasiz."},
+   {"t":"4-holat: router konsolida xato","task":"<p>Administrator R1 da G0/2 ga <code>ip address 10.20.2.200 255.255.255.128</code> yozdi (G0/1 da kafedra shlyuzi 10.20.2.129/26 allaqachon bor).</p>","predict":{"q":"Router nima deydi?","o":["Qabul qiladi","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Hech narsa demaydi, lekin ishlamaydi"],"a":1},"result":"Ustma-ust tushish xatosi","why":"/25 bilan 10.20.2.200 → 10.20.2.128/25 (128–255) — bu blok kafedraning 10.20.2.128/26 subnetini (G0/1) o‘z ichiga oladi, ya’ni kesishadi. Router bitta subnetni ikki interfeysga bermaydi.","more":"Konsolda sinab ko‘ring: avval G0/1 ga 10.20.2.129/26 bering, keyin G0/2 ga shu noto‘g‘ri buyruqni yozing."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq — VLSM va diagnostika vositalarini o‘zingiz yozasiz. 3-amaliydagi formulalar tayyor deb hisoblanadi; <code>ipaddress</code> ishlatish mumkin.</p>
+
+  <div class="w-py" id="py-1" data-title="1. Talablardan prefikslar" data-desc="Bir qatorda bo‘sh joy bilan ajratilgan xostlar talablari kiritiladi. Har biri uchun eng tejamkor prefiksni shu tartibda, bo‘sh joy bilan chiqaring (2 xostga /30)." data-stdin="300 120 50 25 10 2 2">
+  <script type="text/plain" class="kod">
+talablar = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"chegaralar"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
+  <script type="text/plain" class="yechim">
+talablar = list(map(int, input().split()))
+natija = []
+for H in talablar:
+    h = 2
+    while 2 ** h - 2 < H:
+        h += 1
+    natija.append("/" + str(32 - h))
+print(" ".join(natija))
+  </script></div>
+
+  <div class="w-py" id="py-2" data-title="2. VLSM ajratuvchi" data-desc="1-qator: asos tarmoq. 2-qator: talablar soni n. Keyingi n qator: «Nom xostlar». Talablarni xostlar bo‘yicha kamayish tartibida (tenglarda kiritish tartibida) joylashtiring va «Nom: subnet» ko‘rinishida chiqaring. Sig‘masa — faqat «Sig‘maydi»." data-stdin="10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2">
+  <script type="text/plain" class="kod">
+import ipaddress
+asos = ipaddress.ip_network(input().strip())
+n = int(input())
+talablar = []
+for i in range(n):
+    nom, h = input().split()
+    talablar.append((nom, int(h)))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"universitet rejasi"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"tartibsiz kiritish"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"teng talablar"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+asos = ipaddress.ip_network(input().strip())
+n = int(input())
+talablar = []
+for i in range(n):
+    nom, h = input().split()
+    talablar.append((nom, int(h)))
+talablar.sort(key=lambda t: -t[1])
+cur = int(asos.network_address)
+oxir = int(asos.broadcast_address) + 1
+reja = []
+ok = True
+for nom, H in talablar:
+    h = 2
+    while 2 ** h - 2 < H:
+        h += 1
+    if cur + 2 ** h > oxir:
+        ok = False
+        break
+    reja.append((nom, ipaddress.ip_network((cur, 32 - h))))
+    cur += 2 ** h
+if not ok:
+    print("Sig‘maydi")
+else:
+    for nom, s in reja:
+        print(f"{nom}: {s}")
+  </script></div>
+
+  <div class="w-py" id="py-3" data-title="3. Ustma-ust tushadimi?" data-desc="Ikki qatorda ikki subnet kiritiladi (masalan, 10.20.2.128/26). Kesishsa «Ustma-ust: ha», aks holda «Ustma-ust: yo‘q». Maslahat: net1.overlaps(net2). Kiritilgan manzil tarmoq manzili bo‘lmasligi mumkin (strict=False)." data-stdin="10.20.2.128/25\n10.20.2.192/27">
+  <script type="text/plain" class="kod">
+import ipaddress
+a = ipaddress.ip_network(input().strip(), strict=False)
+b = ipaddress.ip_network(input().strip(), strict=False)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"biri ikkinchisi ichida"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+a = ipaddress.ip_network(input().strip(), strict=False)
+b = ipaddress.ip_network(input().strip(), strict=False)
+print("Ustma-ust: ha" if a.overlaps(b) else "Ustma-ust: yo‘q")
+  </script></div>
+
+  <div class="w-py" id="py-4" data-title="4. Xost sozlamasi diagnostikasi" data-desc="Ikki qator: xost «IP/prefiks» va shlyuz IP. Birinchi topilgan muammoni chiqaring: «Xato: tarmoq manzili», «Xato: broadcast manzili», «Xato: shlyuz boshqa subnetda», «Xato: shlyuz va xost bir xil». Muammo bo‘lmasa — «Sozlama to‘g‘ri»." data-stdin="10.20.2.170/27\n10.20.2.129">
+  <script type="text/plain" class="kod">
+import ipaddress
+xost = ipaddress.ip_interface(input().strip())
+shlyuz = ipaddress.ip_address(input().strip())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"1-holat"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"2-holat"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+xost = ipaddress.ip_interface(input().strip())
+shlyuz = ipaddress.ip_address(input().strip())
+net = xost.network
+if xost.ip == net.network_address:
+    print("Xato: tarmoq manzili")
+elif xost.ip == net.broadcast_address:
+    print("Xato: broadcast manzili")
+elif shlyuz not in net:
+    print("Xato: shlyuz boshqa subnetda")
+elif shlyuz == xost.ip:
+    print("Xato: shlyuz va xost bir xil")
+else:
+    print("Sozlama to‘g‘ri")
+  </script></div>
+
+  <div class="w-py" id="py-5" data-title="5. Isrof hisoblagichi" data-desc="Bir qatorda xostlar talablari. Har biriga eng tejamkor subnet berilganda: «Bloklar: X» (bloklar o‘lchamlari yig‘indisi), «Kerakli: Y» (talablar yig‘indisi), «Isrof: Z» (bloklar ichidagi ishlatilmaydigan xost manzillari, ya’ni Σ(blok − 2 − talab))." data-stdin="300 120 50 25 10 2 2">
+  <script type="text/plain" class="kod">
+t = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"Bloklar: 760\nKerakli: 509\nIsrof: 237"},{"in":"62 30 14","out":"Bloklar: 112\nKerakli: 106\nIsrof: 0","nom":"isrofsiz"},{"in":"33","out":"Bloklar: 64\nKerakli: 33\nIsrof: 29"}]</script>
+  <script type="text/plain" class="yechim">
+t = list(map(int, input().split()))
+bloklar = 0
+isrof = 0
+for H in t:
+    h = 2
+    while 2 ** h - 2 < H:
+        h += 1
+    bloklar += 2 ** h
+    isrof += 2 ** h - 2 - H
+print("Bloklar:", bloklar)
+print("Kerakli:", sum(t))
+print("Isrof:", isrof)
+  </script></div>
+
+  <div class="w-py" id="py-6" data-title="6. Router kanallari rejasi" data-desc="Uch qator: kanallar uchun blok (masalan, 10.20.3.0/28), kanallar soni k, prefiks (30 yoki 31). Har kanal uchun «1-kanal: A - B» chiqaring (/30 da A, B — 1- va 2-xost; /31 da — ikkala manzil). Blok yetmasa — «Blok yetmaydi»." data-stdin="10.20.3.0/28\n3\n30">
+  <script type="text/plain" class="kod">
+import ipaddress
+blok = ipaddress.ip_network(input().strip())
+k = int(input())
+p = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"/29 da faqat 2 ta /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+blok = ipaddress.ip_network(input().strip())
+k = int(input())
+p = int(input())
+subs = list(blok.subnets(new_prefix=p))
+if k > len(subs):
+    print("Blok yetmaydi")
+else:
+    for i, s in enumerate(subs[:k], 1):
+        n = s.network_address
+        if p == 31:
+            a, b = n, n + 1
+        else:
+            a, b = n + 1, n + 2
+        print(f"{i}-kanal: {a} - {b}")
+  </script></div>
+
+  <div class="w-py" id="py-7" data-title="7. Manzil qaysi bo‘limniki?" data-desc="1-qator: rejadagi subnetlar soni n. Keyingi n qator: «Nom subnet». Oxirgi qator: IP manzil. IP qaysi bo‘lim subnetiga tushsa, o‘sha nomni chiqaring. Tarmoq yoki broadcast manziliga to‘g‘ri kelsa — «Nom (xostga berilmaydi)». Hech qaysisiga tushmasa — «Rejada yo‘q»." data-stdin="4\nKomp_sinflari 10.20.2.0/25\nKafedra 10.20.2.128/26\nDekanat 10.20.2.192/27\nServerlar 10.20.2.224/28\n10.20.2.150">
+  <script type="text/plain" class="kod">
+import ipaddress
+n = int(input())
+reja = []
+for i in range(n):
+    nom, s = input().split()
+    reja.append((nom, ipaddress.ip_network(s)))
+ip = ipaddress.ip_address(input().strip())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nKomp_sinflari 10.20.2.0/25\nKafedra 10.20.2.128/26\nDekanat 10.20.2.192/27\nServerlar 10.20.2.224/28\n10.20.2.150","out":"Kafedra"},{"in":"4\nKomp_sinflari 10.20.2.0/25\nKafedra 10.20.2.128/26\nDekanat 10.20.2.192/27\nServerlar 10.20.2.224/28\n10.20.2.223","out":"Dekanat (xostga berilmaydi)"},{"in":"4\nKomp_sinflari 10.20.2.0/25\nKafedra 10.20.2.128/26\nDekanat 10.20.2.192/27\nServerlar 10.20.2.224/28\n10.20.2.250","out":"Rejada yo‘q"},{"in":"2\nA 192.168.1.0/26\nB 192.168.1.64/26\n192.168.1.64","out":"B (xostga berilmaydi)"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+n = int(input())
+reja = []
+for i in range(n):
+    nom, s = input().split()
+    reja.append((nom, ipaddress.ip_network(s)))
+ip = ipaddress.ip_address(input().strip())
+javob = "Rejada yo‘q"
+for nom, s in reja:
+    if ip in s:
+        if ip in (s.network_address, s.broadcast_address):
+            javob = nom + " (xostga berilmaydi)"
+        else:
+            javob = nom
+        break
+print(javob)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>VLSM da kichik talablarni birinchi joylash</td><td>katta blok uchun tekislangan joy qolmaydi, manzillar «teshik» bo‘lib isrof bo‘ladi</td><td>kamayish tartibida saralang</td></tr>
+    <tr><td>Kanallarni unutish</td><td>rejada router–router kanali uchun manzil qolmaydi</td><td>kanallarni ham talablar ro‘yxatiga kiriting (/30 yoki /31)</td></tr>
+    <tr><td>Xostga /27 o‘rniga /24 niqobni «odat bo‘yicha» yozish</td><td>xost boshqa bo‘limlar manzillarini «o‘z tarmog‘i» deb o‘ylaydi, ARP so‘rovlari javobsiz qoladi</td><td>niqob rejadagi bilan aynan bir xil</td></tr>
+    <tr><td>Shlyuzni rejadan boshqa joyga qo‘yish</td><td>ba’zi xostlar shlyuzni topa olmaydi</td><td>kelishuv: shlyuz — subnetning 1-xosti</td></tr>
+    <tr><td>Ikki interfeysga kesishgan subnetlar</td><td>router rad etadi («overlaps»), marshrutlash buziladi</td><td>rejani overlaps() bilan tekshiring</td></tr>
+    <tr><td>Rejani hujjatlashtirmaslik</td><td>bir yildan so‘ng hech kim qaysi blok bo‘shligini bilmaydi</td><td>jadval: bo‘lim, subnet, shlyuz, VLAN, zaxira bloklar</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-8" data-bug data-title="Bug hunt: VLSM ajratuvchi" data-desc="Dastur talablarni joylashi kerak, lekin natija noto‘g‘ri: subnetlar tekislanmagan va xostlar soni noto‘g‘ri hisoblanadi. 3 ta xato bor. To‘g‘ri natija 2-topshiriq bilan bir xil formatda." data-stdin="192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50">
+  <script type="text/plain" class="kod">
+import ipaddress
+asos = ipaddress.ip_network(input().strip())
+n = int(input())
+t = []
+for i in range(n):
+    nom, h = input().split()
+    t.append((nom, int(h)))
+t.sort(key=lambda x: x[1])
+cur = int(asos.network_address)
+for nom, H in t:
+    h = 2
+    while 2 ** h < H:
+        h += 1
+    print(f"{nom}: {ipaddress.ip_network((cur, 32 - h))}")
+    cur += 2 ** h + 1
+  </script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62 — /26 chegarasi"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+asos = ipaddress.ip_network(input().strip())
+n = int(input())
+t = []
+for i in range(n):
+    nom, h = input().split()
+    t.append((nom, int(h)))
+t.sort(key=lambda x: -x[1])
+cur = int(asos.network_address)
+for nom, H in t:
+    h = 2
+    while 2 ** h - 2 < H:
+        h += 1
+    print(f"{nom}: {ipaddress.ip_network((cur, 32 - h))}")
+    cur += 2 ** h
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: to‘liq manzillar rejasi (IP plan) generatori</h3>
+    <p>Tarmoq muhandisi topshiradigan hujjatni avtomatik yasang. Kiritish 2-topshiriqdagidek. Har bir subnet uchun (kamayish tartibida) bitta qator: <code>Nom subnet niqob shlyuz oxirgi_xost broadcast isrof</code> (bo‘sh joy bilan). Oxirida: <code>Bo‘sh: N manzil</code> — asos blokda ajratilmay qolgan manzillar soni. Sig‘masa — faqat <code>Sig‘maydi</code>. <span class="xp">+60 XP</span></p>
+<pre class="code">Kutubxona 10.20.0.0/23 255.255.254.0 10.20.0.1 10.20.1.254 10.20.1.255 210
+Komp_sinflari 10.20.2.0/25 255.255.255.128 10.20.2.1 10.20.2.126 10.20.2.127 6
+...
+Bo‘sh: 264 manzil</pre>
+    <div class="w-py" id="py-9" data-title="IP plan generatori" data-stdin="10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2" data-rows="18">
+    <script type="text/plain" class="kod">
+import ipaddress
+asos = ipaddress.ip_network(input().strip())
+n = int(input())
+talablar = []
+for i in range(n):
+    nom, h = input().split()
+    talablar.append((nom, int(h)))
+    </script>
+    <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona 10.20.0.0/23 255.255.254.0 10.20.0.1 10.20.1.254 10.20.1.255 210\nKomp_sinflari 10.20.2.0/25 255.255.255.128 10.20.2.1 10.20.2.126 10.20.2.127 6\nKafedra 10.20.2.128/26 255.255.255.192 10.20.2.129 10.20.2.190 10.20.2.191 12\nDekanat 10.20.2.192/27 255.255.255.224 10.20.2.193 10.20.2.222 10.20.2.223 5\nServerlar 10.20.2.224/28 255.255.255.240 10.20.2.225 10.20.2.238 10.20.2.239 4\nKanal_ISP 10.20.2.240/30 255.255.255.252 10.20.2.241 10.20.2.242 10.20.2.243 0\nKanal_R2 10.20.2.244/30 255.255.255.252 10.20.2.245 10.20.2.246 10.20.2.247 0\nBo‘sh: 264 manzil"},{"in":"192.168.50.0/24\n3\nOfis 40\nWiFi 100\nKanal 2","out":"WiFi 192.168.50.0/25 255.255.255.128 192.168.50.1 192.168.50.126 192.168.50.127 26\nOfis 192.168.50.128/26 255.255.255.192 192.168.50.129 192.168.50.190 192.168.50.191 22\nKanal 192.168.50.192/30 255.255.255.252 192.168.50.193 192.168.50.194 192.168.50.195 0\nBo‘sh: 60 manzil"},{"in":"192.168.50.0/24\n2\nA 130\nB 100","out":"Sig‘maydi"}]</script>
+    <script type="text/plain" class="yechim">
+import ipaddress
+asos = ipaddress.ip_network(input().strip())
+n = int(input())
+talablar = []
+for i in range(n):
+    nom, h = input().split()
+    talablar.append((nom, int(h)))
+talablar.sort(key=lambda t: -t[1])
+cur = int(asos.network_address)
+oxir = int(asos.broadcast_address) + 1
+qatorlar = []
+for nom, H in talablar:
+    h = 2
+    while 2 ** h - 2 < H:
+        h += 1
+    if cur + 2 ** h > oxir:
+        qatorlar = None
+        break
+    s = ipaddress.ip_network((cur, 32 - h))
+    qatorlar.append(f"{nom} {s} {s.netmask} {s.network_address + 1} {s.broadcast_address - 1} {s.broadcast_address} {2 ** h - 2 - H}")
+    cur += 2 ** h
+if qatorlar is None:
+    print("Sig‘maydi")
+else:
+    for q in qatorlar:
+        print(q)
+    print(f"Bo‘sh: {oxir - cur} manzil")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"VLSM rejasini tuzishda talablar qaysi tartibda joylashtiriladi?","o":["Xostlar soni bo‘yicha kamayish tartibida","O‘sish tartibida","Alifbo tartibida","Tasodifiy"],"a":0,"e":"Kattasidan boshlash bloklarning tekis joylashuvini va minimal isrofni ta’minlaydi."},
+   {"q":"Router–router kanali uchun eng tejamkor subnet?","o":["/31 (RFC 3021)","/30","/29","/24"],"a":0,"e":"/31 — 2 manzil, ikkalasi ham interfeyslarga beriladi. /30 ham keng qo‘llanadi (4 manzil)."},
+   {"q":"192.168.1.0/24 da A=100, B=50, C=20 xost uchun VLSM: B subnet qaysi?","o":["192.168.1.128/26","192.168.1.64/26","192.168.1.0/26","192.168.1.192/27"],"a":0,"e":"A → .0/25 (0–127), so‘ng B → .128/26, C → .192/27."},
+   {"q":"Xost: 10.20.2.170/27, shlyuz 10.20.2.129. Muammo?","o":["Shlyuz xostning subnetida emas (10.20.2.160/27)","Hech qanday muammo yo‘q","Xost manzili broadcast","Niqob mavjud emas"],"a":0,"e":"/27 blok 32: 160–191 va 128–159 turli subnetlar."},
+   {"q":"Router konsolida <code>show ip route</code> da «C» harfi nimani bildiradi?","o":["Interfeysga bevosita ulangan tarmoq","Statik marshrut","Cisco brendi","Xato marshrut"],"a":0,"e":"C — connected; L — interfeysning o‘z manzili (/32). Marshrutlash amaliy mashg‘ulotlarida (10–15) batafsil."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>FLSM va VLSM ning farqi nimada?</summary><p>FLSM — barcha subnetlar bir xil niqobli; VLSM — har bir subnetga talabga mos niqob. VLSM manzillarni tejaydi va turli o‘lchamli bo‘limlarni sig‘diradi.</p></details>
+    <details class="qa"><summary>VLSM rejasini tuzish algoritmini ayting.</summary><p>Har talab uchun prefiks topish (2<sup>h</sup> − 2 ≥ H) → sig‘ishini tekshirish → kamayish tartibida saralash → ketma-ket joylash → shlyuzlarni belgilash → bo‘sh bloklarni hujjatlashtirish.</p></details>
+    <details class="qa"><summary>Nima uchun «kattasidan boshlash» qoidasi muhim?</summary><p>Har bir blok o‘z o‘lchamiga karrali manzildan boshlanishi kerak. Kichiklar avval joylashsa, katta blok uchun tekislash natijasida bo‘shliqlar (isrof) paydo bo‘ladi yoki u umuman sig‘maydi.</p></details>
+    <details class="qa"><summary>/30 va /31 kanallarning farqi?</summary><p>/30: 4 manzil (tarmoq, 2 xost, broadcast). /31: 2 manzil, ikkalasi xostga beriladi (RFC 3021) — ikki barobar tejamkor.</p></details>
+    <details class="qa"><summary>Router interfeysiga manzil berishda qanday xatolar chiqishi mumkin?</summary><p>«Bad mask … for address» — tarmoq yoki broadcast manzili berilganda; «overlaps with …» — boshqa interfeys subnet bilan kesishganda; «Invalid input» — buyruq sintaksisi xato.</p></details>
+    <details class="qa"><summary>Xostda noto‘g‘ri niqob qanday muammolarga olib keladi?</summary><p>Xost o‘z subnetini noto‘g‘ri hisoblaydi: shlyuz «boshqa tarmoqda» qolishi yoki boshqa bo‘lim manzillari «lokal» deb o‘ylanib, ularga to‘g‘ridan-to‘g‘ri ARP yuborilishi mumkin.</p></details>
+    <details class="qa"><summary>«Destination host unreachable» va «Request timed out» ning farqi?</summary><p>Birinchisi — yo‘l topilmadi (javobni ko‘pincha o‘z kompyuteringiz yoki router qaytaradi); ikkinchisi — paket ketdi, lekin javob kelmadi (qurilma o‘chiq, firewall, qaytish yo‘li yo‘q).</p></details>
+    <details class="qa"><summary>Yaxshi manzillar rejasida nimalar bo‘lishi kerak?</summary><p>Bo‘lim, subnet, niqob, shlyuz, xostlar oralig‘i, broadcast, javobgar, VLAN (bo‘lsa), zaxira bloklar va o‘sish uchun 20–30% zaxira.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«IPv4 manzillash, subnetlash va IP manzillarni samarali rejalashtirish»</b> (6 soat). Bu mashg‘ulotga oid qismi — VLSM asosida <b>samarali rejalashtirish</b> (teng subnetlash 3-amaliy mustaqil ishida).</p>
+  <ol class="num-list">
+    <li>Variantingiz uchun VLSM rejasini qo‘lda tuzing (4.2-jadval shaklida) va isrof hamda bo‘sh qolgan manzillarni hisoblang.</li>
+    <li>Xuddi shu talablarni FLSM bilan bo‘lishga urinib ko‘ring va natijalarni solishtiring.</li>
+    <li>Rejani «IP plan generatori» bilan tekshiring (ekran rasmi).</li>
+    <li>Cisco Packet Tracer’da (yoki darsdagi konsolda) kamida 3 ta interfeysni rejangiz bo‘yicha sozlab, <code>show ip interface brief</code> va <code>show ip route</code> natijasini ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["172.16.0.0/22: o‘quv binosi 400, yotoqxona 200, kutubxona 60, ma’muriyat 25, 3 ta router kanali","192.168.10.0/24: kompyuter sinfi 60, o‘qituvchilar 25, Wi-Fi 100, serverlar 6, 2 ta kanal","10.1.0.0/21: kasalxona bo‘limlari 500, 250, 120, registratura 30, 4 ta kanal","192.168.100.0/23: savdo zali 200, ombor 50, ofis 30, kassalar 12, kameralar 40, 2 ta kanal","10.50.0.0/22: zavod sexlari 300, 150, 80, boshqaruv 20, datchiklar 100, 3 ta kanal","172.20.0.0/24: kiberklub 90, administrator 5, kassa 3, mehmon Wi-Fi 60, 1 ta kanal","192.168.0.0/22: maktab sinflari 250, o‘qituvchilar 60, Wi-Fi 400, 2 ta kanal","10.200.0.0/23: bank filiali xodimlari 120, bankomatlar 10, kameralar 30, mijozlar Wi-Fi 200, 2 ta kanal","172.31.0.0/22: mehmonxona xonalari 500, xodimlar 60, restoran 25, konferens-zal 50, 2 ta kanal","192.168.40.0/24: startap: dasturchilar 50, test serverlar 14, mehmonlar 30, VoIP telefonlar 50, 1 ta kanal","10.10.0.0/22: universitet: 3 ta fakultet 200, 120, 90; rektorat 40; serverlar 20; 4 ta kanal","172.18.0.0/23: avtovokzal: kassalar 20, tablo va kameralar 60, yo‘lovchi Wi-Fi 300, ofis 25, 2 ta kanal"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>VLSM rejasi to‘g‘ri (tartib, prefikslar, chegaralar, shlyuzlar)</td><td>2</td></tr>
+    <tr><td>Isrof, bo‘sh manzillar hisoblangan va FLSM bilan solishtirilgan</td><td>1</td></tr>
+    <tr><td>Dastur bilan tekshirilgan</td><td>1</td></tr>
+    <tr><td>Router interfeyslari sozlangan, show natijalari ilova qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>VLSM</b>Har bo‘limga o‘z o‘lchamidagi subnet — manzillar tejaladi.</div>
+    <div><b>Kattasidan boshlang</b>Kamayish tartibida joylash — tekis bloklar, minimal isrof.</div>
+    <div><b>Kanallar</b>Router–router uchun /30 yoki /31.</div>
+    <div><b>Shlyuz</b>Kelishuv: subnetning 1-xosti; xost bilan bir subnetda bo‘lishi shart.</div>
+    <div><b>Router konsoli</b>ip address + no shutdown; show ip interface brief va show ip route bilan tekshirish.</div>
+    <div><b>Diagnostika</b>Niqob, shlyuz, tarmoq/broadcast manzil, ustma-ust subnetlar — 4 ta asosiy xato.</div>
+    <div><b>Hujjat</b>Yaxshi reja — jadval, zaxira bloklar va o‘sish uchun joy.</div>
+    <div><b>Ikki mashg‘ulot</b>3-amaliy — qanday hisoblash; 4-amaliy — qanday rejalashtirish va tekshirish.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, mashqlar va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Oldingi dars</small><b>3-amaliy mashg‘ulot. Subnetting – tarmoqlarni kichik segmentlarga ajratish</b></a><a class="next" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Keyingi dars →</small><b>5-amaliy mashg‘ulot. IP manzillarini qo‘lda tayinlash va avtomatik ravishda olish (DHCP)</b></a></nav>
+<footer class="foot">«Kompyuter tarmoqlari» fan dasturi (KOT1306) asosida · Hakimov B.M. · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=85517704"></script>
+</body>
+</html>

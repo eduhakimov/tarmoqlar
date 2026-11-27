@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11-amaliy mashg‘ulot. Statik marshrutizatsiya va konfiguratsiya — Kompyuter tarmoqlari</title>
+<meta name="description" content="Bu — statik marshrutizatsiya bo‘yicha 1-mashg‘ulot (asoslar). Andijon, Namangan va Farg‘ona filiallarini bog‘lovchi uchta routerga o‘z qo‘lingiz bilan ip route buyruqlarini yozasiz, marshrutizatsiya jadvalini o‘qishni o‘rganasiz va «eng uzun prefiks» qoidasini Python’da dasturlaysiz. Murakkab holatl">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html">
+<meta name="theme-color" content="#F8FAFC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"⚡";position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"🐍";font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"👾 ";}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+
+/* «Metro xaritasi — paketlar sayohati» mavzusi */
+:root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Barlow Condensed","Segoe UI",system-ui,sans-serif;--f-body:"Barlow","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#E11D48;--accent-2:#0284C7;--accent-rgb:225,29,72;--bg:#F8FAFC;--bg-2:#EEF2F7;--text:#0F172A;--text-2:#3B4760;--muted:#6B7891;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(135deg,transparent 0 48%,rgba(225,29,72,.06) 48% 52%,transparent 52%) 0 0/120px 120px;background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"📦"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+h2{text-transform:uppercase;letter-spacing:.02em}
+
+</style>
+</head>
+<body data-prog="net">
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "net", "title": "Statik marshrutizatsiya va konfiguratsiya", "lead": "Bu — statik marshrutizatsiya bo‘yicha <b>1-mashg‘ulot (asoslar)</b>. Andijon, Namangan va Farg‘ona filiallarini bog‘lovchi uchta routerga o‘z qo‘lingiz bilan <code>ip route</code> buyruqlarini yozasiz, marshrutizatsiya jadvalini o‘qishni o‘rganasiz va «eng uzun prefiks» qoidasini Python’da dasturlaysiz. Murakkab holatlar — zaxira, umumlashtirish va nosozliklarni izlash — 12-amaliy mashg‘ulotda (2-mashg‘ulot).", "duration": "2 akademik soat (80 daqiqa)", "goals": ["marshrutizatsiya jadvalidagi C, L, S, S* yozuvlarini o‘qib, har birining ma’nosini tushuntira olasiz", "har bir router uchun qaysi tarmoqlar «bevosita ulangan», qaysilariga statik marshrut kerakligini aniqlay olasiz", "Cisco IOS’da <code>ip route</code> buyrug‘ini next-hop va chiqish interfeysi bilan to‘g‘ri yoza olasiz", "«qaytish yo‘li» (return route) muammosini tushunib, ping orqali ikki tomonlama aloqani tekshira olasiz", "standart marshrut (0.0.0.0/0) yordamida konfiguratsiyani qisqartira olasiz", "eng uzun prefiks bo‘yicha qidiruvni (longest prefix match) Python’da <code>ipaddress</code> moduli bilan yoza olasiz"], "plan": ["Statik marshrutizatsiya va konfiguratsiya"], "file": "11_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Kompyuter tarmoqlari</span></a>
+  <span class="crumb">/ Amaliy mashg‘ulot / 11-amaliy mashg‘ulot</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Amaliy mashg‘ulot · Kompyuter tarmoqlari</span>
+  <h1>Statik marshrutizatsiya va konfiguratsiya</h1>
+  <p class="lead">Bu — statik marshrutizatsiya bo‘yicha <b>1-mashg‘ulot (asoslar)</b>. Andijon, Namangan va Farg‘ona filiallarini bog‘lovchi uchta routerga o‘z qo‘lingiz bilan <code>ip route</code> buyruqlarini yozasiz, marshrutizatsiya jadvalini o‘qishni o‘rganasiz va «eng uzun prefiks» qoidasini Python’da dasturlaysiz. Murakkab holatlar — zaxira, umumlashtirish va nosozliklarni izlash — 12-amaliy mashg‘ulotda (2-mashg‘ulot).</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>11-amaliy mashg‘ulot</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">🚇 <b>Paket simulyatorlari</b></span>
+    <span class="chip">⚡ Har bir yo‘l — qo‘lda chiziladi</span>
+  </div>
+  <div class="num">11</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>marshrutizatsiya jadvalidagi C, L, S, S* yozuvlarini o‘qib, har birining ma’nosini tushuntira olasiz</li><li>har bir router uchun qaysi tarmoqlar «bevosita ulangan», qaysilariga statik marshrut kerakligini aniqlay olasiz</li><li>Cisco IOS’da <code>ip route</code> buyrug‘ini next-hop va chiqish interfeysi bilan to‘g‘ri yoza olasiz</li><li>«qaytish yo‘li» (return route) muammosini tushunib, ping orqali ikki tomonlama aloqani tekshira olasiz</li><li>standart marshrut (0.0.0.0/0) yordamida konfiguratsiyani qisqartira olasiz</li><li>eng uzun prefiks bo‘yicha qidiruvni (longest prefix match) Python’da <code>ipaddress</code> moduli bilan yoza olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Statik marshrutizatsiya va konfiguratsiya</li></ol></div></div><div class="pyto"><p>Statik marshrutning oltin qoidasi: <b>paket borishi uchun ham, qaytishi uchun ham yo‘l kerak.</b> Ping ishlamasa, avval «u yoqqa yetdimi?», keyin «javob qaytishga yo‘l bormi?» deb so‘rang. Bu mashg‘ulot — 1-qism; davomi (zaxira yo‘llar, nosozliklar) 12-amaliyda.</p></div></section>
+<div class="hook"><b class="q">Router qayerga yuborishni bilmasa nima qiladi?</b><p>Javob qisqa va shafqatsiz: <b>paketni tashlab yuboradi.</b> Router «taxmin qilmaydi», qo‘shnisidan «so‘ramaydi» (agar dinamik protokol yoqilmagan bo‘lsa). Uning bilgani — faqat o‘ziga ulangan tarmoqlar va administrator qo‘lda yozib bergan yo‘llar. Bugun siz o‘sha administrator bo‘lasiz: uchta filial routeriga «xarita» chizib berasiz va Andijondagi kompyuterdan Farg‘onadagi kompyuterga birinchi ping’ni o‘tkazasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Statik marshrut (static route)","d":"Administrator qo‘lda yozgan yo‘l: «X tarmog‘iga Y orqali bor». O‘zi o‘zgarmaydi — tarmoq o‘zgarsa, qo‘lda tuzatiladi."},
+   {"t":"Marshrutizatsiya jadvali","d":"Router xotirasidagi ro‘yxat: tarmoq/prefiks → keyingi qadam yoki chiqish interfeysi. <code>show ip route</code> bilan ko‘riladi."},
+   {"t":"Bevosita ulangan tarmoq (C)","d":"Router interfeysi joylashgan tarmoq. Interfeys yoqilganda jadvalga o‘zi qo‘shiladi — statik marshrut kerak emas."},
+   {"t":"Next-hop (keyingi qadam)","d":"Paket uzatiladigan qo‘shni routerning IP manzili. U bevosita ulangan tarmoqda bo‘lishi kerak."},
+   {"t":"Chiqish interfeysi","d":"Paket chiqariladigan port, masalan <code>GigabitEthernet0/1</code>. Nuqta-nuqta kanallarda next-hop o‘rniga yozilishi mumkin."},
+   {"t":"Standart marshrut (default route)","d":"<code>0.0.0.0/0</code> — «boshqa hamma narsa uchun» yo‘l. Jadvalda S* bilan belgilanadi; «oxirgi chora shlyuzi»."},
+   {"t":"Eng uzun prefiks qoidasi (LPM)","d":"Manzilga bir nechta yozuv mos kelsa, prefiksi eng uzuni (eng aniq) tanlanadi: /24 ustun /16 dan, /16 — /0 dan."},
+   {"t":"Qaytish yo‘li (return route)","d":"Javob paketlari uchun teskari yo‘nalishdagi marshrut. Uni unutish — statik marshrutizatsiyadagi eng ko‘p xato."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>10-amaliy mashg‘ulotda marshrutizatsiya nima ekanini ko‘rdingiz: router paketning manzil IP siga qarab, jadvaldan eng aniq mos yozuvni topadi va paketni o‘sha yo‘lga yuboradi (11-ma’ruza). Jadval to‘ldirilishining uch manbasi bor: <b>bevosita ulangan</b> tarmoqlar, <b>statik</b> marshrutlar (bugun) va <b>dinamik</b> protokollar (13–14-amaliy).</p>
+  <div class="table-wrap"><div class="cap">11.1-jadval. <code>show ip route</code> dagi kodlar</div>
+  <table><thead><tr><th>Kod</th><th>Ma’nosi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>C</b></td><td>Connected — interfeys joylashgan tarmoq</td><td><code>C 192.168.1.0/24 is directly connected, GigabitEthernet0/0</code></td></tr>
+    <tr><td><b>L</b></td><td>Local — routerning o‘z interfeys manzili (/32)</td><td><code>L 192.168.1.1/32 is directly connected, GigabitEthernet0/0</code></td></tr>
+    <tr><td><b>S</b></td><td>Static — qo‘lda kiritilgan marshrut; <code>[1/0]</code> = [administrativ masofa / metrika]</td><td><code>S 192.168.3.0/24 [1/0] via 10.0.12.2</code></td></tr>
+    <tr><td><b>S*</b></td><td>Statik standart marshrut (candidate default)</td><td><code>S* 0.0.0.0/0 [1/0] via 10.0.12.2</code></td></tr>
+  </tbody></table></div>
+  <h3>Buyruq sintaksisi</h3>
+  <pre class="code"><span class="code-cap">Cisco IOS — global konfiguratsiya rejimi</span>R1(config)# ip route <span class="ts">TARMOQ</span> <span class="ts">MASKA</span> <span class="tn">NEXT-HOP</span> [<span class="tc">AD</span>]
+R1(config)# ip route 192.168.3.0 255.255.255.0 10.0.12.2          <span class="tc"># next-hop orqali (tavsiya)</span>
+R1(config)# ip route 192.168.3.0 255.255.255.0 g0/1               <span class="tc"># chiqish interfeysi orqali</span>
+R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2                    <span class="tc"># standart marshrut</span>
+R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="tc"># o‘chirish</span></pre>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Bugun kerak bo‘ladigan buyruqlar</div>
+  <table><thead><tr><th>Buyruq (qisqasi)</th><th>Rejim</th><th>Vazifasi</th></tr></thead><tbody>
+    <tr><td><code>enable</code> (<code>en</code>)</td><td>R1&gt;</td><td>Imtiyozli rejimga o‘tish → <code>R1#</code></td></tr>
+    <tr><td><code>configure terminal</code> (<code>conf t</code>)</td><td>R1#</td><td>Konfiguratsiya rejimi → <code>R1(config)#</code></td></tr>
+    <tr><td><code>ip route …</code></td><td>R1(config)#</td><td>Statik marshrut qo‘shish</td></tr>
+    <tr><td><code>end</code></td><td>(config)</td><td>Imtiyozli rejimga qaytish</td></tr>
+    <tr><td><code>show ip route</code> (<code>sh ip ro</code>)</td><td>R1#</td><td>Jadvalni ko‘rish; config rejimida — <code>do show ip route</code></td></tr>
+    <tr><td><code>show ip interface brief</code></td><td>R1#</td><td>Interfeyslar, IP manzillar va holatlari</td></tr>
+    <tr><td><code>ping</code>, <code>traceroute</code></td><td>R1#</td><td>Yetib borishni va yo‘lni tekshirish</td></tr>
+    <tr><td><code>write</code> / <code>copy run start</code></td><td>R1#</td><td>Sozlamani saqlash (qayta yuklanganda yo‘qolmasligi uchun)</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Router interfeysiga IP berib yoqsangiz, o‘sha tarmoq jadvalga avtomatik qo‘shiladi.","a":true,"e":"Bu — C (connected) yozuv, unga statik marshrut kerak emas."},
+   {"s":"<code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> da 10.0.12.2 — manzil tarmog‘idagi kompyuter.","a":false,"e":"Bu — next-hop: qo‘shni routerning <b>bizga qaragan</b> interfeysi manzili."},
+   {"s":"Statik marshrutning administrativ masofasi sukut bo‘yicha 1 ga teng.","a":true,"e":"Jadvalda [1/0] ko‘rinishida."},
+   {"s":"Agar PC1 → PC3 paketlari yetib borsa, ping albatta muvaffaqiyatli bo‘ladi.","a":false,"e":"Javob (Echo Reply) ham qaytishi kerak — buning uchun teskari yo‘nalishdagi marshrutlar zarur."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Statik marshrutlar (1-qism)" data-sub="11-amaliy">
+  <h2>Statik marshrutizatsiya va konfiguratsiya</h2>
+  <div class="callout info"><span class="ct">1-mashg‘ulot</span><p>Fan dasturida bu mavzu ikki mashg‘ulotga ajratilgan. <b>Bugun (11-amaliy) — asoslar:</b> jadvalni o‘qish, yetishmayotgan tarmoqlarni aniqlash, <code>ip route</code> va standart marshrut, LPM. <b>12-amaliy mashg‘ulot — davomi:</b> to‘rt routerli tarmoq, suzuvchi (zaxira) marshrutlar, administrativ masofa, umumlashtirish, rekursiv qidiruv va nosozliklarni izlash.</p></div>
+  <p class="lead-p">Vaziyat: ADU qoshidagi o‘quv markazining uch filiali bor. Har birida o‘z lokal tarmog‘i (LAN) va router. Routerlar o‘zaro nuqta-nuqta kanallar (/30) bilan ulangan. Sizning vazifangiz — barcha filiallarni bir-biriga «ko‘rsatish».</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 250" role="img" aria-label="Uch routerli topologiya">
+      <g font-family="Barlow, sans-serif" font-size="12" text-anchor="middle">
+        <line x1="130" y1="110" x2="380" y2="110" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/>
+        <line x1="380" y1="110" x2="630" y2="110" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+        <line x1="130" y1="110" x2="130" y2="200" stroke="#94A3B8" stroke-width="4"/><line x1="380" y1="110" x2="380" y2="200" stroke="#94A3B8" stroke-width="4"/><line x1="630" y1="110" x2="630" y2="200" stroke="#94A3B8" stroke-width="4"/>
+        <g fill="#fff" stroke="#0F172A" stroke-width="2.5"><circle cx="130" cy="110" r="24"/><circle cx="380" cy="110" r="24"/><circle cx="630" cy="110" r="24"/></g>
+        <g font-weight="700" font-size="14" fill="#0F172A"><text x="130" y="115">R1</text><text x="380" y="115">R2</text><text x="630" y="115">R3</text></g>
+        <g fill="currentColor" font-weight="700"><text x="130" y="72">Andijon</text><text x="380" y="72">Namangan</text><text x="630" y="72">Farg‘ona</text></g>
+        <text x="255" y="98" fill="#E11D48" font-family="JetBrains Mono, monospace" font-size="11">10.0.12.0/30</text>
+        <text x="175" y="132" fill="currentColor" font-size="10" font-family="JetBrains Mono, monospace">g0/1 .1</text><text x="335" y="132" fill="currentColor" font-size="10" font-family="JetBrains Mono, monospace">.2 g0/1</text>
+        <text x="505" y="98" fill="#0284C7" font-family="JetBrains Mono, monospace" font-size="11">10.0.23.0/30</text>
+        <text x="425" y="132" fill="currentColor" font-size="10" font-family="JetBrains Mono, monospace">g0/2 .1</text><text x="585" y="132" fill="currentColor" font-size="10" font-family="JetBrains Mono, monospace">.2 g0/2</text>
+        <g fill="#0284C7" opacity=".14"><rect x="70" y="200" width="120" height="44" rx="10"/><rect x="320" y="200" width="120" height="44" rx="10"/><rect x="570" y="200" width="120" height="44" rx="10"/></g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor">
+          <text x="130" y="218">192.168.1.0/24</text><text x="130" y="236">PC1 .10 (gw .1)</text>
+          <text x="380" y="218">192.168.2.0/24</text><text x="380" y="236">PC2 .10 (gw .1)</text>
+          <text x="630" y="218">192.168.3.0/24</text><text x="630" y="236">PC3 .10 (gw .1)</text>
+        </g>
+        <text x="160" y="170" font-size="10" fill="currentColor" font-family="JetBrains Mono, monospace">g0/0</text><text x="410" y="170" font-size="10" fill="currentColor" font-family="JetBrains Mono, monospace">g0/0</text><text x="660" y="170" font-size="10" fill="currentColor" font-family="JetBrains Mono, monospace">g0/0</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Topologiya: 5 ta tarmoq (3 ta LAN + 2 ta /30 kanal). Har router faqat o‘ziga ulangan tarmoqlarni biladi.</figcaption>
+  </figure>
+
+  <h3>Namunaviy topshiriq 1. Kimga nima yetishmaydi?</h3>
+  <p><b>Shart:</b> har bir router uchun bevosita ulangan tarmoqlarni va statik marshrut kerak bo‘lgan tarmoqlarni aniqlang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Barcha tarmoqlar ro‘yxati</div><p>192.168.1.0/24, 192.168.2.0/24, 192.168.3.0/24, 10.0.12.0/30, 10.0.23.0/30 — jami 5 ta.</p></li>
+    <li><div class="st-title">R1 ni tahlil qiling</div><p>Ulangan: 192.168.1.0/24 (g0/0), 10.0.12.0/30 (g0/1). Yetishmaydi: 192.168.2.0/24, 192.168.3.0/24, 10.0.23.0/30 — <b>3 ta</b>. Hammasining next-hop’i — R2 ning bizga qaragan manzili <code>10.0.12.2</code>.</p></li>
+    <li><div class="st-title">R2 ni tahlil qiling</div><p>Ulangan: 192.168.2.0/24, 10.0.12.0/30, 10.0.23.0/30. Yetishmaydi: 192.168.1.0/24 (→ 10.0.12.1) va 192.168.3.0/24 (→ 10.0.23.2) — <b>2 ta</b>.</p></li>
+    <li><div class="st-title">R3 ni tahlil qiling</div><p>Ulangan: 192.168.3.0/24, 10.0.23.0/30. Yetishmaydi: 192.168.1.0/24, 192.168.2.0/24, 10.0.12.0/30 — hammasi <code>10.0.23.1</code> orqali, <b>3 ta</b>.</p></li>
+    <li><div class="st-title">Jami</div><p>3 + 2 + 3 = <b>8 ta</b> statik marshrut. Har bir yo‘nalish uchun ham borish, ham qaytish hisobga olindi.</p></li>
+  </ol>
+  <div class="w-match" data-title="R1 jadvali: tarmoq → qanday paydo bo‘ladi?"><script type="application/json">
+  [["192.168.1.0/24","C — g0/0 da IP berilgani uchun avtomatik"],["192.168.1.1/32","L — routerning o‘z manzili"],["10.0.12.0/30","C — g0/1 kanali"],["192.168.3.0/24","S — qo‘lda: via 10.0.12.2"],["10.0.23.0/30","S — qo‘lda: via 10.0.12.2 (R2–R3 kanali)"]]
+  </script></div>
+
+  <h3>Namunaviy topshiriq 2. Routerlarni sozlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">R1 (Andijon)</div><pre class="code">R1&gt; enable
+R1# configure terminal
+R1(config)# ip route 192.168.2.0 255.255.255.0 10.0.12.2
+R1(config)# ip route 192.168.3.0 255.255.255.0 10.0.12.2
+R1(config)# ip route 10.0.23.0 255.255.255.252 10.0.12.2
+R1(config)# end
+R1# show ip route</pre></li>
+    <li><div class="st-title">Birinchi tekshiruv — va birinchi «xafagarchilik»</div><p>Endi «PC1 → ping 192.168.3.10» tugmasini bossangiz, <b>U.U.U</b> chiqadi: paket R2 gacha yetadi, lekin R2 192.168.3.0 ni hali bilmaydi. Statik marshrut <b>yo‘lning hamma routerlarida</b> bo‘lishi kerak.</p></li>
+    <li><div class="st-title">R2 (Namangan)</div><pre class="code">R2(config)# ip route 192.168.1.0 255.255.255.0 10.0.12.1
+R2(config)# ip route 192.168.3.0 255.255.255.0 10.0.23.2</pre></li>
+    <li><div class="st-title">Ikkinchi tekshiruv</div><p>Yana ping: endi paket PC3 ga yetadi, lekin javob qaytmaydi (<b>.....</b>) — R3 192.168.1.0 ga yo‘lni bilmaydi. Bu — qaytish yo‘li muammosi.</p></li>
+    <li><div class="st-title">R3 (Farg‘ona) — va g‘alaba</div><pre class="code">R3(config)# ip route 192.168.1.0 255.255.255.0 10.0.23.1
+R3(config)# ip route 192.168.2.0 255.255.255.0 10.0.23.1
+R3(config)# ip route 10.0.12.0 255.255.255.252 10.0.23.1</pre><p>Endi <b>!!!!!</b> — Success rate is 100 percent.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: router konsoli</h3>
+  <p>Quyidagi konsol Cisco IOS buyruqlarini soddalashtirilgan holda bajaradi: <code>enable</code>, <code>conf t</code>, <code>ip route</code>, <code>no ip route</code>, <code>show ip route</code>, <code>show run</code>, <code>show ip int brief</code>, <code>ping</code>, <code>traceroute</code>, <code>interface</code>, <code>shutdown</code>. Router tugmalari bilan konsollar orasida o‘tasiz, pastdagi PC tugmalari esa kompyuterlardan ping yuboradi. Konsol har bir muvaffaqiyatsiz ping’ga <b>sababini</b> ham yozadi (haqiqiy routerda bunday «maslahatchi» yo‘q!). Yuqoridagi buyruqlarni bajaring va «Topshiriqni tekshirish» bilan 1–4-vazifalarni yoping.</p>
+  <div class="card" id="a11-cli">
+    <style>
+      #a11-cli .ns-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a11-cli .ns-term{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:10px 12px;font:13px/1.5 var(--f-mono);height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+      #a11-cli .ns-term .ns-c{color:#7DD3FC} #a11-cli .ns-term .ns-e{color:#FCA5A5} #a11-cli .ns-term .ns-o{color:#86EFAC} #a11-cli .ns-term .ns-h{color:#FDE68A}
+      #a11-cli .ns-in{display:flex;gap:6px;margin-top:6px;align-items:center;background:#0F172A;border-radius:10px;padding:6px 10px}
+      #a11-cli .ns-in span{font:600 13px var(--f-mono);color:#7DD3FC;white-space:nowrap}
+      #a11-cli .ns-in input{flex:1;background:transparent;border:0;outline:0;color:#F8FAFC;font:13px var(--f-mono);min-width:60px}
+      #a11-cli .ns-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #a11-cli .ns-tasks{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.93rem}
+      #a11-cli .ns-tasks div{margin:3px 0}
+      #a11-cli .ns-tasks .y{color:var(--ok);font-weight:600} #a11-cli .ns-tasks .n{color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-terminal: Router konsoli: Andijon — Namangan — Farg‘ona</h4>
+    <div class="ns-tabs"></div>
+    <div class="ns-term" aria-live="polite"></div>
+    <div class="ns-in"><span class="ns-pr">R1&gt;</span><input type="text" autocomplete="off" spellcheck="false" aria-label="Router buyrug‘i" placeholder="buyruq yozing va Enter (yordam: ?)"></div>
+    <div class="ns-bar a11-pcbar"></div>
+    <div class="ns-bar"><button class="btn sm primary ns-check" type="button">Topshiriqni tekshirish</button><button class="btn sm ns-reset" type="button">Asl holatga qaytarish</button><button class="btn sm ns-clear" type="button">Ekranni tozalash</button></div>
+    <div class="ns-tasks">«Topshiriqni tekshirish» tugmasini bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a11-cli'); if(!root) return;
+    var CFG={"start": "R1", "label": {"R1": "Andijon", "R2": "Namangan", "R3": "Farg‘ona"}, "hello": "Router konsoli. Yordam: ?  |  Boshlash: enable → configure terminal → ip route …  |  Routerlarda hozircha statik marshrut YO‘Q.", "devs": {"R1": {"type": "r", "ifs": {"g0/0": {"ip": "192.168.1.1", "len": 24}, "g0/1": {"ip": "10.0.12.1", "len": 30}}, "routes": []}, "R2": {"type": "r", "ifs": {"g0/0": {"ip": "192.168.2.1", "len": 24}, "g0/1": {"ip": "10.0.12.2", "len": 30}, "g0/2": {"ip": "10.0.23.1", "len": 30}}, "routes": []}, "R3": {"type": "r", "ifs": {"g0/0": {"ip": "192.168.3.1", "len": 24}, "g0/2": {"ip": "10.0.23.2", "len": 30}}, "routes": []}, "PC1": {"type": "h", "ifs": {"eth0": {"ip": "192.168.1.10", "len": 24}}, "gw": "192.168.1.1"}, "PC2": {"type": "h", "ifs": {"eth0": {"ip": "192.168.2.10", "len": 24}}, "gw": "192.168.2.1"}, "PC3": {"type": "h", "ifs": {"eth0": {"ip": "192.168.3.10", "len": 24}}, "gw": "192.168.3.1"}}, "pings": [["PC1", "192.168.2.10"], ["PC1", "192.168.3.10"], ["PC3", "192.168.1.10"], ["PC2", "192.168.3.10"]], "tasks": [{"nom": "1-vazifa: PC1 ↔ PC2 (Andijon ↔ Namangan) ping ishlaydi", "pings": [["PC1", "192.168.2.10"], ["PC2", "192.168.1.10"]]}, {"nom": "2-vazifa: PC2 ↔ PC3 (Namangan ↔ Farg‘ona) ping ishlaydi", "pings": [["PC2", "192.168.3.10"], ["PC3", "192.168.2.10"]]}, {"nom": "3-vazifa: PC1 ↔ PC3 ping ikki tomonga ishlaydi", "pings": [["PC1", "192.168.3.10"], ["PC3", "192.168.1.10"]]}, {"nom": "4-vazifa: routerlardan uzoq tarmoqlar ham ko‘rinadi (R1 → 10.0.23.2, R3 → 10.0.12.1)", "pings": [["R1", "10.0.23.2"], ["R3", "10.0.12.1"]]}, {"nom": "Boss: barcha LAN’lar o‘zaro bog‘langan va jami statik marshrutlar 4 tadan oshmaydi", "max": 4, "pings": [["PC1", "192.168.2.10"], ["PC1", "192.168.3.10"], ["PC2", "192.168.3.10"], ["PC3", "192.168.1.10"], ["PC2", "192.168.1.10"], ["PC3", "192.168.2.10"]]}]};
+    var D, cur, modes={}, ifc={}, hist=[], hp=0;
+    var term=root.querySelector('.ns-term'), inp=root.querySelector('.ns-in input'), pr=root.querySelector('.ns-pr');
+    function clone(o){ return JSON.parse(JSON.stringify(o)); }
+    function i2n(s){ var p=String(s).split('.'); if(p.length!==4) return null; var n=0; for(var i=0;i<4;i++){ if(!/^\d{1,3}$/.test(p[i])||+p[i]>255) return null; n=n*256+(+p[i]); } return n; }
+    function n2i(n){ return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.'); }
+    function lmask(l){ return l===0?0:(0xFFFFFFFF<<(32-l))>>>0; }
+    function m2l(s){ var n=i2n(s); if(n===null) return null; for(var l=0;l<=32;l++) if(lmask(l)===n) return l; return null; }
+    function net(ip,l){ return (i2n(ip)&lmask(l))>>>0; }
+    function inNet(ip,nt,l){ return ((i2n(ip)&lmask(l))>>>0)===nt; }
+    function ifName(s){ var m=/^g[a-z]*(\d+\/\d+)$/i.exec(s||''); return m?'g'+m[1]:null; }
+    function full(n){ return 'GigabitEthernet'+n.slice(1); }
+    function out(t,c){ var d=document.createElement('div'); if(c) d.className=c; d.textContent=t; term.appendChild(d); term.scrollTop=term.scrollHeight; }
+    function devs(){ return Object.keys(D); }
+    function isOn(d){ return D[d] && D[d].on!==false; }
+    function peers(dn,ifn){ var x=D[dn].ifs[ifn], r=[]; var nt=net(x.ip,x.len); devs().forEach(function(o){ if(o===dn||!isOn(o)) return; var I=D[o].ifs; for(var k in I){ if(I[k].len===x.len && net(I[k].ip,I[k].len)===nt) r.push({d:o,i:k}); } }); return r; }
+    function up(dn,ifn){ var x=D[dn].ifs[ifn]; if(!x||!isOn(dn)||x.admin===false) return false; if(x.len>=30){ var p=peers(dn,ifn); return p.length>0 && p.every(function(q){ return D[q.d].ifs[q.i].admin!==false; }); } return true; }
+    function lpm(t,ip){ var b=null; t.forEach(function(e){ if(inNet(ip,e.net,e.len) && (!b||e.len>b.len)) b=e; }); return b; }
+    function table(dn){
+      var d=D[dn], t=[];
+      for(var k in d.ifs){ if(up(dn,k)){ var x=d.ifs[k]; t.push({c:'C',net:net(x.ip,x.len),len:x.len,ifn:k}); t.push({c:'L',net:i2n(x.ip),len:32,ifn:k}); } }
+      if(d.type!=='r') return t;
+      for(var round=0;round<4;round++){
+        var best={};
+        (d.routes||[]).forEach(function(r){
+          var ok=false;
+          if(r.ifn) ok=up(dn,r.ifn);
+          else { var h=hop(t,r.nh,0); ok=!!h; }
+          if(!ok) return; var key=r.net+'/'+r.len;
+          if(!best[key]||r.ad<best[key][0].ad) best[key]=[r]; else if(r.ad===best[key][0].ad) best[key].push(r);
+        });
+        var t2=t.filter(function(e){ return e.c!=='S'; });
+        for(var key in best) best[key].forEach(function(r){ t2.push({c:'S',net:r.net,len:r.len,nh:r.nh,ifn:r.ifn,ad:r.ad}); });
+        t=t2;
+      }
+      return t;
+    }
+    function hop(t,ip,dp){ if(dp>5) return null; var e=lpm(t,ip); if(!e) return null; if(e.c==='C') return {ifn:e.ifn,ip:ip}; if(e.c==='L') return null; if(e.nh) return hop(t,e.nh,dp+1); return {ifn:e.ifn,ip:ip}; }
+    function owner(ip){ for(var o in D){ if(!isOn(o)) continue; var I=D[o].ifs; for(var k in I) if(I[k].ip===ip) return {d:o,i:k}; } return null; }
+    function nextOn(dn,ifn,ip){ var o=owner(ip); if(o && o.d!==dn && peers(dn,ifn).some(function(p){return p.d===o.d&&p.i===o.i;}) && up(o.d,o.i)) return o; if(D[dn].ifs[ifn].len>=30){ var p=peers(dn,ifn); if(p.length && up(p[0].d,p[0].i) && D[p[0].d].type==='r') return p[0]; } return null; }
+    function fwd(dn,dst){
+      var d=D[dn];
+      if(d.type!=='r'){
+        var x=d.ifs.eth0; if(x.ip===dst) return {a:'local'};
+        var tgt=inNet(dst,net(x.ip,x.len),x.len)?dst:d.gw; var o=nextOn(dn,'eth0',tgt);
+        return o?{a:'next',o:o,src:x.ip}:{a:'fail',why:dn+': '+(tgt===dst?dst+' javob bermadi (ARP)':'shlyuz '+d.gw+' ga yetib bo‘lmadi')};
+      }
+      var t=table(dn), e=lpm(t,dst);
+      if(!e) return {a:'noroute',why:dn+' da '+dst+' uchun marshrut yo‘q — paket tashlandi'};
+      if(e.c==='L') return {a:'local'};
+      var h; if(e.c==='C') h={ifn:e.ifn,ip:dst}; else if(e.nh) h=hop(t,e.nh,0); else h={ifn:e.ifn,ip:dst};
+      if(!h) return {a:'noroute',why:dn+': keyingi qadam '+e.nh+' ga yo‘l topilmadi'};
+      var o=nextOn(dn,h.ifn,h.ip);
+      if(!o) return {a:'fail',why:dn+': '+h.ip+' qurilmasi '+full(h.ifn)+' tomonida javob bermadi'};
+      return {a:'next',o:o,src:d.ifs[h.ifn].ip};
+    }
+    function path(src,dst){
+      var hops=[], dn=src, srcIp=null;
+      for(var i=0;i<24;i++){
+        var r=fwd(dn,dst);
+        if(i===0) srcIp=r.src||null;
+        if(r.a==='local') return {ok:true,hops:hops,src:srcIp,last:dn};
+        if(r.a!=='next') return {ok:false,hops:hops,why:r.why,code:r.a==='noroute'?'U':'.',src:srcIp};
+        hops.push({d:r.o.d,ip:D[r.o.d].ifs[r.o.i].ip}); dn=r.o.d;
+      }
+      var names=hops.slice(-6).map(function(h){return h.d;}).join(' → ');
+      return {ok:false,hops:hops,why:'Marshrut halqasi! Paket aylanib yuribdi: … '+names+' … TTL tugadi',code:'.',loop:true,src:srcIp};
+    }
+    function ping(src,dst){
+      var f=path(src,dst);
+      if(!f.ok) return {ok:false,why:f.why,code:f.code,f:f};
+      if(!f.src) return {ok:true,f:f,b:{hops:[]}};
+      var b=path(f.last,f.src);
+      if(!b.ok) return {ok:false,why:'Paket yetib bordi, lekin JAVOB qaytmadi: '+b.why,code:'.',f:f};
+      return {ok:true,f:f,b:b};
+    }
+    function pingTxt(src,dst){
+      out('Sending 5, 100-byte ICMP Echos to '+dst+', timeout is 2 seconds:');
+      var r=ping(src,dst);
+      if(r.ok){ out('!!!!!','ns-o'); out('Success rate is 100 percent (5/5)','ns-o'); out('% Yo‘l: '+[src].concat(r.f.hops.map(function(h){return h.d;})).join(' → ')+' | qaytish: '+[r.f.last].concat(r.b.hops.map(function(h){return h.d;})).join(' → '),'ns-h'); }
+      else { out(r.code==='U'?'U.U.U':'.....','ns-e'); out('Success rate is 0 percent (0/5)','ns-e'); out('% Izoh: '+r.why,'ns-h'); }
+    }
+    function tracert(src,dst){
+      out('Tracing the route to '+dst);
+      var f=path(src,dst); f.hops.slice(0,15).forEach(function(h,i){ out('  '+(i+1)+'  '+h.ip+'  ('+h.d+')'); });
+      if(!f.ok){ out('  '+(Math.min(f.hops.length,15)+1)+'  '+(f.code==='U'?'!H':'* * *'),'ns-e'); out('% Izoh: '+f.why,'ns-h'); }
+    }
+    function showRoute(dn){
+      var t=table(dn); t.sort(function(a,b){ return a.net-b.net||a.len-b.len||(a.c<b.c?-1:1); });
+      out('Codes: L - local, C - connected, S - static, * - candidate default');
+      var dflt=t.filter(function(e){return e.c==='S'&&e.len===0;})[0];
+      out('Gateway of last resort is '+(dflt?(dflt.nh||'0.0.0.0')+' to network 0.0.0.0':'not set')); out('');
+      t.forEach(function(e){
+        var p=n2i(e.net)+'/'+e.len;
+        if(e.c==='S') out((e.len===0?'S*':'S ')+'    '+p+' ['+e.ad+'/0] '+(e.nh?'via '+e.nh:'is directly connected, '+full(e.ifn)));
+        else out(e.c+'      '+p+' is directly connected, '+full(e.ifn));
+      });
+    }
+    function showRun(dn){
+      var d=D[dn]; out('hostname '+dn+'\n!');
+      for(var k in d.ifs){ var x=d.ifs[k]; out('interface '+full(k)+'\n ip address '+x.ip+' '+n2i(lmask(x.len))+'\n'+(x.admin===false?' shutdown\n':'')+'!'); }
+      (d.routes||[]).forEach(function(r){ out('ip route '+n2i(r.net)+' '+n2i(lmask(r.len))+' '+(r.nh||full(r.ifn))+(r.ad!==1?' '+r.ad:'')); });
+      out('end');
+    }
+    function brief(dn){ out('Interface              IP-Address      Status  Protocol'); var d=D[dn]; for(var k in d.ifs){ var x=d.ifs[k]; out((full(k)+'                      ').slice(0,23)+(x.ip+'                ').slice(0,16)+(x.admin===false?'admin down ':'up         ').slice(0,8)+(up(dn,k)?'up':'down')); } }
+    function prompt(){ var m=modes[cur]||'user'; pr.textContent=cur+(m==='user'?'>':m==='priv'?'#':m==='conf'?'(config)#':'(config-if)#'); }
+    function kw(t,f,mn){ t=(t||'').toLowerCase(); return t.length>=(mn||1) && f.indexOf(t)===0; }
+    function help(m){
+      var h={user:'enable | show ip route | show ip interface brief | ping A.B.C.D | traceroute A.B.C.D',priv:'configure terminal | show ip route | show running-config | show ip interface brief | ping | traceroute | write | disable',conf:'ip route TARMOQ MASKA NEXT-HOP|INTERFEYS [AD] | no ip route … | interface g0/0 | do <buyruq> | end | exit',ifm:'shutdown | no shutdown | ip address IP MASKA | exit | end | do <buyruq>'};
+      out(h[m==='if'?'ifm':m],'ns-h');
+    }
+    function execShow(w){
+      if(kw(w[1],'ip',2)&&kw(w[2],'route',1)) return showRoute(cur), true;
+      if(kw(w[1],'ip',2)&&kw(w[2],'interface',3)) return brief(cur), true;
+      if(kw(w[1],'running-config',3)) return showRun(cur), true;
+      return false;
+    }
+    function route(w,neg){
+      var a=w[2], m=w[3], t=w[4], ad=w[5]?parseInt(w[5],10):1;
+      var l=m2l(m), n=i2n(a);
+      if(n===null||l===null||!t){ out('% Invalid input detected. Namuna: ip route 192.168.3.0 255.255.255.0 10.0.12.2','ns-e'); return; }
+      if(((n&lmask(l))>>>0)!==n){ out('%Inconsistent address and mask','ns-e'); out('% Izoh: tarmoq manzilini yozing (xost bitlari 0 bo‘lsin): '+n2i((n&lmask(l))>>>0),'ns-h'); return; }
+      if(isNaN(ad)||ad<1||ad>255){ out('% Invalid input detected (AD 1–255)','ns-e'); return; }
+      var r={net:n,len:l,ad:ad}, fi=ifName(t);
+      if(fi){ if(!D[cur].ifs[fi]){ out('% Invalid interface','ns-e'); return; } r.ifn=fi; }
+      else { if(i2n(t)===null){ out('% Invalid input detected','ns-e'); return; } for(var k in D[cur].ifs) if(D[cur].ifs[k].ip===t){ out('%Invalid next hop address (it\'s this router)','ns-e'); return; } r.nh=t; }
+      var R=D[cur].routes=D[cur].routes||[];
+      var same=function(x){ return x.net===r.net&&x.len===r.len&&(x.nh||'')===(r.nh||'')&&(x.ifn||'')===(r.ifn||''); };
+      if(neg){ var b=R.length; D[cur].routes=R.filter(function(x){return !same(x);}); if(D[cur].routes.length===b) out('%No matching route to delete','ns-e'); return; }
+      var ex=R.filter(same)[0]; if(ex) ex.ad=ad; else R.push(r);
+    }
+    function exec(line){
+      var raw=line.trim(); out(pr.textContent+' '+raw,'ns-c'); if(!raw) return;
+      hist.push(raw); hp=hist.length;
+      var w=raw.split(/\s+/), m=modes[cur]||'user', w0=w[0].toLowerCase();
+      if(raw==='?'||w0==='help'){ help(m); return; }
+      if(D[cur].on===false){ out('% Bu router o‘chirilgan','ns-e'); return; }
+      if((m==='conf'||m==='if')&&w0==='do'){ var sv=modes[cur]; modes[cur]='priv'; exec2(w.slice(1)); modes[cur]=sv; return; }
+      exec2(w);
+    }
+    function exec2(w){
+      var m=modes[cur]||'user', w0=(w[0]||'').toLowerCase();
+      if(m==='user'||m==='priv'){
+        if(m==='user'&&kw(w0,'enable',2)){ modes[cur]='priv'; return; }
+        if(m==='priv'&&kw(w0,'disable',4)){ modes[cur]='user'; return; }
+        if(m==='priv'&&kw(w0,'configure',4)&&kw(w[1],'terminal',1)){ out('Enter configuration commands, one per line.  End with CNTL/Z.'); modes[cur]='conf'; return; }
+        if(kw(w0,'show',2)){ if(!execShow(w)) out('% Invalid input detected','ns-e'); return; }
+        if(kw(w0,'ping',2)&&w[1]){ if(i2n(w[1])===null){ out('% Unrecognized host or address','ns-e'); return; } pingTxt(cur,w[1]); return; }
+        if(kw(w0,'traceroute',2)&&w[1]){ if(i2n(w[1])===null){ out('% Unrecognized host or address','ns-e'); return; } tracert(cur,w[1]); return; }
+        if(m==='priv'&&(kw(w0,'write',2)||w0==='copy')){ out('Building configuration...\n[OK]','ns-o'); return; }
+        if(m==='user'&&(kw(w0,'configure',4)||w0==='ip')){ out('% Avval «enable» buyrug‘i bilan imtiyozli rejimga o‘ting','ns-e'); return; }
+        if(kw(w0,'exit',3)){ modes[cur]='user'; return; }
+        out('% Invalid input detected at \'^\' marker.','ns-e'); return;
+      }
+      if(w0==='end'){ modes[cur]='priv'; return; }
+      if(kw(w0,'exit',3)){ modes[cur]=m==='if'?'conf':'priv'; return; }
+      if(m==='conf'){
+        if(w0==='ip'&&kw(w[1],'route',2)){ route(w,false); return; }
+        if(w0==='no'&&w[1]==='ip'&&kw(w[2],'route',2)){ route(w.slice(1),true); return; }
+        if(kw(w0,'interface',3)){ var f=ifName((w[1]||'')+(w[2]||'')); if(!f||!D[cur].ifs[f]){ out('% Invalid interface. Mavjudlari: '+Object.keys(D[cur].ifs).join(', '),'ns-e'); return; } ifc[cur]=f; modes[cur]='if'; return; }
+        if(w0==='ip'||w0==='no'){ out('% Invalid input detected. Namuna: ip route 192.168.3.0 255.255.255.0 10.0.12.2','ns-e'); return; }
+        out('% Invalid input detected (bu rejimda: ip route, interface, end, exit, do …)','ns-e'); return;
+      }
+      if(m==='if'){
+        var x=D[cur].ifs[ifc[cur]];
+        if(kw(w0,'shutdown',4)){ x.admin=false; out('%LINK-5-CHANGED: Interface '+full(ifc[cur])+', changed state to administratively down','ns-h'); return; }
+        if(w0==='no'&&kw(w[1],'shutdown',4)){ x.admin=true; out('%LINK-3-UPDOWN: Interface '+full(ifc[cur])+', changed state to up','ns-h'); return; }
+        if(w0==='ip'&&kw(w[1],'address',3)){ var l=m2l(w[3]); if(i2n(w[2])===null||l===null){ out('% Invalid input detected','ns-e'); return; } x.ip=w[2]; x.len=l; return; }
+        out('% Invalid input detected (bu rejimda: shutdown, no shutdown, ip address, exit, end)','ns-e'); return;
+      }
+    }
+    function tabs(){
+      var tb=root.querySelector('.ns-tabs'); tb.innerHTML='';
+      devs().filter(function(d){return D[d].type==='r';}).forEach(function(d){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(d===cur?' primary':''); b.textContent=d+(CFG.label&&CFG.label[d]?' · '+CFG.label[d]:''); b.onclick=function(){ cur=d; tabs(); prompt(); out('--- '+d+' konsoli ---','ns-h'); inp.focus(); }; tb.appendChild(b); });
+      var pb=root.querySelector('.a11-pcbar'); pb.innerHTML='';
+      (CFG.pings||[]).forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=p[0]+' → ping '+p[1]; b.onclick=function(){ out(p[0]+'> ping '+p[1],'ns-c'); pingTxt(p[0],p[1]); }; pb.appendChild(b); });
+    }
+    function load(){
+      D=clone(CFG.devs); devs().forEach(function(d){ (D[d].routes||[]).forEach(function(r){ r.net=i2n(r.n); r.len=r.l; delete r.n; delete r.l; if(!r.ad) r.ad=1; }); });
+      cur=CFG.start; modes={}; ifc={}; term.innerHTML=''; out(CFG.hello,'ns-h'); tabs(); prompt();
+    }
+    var API={ping:function(a,b){ return ping(a,b).ok; }, path:path, D:function(){return D;}, i2n:i2n, table:table,
+      down:function(dn,on){ D[dn].on=on; }, ifdown:function(dn,ifn,v){ D[dn].ifs[ifn].admin=v; }};
+    function chk(t,A){
+      var off=t.off||[], ok=true;
+      off.forEach(function(d){ A.down(d,false); });
+      try{
+        if(t.pings) ok=t.pings.every(function(p){ return A.ping(p[0],p[1]); });
+        if(ok&&t.via){ var f=A.path(t.via[0],t.via[1]); ok=f.ok&&f.hops.some(function(h){ return h.ip===t.via[2]; }); }
+        if(ok&&t.max){ var c=0; var DD=A.D(); for(var k in DD) c+=(DD[k].routes||[]).length; ok=c<=t.max; }
+      } finally { off.forEach(function(d){ A.down(d,true); }); }
+      return ok;
+    }
+    root.querySelector('.ns-check').addEventListener('click',function(){
+      var box=root.querySelector('.ns-tasks'), h='', n=0;
+      CFG.tasks.forEach(function(t){ var ok=false; try{ ok=chk(t,API); }catch(e){ ok=false; } if(ok) n++; h+='<div class="'+(ok?'y':'n')+'">'+(ok?'✓ ':'✗ ')+t.nom+'</div>'; });
+      h+='<div style="margin-top:6px"><b>'+n+' / '+CFG.tasks.length+'</b> bajarildi'+(n===CFG.tasks.length?' — ajoyib, tarmoq ishlayapti!':'')+'</div>';
+      box.innerHTML=h;
+    });
+    root.querySelector('.ns-reset').addEventListener('click',load);
+    root.querySelector('.ns-clear').addEventListener('click',function(){ term.innerHTML=''; });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ exec(inp.value); inp.value=''; prompt(); }
+      else if(e.key==='ArrowUp'){ if(hp>0){ hp--; inp.value=hist[hp]; } e.preventDefault(); }
+      else if(e.key==='ArrowDown'){ if(hp<hist.length-1){ hp++; inp.value=hist[hp]; } else { hp=hist.length; inp.value=''; } e.preventDefault(); }
+    });
+    term.addEventListener('click',function(){ inp.focus(); });
+    load();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Buyruqlarni qisqartirib yozish mumkin: <code>en</code>, <code>conf t</code>, <code>sh ip ro</code>. Konfiguratsiya rejimidan chiqmasdan jadvalga qarash uchun <code>do sh ip ro</code>. Oldingi buyruqni qaytarish — ↑ tugmasi. Xato yozgan marshrutni <code>no ip route …</code> bilan o‘chiring.</p></div>
+
+  <h3>Standart marshrut: «qolgan hamma narsa — u yoqqa»</h3>
+  <p>R1 va R3 — <b>chekka</b> (stub) routerlar: ularning tashqi dunyoga <b>bittagina</b> yo‘li bor. Ularda har bir uzoq tarmoqni alohida yozish shart emas — bitta standart marshrut yetarli:</p>
+  <pre class="code">R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2      <span class="tc"># R1: hamma begona tarmoq → R2</span>
+R3(config)# ip route 0.0.0.0 0.0.0.0 10.0.23.1      <span class="tc"># R3: hamma begona tarmoq → R2</span></pre>
+  <p><code>0.0.0.0/0</code> prefiksi 0 bitli — u <b>har qanday</b> manzilga mos keladi, lekin eng qisqa prefiks bo‘lgani uchun faqat boshqa hech qanday yozuv mos kelmaganda tanlanadi. Uyingizdagi Wi-Fi router ham aynan shunday ishlaydi: lokal tarmoqdan tashqaridagi hamma narsani provayderga yuboradi. R2 esa — markaziy (tranzit) router: unga ikkala tomondagi LAN’lar uchun aniq marshrutlar kerak. Natijada 8 ta o‘rniga <b>4 ta</b> marshrut — bu konsoldagi Boss vazifasi.</p>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Standart marshrutni ikki qo‘shni router bir-biriga qaratib yozsa (R1 → R2, R2 → R1), noma’lum manzilga yuborilgan paket ular orasida TTL tugaguncha «tennis» o‘ynaydi — <b>marshrut halqasi</b>. Shuning uchun standart marshrut odatda faqat chekka routerlarda, «Internet tomon» yo‘nalishda ishlatiladi. Halqalarni topish — 12-amaliyning mavzusi.</p></div>
+
+  <div class="w-trials" data-title="Konsolda bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Faqat R1 sozlangan","task":"<p>«Asl holatga qaytarish»ni bosing. Faqat R1 ga <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> yozing va «PC1 → ping 192.168.3.10» ni bosing.</p>","predict":{"q":"Natija qanday?","o":["!!!!! — ishlaydi","U.U.U — R2 da marshrut yo‘q","..... — javob qaytmadi","R1 xato beradi"],"a":1},"result":"U.U.U, izoh: R2 da 192.168.3.10 uchun marshrut yo‘q","why":"R1 paketni R2 ga uzatdi, R2 jadvalida 192.168.3.0 yo‘q — paket tashlanadi va manbaga ICMP «unreachable» (U) qaytadi."},
+   {"t":"Bir tomonlama yo‘l","task":"<p>Endi R2 ga <code>ip route 192.168.3.0 255.255.255.0 10.0.23.2</code> qo‘shing va yana ping qiling.</p>","predict":{"q":"Natija?","o":["!!!!!","U.U.U","..... — so‘rov yetdi, javob qaytmadi","R3 o‘chib qoladi"],"a":2},"result":".....  — Paket yetib bordi, lekin JAVOB qaytmadi","why":"PC3 javob yubordi, R3 esa 192.168.1.0 ni bilmaydi. Ikki tomonlama aloqa uchun teskari marshrutlar ham kerak."},
+   {"t":"Next-hop o‘zining manzili","task":"<p>R1 da yozing: <code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"Router nima deydi?","o":["Qabul qiladi","%Invalid next hop address (it's this router)","%Inconsistent address and mask","Halqa paydo bo‘ladi"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 — R1 ning o‘z interfeysi. Next-hop har doim <b>qo‘shni</b> routerning manzili."},
+   {"t":"Xost manzili bilan marshrut","task":"<p>R1 da yozing: <code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Qabul qiladi","%Inconsistent address and mask","Faqat PC3 uchun marshrut paydo bo‘ladi","Router qayta yuklanadi"],"a":1},"result":"%Inconsistent address and mask","why":"/24 maska bilan tarmoq manzili 192.168.3.0 bo‘lishi kerak; xost bitlari nol emas. Faqat bitta xostga marshrut kerak bo‘lsa — /32 (255.255.255.255) maska bilan yoziladi."}]
+  </script></div>
+
+  <h3>Router miyasi Python’da: eng uzun prefiks bo‘yicha qidiruv</h3>
+  <p>Konsoldagi har bir ping ortida router bitta amalni bajaradi: jadvaldan manzilga mos, <b>prefiksi eng uzun</b> yozuvni topadi. Python’ning <code>ipaddress</code> moduli bilan bu bir necha qator:</p>
+  <pre class="code"><span class="tk">import</span> ipaddress
+tarmoq = ipaddress.ip_network(<span class="ts">"192.168.0.0/16"</span>)
+ip = ipaddress.ip_address(<span class="ts">"192.168.3.10"</span>)
+<span class="tb">print</span>(ip <span class="tk">in</span> tarmoq)            <span class="tc"># True — manzil shu tarmoqqa tegishli</span>
+<span class="tb">print</span>(tarmoq.prefixlen)        <span class="tc"># 16 — prefiks uzunligi</span>
+<span class="tb">print</span>(tarmoq.netmask)          <span class="tc"># 255.255.0.0</span></pre>
+  <div class="w-py" id="py-1" data-title="LPM: router qaysi yo‘lni tanlaydi?" data-desc="1-qator: yozuvlar soni n. Keyingi n qator: «prefiks next-hop». So‘ng har qatorda bitta manzil IP (EOF gacha). Har manzil uchun «IP -> next-hop (prefiks)» yoki mos yozuv bo‘lmasa «IP -> marshrut yo‘q, paket tashlandi» deb chiqaring." data-stdin="4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8">
+  <script type="text/plain" class="kod">
+import ipaddress
+
+n = int(input())
+jadval = []
+for _ in range(n):
+    p, nh = input().split()
+    jadval.append((ipaddress.ip_network(p), nh))
+
+while True:
+    try:
+        s = input().strip()
+    except EOFError:
+        break
+    if not s:
+        break
+    ip = ipaddress.ip_address(s)
+    # mos yozuvlardan prefixlen eng kattasini toping
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8","out":"10.1.5.77 -> 10.0.14.2 (10.1.5.0/24)\n10.1.200.1 -> 10.0.13.2 (10.1.0.0/16)\n8.8.8.8 -> 10.0.99.1 (0.0.0.0/0)","nom":"standart marshrut bilan"},{"in":"2\n192.168.1.0/24 10.0.12.2\n192.168.0.0/16 10.0.13.2\n192.168.1.255\n192.169.0.1","out":"192.168.1.255 -> 10.0.12.2 (192.168.1.0/24)\n192.169.0.1 -> marshrut yo‘q, paket tashlandi","nom":"standart marshrutsiz"},{"in":"3\n172.16.0.0/12 1.1.1.1\n172.16.4.0/22 2.2.2.2\n172.16.4.0/24 3.3.3.3\n172.16.7.200\n172.16.4.1\n172.31.0.1","out":"172.16.7.200 -> 2.2.2.2 (172.16.4.0/22)\n172.16.4.1 -> 3.3.3.3 (172.16.4.0/24)\n172.31.0.1 -> 1.1.1.1 (172.16.0.0/12)","nom":"ichma-ich prefikslar"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+
+n = int(input())
+jadval = []
+for _ in range(n):
+    p, nh = input().split()
+    jadval.append((ipaddress.ip_network(p), nh))
+
+while True:
+    try:
+        s = input().strip()
+    except EOFError:
+        break
+    if not s:
+        break
+    ip = ipaddress.ip_address(s)
+    eng = None
+    for tarmoq, nh in jadval:
+        if ip in tarmoq and (eng is None or tarmoq.prefixlen > eng[0].prefixlen):
+            eng = (tarmoq, nh)
+    if eng:
+        print(f"{ip} -> {eng[1]} ({eng[0]})")
+    else:
+        print(f"{ip} -> marshrut yo‘q, paket tashlandi")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 6 ta topshiriq: har biri administratorning kundalik ishidagi kichik «avtomatlashtirish». <code>input()</code> ni taklifsiz yozing; «Tekshirish» tugmasi testlarni ishga tushiradi.</p>
+
+  <div class="w-py" id="py-2" data-title="1. Prefiks → maska" data-desc="Har qatorda prefiks uzunligi (0–32) kiritiladi (EOF gacha). Har biri uchun «/N = A.B.C.D» chiqaring. Maslahat: ipaddress.ip_network(f\"0.0.0.0/{n}\").netmask" data-stdin="24\n30\n22">
+  <script type="text/plain" class="kod">
+import ipaddress
+
+while True:
+    try:
+        n = int(input())
+    except (EOFError, ValueError):
+        break
+  </script>
+  <script type="application/json" class="testlar">[{"in":"24\n30\n22","out":"/24 = 255.255.255.0\n/30 = 255.255.255.252\n/22 = 255.255.252.0"},{"in":"0\n32\n8\n27","out":"/0 = 0.0.0.0\n/32 = 255.255.255.255\n/8 = 255.0.0.0\n/27 = 255.255.255.224"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+
+while True:
+    try:
+        n = int(input())
+    except (EOFError, ValueError):
+        break
+    print(f"/{n} =", ipaddress.ip_network(f"0.0.0.0/{n}").netmask)
+  </script></div>
+
+  <div class="w-py" id="py-3" data-title="2. ip route buyrug‘ini yasash" data-desc="Har qatorda «TARMOQ/PREFIKS NEXT-HOP» (EOF gacha). Cisco buyrug‘ini chiqaring: «ip route 192.168.3.0 255.255.255.0 10.0.12.2». Agar tarmoq manzilida xost bitlari bo‘lsa — «Xato: tarmoq manzili X bo‘lishi kerak». Maslahat: ip_network(p, strict=False).network_address va str(...) != p qismi." data-stdin="192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2">
+  <script type="text/plain" class="kod">
+import ipaddress
+
+while True:
+    try:
+        p, nh = input().split()
+    except (EOFError, ValueError):
+        break
+    t = ipaddress.ip_network(p, strict=False)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2","out":"ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 10.0.23.0 255.255.255.252 10.0.12.2\nXato: tarmoq manzili 192.168.3.0 bo‘lishi kerak"},{"in":"0.0.0.0/0 10.0.23.1\n172.16.5.0/22 10.0.13.2","out":"ip route 0.0.0.0 0.0.0.0 10.0.23.1\nXato: tarmoq manzili 172.16.4.0 bo‘lishi kerak","nom":"standart marshrut va /22"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+
+while True:
+    try:
+        p, nh = input().split()
+    except (EOFError, ValueError):
+        break
+    t = ipaddress.ip_network(p, strict=False)
+    if str(t.network_address) != p.split("/")[0]:
+        print(f"Xato: tarmoq manzili {t.network_address} bo‘lishi kerak")
+    else:
+        print(f"ip route {t.network_address} {t.netmask} {nh}")
+  </script></div>
+
+  <div class="w-py" id="py-4" data-title="3. Yetishmayotgan tarmoqlar" data-desc="1-qator: routerga bevosita ulangan tarmoqlar (bo‘sh joy bilan). 2-qator: tarmoqdagi barcha tarmoqlar. Statik marshrut kerak bo‘lganlarni 2-qatordagi tartibda bitta qatorda chiqaring, oxirida «(N ta)». Hammasi ulangan bo‘lsa — «Statik marshrut kerak emas»." data-stdin="192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30">
+  <script type="text/plain" class="kod">
+ulangan = input().split()
+hammasi = input().split()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.2.0/24 192.168.3.0/24 10.0.23.0/30 (3 ta)","nom":"R1"},{"in":"192.168.2.0/24 10.0.12.0/30 10.0.23.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.1.0/24 192.168.3.0/24 (2 ta)","nom":"R2"},{"in":"10.0.0.0/30 192.168.5.0/24\n192.168.5.0/24 10.0.0.0/30","out":"Statik marshrut kerak emas","nom":"hammasi ulangan"}]</script>
+  <script type="text/plain" class="yechim">
+ulangan = input().split()
+hammasi = input().split()
+kerak = [t for t in hammasi if t not in ulangan]
+if kerak:
+    print(" ".join(kerak), f"({len(kerak)} ta)")
+else:
+    print("Statik marshrut kerak emas")
+  </script></div>
+
+  <div class="w-py" id="py-5" data-title="4. Cisco buyrug‘ini tahlil qilish" data-desc="Har qatorda «ip route TARMOQ MASKA MAQSAD» buyrug‘i (EOF gacha). MAQSAD IP bo‘lsa «TARMOQ/PREFIKS -> MAQSAD (next-hop)», aks holda (interfeys nomi) «TARMOQ/PREFIKS -> MAQSAD (interfeys)». Prefiks maskadan hisoblanadi; buyruq oxirida AD soni bo‘lsa, « AD=…» qo‘shing." data-stdin="ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 0.0.0.0 0.0.0.0 g0/1\nip route 172.16.0.0 255.255.252.0 10.0.13.2 200">
+  <script type="text/plain" class="kod">
+import ipaddress
+
+while True:
+    try:
+        q = input().split()
+    except EOFError:
+        break
+    if not q:
+        break
+    tarmoq, maska, maqsad = q[2], q[3], q[4]
+    t = ipaddress.ip_network(f"{tarmoq}/{maska}")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 0.0.0.0 0.0.0.0 g0/1\nip route 172.16.0.0 255.255.252.0 10.0.13.2 200","out":"192.168.3.0/24 -> 10.0.12.2 (next-hop)\n0.0.0.0/0 -> g0/1 (interfeys)\n172.16.0.0/22 -> 10.0.13.2 (next-hop) AD=200"},{"in":"ip route 10.0.23.0 255.255.255.252 GigabitEthernet0/2 5","out":"10.0.23.0/30 -> GigabitEthernet0/2 (interfeys) AD=5"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+
+while True:
+    try:
+        q = input().split()
+    except EOFError:
+        break
+    if not q:
+        break
+    tarmoq, maska, maqsad = q[2], q[3], q[4]
+    t = ipaddress.ip_network(f"{tarmoq}/{maska}")
+    try:
+        ipaddress.ip_address(maqsad)
+        tur = "next-hop"
+    except ValueError:
+        tur = "interfeys"
+    qator = f"{t} -> {maqsad} ({tur})"
+    if len(q) > 5:
+        qator += f" AD={q[5]}"
+    print(qator)
+  </script></div>
+
+  <div class="w-py" id="py-6" data-title="5. Nechta marshrut kerak?" data-desc="Zanjirsimon tarmoqda k ta router (har birida bitta LAN, qo‘shnilar /30 bilan ulangan). Chiqaring: «Faqat aniq marshrutlar: X» va «Chekkalarda standart marshrut bilan: Y». Maslahat: har router (2k−1) ta tarmoqdan ulanmaganlariga marshrut yozadi; chekka routerlarga 1 ta standart marshrut yetadi." data-stdin="3">
+  <script type="text/plain" class="kod">
+k = int(input())
+# jami tarmoqlar: k ta LAN + (k-1) ta kanal
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3","out":"Faqat aniq marshrutlar: 8\nChekkalarda standart marshrut bilan: 4","nom":"bugungi topologiya"},{"in":"2","out":"Faqat aniq marshrutlar: 2\nChekkalarda standart marshrut bilan: 2"},{"in":"10","out":"Faqat aniq marshrutlar: 162\nChekkalarda standart marshrut bilan: 130","nom":"10 ta filial"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+jami_tarmoq = k + (k - 1)
+aniq = 0
+for i in range(1, k + 1):
+    ulangan = 1 + (1 if i > 1 else 0) + (1 if i < k else 0)
+    aniq += jami_tarmoq - ulangan
+if k == 2:
+    standart = 2
+else:
+    standart = 2 + (k - 2) * (jami_tarmoq - 3)
+print("Faqat aniq marshrutlar:", aniq)
+print("Chekkalarda standart marshrut bilan:", standart)
+  </script></div>
+  <p>Natijaga e’tibor bering: 10 ta filialda 162 ta marshrut! Bitta yangi filial qo‘shilsa — <b>hamma</b> routerga qo‘lda yozib chiqish kerak. Aynan shu muammo dinamik marshrutizatsiyani (13-amaliy) keltirib chiqargan.</p>
+
+  <div class="w-py" id="py-7" data-title="6. Jadval yozuvini tushuntirish" data-desc="Har qatorda show ip route dan bitta qator (EOF gacha). Kodga qarab tushuntiring: C → «X: bevosita ulangan (INTERFEYS)», L → «X: routerning o‘z manzili», S → «X: statik, next-hop Y», S* → «X: standart marshrut, next-hop Y». Interfeys — qatorning oxirgi so‘zi, next-hop — «via» dan keyingi so‘z." data-stdin="C 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nS 192.168.3.0/24 [1/0] via 10.0.12.2\nS* 0.0.0.0/0 [1/0] via 10.0.12.2">
+  <script type="text/plain" class="kod">
+while True:
+    try:
+        q = input().split()
+    except EOFError:
+        break
+    if not q:
+        break
+    kod, tarmoq = q[0], q[1]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"C 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nS 192.168.3.0/24 [1/0] via 10.0.12.2\nS* 0.0.0.0/0 [1/0] via 10.0.12.2","out":"192.168.1.0/24: bevosita ulangan (GigabitEthernet0/0)\n192.168.1.1/32: routerning o‘z manzili\n192.168.3.0/24: statik, next-hop 10.0.12.2\n0.0.0.0/0: standart marshrut, next-hop 10.0.12.2"},{"in":"S 10.0.23.0/30 [1/0] via 10.0.12.2\nC 10.0.12.0/30 is directly connected, GigabitEthernet0/1","out":"10.0.23.0/30: statik, next-hop 10.0.12.2\n10.0.12.0/30: bevosita ulangan (GigabitEthernet0/1)"}]</script>
+  <script type="text/plain" class="yechim">
+while True:
+    try:
+        q = input().split()
+    except EOFError:
+        break
+    if not q:
+        break
+    kod, tarmoq = q[0], q[1]
+    if kod == "C":
+        print(f"{tarmoq}: bevosita ulangan ({q[-1]})")
+    elif kod == "L":
+        print(f"{tarmoq}: routerning o‘z manzili")
+    else:
+        nh = q[q.index("via") + 1]
+        if kod == "S*":
+            print(f"{tarmoq}: standart marshrut, next-hop {nh}")
+        else:
+            print(f"{tarmoq}: statik, next-hop {nh}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Belgisi</th><th>Tuzatish</th></tr></thead><tbody>
+    <tr><td>Qaytish yo‘li unutilgan</td><td>ping: <code>.....</code> (so‘rov yetadi, javob yo‘q)</td><td>Manzil tomondagi routerlarga manba tarmog‘iga marshrut qo‘shing</td></tr>
+    <tr><td>Yo‘ldagi oraliq routerda marshrut yo‘q</td><td>ping: <code>U.U.U</code>; traceroute o‘sha routerda to‘xtaydi</td><td>Yo‘lning <b>har bir</b> routerini tekshiring</td></tr>
+    <tr><td>Next-hop — uzoqdagi router manzili</td><td>Marshrut jadvalga tushmaydi yoki noto‘g‘ri yo‘lga ketadi</td><td>Next-hop — bevosita ulangan qo‘shnining manzili</td></tr>
+    <tr><td>Xost manzili bilan tarmoq (192.168.3.10 /24)</td><td><code>%Inconsistent address and mask</code></td><td>Tarmoq manzili: 192.168.3.0</td></tr>
+    <tr><td>Noto‘g‘ri maska (/30 o‘rniga /24)</td><td>Ba’zi manzillar ishlaydi, ba’zilari yo‘q</td><td>Topologiyadagi prefiks bilan solishtiring</td></tr>
+    <tr><td><code>enable</code> qilmasdan <code>conf t</code></td><td><code>% Invalid input</code></td><td>Avval <code>enable</code></td></tr>
+    <tr><td>Sozlama saqlanmagan</td><td>Router qayta yuklangach marshrutlar yo‘qoladi</td><td><code>write</code> yoki <code>copy running-config startup-config</code></td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-8" data-bug data-title="Bug hunt: buyruq generatori" data-desc="Dastur «TARMOQ/PREFIKS NEXT-HOP» qatorlaridan Cisco buyruqlarini yasashi kerak: «ip route TARMOQ MASKA NEXT-HOP». 3 ta xato bor." data-stdin="192.168.2.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2">
+  <script type="text/plain" class="kod">
+import ipaddress
+while True:
+    try:
+        p, nh = input().split(",")
+    except (EOFError, ValueError):
+        break
+    t = ipaddress.ip_network(p)
+    print(f"ip route {t.network_address} {t.prefixlen} {p}")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"192.168.2.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2","out":"ip route 192.168.2.0 255.255.255.0 10.0.12.2\nip route 10.0.23.0 255.255.255.252 10.0.12.2"},{"in":"0.0.0.0/0 10.0.23.1","out":"ip route 0.0.0.0 0.0.0.0 10.0.23.1"}]</script>
+  <script type="text/plain" class="yechim">
+import ipaddress
+while True:
+    try:
+        p, nh = input().split()
+    except (EOFError, ValueError):
+        break
+    t = ipaddress.ip_network(p)
+    print(f"ip route {t.network_address} {t.netmask} {nh}")
+  </script></div>
+  <p>Maslahat: avval dastur nega <b>hech narsa</b> chiqarmayotganini aniqlang (kiritish qatori qanday ajratilyapti?), keyin chiqish qatorini namunaga solishtiring.</p></section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: filiallar zanjiri avtokonfiguratori</h3>
+    <p>Kompaniya vodiy bo‘ylab k ta filialni zanjir qilib ulamoqchi. Rejaga ko‘ra: Ri filialining LAN’i — <code>192.168.i.0/24</code>; Ri va Ri+1 orasidagi kanal — <code>10.0.i.0/30</code>, unda Ri — <code>10.0.i.1</code>, Ri+1 — <code>10.0.i.2</code>. Dastur k ni o‘qib, <b>har bir router uchun</b> barcha kerakli statik marshrut buyruqlarini chiqarsin (standart marshrutsiz). Tartib: «Ri:» sarlavhasi, so‘ng avval LAN’lar (1 dan k gacha, o‘ziniki tashlab), keyin kanallar (1 dan k−1 gacha, ulanganlari tashlab). Next-hop: chap tomondagi tarmoqlar uchun <code>10.0.(i−1).1</code>, o‘ng tomondagilar uchun <code>10.0.i.2</code>. <span class="xp">+60 XP</span></p>
+    <p>Konsoldagi «Boss» vazifasini ham bajaring: 4 ta marshrut bilan butun tarmoqni ishlating (R1 va R3 da standart marshrut, R2 da ikki LAN uchun aniq marshrut).</p>
+    <div class="w-py" id="py-9" data-title="Avtokonfigurator" data-stdin="3" data-rows="16">
+    <script type="text/plain" class="kod">
+k = int(input())
+for i in range(1, k + 1):
+    print(f"R{i}:")
+    # LAN’lar, keyin kanallar
+    </script>
+    <script type="application/json" class="testlar">[{"in":"2","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1","nom":"2 ta filial"},{"in":"3","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 10.0.1.0 255.255.255.252 10.0.2.1","nom":"3 ta filial"},{"in":"4","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 192.168.4.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nip route 10.0.3.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nip route 192.168.4.0 255.255.255.0 10.0.2.2\nip route 10.0.3.0 255.255.255.252 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 192.168.4.0 255.255.255.0 10.0.3.2\nip route 10.0.1.0 255.255.255.252 10.0.2.1\nR4:\nip route 192.168.1.0 255.255.255.0 10.0.3.1\nip route 192.168.2.0 255.255.255.0 10.0.3.1\nip route 192.168.3.0 255.255.255.0 10.0.3.1\nip route 10.0.1.0 255.255.255.252 10.0.3.1\nip route 10.0.2.0 255.255.255.252 10.0.3.1","nom":"4 ta filial"}]</script>
+    <script type="text/plain" class="yechim">
+k = int(input())
+for i in range(1, k + 1):
+    print(f"R{i}:")
+    for j in range(1, k + 1):
+        if j == i:
+            continue
+        nh = f"10.0.{i-1}.1" if j < i else f"10.0.{i}.2"
+        print(f"ip route 192.168.{j}.0 255.255.255.0 {nh}")
+    for j in range(1, k):
+        if j == i - 1 or j == i:
+            continue
+        nh = f"10.0.{i-1}.1" if j < i - 1 else f"10.0.{i}.2"
+        print(f"ip route 10.0.{j}.0 255.255.255.252 {nh}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"R1 da faqat 192.168.1.0/24 va 10.0.12.0/30 ulangan. Topologiyada jami 5 ta tarmoq. Nechta aniq statik marshrut kerak?","o":["3","2","5","1"],"a":0,"e":"5 − 2 ulangan = 3."},
+   {"q":"PC1 dan PC3 ga ping natijasi «.....», traceroute esa PC3 gacha yetadi. Eng ehtimolli sabab?","o":["Manzil tomondagi router(lar)da qaytish yo‘li yo‘q","R1 da marshrut yo‘q","PC3 o‘chirilgan","Kabel uzilgan"],"a":0,"e":"So‘rov yetdi — demak borish yo‘li bor; javob qaytmadi — qaytish yo‘li yo‘q."},
+   {"q":"Manzil 10.1.5.9 ga qaysi yozuv tanlanadi: 10.0.0.0/8, 10.1.0.0/16, 10.1.5.0/24, 0.0.0.0/0?","o":["10.1.5.0/24","10.0.0.0/8","0.0.0.0/0","10.1.0.0/16"],"a":0,"e":"Hammasi mos, eng uzun prefiks — /24."},
+   {"q":"Chekka (stub) router uchun eng mos yechim?","o":["Bitta standart marshrut: ip route 0.0.0.0 0.0.0.0 <qo‘shni>","Har bir tarmoqqa alohida marshrut","Hech qanday marshrut","Ikki qarama-qarshi standart marshrut"],"a":0,"e":"Yagona chiqish yo‘li bor — hammasi o‘sha tomonga."},
+   {"q":"<code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> buyrug‘idagi 10.0.12.2 nima?","o":["Next-hop — qo‘shni routerning bizga qaragan interfeysi","Manzil kompyuter","R1 ning o‘z manzili","DNS server"],"a":0,"e":"Next-hop bevosita ulangan tarmoqda bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Statik marshrutizatsiya nima, uning afzallik va kamchiliklari qanday?</summary><p>Administrator qo‘lda yozgan marshrutlar. Afzalligi: sodda, oldindan aytib bo‘ladigan, router resursini sarflamaydi, xavfsiz (yangilanishlar almashilmaydi). Kamchiligi: tarmoq o‘zgarsa avtomatik moslashmaydi, katta tarmoqda yozuvlar soni keskin oshadi.</p></details>
+    <details class="qa"><summary>C, L, S va S* kodlari nimani bildiradi?</summary><p>C — bevosita ulangan tarmoq, L — routerning o‘z interfeys manzili (/32), S — statik marshrut, S* — statik standart marshrut.</p></details>
+    <details class="qa"><summary><code>ip route</code> buyrug‘ining sintaksisini tushuntiring.</summary><p><code>ip route TARMOQ MASKA (NEXT-HOP | INTERFEYS) [AD]</code> — global konfiguratsiya rejimida; tarmoq manzili xost bitlarisiz yoziladi.</p></details>
+    <details class="qa"><summary>Next-hop va chiqish interfeysi bilan yozilgan marshrutlarning farqi?</summary><p>Next-hop — qo‘shni routerning IP manzili; router uni qayerdan chiqishini o‘zi aniqlaydi. Chiqish interfeysi — paketni to‘g‘ridan-to‘g‘ri o‘sha portdan chiqaradi; nuqta-nuqta kanallarda qulay, Ethernet’da ARP muammolarini keltirib chiqarishi mumkin.</p></details>
+    <details class="qa"><summary>Nima uchun ping ishlashi uchun ikki tomonga marshrut kerak?</summary><p>Ping — so‘rov (Echo Request) va javob (Echo Reply). Javob paketi manba tarmog‘iga borishi uchun manzil tomondagi routerlarda ham marshrut bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>Standart marshrut qachon ishlatiladi va qanday xavfi bor?</summary><p>Chekka routerlarda — yagona chiqish yo‘li bo‘lganda, «Internet tomon». Xavfi: ikki router bir-biriga standart marshrut qaratsa, noma’lum manzillar uchun halqa paydo bo‘ladi.</p></details>
+    <details class="qa"><summary>Eng uzun prefiks qoidasi nima?</summary><p>Manzilga bir nechta yozuv mos kelsa, prefiks uzunligi eng kattasi (eng aniq tarmoq) tanlanadi; 0.0.0.0/0 — eng oxirgi variant.</p></details>
+    <details class="qa"><summary>U.U.U va ..... natijalarining farqi nima?</summary><p>U — yo‘ldagi qaysidir router «manzilga yo‘l yo‘q» (ICMP Destination Unreachable) deb javob berdi. Nuqta — javob umuman kelmadi (vaqt tugadi): paket yoki javob yo‘qolgan, ko‘pincha qaytish yo‘li yo‘q.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Marshrutlash asoslari va statik hamda dinamik marshrutlash usullari.»</b> (6 soat). Bu mashg‘ulotga oid qism: variantingizdagi topologiya uchun statik marshrutizatsiyani loyihalang.</p>
+  <ol class="num-list">
+    <li>Topologiya sxemasini chizing, har bir interfeysga IP manzil bering (/30 kanallar, /24 LAN’lar).</li>
+    <li>Har bir router uchun «ulangan / yetishmayotgan» tarmoqlar jadvalini tuzing.</li>
+    <li>Barcha <code>ip route</code> buyruqlarini yozing (aniq marshrutlar bilan va standart marshrutlar bilan — ikki variant).</li>
+    <li>Cisco Packet Tracer’da (yoki darsdagi konsolda o‘xshash topologiyada) sinab, ping va traceroute natijalarining skrinshotini ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Zanjir: 3 router (Andijon — Asaka — Xonobod), LAN’lar 192.168.10/20/30.0/24, kanallar 10.1.1.0/30, 10.1.1.4/30.",
+   "Zanjir: 4 router (Toshkent — Guliston — Jizzax — Samarqand), LAN’lar 172.16.1–4.0/24, kanallar 10.0.0.0/30, 10.0.0.4/30, 10.0.0.8/30.",
+   "Yulduz: markaziy R0 va unga ulangan 3 ta filial router, LAN’lar 192.168.1–3.0/24, kanallar 10.0.1.0/30, 10.0.2.0/30, 10.0.3.0/30.",
+   "Uchburchak: 3 router bir-biri bilan ulangan (3 ta kanal), har birida LAN; har yo‘nalish uchun eng qisqa yo‘lni tanlang.",
+   "Zanjir: 3 router, o‘rtadagisida 2 ta LAN (o‘quv binosi va yotoqxona), chekkalarda bittadan.",
+   "Kampus: R1 (bosh bino) — R2 (kutubxona) — R3 (sport majmuasi), R3 orqasida Internet (ISP 203.0.113.1); hamma routerlarda standart marshrut Internet tomon.",
+   "Zanjir: 5 router (vodiy shaharlari), faqat standart marshrutlar va minimal aniq marshrutlar bilan; jami marshrutlar sonini hisoblang.",
+   "Yulduz: markaziy R0 va 4 ta filial; filiallarda faqat standart marshrut, R0 da aniq marshrutlar.",
+   "Ikki LAN’li uy-ofis: R1 (ofis 192.168.1.0/24 va kamera tarmog‘i 192.168.50.0/24) — R2 (provayder), standart marshrut va qaytish yo‘li.",
+   "Zanjir: 3 router, LAN’lar /26 maskali (192.168.5.0/26, .64/26, .128/26), maskalarni to‘g‘ri yozing.",
+   "Daraxt: R1 — R2, R1 — R3, R3 — R4; har birida LAN; R2 va R4 da standart marshrut.",
+   "Zanjir: 4 router, faqat interfeys bilan yozilgan statik marshrutlar (next-hopsiz) — nuqta-nuqta kanallar uchun."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Manzillash rejasi to‘g‘ri, kesishmalarsiz</td><td>1</td></tr>
+    <tr><td>Har router uchun yetishmayotgan tarmoqlar to‘g‘ri aniqlangan</td><td>1</td></tr>
+    <tr><td>ip route buyruqlari sintaktik va mantiqan to‘g‘ri (ikkala variant)</td><td>2</td></tr>
+    <tr><td>Simulyatorda sinov (ping, traceroute) natijalari ilova qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Router faqat biladiganini qiladi</b>Jadvalda yo‘q tarmoqqa paket — tashlanadi.</div>
+    <div><b>C va L</b>Ulangan tarmoqlar interfeys yoqilganda o‘zi paydo bo‘ladi.</div>
+    <div><b>ip route</b>TARMOQ MASKA NEXT-HOP; next-hop — bevosita qo‘shni.</div>
+    <div><b>Ikki tomon</b>Borish va qaytish yo‘llari; har bir oraliq routerda.</div>
+    <div><b>Standart marshrut</b>0.0.0.0/0 — chekka routerlar uchun; marshrutlar sonini keskin kamaytiradi.</div>
+    <div><b>LPM</b>Eng uzun mos prefiks tanlanadi.</div>
+    <div><b>Diagnostika</b>U.U.U — marshrut yo‘q; ..... — javob qaytmadi; traceroute — qayerda to‘xtaganini ko‘rsatadi.</div>
+    <div><b>Keyingi qadam</b>12-amaliy (2-mashg‘ulot): zaxira yo‘llar, AD, umumlashtirish, nosozliklarni izlash.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, mashqlar va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><small>← Oldingi dars</small><b>10-amaliy mashg‘ulot. Marshrutizatsiya nima va u qanday ishlaydi</b></a><a class="next" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Keyingi dars →</small><b>12-amaliy mashg‘ulot. Statik marshrutizatsiya va konfiguratsiya</b></a></nav>
+<footer class="foot">«Kompyuter tarmoqlari» fan dasturi (KOT1306) asosida · Hakimov B.M. · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=85517704"></script>
+</body>
+</html>
