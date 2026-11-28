@@ -66,8 +66,8 @@ h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
 p{margin:.7em 0}
 strong{color:var(--text);font-weight:650}
 kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
-code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
-.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 
 /* ===== Top bar ===== */
@@ -77,6 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 .brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
 .topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
 .icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
 .icon-btn svg{width:18px;height:18px}
@@ -395,13 +396,16 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-r
 .final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .final .stat b{display:block;font:750 1.7rem var(--f-display)}
 .final .stat span{font-size:.84rem;color:var(--muted)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
 .pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
 .pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .pager a b{font-family:var(--f-display);font-weight:650}
 .pager a.next{text-align:right}
 .pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
 footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
@@ -445,6 +449,14 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
 
 :root{--code-bg:#0B1020;--code-line:#1B2440}
 /* --- statik kod bloklari --- */
@@ -562,6 +574,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .web-tab{display:flex;gap:6px;margin-bottom:8px}
 .web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
 .web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
 
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
@@ -579,7 +593,28 @@ code{color:var(--accent)}
 [data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
 h2{text-transform:uppercase;letter-spacing:.02em}
 
+/* QA-mobil (2026-11): tor ekranda gorizontal toshishning oldini olish */
+@media (max-width:640px){
+  .sec select,.widget select{max-width:100%!important;min-width:0!important}
+  .sec :not(pre)>code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+  .sec pre{max-width:100%!important;overflow-x:auto}
+  .sec svg{max-width:100%;height:auto}
+  .q-opt,.btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pager a{min-width:0;overflow-wrap:anywhere}
+  .checklist li{flex-wrap:wrap}
+  .sec li,.sec p{overflow-wrap:break-word}
+  /* QA-mobil-2 */
+  /* QA-mobil-4 */ .sec div,.sec pre,.sec label,.sec section{min-width:0}
+  /* QA-mobil-3 */ .sec .card>*,.sec .card svg,.sec label,.sec h5,.sec li{max-width:100%;box-sizing:border-box}
+  .sec .card [style*="grid"],.sec .card [class$="-cov"],.sec .card [class$="-pat"]{grid-template-columns:minmax(0,1fr)!important}
+  .sec .card table:not(.table-wrap table){display:block;overflow-x:auto;max-width:100%}
+  .sec [class*="tab"]:not(table):not(tbody):not(tr):not(td){flex-wrap:wrap}
+  .sec .card,.sec .widget{max-width:100%;min-width:0}
+}
+
 </style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "Marshrutizatsiya jadvali tahlili", "lead": "Oldingi amaliy mashg‘ulotlarda marshrutlarni qo‘lda (statik) va protokollar (RIP, OSPF, BGP) yordamida qo‘shdingiz. Bugun — «detektiv» kuni: tayyor marshrutizatsiya jadvalini o‘qiysiz va paket qaysi yo‘ldan ketishini aniqlaysiz. Windows’dagi <code>route print</code>, Linux’dagi <code>ip route</code> va Cisco’dagi <code>show ip route</code> natijalarini tahlil qilasiz, <b>eng uzun prefiks</b> qoidasini, <b>ma’muriy masofa</b> va <b>metrika</b>ni amalda qo‘llaysiz hamda bularning barchasini Python’da avtomatlashtirasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["show ip route, route print va ip route natijalarining har bir ustuni va kodini o‘qiy olasiz", "eng uzun prefiks mosligi (longest prefix match) qoidasi bilan paketning keyingi hop’ini aniqlay olasiz", "bir xil tarmoqqa bir nechta manbadan kelgan marshrutlardan ma’muriy masofa (AD) va metrika bo‘yicha eng yaxshisini tanlay olasiz", "standart marshrut (0.0.0.0/0) va to‘g‘ridan-to‘g‘ri ulangan (C, L) marshrutlarning rolini tushuntira olasiz", "marshrutizatsiya jadvalidagi xatolarni (yo‘q marshrut, noto‘g‘ri next-hop, halqa) topa olasiz", "jadvalni tahlil qiluvchi Python dasturlarini (parser, LPM, AD tanlash) yoza olasiz"], "plan": ["Marshrutizatsiya jadvali tahlili"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
@@ -671,7 +706,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 Gateway of last resort is 203.0.113.1 to network 0.0.0.0
 
 S*    0.0.0.0/0 [1/0] via 203.0.113.1
-      10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks
+      10.0.0.0/8 is variably subnetted, 6 subnets, 4 masks
 C        10.0.0.0/30 is directly connected, GigabitEthernet0/1
 L        10.0.0.1/32 is directly connected, GigabitEthernet0/1
 O        10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1
@@ -688,7 +723,7 @@ L        203.0.113.2/32 is directly connected, Serial0/0/0</pre></div>
     <li><div class="st-title">«Gateway of last resort» qatoriga qarang</div><p>Standart marshrut bor: noma’lum manzillar 203.0.113.1 (provayder) ga yuboriladi. «is not set» bo‘lganida noma’lum manzilli paketlar tashlanardi.</p></li>
     <li><div class="st-title">Qavsdagi [AD/metrika] ni o‘qing</div><p><code>[110/20]</code> — AD 110 (OSPF), cost 20. <code>[120/2]</code> — RIP, 2 hop. <code>[1/0]</code> — statik.</p></li>
     <li><div class="st-title">via va interfeys</div><p><code>via 10.0.0.2</code> — next-hop; oxiridagi <code>GigabitEthernet0/1</code> — chiquvchi interfeys; <code>00:12:44</code> — marshrut qancha vaqtdan beri jadvalda.</p></li>
-    <li><div class="st-title">Sarlavha qatorlari</div><p><code>10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks</code> — bu marshrut emas, faqat guruhlash sarlavhasi: shu katta tarmoq ichida turli maskali 6 ta kichik tarmoq bor.</p></li>
+    <li><div class="st-title">Sarlavha qatorlari</div><p><code>10.0.0.0/8 is variably subnetted, 6 subnets, 4 masks</code> — bu marshrut emas, faqat guruhlash sarlavhasi: shu katta tarmoq ichida turli maskali 6 ta kichik tarmoq bor.</p></li>
     <li><div class="st-title">Ustma-ust tushgan prefikslar</div><p>10.1.0.0/16 va 10.1.5.0/24 — ikkalasi ham jadvalda. 10.1.5.77 uchun /24, 10.1.9.9 uchun esa /16 ishlaydi.</p></li>
   </ol>
 
@@ -974,7 +1009,7 @@ print(eng[0], "→", eng[1])
       <li>mos marshrut yo‘q: <code>IP → tashlanadi</code>.</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
+    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
     <script type="text/plain" class="kod">
 import ipaddress
 n = int(input())
@@ -983,7 +1018,7 @@ for _ in range(n):
     q = input().replace(",", " ").split()
     # sarlavhalarni o‘tkazib yuboring, qolganlarini saqlang
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8","out":"10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)\n10.0.0.2 → bevosita, GigabitEthernet0/1 (C 10.0.0.0/30)\n8.8.8.8 → 203.0.113.1 (S* 0.0.0.0/0)"},{"in":"4\nGateway of last resort is not set\nC 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nR 172.16.0.0/16 [120/3] via 192.168.1.254, 00:00:09, GigabitEthernet0/0\n4\n192.168.1.1\n192.168.1.77\n172.16.200.1\n8.8.8.8","out":"192.168.1.1 → bevosita, GigabitEthernet0/0 (L 192.168.1.1/32)\n192.168.1.77 → bevosita, GigabitEthernet0/0 (C 192.168.1.0/24)\n172.16.200.1 → 192.168.1.254 (R 172.16.0.0/16)\n8.8.8.8 → tashlanadi","nom":"standart marshrutsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8","out":"10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)\n10.0.0.2 → bevosita, GigabitEthernet0/1 (C 10.0.0.0/30)\n8.8.8.8 → 203.0.113.1 (S* 0.0.0.0/0)"},{"in":"4\nGateway of last resort is not set\nC 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nR 172.16.0.0/16 [120/3] via 192.168.1.254, 00:00:09, GigabitEthernet0/0\n4\n192.168.1.1\n192.168.1.77\n172.16.200.1\n8.8.8.8","out":"192.168.1.1 → bevosita, GigabitEthernet0/0 (L 192.168.1.1/32)\n192.168.1.77 → bevosita, GigabitEthernet0/0 (C 192.168.1.0/24)\n172.16.200.1 → 192.168.1.254 (R 172.16.0.0/16)\n8.8.8.8 → tashlanadi","nom":"standart marshrutsiz"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1319,10 +1354,15 @@ $$('ul.checklist').forEach(function(ul,ci){
   var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
   var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
   function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
-  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
     li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
   upd();
 });
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
 
 /* ---- TIMER ---- */
 $$('.timer').forEach(function(t){
@@ -1396,7 +1436,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讲座 10：客户机/服务器与对等体系结构 — 计算机网络</title>
+<meta name="description" content="当你在 Telegram 上发送消息时，它先发往服务器；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个对等节点（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
+<meta name="theme-color" content="#F8FAFC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* «Metro xaritasi — paketlar sayohati» mavzusi */
+:root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Barlow Condensed","Segoe UI",system-ui,sans-serif;--f-body:"Barlow","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#E11D48;--accent-2:#0284C7;--accent-rgb:225,29,72;--bg:#F8FAFC;--bg-2:#EEF2F7;--text:#0F172A;--text-2:#3B4760;--muted:#6B7891;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(135deg,transparent 0 48%,rgba(225,29,72,.06) 48% 52%,transparent 52%) 0 0/120px 120px;background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10%22/%3E%3C/svg%3E") center/contain no-repeat}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+h2{text-transform:uppercase;letter-spacing:.02em}
+
+/* QA-mobil (2026-11): tor ekranda gorizontal toshishning oldini olish */
+@media (max-width:640px){
+  .sec select,.widget select{max-width:100%!important;min-width:0!important}
+  .sec :not(pre)>code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+  .sec pre{max-width:100%!important;overflow-x:auto}
+  .sec svg{max-width:100%;height:auto}
+  .q-opt,.btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pager a{min-width:0;overflow-wrap:anywhere}
+  .checklist li{flex-wrap:wrap}
+  .sec li,.sec p{overflow-wrap:break-word}
+  /* QA-mobil-2 */
+  /* QA-mobil-4 */ .sec div,.sec pre,.sec label,.sec section{min-width:0}
+  /* QA-mobil-3 */ .sec .card>*,.sec .card svg,.sec label,.sec h5,.sec li{max-width:100%;box-sizing:border-box}
+  .sec .card [style*="grid"],.sec .card [class$="-cov"],.sec .card [class$="-pat"]{grid-template-columns:minmax(0,1fr)!important}
+  .sec .card table:not(.table-wrap table){display:block;overflow-x:auto;max-width:100%}
+  .sec [class*="tab"]:not(table):not(tbody):not(tr):not(td){flex-wrap:wrap}
+  .sec .card,.sec .widget{max-width:100%;min-width:0}
+}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
+</head>
+<body data-prog="net">
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户机/服务器与对等体系结构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "能够举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "能够解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "能够从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "能够用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "能够为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
+  <span class="crumb">/ 讲座 / 讲座 10</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握程度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">讲座 · 计算机网络</span>
+  <h1>客户机/服务器与对等体系结构</h1>
+  <p class="lead">当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>讲座 10</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">🚇 <b>数据包模拟器</b></span>
+    <span class="chip">⚡ 一台服务器还是一千个对等节点</span>
+  </div>
+  <div class="num">10</div>
+</header>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环</li><li>能够举例说明套接字（IP:端口）、服务器程序和服务端口的概念</li><li>能够解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）</li><li>能够从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构</li><li>能够用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果</li><li>能够为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理</li><li>从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较</li></ol></div></div><div class="pyto"><p>本课有两条“地铁线”：一条把所有乘客送往同一个中央车站（服务器），另一条上每个车站自己也运送乘客（P2P）。在模拟器中改变数字，亲自找出每条线路在什么时候会拥堵。</p></div></section>
+<div class="hook"><b class="q">为什么新游戏发布当天官方网站会“卡死”，而 torrent 反而会变快？</b><p>在官方网站上，由一台服务器（或一组服务器）把文件发给<b>所有人</b>：下载的人越多，每个人分到的速度就越低。而在 torrent 中，每个下载者<b>也会把自己已收到的分块转发给其他人</b>：人越多，分发者也越多。同一个文件，同一个 Internet——但体系结构不同，结果却完全相反。今天我们将用公式和模拟器来证明其中的原因。</p></div>
+
+<section class="sec" data-toc="关键术语" data-sub="术语表">
+  <h2>关键术语</h2>
+  <p class="lead-p">先自己回忆这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  [
+   {"t":"客户机（client）","d":"<b>请求</b>服务的程序或设备：浏览器、Telegram 应用、银行应用。通信总是由客户机发起。"},
+   {"t":"Server","d":"<b>等待请求并作出响应</b>的程序（以及运行它的计算机）。始终开机，地址（IP/域名）固定不变。"},
+   {"t":"请求–响应（request–response）","d":"客户机发送请求，服务器处理后返回响应。HTTP、DNS、SMTP 都按这种模式工作。"},
+   {"t":"对等节点（peer）","d":"P2P 网络中地位平等的参与者：同时充当客户机和服务器。"},
+   {"t":"P2P（Peer-to-Peer）","d":"对等节点之间无需中央服务器（或只需极少的服务器协助）就直接互相交换资源的体系结构。"},
+   {"t":"Socket","d":"网络通信的“门”：IP 地址 + 端口这一组合。例如 <code>93.184.216.34:443</code>。"},
+   {"t":"端口","d":"区分同一台计算机上不同服务的 16 位数字（0–65535）：HTTP — 80，HTTPS — 443，DNS — 53。"},
+   {"t":"可扩展性（scalability）","d":"当用户数量增加时，系统仍能不降低质量地继续工作的能力。"},
+   {"t":"Tracker","d":"BitTorrent 中的辅助服务器，知道哪个对等节点拥有哪个文件。它本身不分发文件。"},
+   {"t":"做种者 / 下载者（Seeder / Leecher）","d":"做种者是拥有文件完整副本、只负责分发的对等节点；下载者是仍在下载（但同时在分发已收到的分块）的对等节点。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="两种体系结构" data-sub="主题 10.1">
+  <h2>客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理</h2>
+  <p class="lead-p">网络体系结构是规定程序之间<b>谁去访问谁</b>的方案。即使物理线缆和路由器完全相同，应用也可以选择两种“交流方式”：集中式（客户机/服务器）或分布式（P2P）。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 300" role="img" aria-label="客户机/服务器与 P2P 体系结构示意图">
+      <defs>
+        <marker id="m10ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+      </defs>
+      <g font-family="Barlow, sans-serif" font-size="13">
+        <text x="180" y="24" text-anchor="middle" font-weight="700" fill="#E11D48" font-size="16">客户机/服务器</text>
+        <rect x="140" y="125" width="80" height="54" rx="10" fill="#E11D48" opacity=".15" stroke="#E11D48" stroke-width="2"/>
+        <text x="180" y="150" text-anchor="middle" fill="#E11D48" font-weight="700">服务器</text><text x="180" y="168" text-anchor="middle" fill="#64748B" font-size="11">始终开机</text>
+        <g stroke="#E11D48" stroke-width="2" marker-end="url(#m10ar)">
+          <line x1="70" y1="70" x2="140" y2="128"/><line x1="290" y1="70" x2="220" y2="128"/>
+          <line x1="70" y1="240" x2="140" y2="178"/><line x1="290" y1="240" x2="220" y2="178"/><line x1="180" y1="265" x2="180" y2="182"/>
+        </g>
+        <g fill="#FFFFFF" stroke="#0284C7" stroke-width="2">
+          <circle cx="58" cy="60" r="18"/><circle cx="302" cy="60" r="18"/><circle cx="58" cy="250" r="18"/><circle cx="302" cy="250" r="18"/><circle cx="180" cy="278" r="18"/>
+        </g>
+        <g fill="#0284C7" font-size="11" text-anchor="middle"><text x="58" y="64">C1</text><text x="302" y="64">C2</text><text x="58" y="254">C3</text><text x="302" y="254">C4</text><text x="180" y="282">C5</text></g>
+        <text x="180" y="100" text-anchor="middle" fill="#64748B" font-size="11">客户机之间不直接通信</text>
+        <line x1="380" y1="20" x2="380" y2="290" stroke="#94A3B8" stroke-dasharray="5 5"/>
+        <text x="580" y="24" text-anchor="middle" font-weight="700" fill="#0284C7" font-size="16">PEER-TO-PEER</text>
+        <g stroke="#0284C7" stroke-width="2" opacity=".75">
+          <line x1="480" y1="80" x2="680" y2="80"/><line x1="480" y1="80" x2="440" y2="200"/><line x1="480" y1="80" x2="580" y2="160"/>
+          <line x1="680" y1="80" x2="720" y2="200"/><line x1="680" y1="80" x2="580" y2="160"/><line x1="440" y1="200" x2="580" y2="160"/>
+          <line x1="720" y1="200" x2="580" y2="160"/><line x1="440" y1="200" x2="580" y2="265"/><line x1="720" y1="200" x2="580" y2="265"/><line x1="580" y1="160" x2="580" y2="265"/>
+        </g>
+        <g fill="#FFFFFF" stroke="#E11D48" stroke-width="2">
+          <circle cx="480" cy="80" r="20"/><circle cx="680" cy="80" r="20"/><circle cx="440" cy="200" r="20"/><circle cx="720" cy="200" r="20"/><circle cx="580" cy="160" r="20"/><circle cx="580" cy="265" r="20"/>
+        </g>
+        <g fill="#E11D48" font-size="11" text-anchor="middle"><text x="480" y="84">P1</text><text x="680" y="84">P2</text><text x="440" y="204">P3</text><text x="720" y="204">P4</text><text x="580" y="164">P5</text><text x="580" y="269">P6</text></g>
+        <text x="580" y="128" text-anchor="middle" fill="#64748B" font-size="11">每个对等节点既是客户机又是服务器</text>
+      </g>
+    </svg>
+    <figcaption><b>图 10.1</b> 左侧——集中式模型（所有道路都通向中央车站），右侧——分布式模型（各车站之间直接相连）。</figcaption>
+  </figure>
+
+  <h3>客户机/服务器体系结构</h3>
+  <div class="callout def"><span class="ct">定义</span><p><strong>客户机/服务器（client–server）体系结构</strong>是一种网络应用的角色被严格分开的模型：<b>服务器</b>始终开机，在已知的地址和端口上等待请求，而<b>客户机</b>在需要时向它发送请求并接收响应。客户机之间通常不直接通信。</p></div>
+  <p>生活中的例子：你登录 HEMIS 系统查看自己的成绩。你的浏览器（客户机）向大学服务器发送“请把这位学生的成绩给我”的请求；服务器从数据库中取出成绩，以 HTML 页面的形式返回。你同组同学的浏览器与你的浏览器根本互不“相识”——你们两人都只与服务器通信。</p>
+
+  <h4>客户机/服务器的主要特点</h4>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">:ik-server:</div><h4>服务器</h4><p>固定的 IP 地址或域名，始终开机，同时为许多客户机服务。在大型服务中，一个“服务器”实际上是数据中心里的成千上万台计算机。</p></div>
+    <div class="feature"><div class="ic">:ik-telefon:</div><h4>客户机</h4><p>时而连接，IP 地址可能变化（在家、在地铁、在大学——各不相同），并且<b>由它自己发起通信</b>。</p></div>
+  </div>
+
+  <h4>一个请求的生命历程</h4>
+  <p>从你在浏览器中输入 <code>hemis.adu.uz</code> 并按下 Enter，到页面打开，要经历下面几个阶段。其中每一个都会在后续的课程中单独学习——现在先看一下整体情况。</p>
+  <ol class="steps">
+    <li><div class="st-title">把名称转换为地址（DNS）</div><p>客户机向 DNS 服务器询问该域名对应的 IP 地址。这本身也是一次小型的客户机/服务器通信（讲座 15）。</p></li>
+    <li><div class="st-title">建立连接（TCP）</div><p>客户机请求连接服务器的<b>443 端口</b>。在客户机一侧，操作系统会选择一个临时端口，例如 51834（讲座 12）。</p></li>
+    <li><div class="st-title">发送请求</div><p>发送形如 <code>GET /baholar HTTP/1.1</code> 的消息。它被分割成数据包，经由路由器到达服务器（讲座 11）。</p></li>
+    <li><div class="st-title">处理</div><p>服务器程序读取请求，检查权限，查询数据库并准备响应。</p></li>
+    <li><div class="st-title">返回响应</div><p><code>HTTP/1.1 200 OK</code> 和页面文本返回给客户机；浏览器把它绘制到屏幕上。</p></li>
+  </ol>
+
+  <h4>套接字与端口：“该敲哪扇门？”</h4>
+  <p>同一台服务器计算机上可以同时运行网站、邮件服务和数据库。到达的数据包属于哪个程序，由<b>端口号</b>决定。IP 地址好比一栋多层楼的地址，端口就是门牌号。IP + 端口这一组合称为<b>套接字</b>；一个 TCP 连接由四个值确定：客户机 IP、客户机端口、服务器 IP、服务器端口。</p>
+  <div class="table-wrap"><div class="cap">表 10.1 常见服务及其标准端口</div>
+  <table><thead><tr><th>服务</th><th>协议</th><th>端口</th><th>生活中的例子</th></tr></thead><tbody>
+    <tr><td>网页（未加密）</td><td>HTTP</td><td>80</td><td>老网站、路由器的设置页面</td></tr>
+    <tr><td>网页（已加密）</td><td>HTTPS</td><td>443</td><td>my.gov.uz、Payme 的网页账户</td></tr>
+    <tr><td>域名</td><td>DNS</td><td>53</td><td>kun.uz → IP 地址</td></tr>
+    <tr><td>远程管理</td><td>SSH</td><td>22</td><td>管理员连接到服务器</td></tr>
+    <tr><td>发送邮件</td><td>SMTP</td><td>25 / 587</td><td>从大学邮箱发送邮件</td></tr>
+    <tr><td>文件传输</td><td>FTP</td><td>21</td><td>把网站文件上传到主机服务</td></tr>
+  </tbody></table></div>
+
+  <h4>两层与三层结构</h4>
+  <p>在简单情况下，客户机直接与服务器通信（<b>两层</b>）。在 Uzum Market 这样的大型服务中，通常有<b>三层</b>：（1）客户机——应用或浏览器，（2）应用服务器——业务逻辑（购物车、折扣、订单），（3）数据库服务器。客户机永远不会直接看到数据库——这对安全很重要。在用户众多的系统中，应用服务器前面会放置<b>负载均衡器</b>（load balancer）：它把请求轮流分配给几台相同的服务器。</p>
+
+  <div class="w-py" id="py-1" data-title="迷你服务器：响应请求" data-desc="这是非常简化的 Web 服务器逻辑。输入的每一行就是一个请求。运行它，然后在“输入值”中加入你自己的请求（例如 GET /baho 或 POST /jadval）。" data-stdin="GET /\nGET /jadval\nGET /kutubxona\nDELETE /baho">
+  <script type="text/plain" class="kod">
+resurslar = {
+    "/": "Bosh sahifa: ADU Kompyuter injiniringi",
+    "/jadval": "Dushanba: Kompyuter tarmoqlari, 2-juftlik",
+    "/baho": "Kompyuter tarmoqlari: 86 ball",
+}
+
+def javob(sorov):
+    usul, yol = sorov.split()
+    if usul != "GET":
+        return "405 Method Not Allowed"
+    if yol in resurslar:
+        return "200 OK | " + resurslar[yol]
+    return "404 Not Found"
+
+while True:
+    try:
+        qator = input()
+    except EOFError:
+        break
+    if qator.strip():
+        print(qator, "->", javob(qator))
+  </script></div>
+  <p>在代码中，服务器<b>在循环中等待</b>（<code>while True</code>），并对每个到来的请求作出响应——真正的服务器也是这样在“无限循环”中工作的。200、404、405 是 HTTP 状态码；它们将在实践课 16 中详细学习。</p>
+
+  <h3>对等（P2P）体系结构</h3>
+  <div class="callout def"><span class="ct">定义</span><p><strong>对等（peer-to-peer，P2P）体系结构</strong>是指参与者（对等节点）地位平等，每个节点既向其他节点<b>提供也获取</b>资源（文件分块、计算能力、带宽）。对始终开机的中央服务器没有依赖，或依赖极小。</p></div>
+  <p>最著名的例子是 <b>BitTorrent</b>。文件被分成大小相等的分块（例如每块 256 KB）。新加入的对等节点从不同节点下载分块，并且一收到就开始把它们分发给其他节点。因此，随着每个人加入网络，分发的“能力”也在不断增长。</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-pazl:</div><h4>分块</h4><p>文件被分成若干部分；每个分块都有一个哈希值（hash）——损坏或伪造的分块会被立即发现。</p></div>
+    <div class="feature"><div class="ic">:ik-maqsad:</div><h4>“最稀有者优先”</h4><p>（rarest first）对等节点首先请求网络中最少见的分块——这样就不会有分块“消失”。</p></div>
+    <div class="feature"><div class="ic">:ik-odamlar:</div><h4>Tit-for-tat（以牙还牙）</h4><p>对等节点会向那些给它分块最快的节点提供更多。“只取不予”的用户下载得更慢。</p></div>
+  </div>
+
+  <h4>纯 P2P 与混合 P2P</h4>
+  <div class="table-wrap"><div class="cap">表 10.2 P2P 网络的类型</div>
+  <table><thead><tr><th>类型</th><th>谁知道什么？</th><th>示例</th></tr></thead><tbody>
+    <tr><td><b>纯（pure）P2P</b></td><td>完全没有中央服务器；对等节点通过互相询问来找到彼此（分布式哈希表——DHT）</td><td>DHT 模式的 BitTorrent、区块链网络（Bitcoin 节点）</td></tr>
+    <tr><td><b>混合（hybrid）P2P</b></td><td>中央服务器只起“目录”的作用：谁在线、谁有什么。主要数据在对等节点之间直接传输</td><td>带 tracker 的 BitTorrent；视频通话中——用服务器建立连接 + 媒体流直接传输</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>当你通过 Telegram 或 WhatsApp 进行视频通话时，首先用服务器建立连接，然后在条件允许时，音视频流会在两台设备之间<b>直接</b>（P2P）传输。如果家用路由器（NAT）不允许直接连接，数据流就会经过<b>中继（relay）</b>服务器。可见，两种体系结构同时存在于同一个应用中。</p></div>
+
+  <h4>模拟器：分块是如何分发的？</h4>
+  <p>每一行是一个用户，每个格子是文件的一个分块（共 8 块）。服务器每个“时钟周期”可以发送 2 个分块。在<b>客户机/服务器</b>模式下只有服务器分发；在 <b>P2P</b> 模式下，每个拥有分块的对等节点在每个周期里也会给另一个节点发送一个分块。改变用户数量，运行两种模式并比较周期数。</p>
+  <div class="card" id="m10-swarm">
+    <style>
+      #m10-swarm .m10-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      #m10-swarm .m10-grid{margin-top:12px;display:grid;gap:4px;font-family:var(--f-mono);font-size:.8rem}
+      #m10-swarm .m10-row{display:grid;grid-template-columns:42px repeat(8,1fr) 52px;gap:3px;align-items:center}
+      #m10-swarm .m10-c{height:16px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+      #m10-swarm .m10-c.on{background:#0284C7;border-color:#0284C7}
+      #m10-swarm .m10-c.yangi{background:#E11D48;border-color:#E11D48}
+      #m10-swarm .m10-srv .m10-c{background:#E11D48;border-color:#E11D48;opacity:.6}
+      #m10-swarm .m10-stat{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-family:var(--f-mono);font-size:.88rem;white-space:pre-wrap}
+      #m10-swarm .m10-big{font:700 1.4rem var(--f-mono);color:var(--accent)}
+      #m10-swarm input[type=range]{accent-color:#E11D48}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: 分块的扩散：服务器独自承担，还是大家一起？</h4>
+    <div class="m10-top">
+      <label>用户：<b class="m10-nv">8</b> <input type="range" class="m10-n" min="2" max="16" value="8" aria-label="用户数量"></label>
+      <span class="seg"><button class="btn sm m10-cs primary" type="button">客户机/服务器</button><button class="btn sm m10-p2p" type="button">P2P</button></span>
+      <button class="btn sm m10-run" type="button">▶ 运行</button>
+      <button class="btn sm m10-step" type="button">1 个周期</button>
+      <button class="btn sm m10-reset" type="button">重置</button>
+    </div>
+    <div class="m10-grid"></div>
+    <div class="m10-stat">周期：<span class="m10-big m10-t">0</span>   模式：<b class="m10-rej">客户机/服务器</b>
+<span class="m10-log">结果将汇总在这里。</span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-swarm'); if(!w) return;
+    var K=8, US=2, rejim='cs', N=8, has=[], t=0, timer=null, natija={};
+    var grid=w.querySelector('.m10-grid');
+    function reset(){
+      stop(); N=parseInt(w.querySelector('.m10-n').value,10); w.querySelector('.m10-nv').textContent=N;
+      has=[]; for(var i=0;i<N;i++){ var r=[]; for(var k=0;k<K;k++) r.push(0); has.push(r); }
+      t=0; draw();
+    }
+    function done(){ for(var i=0;i<N;i++) for(var k=0;k<K;k++) if(!has[i][k]) return false; return true; }
+    function draw(){
+      var h='<div class="m10-row m10-srv"><span>SRV</span>'; for(var k=0;k<K;k++) h+='<span class="m10-c"></span>'; h+='<span>8/8</span></div>';
+      for(var i=0;i<N;i++){
+        var c=0; h+='<div class="m10-row"><span>'+(rejim==='cs'?'M':'T')+(i+1)+'</span>';
+        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' yangi':(v?' on':''))+'"></span>'; }
+        h+='<span>'+c+'/8</span></div>';
+      }
+      grid.innerHTML=h; w.querySelector('.m10-t').textContent=t;
+      w.querySelector('.m10-rej').textContent=rejim==='cs'?'Mijoz-server':'P2P';
+    }
+    function kamyob(i){ // i-tengdoshda yo'q, tarmoqda eng kam uchraydigan bo'lak
+      var best=-1,bc=1e9; for(var k=0;k<K;k++){ if(has[i][k]) continue; var c=0; for(var j=0;j<N;j++) if(has[j][k]) c++; if(c<bc){bc=c;best=k;} } return best;
+    }
+    function takt(){
+      if(done()) return;
+      for(var i=0;i<N;i++) for(var k=0;k<K;k++) if(has[i][k]===2) has[i][k]=1;
+      var olgan=[]; for(var i=0;i<N;i++) olgan.push(0);
+      // server: US ta bo'lak, eng kam bo'lakka ega mijozlarga
+      for(var s=0;s<US;s++){
+        var best=-1,bc=99; for(var i=0;i<N;i++){ var c=has[i].reduce(function(a,b){return a+(b?1:0)},0); if(c<K && olgan[i]<2 && c+olgan[i]<bc){bc=c+olgan[i];best=i;} }
+        if(best<0) break; var k=kamyob(best); if(k<0) break; has[best][k]=2; olgan[best]++;
+      }
+      if(rejim==='p2p'){
+        var berdi=[]; for(var i=0;i<N;i++) berdi.push(0);
+        for(var j=0;j<N;j++){
+          var j0=(j+t)%N; // navbat aylanib turadi
+          for(var q=1;q<N;q++){
+            var i=(j0+q)%N; if(olgan[i]>=2) continue;
+            var topildi=-1; for(var k=0;k<K;k++){ if(has[j0][k]===1 && !has[i][k]){ topildi=k; break; } }
+            if(topildi>=0){ has[i][topildi]=2; olgan[i]++; break; }
+          }
+        }
+      }
+      t++; draw();
+      if(done()){ stop(); natija[(rejim==='cs'?'Mijoz-server':'P2P')+', N='+N]=t; var s=''; for(var key in natija) s+='✓ '+key+': '+natija[key]+' 个周期\n'; w.querySelector('.m10-log').textContent=s+'现在与另一种模式或另一个 N 作比较。'; }
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    w.querySelector('.m10-run').addEventListener('click',function(){ if(done()) reset(); stop(); timer=setInterval(takt,350); });
+    w.querySelector('.m10-step').addEventListener('click',function(){ stop(); takt(); });
+    w.querySelector('.m10-reset').addEventListener('click',reset);
+    w.querySelector('.m10-n').addEventListener('input',reset);
+    w.querySelector('.m10-cs').addEventListener('click',function(){ rejim='cs'; this.classList.add('primary'); w.querySelector('.m10-p2p').classList.remove('primary'); reset(); });
+    w.querySelector('.m10-p2p').addEventListener('click',function(){ rejim='p2p'; this.classList.add('primary'); w.querySelector('.m10-cs').classList.remove('primary'); reset(); });
+    reset();
+  })();
+  </script>
+  <p>正如你所观察到的，在客户机/服务器模式下，周期数与用户数<b>成正比</b>增长（接近 N·8/2 = 4N），而在 P2P 模式下，即使 N 增大，周期数也几乎不变。红色格子是在该周期中新到达的分块。</p>
+
+  <div class="w-tf" data-title="快速检测：主题 10.1"><script type="application/json">
+  [{"s":"在客户机/服务器模型中，通常由服务器发起通信。","a":false,"e":"通信由客户机发起；服务器在已知端口上<b>等待</b>请求。"},
+   {"s":"一台计算机上可以同时运行 Web 服务器和邮件服务器——它们由端口号区分。","a":true,"e":"例如 HTTPS — 443，SMTP — 25。端口是服务的“门牌号”。"},
+   {"s":"在 P2P 网络中，每个对等节点既获取资源，也提供资源。","a":true,"e":"这正是 P2P 的核心思想——对等节点同时是客户机和服务器。"},
+   {"s":"在 BitTorrent 中，tracker 服务器自己把文件分发给所有用户。","a":false,"e":"tracker 只提供“谁有什么”的列表；文件分块在对等节点之间传输。"},
+   {"s":"在三层结构中，客户机直接连接数据库。","a":false,"e":"客户机只与应用服务器通信；访问数据库的是应用服务器。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="比较" data-sub="主题 10.2">
+  <h2>从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较</h2>
+  <p class="lead-p">“哪一种更好？”这个问题的正确答案是“要看任务”。我们按四个标准来比较它们，甚至用公式来衡量可扩展性。</p>
+
+  <div class="table-wrap"><div class="cap">表 10.3 客户机/服务器与 P2P：按四个标准比较</div>
+  <table><thead><tr><th>标准</th><th>客户机/服务器</th><th>Peer-to-Peer</th></tr></thead><tbody>
+    <tr><td><b>资源管理</b></td><td>数据和计算集中在中心；备份、更新和控制都在一处，很容易</td><td>资源分散在各个对等节点上；每个人管理自己的计算机，没有统一的控制</td></tr>
+    <tr><td><b>可扩展性</b></td><td>用户增多时服务器负载随之增长 → 需要新的服务器、带宽和数据中心（昂贵）</td><td>每个新的对等节点也把自己的带宽带进系统 → “自行扩展”</td></tr>
+    <tr><td><b>可靠性</b></td><td>服务器一旦出故障，服务就会中断（单点故障，single point of failure）；可通过备用服务器来降低风险</td><td>即使有几个对等节点离开，网络仍能工作；但如果稀有文件的持有者离开，该文件就可能丢失</td></tr>
+    <tr><td><b>安全性</b></td><td>集中的身份验证、权限、日志、加密——易于管理。但服务器是攻击目标（DDoS、入侵）</td><td>没有集中控制：恶意节点、伪造分块、你的 IP 地址对他人可见、恶意软件传播的风险</td></tr>
+    <tr><td><b>成本</b></td><td>服务所有者为服务器、数据中心和带宽付费</td><td>成本由用户分摊</td></tr>
+    <tr><td><b>应用领域</b></td><td>银行、政务服务、社交网络、邮件、网上商店、学习系统</td><td>分发大文件、游戏更新、加密货币、视频通话数据流、局域网内文件共享</td></tr>
+  </tbody></table></div>
+
+  <h3>衡量可扩展性：文件分发时间</h3>
+  <p>假设一个教研室要把大小为 <b>F</b> 比特的教学视频分发给 <b>N</b> 名学生。服务器的上传速度为 <b>u<sub>s</sub></b>，每个学生的上传速度为 <b>u</b>，最慢的学生的下载速度为 <b>d<sub>min</sub></b>。所有 N 名学生完整收到文件所需的最短时间就是<b>分发时间</b>（distribution time）D。</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">客户机/服务器</h4>
+      <p>服务器必须<b>亲自</b>发送 N 份副本：N·F 比特，速度为 u<sub>s</sub>。此外，最慢的客户机以速度 d<sub>min</sub> 接收 F 比特。</p>
+      <p style="font:600 1.05rem var(--f-mono)">D<sub>cs</sub> = max( N·F / u<sub>s</sub> ,  F / d<sub>min</sub> )</p>
+      <p style="margin:0">当 N 很大时，第一项占主导 → 时间随 N <b>线性</b>增长。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">P2P</h4>
+      <p>服务器至少要发送一份副本（F/u<sub>s</sub>），而总共 N·F 比特则借助<b>所有人</b>的上传速度之和来分发。</p>
+      <p style="font:600 1.05rem var(--f-mono)">D<sub>P2P</sub> = max( F/u<sub>s</sub> ,  F/d<sub>min</sub> ,  N·F / (u<sub>s</sub> + N·u) )</p>
+      <p style="margin:0">随着 N 增大，第三项趋近于 F/u → 时间是<b>有界的</b>。</p></div>
+  </div>
+  <div class="callout note"><span class="ct">来源</span><p>这些公式是 J. Kurose 和 K. Ross 教材（参考文献 13，第 2 章）中经典模型的简化形式：假定所有对等节点的上传速度相同。这是对下界（最佳情况）的估计。</p></div>
+
+  <h4>图形模拟器</h4>
+  <p>拖动滑块：图中会绘制 N = 1…100 时两种体系结构的分发时间。如果把对等节点的上传速度调到接近 0，会怎样？如果把服务器速度提高 10 倍呢？</p>
+  <div class="card" id="m10-dt">
+    <style>
+      #m10-dt .m10-sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px}
+      #m10-dt label{display:block;font-size:.92rem}
+      #m10-dt input[type=range]{width:100%;accent-color:#E11D48}
+      #m10-dt svg{width:100%;height:auto;margin-top:10px;background:var(--surface-2);border-radius:12px}
+      #m10-dt .m10-out{margin-top:10px;font-family:var(--f-mono);font-size:.92rem;white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: 分发时间：D<sub>cs</sub> 和 D<sub>P2P</sub></h4>
+    <div class="m10-sl">
+      <label>文件大小 F：<b class="m10-Fv"></b> MB<input type="range" class="m10-F" min="100" max="4000" step="100" value="1000"></label>
+      <label>服务器上传 u<sub>s</sub>：<b class="m10-usv"></b> Mbit/s<input type="range" class="m10-us" min="10" max="1000" step="10" value="100"></label>
+      <label>学生上传 u：<b class="m10-uv"></b> Mbit/s<input type="range" class="m10-u" min="0" max="50" step="0.5" value="10"></label>
+      <label>学生下载 d<sub>min</sub>：<b class="m10-dv"></b> Mbit/s<input type="range" class="m10-d" min="10" max="500" step="10" value="100"></label>
+      <label>所选 N：<b class="m10-Nv"></b> 名学生<input type="range" class="m10-N" min="1" max="100" value="30"></label>
+    </div>
+    <svg viewBox="0 0 640 260" class="m10-svg" role="img" aria-label="分发时间图"></svg>
+    <div class="m10-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-dt'); if(!w) return;
+    function v(c){ return parseFloat(w.querySelector('.m10-'+c).value); }
+    function fmt(s){ if(s<60) return s.toFixed(1)+' s'; if(s<3600) return (s/60).toFixed(1)+' 分钟'; return (s/3600).toFixed(2)+' 小时'; }
+    function upd(){
+      var Fmb=v('F'), us=v('us'), u=v('u'), d=v('d'), Nn=v('N'), F=Fmb*8; // Mbit
+      w.querySelector('.m10-Fv').textContent=Fmb; w.querySelector('.m10-usv').textContent=us; w.querySelector('.m10-uv').textContent=u; w.querySelector('.m10-dv').textContent=d; w.querySelector('.m10-Nv').textContent=Nn;
+      function cs(n){ return Math.max(n*F/us, F/d); }
+      function p2p(n){ return Math.max(F/us, F/d, n*F/(us+n*u)); }
+      var mx=cs(100); var W=640,H=260,L=56,B=30,T=14,R=14;
+      function X(n){ return L+(n-1)/99*(W-L-R); } function Y(s){ return H-B-(s/mx)*(H-B-T); }
+      var a='',b=''; for(var n=1;n<=100;n++){ a+=(n>1?' L':'M')+X(n).toFixed(1)+','+Y(cs(n)).toFixed(1); b+=(n>1?' L':'M')+X(n).toFixed(1)+','+Y(p2p(n)).toFixed(1); }
+      var g='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="currentColor" opacity=".4"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="currentColor" opacity=".4"/>';
+      for(var i=0;i<=4;i++){ var s=mx*i/4; g+='<text x="'+(L-6)+'" y="'+(Y(s)+4)+'" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">'+fmt(s)+'</text>'; }
+      [1,25,50,75,100].forEach(function(n){ g+='<text x="'+X(n)+'" y="'+(H-12)+'" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">N='+n+'</text>'; });
+      g+='<path d="'+a+'" fill="none" stroke="#E11D48" stroke-width="3"/><path d="'+b+'" fill="none" stroke="#0284C7" stroke-width="3"/>';
+      g+='<line x1="'+X(Nn)+'" y1="'+T+'" x2="'+X(Nn)+'" y2="'+(H-B)+'" stroke="#F59E0B" stroke-dasharray="4 4"/>';
+      g+='<circle cx="'+X(Nn)+'" cy="'+Y(cs(Nn))+'" r="5" fill="#E11D48"/><circle cx="'+X(Nn)+'" cy="'+Y(p2p(Nn))+'" r="5" fill="#0284C7"/>';
+      g+='<text x="'+(W-R-4)+'" y="'+(T+12)+'" text-anchor="end" font-size="12" fill="#E11D48" font-weight="700">— 客户机/服务器</text><text x="'+(W-R-4)+'" y="'+(T+28)+'" text-anchor="end" font-size="12" fill="#0284C7" font-weight="700">— P2P</text>';
+      w.querySelector('.m10-svg').innerHTML=g;
+      var c=cs(Nn), p=p2p(Nn);
+      w.querySelector('.m10-out').textContent='N = '+Nn+':  D_cs = '+fmt(c)+'   D_P2P = '+fmt(p)+'   → P2P 快 '+(c/p).toFixed(1)+' 倍'+(u===0?'\n注意：u = 0：对等节点什么都不提供——P2P 变成了客户机/服务器！':'');
+    }
+    w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+
+  <p>现在请你自己用 Python 写出同样的计算。注意单位：文件大小以兆字节（MB）为单位，速度以兆比特每秒（Mbit/s）为单位——1 字节 = 8 比特。</p>
+  <div class="w-py" id="py-2" data-title="分发时间计算器" data-desc="输入（每个值单独一行）：F (MB)、u_s (Mbit/s)、d_min (Mbit/s)、u (Mbit/s)、N。输出“Mijoz-server: X s”和“P2P: Y s”，其中 X 和 Y 精确到小数点后 1 位（f\"{x:.1f}\")." data-stdin="1000\n100\n100\n10\n30">
+  <script type="text/plain" class="kod">
+F = float(input()) * 8      # MB -> Mbit
+us = float(input())
+d = float(input())
+u = float(input())
+N = int(input())
+# D_cs va D_p2p ni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"kafedra videosi, 30 talaba"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 talaba — farq yo‘q"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0: P2P ham sekin"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 talaba"}]</script>
+  <script type="text/plain" class="yechim">
+F = float(input()) * 8      # MB -> Mbit
+us = float(input())
+d = float(input())
+u = float(input())
+N = int(input())
+d_cs = max(N * F / us, F / d)
+d_p2p = max(F / us, F / d, N * F / (us + N * u))
+print(f"Mijoz-server: {d_cs:.1f} s")
+print(f"P2P: {d_p2p:.1f} s")
+  </script></div>
+
+  <h3>资源管理与安全——更深入</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-bino: 为什么银行永远不会采用 P2P？</h4><p>在 Payme 或 Click 中转账，是一项需要<b>唯一、可信的账本</b>（谁有多少钱）的操作。在客户机/服务器模型中，这份账本保存在一个受控的数据库里，每一笔操作都会写入日志，用户通过密码和短信验证码进行验证。而在 P2P 中就会出现“我们该相信谁的说法？”的问题——区块链用复杂的共识算法来解决它，但这要慢得多、也贵得多。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-oyin: 为什么游戏更新偏爱 P2P？</h4><p>更新是一个对所有人<b>相同</b>、且所有人同时都需要的大文件。这恰恰是 P2P 最强的场景。因此，一些游戏和系统更新的分发会借助对等节点（例如在 Windows 中，可以从本地网络中的计算机获取更新——Delivery Optimization）。</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">表 10.4 威胁与防护方法</div>
+  <table><thead><tr><th>威胁</th><th>在哪种体系结构中危险</th><th>防护</th></tr></thead><tbody>
+    <tr><td>DDoS——用请求“压垮”服务器</td><td>客户机/服务器（单一目标）</td><td>负载均衡、CDN、流量过滤</td></tr>
+    <tr><td>入侵服务器的数据库并窃取数据</td><td>客户机/服务器</td><td>加密、限制权限、更新</td></tr>
+    <tr><td>伪造或恶意的分块（poisoning）</td><td>P2P</td><td>用哈希校验每个分块</td></tr>
+    <tr><td>你的 IP 地址被陌生人看到</td><td>P2P</td><td>可信的客户端程序，只使用合法内容</td></tr>
+    <tr><td>传播恶意软件（伪装成游戏“破解补丁”）</td><td>P2P</td><td>杀毒软件、官方来源</td></tr>
+  </tbody></table></div>
+
+  <h3>应用领域：哪种服务属于哪种模型？</h3>
+  <div class="w-match" data-title="服务与体系结构"><script type="application/json">
+  [["my.gov.uz 政务服务","客户机/服务器（集中控制、身份验证）"],["通过 BitTorrent 下载 Linux 发行版","混合 P2P（tracker + 对等节点）"],["Bitcoin 网络","纯 P2P（每个节点都保存一份账本副本）"],["HEMIS——学生成绩","三层客户机/服务器"],["Telegram 视频通话","连接通过服务器建立，媒体流在条件允许时走 P2P"],["新闻网站 Kun.uz","客户机/服务器 + CDN"]]
+  </script></div>
+
+  <div class="w-trials" data-title="先预测，再计算"><script type="application/json">
+  [{"t":"学生人数增加了 10 倍","task":"<p>在上面的图形模拟器中，把 N 从 10 增加到 100（其他取值保持默认）。</p>","predict":{"q":"客户机/服务器的分发时间会如何变化？","o":["几乎不变","大约增加 10 倍","减少为原来的一半","增加 100 倍"],"a":1},"result":"800 s → 8000 s","why":"D<sub>cs</sub> ≈ N·F/u<sub>s</sub>——与 N 呈线性关系。学生多 10 倍——服务器要发送多 10 倍的副本。"},
+   {"t":"同样的情况在 P2P 中","task":"<p>现在看一下 P2P 曲线：N = 10 和 N = 100。</p>","predict":{"q":"P2P 的时间会如何变化？","o":["增加 10 倍","略有增加，但不会超过 F/u","降到零","不变，80 s"],"a":1},"result":"400 s → ≈727 s（极限 F/u = 800 s）","why":"在分式 N·F/(u<sub>s</sub>+N·u) 中，分子和分母都随 N 增长；当 N→∞ 时，它趋近于 F/u。"},
+   {"t":"“贪婪”的对等节点","task":"<p>把学生上传速度 u 降到 0。</p>","predict":{"q":"P2P 会变成什么？","o":["变成客户机/服务器（两条曲线重合）","变得更快","无法工作","什么也不变"],"a":0},"result":"两条线变得相同","why":"如果 u = 0，则 N·F/(u<sub>s</sub>+0) = N·F/u<sub>s</sub>——也就是说一切又由服务器来发送。P2P 的力量在于对等节点的贡献。","more":"所以 BitTorrent 用“tit-for-tat”来降低那些不肯提供的用户的速度。"}]
+  </script></div>
+
+  <h3>寻找稀有分块（rarest first）</h3>
+  <p>BitTorrent 客户端如何决定先请求哪个分块？它统计所知对等节点持有的分块，并选择<b>最少见的那个</b>。请写出这个算法。</p>
+  <div class="w-py" id="py-3" data-title="rarest first 算法" data-desc="第一行是 K（分块数，分块编号为 1 到 K）和 P（对等节点数）。接下来的 P 行是每个对等节点所持有的分块编号（用空格分隔；没有分块的节点用“-”）。按“Nodir bo‘lak: X (Y ta tengdoshda)”的形式输出最稀有分块的编号及其持有者数量。若有并列，取编号较小的。没有任何人持有（0 个节点）的分块不计入——它们无法被请求。" data-stdin="5 3\n1 2 3\n2 3 5\n1 2 5">
+  <script type="text/plain" class="kod">
+K, P = map(int, input().split())
+sanoq = [0] * (K + 1)          # sanoq[k] — k-bo‘lak nechta tengdoshda bor
+for _ in range(P):
+    qator = input().split()
+    # davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"4-bo‘lak hech kimda yo‘q — e’tiborsiz"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"teng holat — kichigi"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"hamma joyda teng"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"bo‘sh tengdosh"}]</script>
+  <script type="text/plain" class="yechim">
+K, P = map(int, input().split())
+sanoq = [0] * (K + 1)
+for _ in range(P):
+    qator = input().split()
+    for x in qator:
+        if x != "-":
+            sanoq[int(x)] += 1
+eng = None
+for k in range(1, K + 1):
+    if sanoq[k] > 0 and (eng is None or sanoq[k] < sanoq[eng]):
+        eng = k
+print(f"Nodir bo‘lak: {eng} ({sanoq[eng]} ta tengdoshda)")
+  </script></div>
+
+  <div class="w-quiz" data-title="选择体系结构"><script type="application/json">
+  [{"q":"一所大学想建立在线考试系统：题目是保密的，成绩保存在统一的数据库中，每次作答都要记入日志。应采用哪种模型？","o":["Mijoz-server","Sof P2P","Gibrid P2P","体系结构无关紧要"],"a":0,"e":"需要集中控制、身份验证和统一账本——客户机/服务器。"},
+   {"q":"一家电影公司想在一天内把一部 50 GB 的电影送到数百万人手中，但服务器带宽有限。最便宜的办法是什么？","o":["P2P 或 CDN + P2P","一台强大的服务器","FTP server","电子邮件"],"a":0,"e":"向许多人分发同一个大文件时，P2P“自行扩展”（或者采用商业方案——CDN）。"},
+   {"q":"P2P 网络中存在“单点故障”吗？","o":["纯 P2P 中通常没有；在混合 P2P 中，中央索引服务器可能就是这样一个点","总是有——就是 tracker","没有，因为 P2P 中根本没有服务器","有——就是最快的对等节点"],"a":0,"e":"在混合 P2P 中，如果 tracker 出了故障，新的对等节点就无法互相找到（除非有 DHT）。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="常见错误" data-sub="注意">
+  <h2>常见错误</h2>
+  <div class="table-wrap"><table><thead><tr><th>错误认识</th><th>为什么不对</th><th>正确答案</th></tr></thead><tbody>
+    <tr><td>“服务器是一台非常强大的计算机”</td><td>服务器首先是一种<b>角色</b>和一个程序。即使在普通笔记本电脑上也可以运行 Web 服务器</td><td>服务器是等待请求并作出响应的程序；专门为它配备的强大计算机也被这样称呼</td></tr>
+    <tr><td>“P2P 中根本没有服务器”</td><td>混合 P2P 中有 tracker 和用于建立连接的（signaling）服务器</td><td>纯 P2P 中没有；混合 P2P 中有辅助服务器，但主要数据在对等节点之间传输</td></tr>
+    <tr><td>“P2P 是非法的东西”</td><td>这是把技术本身与对它的滥用混为一谈</td><td>通过 P2P 分发的有 Linux 发行版、游戏更新和合法内容；违法之处在于内容本身</td></tr>
+    <tr><td>“端口就像 USB 一样，是计算机上的物理插口”</td><td>网络端口是一个软件层面的数字</td><td>端口是 0 到 65535 之间用来区分服务的数字</td></tr>
+    <tr><td>“用户增多时 P2P 会变慢”</td><td>新的对等节点也会增加自己的上传带宽</td><td>即使 N 增大，P2P 的分发时间也始终限制在 F/u 左右</td></tr>
+    <tr><td>“一台计算机要么只是客户机，要么只是服务器”</td><td>一台计算机上可以同时运行浏览器（客户机）和本地 Web 服务器</td><td>角色属于程序，而不属于计算机</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-4" data-bug data-title="找 Bug：服务器的响应不正确" data-desc="对于请求“GET /yol”，如果资源存在，服务器应返回“200 OK | …”，不存在则返回“404 Not Found”，方法不是 GET 则返回“405 Method Not Allowed”。程序中有 3 个错误。输入：第一行是请求数，然后是各个请求。" data-stdin="3\nGET /baho\nPOST /baho\nGET /yoq">
+  <script type="text/plain" class="kod">
+resurslar = {"/": "Bosh sahifa", "/baho": "86 ball"}
+n = input()
+for i in range(n):
+    usul, yol = input().split()
+    if yol in resurslar:
+        print("200 OK |", resurslar[yol])
+    elif usul != "GET":
+        print("405 Method Not Allowed")
+    else:
+        print("404 Not found")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT ham taqiqlangan"}]</script>
+  <script type="text/plain" class="yechim">
+resurslar = {"/": "Bosh sahifa", "/baho": "86 ball"}
+n = int(input())
+for i in range(n):
+    usul, yol = input().split()
+    if usul != "GET":
+        print("405 Method Not Allowed")
+    elif yol in resurslar:
+        print("200 OK |", resurslar[yol])
+    else:
+        print("404 Not Found")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="巩固" data-sub="练习">
+  <h2>巩固</h2>
+  <div class="minut"><h4>// 1 分钟速记</h4><ol>
+    <li>客户机/服务器：服务器始终开机并等待，客户机发送请求；客户机之间不通信。</li>
+    <li>套接字 = IP + 端口；端口区分服务（80、443、53、22、25）。</li>
+    <li>P2P：对等节点既接收也提供；有纯（DHT）和混合（tracker）两种类型。</li>
+    <li>D<sub>cs</sub> = max(NF/u<sub>s</sub>, F/d<sub>min</sub>)——与 N 成线性关系；D<sub>P2P</sub> 的附加项 NF/(u<sub>s</sub>+Nu) 是有界的。</li>
+    <li>需要集中控制、安全性、统一账本 → 客户机/服务器；把同一个大文件发给许多人 → P2P。</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-chat:</span><b>Telegram</b>消息保存在服务器上（云聊天）——所以换了新手机也能看到全部内容。这就是客户机/服务器。</div>
+    <div><span class="e">:ik-talaba:</span><b>HEMIS</b>浏览器 → 应用服务器 → 数据库：经典的三层结构。</div>
+    <div><span class="e">:ik-oyin:</span><b>Steam / 游戏</b>下载通过内容服务器和 CDN 进行；在某些游戏中，玩家之间通过 P2P 相互连接。</div>
+  </div>
+  <div class="w-tf" data-title="对还是错？"><script type="application/json">
+  [{"s":"在 P2P 网络中，每个新加入的用户都会增加系统的总分发能力。","a":true,"e":"它带着自己的上传通道加入。"},
+   {"s":"在客户机/服务器模型中，客户机的 IP 地址必须是固定的。","a":false,"e":"需要固定地址的是服务器；客户机的地址可以变化。"},
+   {"s":"如果服务器出故障，纯客户机/服务器系统中的服务就会中断。","a":true,"e":"这就是单点故障；可通过备用服务器来缓解。"},
+   {"s":"在 BitTorrent 中无法接受伪造的分块，因为分块是用哈希校验的。","a":true,"e":"如果哈希不匹配，该分块会被丢弃，并重新向另一个对等节点请求。"},
+   {"s":"如果 u = 0，P2P 的分发时间比客户机/服务器的更短。","a":false,"e":"当 u = 0 时两个公式相等——对等节点毫无贡献。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="结业测试" data-sub="测验">
+  <h2>结业测试</h2>
+  <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
+  [{"q":"在客户机/服务器体系结构中，由谁发起通信？","o":["Mijoz","Server","路由器","两者同时"],"a":0,"e":"服务器等待，客户机发送请求。"},
+   {"q":"什么是套接字？","o":["IP 地址与端口的组合","插入线缆的插口","服务器的操作系统","数据包报头"],"a":0,"e":"例如 192.168.1.10:51834。"},
+   {"q":"HTTPS 服务的标准端口是多少？","o":["443","80","53","22"],"a":0,"e":"80 — HTTP，53 — DNS，22 — SSH。"},
+   {"q":"P2P 网络中的对等节点承担什么功能？","o":["同时是客户机和服务器","只是客户机","只是服务器","只是路由器"],"a":0,"e":"对等节点既获取资源，也提供资源。"},
+   {"q":"BitTorrent 中的 tracker 起什么作用？","o":["提供哪个对等节点拥有哪个文件的信息","自己把文件发送给所有用户","加密分块","提高 Internet 速度"],"a":0,"e":"tracker 是一个目录；数据在对等节点之间传输。"},
+   {"q":"向 N 个客户机分发大小为 F 的文件时，客户机/服务器时间的主要项是哪一项？","o":["N·F / u<sub>s</sub>","F / u<sub>s</sub>","F / (N·u)","N / F"],"a":0,"e":"服务器发送 N 份副本：N·F 比特，速度为 u<sub>s</sub>。"},
+   {"q":"为什么 P2P 会“自行扩展”？","o":["每个新的对等节点也会增加自己的上传能力","它的数据包更小","它没有加密","它的服务器更快"],"a":0,"e":"供给随需求一同增长。"},
+   {"q":"客户机/服务器最适合哪种服务？","o":["银行支付系统","向数百万人分发大文件","加密货币节点","在本地交换游戏更新"],"a":0,"e":"需要中央的、可信的账本和控制。"},
+   {"q":"“rarest first”规则的目的是什么？","o":["使稀少的分块不会消失并能迅速扩散","先下载最大的分块","不给服务器增加负担","加快加密速度"],"a":0,"e":"稀有分块被不断复制——网络因此变得稳定。"},
+   {"q":"三层结构由哪几层组成？","o":["客户机——应用服务器——数据库","客户机——路由器——调制解调器","集线器——交换机——路由器","浏览器——DNS——端口"],"a":0,"e":"客户机不直接访问数据库。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="复习题" data-sub="问答">
+  <h2>复习题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>你如何理解客户机/服务器体系结构？</summary><p>一种角色严格分开的模型：服务器始终开机，在已知的地址和端口上等待请求，客户机发送请求并接收响应；客户机之间通常不直接通信。</p></details>
+    <details class="qa"><summary>请列出服务器与客户机的主要区别。</summary><p>服务器：始终开机、地址固定、为许多客户机服务、等待请求。客户机：时而连接、地址会变化、自己发起通信。</p></details>
+    <details class="qa"><summary>为什么需要端口和套接字？</summary><p>在只有一个 IP 地址的计算机上运行着多个服务；端口指明数据包属于哪个程序。IP + 端口 = 套接字——通信的确切“门”。</p></details>
+    <details class="qa"><summary>请说出一次 Web 请求的各个阶段。</summary><p>通过 DNS 获得 IP 地址 → TCP 连接（443 端口）→ 发送请求 → 服务器处理 → 返回响应并绘制页面。</p></details>
+    <details class="qa"><summary>纯 P2P 与混合 P2P 有什么区别？</summary><p>在纯 P2P 中根本没有中央服务器（对等节点通过 DHT 互相寻找）。在混合 P2P 中，中央服务器只充当索引/目录，主要数据在对等节点之间传输。</p></details>
+    <details class="qa"><summary>BitTorrent 是如何工作的？</summary><p>文件被分成若干分块；对等节点通过 tracker 或 DHT 找到其他节点，从它们那里下载分块并把已收到的分块分发出去；稀有分块优先请求，用 tit-for-tat 鼓励交换，每个分块都用哈希校验。</p></details>
+    <details class="qa"><summary>为什么客户机/服务器的分发时间随 N 线性增长？</summary><p>服务器必须自己发送 N 份副本：N·F 比特，速度恒为 u<sub>s</sub>——时间为 N·F/u<sub>s</sub>。</p></details>
+    <details class="qa"><summary>P2P 在安全方面有哪些弱点？</summary><p>缺乏集中控制、恶意或伪造的节点、IP 地址对他人可见、恶意软件传播，以及侵犯版权的风险。</p></details>
+    <details class="qa"><summary>什么是“单点故障”，如何降低其风险？</summary><p>一旦故障就会使整个系统停止的组件（例如唯一的服务器）。可通过备用服务器、负载均衡器和多个数据中心来降低风险。</p></details>
+    <details class="qa"><summary>请举一个两种体系结构在同一个应用中共同使用的例子。</summary><p>视频通话：建立连接和联系人列表通过服务器完成，而音视频流在条件允许时在对等节点之间直接传输（P2P），否则经由中继服务器。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="自主学习" data-sub="任务">
+  <h2>自主学习</h2>
+  <p>课程大纲中的自主学习主题：<b>“P2P、多媒体、VoIP、RTP/RTSP、CDN 和云网络服务。”</b>（6 学时）。分析你所分到的服务，并准备一份简短的报告（2–3 页）：</p>
+  <ol class="num-list">
+    <li>该服务采用哪种体系结构（客户机/服务器、纯/混合 P2P、混合式）？请依据官方资料或技术文章加以论证。</li>
+    <li>绘制该服务的结构图（客户机、服务器、CDN、对等节点；数据流向）。</li>
+    <li>用任务给出的参数计算 D<sub>cs</sub> 和 D<sub>P2P</sub>（可以使用课上的 Python 计算器），并解释结果。</li>
+    <li>写出该服务面临的两种安全威胁及相应的应对措施。</li>
+  </ol>
+  <div class="w-variant" data-title="个人任务"><script type="application/json">
+  ["Telegram（云聊天和视频通话）。计算：F = 300 MB，u_s = 200 Mbit/s，u = 5，d_min = 50，N = 40。",
+   "Zoom / Google Meet 会议。计算：F = 150 MB，u_s = 100，u = 3，d_min = 30，N = 25。",
+   "YouTube（视频 + CDN）。计算：F = 1000 MB，u_s = 1000，u = 10，d_min = 100，N = 100。",
+   "通过 BitTorrent 分发的 Ubuntu 发行版。计算：F = 4500 MB，u_s = 100，u = 8，d_min = 80，N = 60。",
+   "Steam 游戏更新。计算：F = 20000 MB，u_s = 1000，u = 20，d_min = 200，N = 50。",
+   "Uzum Market 应用。计算：F = 120 MB（应用），u_s = 500，u = 4，d_min = 40，N = 80。",
+   "my.gov.uz 政务服务门户。计算：F = 50 MB，u_s = 300，u = 2，d_min = 20，N = 90。",
+   "Spotify / Yandex Music 流媒体。计算：F = 10 MB（一首歌），u_s = 50，u = 1，d_min = 10，N = 70。",
+   "Bitcoin 网络节点（区块分发）。计算：F = 2 MB，u_s = 10，u = 2，d_min = 20，N = 30。",
+   "Discord（文字频道和语音聊天）。计算：F = 80 MB，u_s = 150，u = 5，d_min = 50，N = 35。",
+   "HEMIS 信息系统。计算：F = 5 MB，u_s = 100，u = 1，d_min = 10，N = 100。",
+   "Windows 更新（Delivery Optimization）。计算：F = 3000 MB，u_s = 200，u = 10，d_min = 100，N = 45。"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
+  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>体系结构判断正确，并有资料依据</td><td>1</td></tr>
+    <tr><td>结构图清晰，标明了数据流</td><td>1</td></tr>
+    <tr><td>D<sub>cs</sub> 和 D<sub>P2P</sub> 计算正确（单位 MB → Mbit）并作了解释</td><td>2</td></tr>
+    <tr><td>安全威胁和措施的论述有理有据</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="小结" data-sub="总结">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>客户机/服务器</b>服务器等待，客户机请求；角色严格，控制集中在中心。</div>
+    <div><b>套接字</b>IP + 端口——通信的门；端口区分服务（443、80、53……）。</div>
+    <div><b>三层</b>客户机 → 应用服务器 → 数据库；客户机看不到数据库。</div>
+    <div><b>P2P</b>对等节点既接收也提供；纯（DHT）和混合（tracker）。</div>
+    <div><b>BitTorrent</b>分块、哈希、rarest first、tit-for-tat。</div>
+    <div><b>规模</b>D<sub>cs</sub> 随 N 线性增长，而 D<sub>P2P</sub> 是有界的。</div>
+    <div><b>安全</b>客户机/服务器——易于管理，但目标单一；P2P——缺乏控制，存在信任问题。</div>
+    <div><b>选择</b>统一账本和控制 → 客户机/服务器；把同一个大文件发给许多人 → P2P；许多应用——混合式。</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你的本课成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在此浏览器中。请阅读所有章节，完成练习和任务。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>← 上一课</small><b>讲座 9：TCP/IP 模型及其与 OSI 的比较</b></a><a class="next" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>下一课 →</small><b>讲座 11：IP 协议及其功能</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'kt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'kt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('kt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('kt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'章节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个章节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('标签页 '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'测试','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一页'); var nextBtn=el('button','btn sm primary','下一页 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'结果':'下一页 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'测试'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'优秀！你已经很好地掌握了本主题。':p>=71?'成绩不错。回顾一下你答错的题目。':p>=56?'及格。请再读一遍本主题。':'请重新阅读本主题，然后再做一次测试。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（共 '+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'正确 / 错误','这个说法正确吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">正确</button><button class="btn sm" type="button" data-v="0">错误</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'正确':'错误')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'正确/错误'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 再来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'匹配','配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列中的一项，再点击右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列中选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'匹配'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连对：<b>'+streak+'</b></span><span>最佳：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面导览','点击各个圆点进行了解');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——每个元素的作用会显示在这里。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学习'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','查找你的题目');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在点名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的题目 — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' 号：按列表循环，对应第 '+(k+1)+' 题。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','已完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'已完成'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成的练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成的实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'实验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>实验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手完成</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先做预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 查看结果与解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'已完成')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果更好。仍要打开解释吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'已完成'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=080afe63"></script>
+</body>
+</html>

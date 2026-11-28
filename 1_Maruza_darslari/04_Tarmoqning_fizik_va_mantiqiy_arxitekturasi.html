@@ -66,8 +66,8 @@ h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
 p{margin:.7em 0}
 strong{color:var(--text);font-weight:650}
 kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
-code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
-.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 
 /* ===== Top bar ===== */
@@ -77,6 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 .brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
 .topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
 .icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
 .icon-btn svg{width:18px;height:18px}
@@ -395,13 +396,16 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-r
 .final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .final .stat b{display:block;font:750 1.7rem var(--f-display)}
 .final .stat span{font-size:.84rem;color:var(--muted)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
 .pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
 .pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .pager a b{font-family:var(--f-display);font-weight:650}
 .pager a.next{text-align:right}
 .pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
 footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
@@ -445,6 +449,14 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
 
 :root{--code-bg:#0B1020;--code-line:#1B2440}
 /* --- statik kod bloklari --- */
@@ -562,6 +574,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .web-tab{display:flex;gap:6px;margin-bottom:8px}
 .web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
 .web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
 
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
@@ -579,7 +593,28 @@ code{color:var(--accent)}
 [data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
 h2{text-transform:uppercase;letter-spacing:.02em}
 
+/* QA-mobil (2026-11): tor ekranda gorizontal toshishning oldini olish */
+@media (max-width:640px){
+  .sec select,.widget select{max-width:100%!important;min-width:0!important}
+  .sec :not(pre)>code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+  .sec pre{max-width:100%!important;overflow-x:auto}
+  .sec svg{max-width:100%;height:auto}
+  .q-opt,.btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pager a{min-width:0;overflow-wrap:anywhere}
+  .checklist li{flex-wrap:wrap}
+  .sec li,.sec p{overflow-wrap:break-word}
+  /* QA-mobil-2 */
+  /* QA-mobil-4 */ .sec div,.sec pre,.sec label,.sec section{min-width:0}
+  /* QA-mobil-3 */ .sec .card>*,.sec .card svg,.sec label,.sec h5,.sec li{max-width:100%;box-sizing:border-box}
+  .sec .card [style*="grid"],.sec .card [class$="-cov"],.sec .card [class$="-pat"]{grid-template-columns:minmax(0,1fr)!important}
+  .sec .card table:not(.table-wrap table){display:block;overflow-x:auto;max-width:100%}
+  .sec [class*="tab"]:not(table):not(tbody):not(tr):not(td){flex-wrap:wrap}
+  .sec .card,.sec .widget{max-width:100%;min-width:0}
+}
+
 </style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "Tarmoqning fizik va mantiqiy arxitekturasi", "lead": "Bitta tarmoqqa ikki xil ko‘z bilan qarash mumkin. <b>Fizik ko‘z</b> kabel, port, shkaf va xonalarni ko‘radi: «qaysi sim qayerga ulangan?». <b>Mantiqiy ko‘z</b> manzillar, segmentlar va ma’lumot oqimini ko‘radi: «kim kim bilan gaplasha oladi va qaysi yo‘l bilan?». Bu darsda ikkalasini o‘rganasiz va eng muhimi — ular bir-biriga qanday bog‘langanini simulyatorda ko‘rasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["tarmoqning fizik arxitekturasi tarkibini (oxirgi va oraliq qurilmalar, uzatish muhiti, interfeyslar) tushuntira olasiz", "tuzilmaviy kabel tizimi elementlarini (ish joyi, gorizontal kabel, magistral, kommutatsiya shkafi) va 90 + 10 metr qoidasini ayta olasiz", "qurilma porti va uzatish muhiti mosligini (RJ-45, SFP, radio) baholay olasiz", "mantiqiy arxitektura elementlarini (manzillash, subnet, VLAN, broadcast domeni, marshrut) izohlay olasiz", "bir xil fizik tuzilmada turli mantiqiy tuzilmalar bo‘lishi mumkinligini misol bilan ko‘rsata olasiz", "paketning fizik yo‘li va mantiqiy yo‘lini farqlab, ularning o‘zaro ta’sirini tahlil qila olasiz"], "plan": ["Tarmoqning fizik arxitekturasi, qurilmalar va uzatish muhiti o‘rtasidagi bog‘lanishlar", "Mantiqiy arxitektura, ma’lumotlarning tarmoq bo‘ylab harakatlanishi va fizik tuzilma bilan o‘zaro aloqasi"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
@@ -728,7 +763,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>Fizik va mantiqiy — bir xil emas</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Bitta fizik — ko‘p mantiqiy</h4><p style="margin:0">Bitta kommutator va bitta kabel (trunk) orqali 3–4 ta VLAN o‘tadi. Talaba kompyuteri buxgalteriya kompyuteri bilan bir portdan narida tursa ham, ular <b>turli mantiqiy tarmoqlarda</b>. Kabelga tegmasdan, faqat sozlama bilan guruhni o‘zgartirish mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Bitta fizik — ko‘p mantiqiy</h4><p style="margin:0">Bitta kommutator va bitta kabel (trunk) orqali 3–4 ta VLAN o‘tadi. Talaba kompyuteri buxgalteriya kompyuteri bilan yonma-yon portlarda tursa ham, ular <b>turli mantiqiy tarmoqlarda</b>. Kabelga tegmasdan, faqat sozlama bilan guruhni o‘zgartirish mumkin.</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Bitta mantiqiy — turli fizik</h4><p style="margin:0">Ikkinchi qavatdagi buxgalter (kabel) va birinchi qavatdagi kassir (Wi-Fi) — ikkalasi VLAN 10 da. Fizik joylashuvi va muhiti har xil, mantiqan esa bitta tarmoq. VPN esa bu g‘oyani shaharlar miqyosida qo‘llaydi.</p></div>
   </div>
   <div class="callout tip"><span class="ct">Klassik misol</span><p><b>Hub</b> bilan qurilgan tarmoq fizik jihatdan <b>yulduz</b> (hamma kabel markazga keladi), mantiqan esa <b>umumiy shina</b>: har bir kadr barcha portlarga tarqaladi. <b>Switch</b> bilan esa fizik ham, mantiqiy ham yulduz. 6-ma’ruzada buni simulyatorda ko‘rasiz.</p></div>
@@ -821,7 +856,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         if(a!=='SRV'&&b!=='SRV'&&p1[1]===p2[p2.length-2]) note+=' E’tibor bering: ikkala qurilma bitta kommutatorda, lekin paket R1 gacha chiqib, <b>yana o‘sha kommutatorga qaytib</b> keladi (soch to‘g‘nog‘ichi — hairpin).';
         if(D[a].v===20&&D[b].v===10) note+='\n<b>R1 qoidasi: VLAN 20 → VLAN 10 taqiqlangan — paket tashlandi!</b> Fizik yo‘l bor, mantiqiy ruxsat yo‘q.';
         if(D[a].v===30&&b!=='PH') note+='\n<b>Mehmon VLAN’dan ichki tarmoqqa kirish yopiq — paket tashlandi.</b>'; }
-      out.innerHTML='<b>Fizik yo‘l</b> ('+(phys.length-1)+' ta kabel/radio bo‘lagi):\n  '+phys.map(function(k){return D[k].n;}).join(' → ')+'\n<b>Mantiqiy yo‘l</b> ('+(logi.length-1)+' ta L3 sakrash):\n  '+logi.map(function(k){return D[k].n;}).join(' → ')+'\n\n'+note;
+      out.innerHTML='<b>Fizik yo‘l</b> ('+(phys.length-1)+' ta kabel/radio bo‘lagi):\n  '+phys.map(function(k){return D[k].n;}).join(' → ')+'\n<b>Mantiqiy yo‘l</b> ('+(logi.length-1)+' ta mantiqiy bo‘g‘in):\n  '+logi.map(function(k){return D[k].n;}).join(' → ')+'\n\n'+note;
       var pts=(view==='p'?phys:logi).map(pos), i=0, t0=null; pk.setAttribute('opacity','1');
       function f(ts){ if(t0===null) t0=ts; var u=Math.min(1,(ts-t0)/(500*(pts.length-1))), x=u*(pts.length-1), s=Math.min(pts.length-2,Math.floor(x)), v=x-s; pk.setAttribute('cx',pts[s][0]+(pts[s+1][0]-pts[s][0])*v); pk.setAttribute('cy',pts[s][1]+(pts[s+1][1]-pts[s][1])*v); if(u<1) requestAnimationFrame(f); }
       requestAnimationFrame(f);
@@ -832,7 +867,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script>
   <div class="w-trials" data-title="Simulyatorda tekshiring"><script type="application/json">
   [{"t":"Bir kommutator, ikki VLAN","task":"<p>Fizik ko‘rinishda <b>Buxgalter-1 → Sinf PC-3</b> ni yuboring (ikkalasi SW-2 da).</p>","predict":{"q":"Fizik yo‘l qanday bo‘ladi?","o":["Buxgalter-1 → SW-2 → Sinf PC-3","Buxgalter-1 → SW-2 → R1 → SW-2 → Sinf PC-3","To‘g‘ridan-to‘g‘ri, kabelsiz","Hech qanday yo‘l yo‘q"],"a":1},"result":"SW-2 → R1 → SW-2 (hairpin)","why":"Turli VLAN — turli mantiqiy tarmoq. Ularni faqat L3 qurilma bog‘laydi, shuning uchun paket qo‘shni portga «aylanib» boradi.","more":"Shu sababli VLAN’lar orasidagi trafik ko‘p bo‘lsa, uplink kabel tor joy (bottleneck) bo‘lib qoladi — fizik va mantiqiy dizayn birga o‘ylanadi."},
-   {"t":"Turli qavat, bitta VLAN","task":"<p><b>Buxgalter-1</b> (2-qavat) → <b>Kassir</b> (1-qavat).</p>","predict":{"q":"Mantiqiy yo‘lda nechta L3 sakrash?","o":["1 ta — to‘g‘ridan-to‘g‘ri (router yo‘q)","2 ta","3 ta","4 ta"],"a":0},"result":"1 ta: Buxgalter-1 → Kassir","why":"Ikkalasi VLAN 10 da — bitta broadcast domeni. Fizik yo‘l 4 ta bo‘lak (R1 orqali), lekin mantiqan ular «qo‘shni».","more":"Fizik masofa mantiqiy yaqinlikni belgilamaydi."},
+   {"t":"Turli qavat, bitta VLAN","task":"<p><b>Buxgalter-1</b> (2-qavat) → <b>Kassir</b> (1-qavat).</p>","predict":{"q":"Mantiqiy yo‘lda nechta bo‘g‘in (qurilmadan qurilmaga o‘tish) bor?","o":["1 ta — to‘g‘ridan-to‘g‘ri (router yo‘q)","2 ta","3 ta","4 ta"],"a":0},"result":"1 ta: Buxgalter-1 → Kassir","why":"Ikkalasi VLAN 10 da — bitta broadcast domeni. Fizik yo‘l 4 ta bo‘lak (R1 orqali), lekin mantiqan ular «qo‘shni».","more":"Fizik masofa mantiqiy yaqinlikni belgilamaydi."},
    {"t":"Fizik yo‘l bor, ruxsat yo‘q","task":"<p><b>Sinf PC-1 → Buxgalter-1</b>.</p>","predict":{"q":"Nima bo‘ladi?","o":["Yetkaziladi","R1 qoida bo‘yicha tashlaydi","Kabel yetmaydi","SW-1 tashlaydi"],"a":1},"result":"R1: VLAN 20 → VLAN 10 taqiqlangan","why":"Mantiqiy arxitekturaga xavfsizlik qoidalari ham kiradi. Kabel jihatdan hamma ulangan, lekin ruxsat mantiqiy darajada beriladi.","more":"Hook savolidagi «bir-birini ko‘rmaydigan» kompyuterlar sirri shu."}]
   </script></div>
 
@@ -1239,10 +1274,15 @@ $$('ul.checklist').forEach(function(ul,ci){
   var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
   var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
   function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
-  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
     li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
   upd();
 });
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
 
 /* ---- TIMER ---- */
 $$('.timer').forEach(function(t){
@@ -1316,7 +1356,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
