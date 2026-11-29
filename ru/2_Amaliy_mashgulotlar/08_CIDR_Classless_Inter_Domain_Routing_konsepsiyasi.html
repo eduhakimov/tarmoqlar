@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -843,8 +856,8 @@ i.netmask                    # 255.255.255.192</pre></div>
   <div class="w-trials" data-title="Назовите результат заранее"><script type="application/json">
   [{"t":"Строгая запись сети","task":"<pre class=\"code\">import ipaddress\nprint(ipaddress.ip_network(\"192.168.10.77/26\"))</pre>","predict":{"q":"Что произойдёт?","o":["192.168.10.64/26","192.168.10.77/26","ошибка ValueError","192.168.10.0/26"],"a":2},"result":"<b>ValueError</b>: 192.168.10.77/26 has host bits set","why":"<code>ip_network</code> по умолчанию строгая (strict=True): биты хоста должны быть нулевыми.","more":"Решение: <code>ip_network(\"192.168.10.77/26\", strict=False)</code> или <code>ip_interface(...)</code>.network."},
    {"t":"Хосты в 255.255.254.0","task":"<p>Маска — 255.255.254.0.</p>","predict":{"q":"Сколько адресов хостов?","o":["254","510","512","1022"],"a":1},"result":"<b>510</b>","why":"254 = 7 единиц → /23. 2<sup>9</sup> − 2 = 510."},
-   {"t":"/31 dagi xostlar","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"Что будет выведено?","o":["[] — пусто","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Ошибка"],"a":1},"result":"Оба адреса — хосты.","why":"Согласно RFC 3021, в соединении «точка — точка» /31 адреса сети и широковещания не используются — оба адреса отдаются маршрутизаторам. Python 3.8+ считает именно так."},
-   {"t":"Хост, оканчивающийся на 0","task":"<p>Адрес: <code>172.20.33.0/22</code>.</p>","predict":{"q":"Что это за адрес?","o":["Адрес сети","Обычный адрес хоста","Широковещательный адрес","Неверная запись"],"a":1},"result":"Обычный хост. Сеть — 172.20.32.0, широковещательный адрес — 172.20.35.255.","why":"/22 da blok 3-oktetda 4 ga teng: 33 → 32. 172.20.33.0 blokning ichida."}]
+   {"t":"Хосты в /31","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"Что будет выведено?","o":["[] — пусто","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Ошибка"],"a":1},"result":"Оба адреса — хосты.","why":"Согласно RFC 3021, в соединении «точка — точка» /31 адреса сети и широковещания не используются — оба адреса отдаются маршрутизаторам. Python 3.8+ считает именно так."},
+   {"t":"Хост, оканчивающийся на 0","task":"<p>Адрес: <code>172.20.33.0/22</code>.</p>","predict":{"q":"Что это за адрес?","o":["Адрес сети","Обычный адрес хоста","Широковещательный адрес","Неверная запись"],"a":1},"result":"Обычный хост. Сеть — 172.20.32.0, широковещательный адрес — 172.20.35.255.","why":"В /22 блок в 3-м октете равен 4: 33 → 32. 172.20.33.0 находится внутри блока."}]
   </script></div>
   <div class="w-py" id="py-1" data-title="Лаборатория: эксперименты с ipaddress" data-desc="Попробуйте любые адреса и префиксы." data-rows="10">
   <script type="text/plain" class="kod">
@@ -867,7 +880,7 @@ print("Birinchi/oxirgi xost:", xostlar[0], xostlar[-1])
   <h2>Самостоятельные задания</h2>
   <p class="lead-p">7 заданий от простого к сложному. Пишите <code>input()</code> без текста-приглашения. Первые три постарайтесь решить <b>без модуля ipaddress</b> — с помощью битов: так вы почувствуете, что происходит «внутри» маршрутизатора. В каждом задании кнопка <b>Проверить</b> запускает тесты.</p>
 
-  <div class="w-py" id="py-2" data-title="1. От префикса к маске" data-desc="Prefiks uzunligi n (0–32) kiritiladi. Maskani o‘nli-nuqtali ko‘rinishda chiqaring. Maslahat: (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF, so‘ng har oktetni >> va & 255 bilan ajrating." data-stdin="20">
+  <div class="w-py" id="py-2" data-title="1. От префикса к маске" data-desc="Вводится длина префикса n (0–32). Выведите маску в десятично-точечной форме. Подсказка: разделите с помощью (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF, so‘ng har oktetni >> и & 255." data-stdin="20">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -1058,10 +1071,10 @@ for _ in range(k):
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"/27 prefiksining maskasi qaysi?","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.224.0"],"a":0,"e":"27 = 8+8+8+3 → 3 единицы в 4-м октете = 224."},
+  [{"q":"Какова маска префикса /27?","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.224.0"],"a":0,"e":"27 = 8+8+8+3 → 3 единицы в 4-м октете = 224."},
    {"q":"Какой адрес сети у 172.20.77.200/21?","o":["172.20.72.0","172.20.77.0","172.20.64.0","172.20.76.0"],"a":0,"e":"Маска 255.255.248.0, блок 8: 77 → 72."},
    {"q":"Какой широковещательный адрес у сети 10.10.10.10/28?","o":["10.10.10.15","10.10.10.255","10.10.10.16","10.10.10.31"],"a":0,"e":"Блок 16: сеть 10.10.10.0, широковещательный адрес 10.10.10.15."},
-   {"q":"Какой наименьший блок для 120 хостов?","o":["/25","/24","/26","/27"],"a":0,"e":"/25 — 126 xost, /26 — atigi 62."},
+   {"q":"Какой наименьший блок для 120 хостов?","o":["/25","/24","/26","/27"],"a":0,"e":"/25 — 126 хостов, /26 — всего 62."},
    {"q":"Зачем был введён CIDR?","o":["Чтобы не тратить адреса впустую и уменьшить таблицы маршрутизаторов","Чтобы заменить IPv6","Чтобы сократить MAC-адреса","Чтобы повысить скорость Wi-Fi"],"a":0,"e":"Две проблемы классовой системы: потери адресов и рост таблиц маршрутизации."}]
   </script></div>
 </section>

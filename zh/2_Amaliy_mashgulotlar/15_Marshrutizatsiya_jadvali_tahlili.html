@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -819,7 +832,7 @@ print("G‘olib:", eng[1], "→", eng[2])
   <h3>试运行：先预测，再验证</h3>
   <div class="w-trials" data-title="路由器会选择哪条路径？"><script type="application/json">
   [{"t":"静态路由与 OSPF 的冲突","task":"<p>路由器从两个来源收到了同一条路由：<code>ip route 172.16.0.0 255.255.0.0 10.0.0.9</code>（静态）和来自 OSPF 的 <code>172.16.0.0/16 [110/5] via 10.0.0.2</code>。</p>","predict":{"q":"路由表中显示哪一条？","o":["OSPF，因为度量值 5 较小","静态路由，因为 AD = 1","两条都显示，ECMP","都不使用"],"a":1},"result":"<code>S 172.16.0.0/16 [1/0] via 10.0.0.9</code>","why":"前缀相同，所以比较 AD：静态（1）&lt; OSPF（110）。不同协议之间不比较度量值。","more":"如果给静态路由设置 AD 115（<code>ip route … 10.0.0.9 115</code>），它就成为 OSPF 的“备份”（floating static）。"},
-   {"t":"/16 va /24","task":"<p>表中有：<code>O 10.1.0.0/16 [110/20] via A</code> 和 <code>R 10.1.5.0/24 [120/9] via B</code>。数据包发往 10.1.5.200。</p>","predict":{"q":"哪个 next-hop？","o":["A——OSPF 更可信","B——/24 更精确","两者轮流","数据包被丢弃"],"a":1},"result":"<b>B</b>（RIP 路由）","why":"前缀不同——不比较 AD，最长前缀获胜。","more":"对于 10.1.6.1，只有 /16 匹配 → A。"},
+   {"t":"/16 和 /24","task":"<p>表中有：<code>O 10.1.0.0/16 [110/20] via A</code> 和 <code>R 10.1.5.0/24 [120/9] via B</code>。数据包发往 10.1.5.200。</p>","predict":{"q":"哪个 next-hop？","o":["A——OSPF 更可信","B——/24 更精确","两者轮流","数据包被丢弃"],"a":1},"result":"<b>B</b>（RIP 路由）","why":"前缀不同——不比较 AD，最长前缀获胜。","more":"对于 10.1.6.1，只有 /16 匹配 → A。"},
    {"t":"没有默认路由","task":"<p>“Gateway of last resort is not set”。路由表中只有 C 和 O 路由：10.0.0.0/30、192.168.1.0/24、10.1.0.0/16。数据包发往 8.8.8.8。</p>","predict":{"q":"会发生什么？","o":["数据包被发给最近的路由器","数据包被丢弃，并向发送方返回 ICMP Destination Unreachable","数据包被广播","路由器向 DNS 查询"],"a":1},"result":"数据包被丢弃，ICMP type 3（network unreachable）","why":"没有匹配的路由，也没有配置默认路由。","more":"解决办法：<code>ip route 0.0.0.0 0.0.0.0 &lt;provider&gt;</code>。"},
    {"t":"Windows：两条默认路由","task":"<p><code>route print</code> 中有两行：<code>0.0.0.0 0.0.0.0 192.168.1.1 … 35</code>（Wi-Fi）和 <code>0.0.0.0 0.0.0.0 192.168.0.1 … 25</code>（以太网）。</p>","predict":{"q":"互联网流量走哪个网关？","o":["192.168.1.1（Wi-Fi）","192.168.0.1（以太网）","两个均分","都不使用"],"a":1},"result":"<code>192.168.0.1</code>","why":"前缀相同（/0），Windows 选择度量值较小的：25 &lt; 35。有线网络通常优先于 Wi-Fi。","more":"度量值可以手动修改（在适配器设置中关闭“自动跃点”）。"}]
   </script></div>

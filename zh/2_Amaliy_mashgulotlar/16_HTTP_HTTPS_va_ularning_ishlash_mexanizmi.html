@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -760,7 +773,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
       else if(p==='/eski-sahifa'){ code=301; txt='Moved Permanently'; hdr.push('Location: /'); ex='页面已永久移动。浏览器和搜索引擎会记住 301。'; }
       else if(p==='/yoq'){ code=404; txt='Not Found'; b='页面未找到'; ex='服务器上没有这样的资源——客户端错误（4xx）。'; }
       else if(p==='/login'){
-        if(m!=='POST'){ code=405; txt='Method Not Allowed'; hdr.push('Allow: POST'); b='只有 POST'; ex='/login faqat POST qabul qiladi. Allow sarlavhasi ruxsat etilgan metodlarni bildiradi.'; }
+        if(m!=='POST'){ code=405; txt='Method Not Allowed'; hdr.push('Allow: POST'); b='只有 POST'; ex='/login 只接受 POST。Allow 头指明允许使用的方法。'; }
         else if(!bd){ code=400; txt='Bad Request'; b='需要 login 和 parol'; ex='已发送 POST，但正文中没有数据。'; }
         else { code=200; txt='OK'; hdr.push('Set-Cookie: sessiya=a8f3; HttpOnly; Secure; SameSite=Lax'); b='欢迎，aziz！'; ex='登录成功。服务器通过 Set-Cookie 发放了会话标识——现在勾选“Cookie”并打开 /profil。'; }
       }
@@ -864,7 +877,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
 
   <h3>试运行：先预测，再验证</h3>
   <div class="w-trials" data-title="先预测结果"><script type="application/json">
-  [{"t":"片段会发给服务器吗？","task":"<p>在浏览器中打开了 <code>https://uzum.uz/katalog?sahifa=2#filtr</code>。</p>","predict":{"q":"请求行中的路径是什么样的？","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"# dan keyingi qism (fragment) faqat brauzerda ishlatiladi va serverga yuborilmaydi. Xost nomi esa Host sarlavhasida.","more":"片段用于跳转到同一页面内的某个部分。"},
+  [{"t":"片段会发给服务器吗？","task":"<p>在浏览器中打开了 <code>https://uzum.uz/katalog?sahifa=2#filtr</code>。</p>","predict":{"q":"请求行中的路径是什么样的？","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"# 之后的部分（片段）只在浏览器中使用，不会发送给服务器。主机名在 Host 头中。","more":"片段用于跳转到同一页面内的某个部分。"},
    {"t":"Content-Length 与乌兹别克语字母","task":"<p>服务器正文：<code>Salom, o‘quvchi!</code>（UTF-8）。其中有 16 个字符，“‘”在 UTF-8 中占 3 个字节。</p>","predict":{"q":"Content-Length 等于多少？","o":["16","17","18","32"],"a":2},"result":"<code>Content-Length: 18</code>","why":"Content-Length 表示的是<b>字节</b>数而不是字符数：15 个 ASCII 字符 × 1 + “‘” × 3 = 18。","more":"在 Python 中：<code>len(matn.encode(\"utf-8\"))</code>。"},
    {"t":"HTTP → HTTPS","task":"<p>学生输入了 <code>http://hemis.adu.uz</code>，服务器返回了 <code>301 Moved Permanently</code> 以及 <code>Location: https://hemis.adu.uz/</code>。</p>","predict":{"q":"第一个请求是加密的吗？","o":["是，因为服务器返回了 301","不是——它是以普通 HTTP 发出的","只有 cookie 被加密","只有 Host 被加密"],"a":1},"result":"不是，第一个请求是明文发出的","why":"重定向只保护<b>后续</b>的请求。因此网站会发送 HSTS 头部（<code>Strict-Transport-Security</code>）——下次浏览器会直接使用 HTTPS。","more":"在地址栏中始终以 https:// 开头输入，是个好习惯。"},
    {"t":"HTTPS 中能看到什么？","task":"<p>咖啡馆的 Wi-Fi 所有者在监视流量。你通过 HTTPS 打开了 <code>https://bank.uz/hisob?id=77</code>。</p>","predict":{"q":"观察者能看到什么？","o":["完整的 URL 和密码","只有服务器 IP 地址、443 端口和（通过 SNI）域名","什么都看不到，连 IP 也看不到","只有 cookie"],"a":1},"result":"IP、端口、域名（SNI）和流量大小","why":"路径（<code>/hisob?id=77</code>）、头部、cookie 和正文——都在 TLS 内部被加密。","more":"如果 DNS 查询没有单独受到保护（DoH/DoT），域名也会通过 DNS 暴露。"}]

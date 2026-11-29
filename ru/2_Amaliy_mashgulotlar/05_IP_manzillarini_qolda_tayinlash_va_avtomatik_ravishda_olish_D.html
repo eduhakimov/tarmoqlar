@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -923,7 +936,7 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
       if(ip2n(t)===null){
         name=t.toLowerCase();
         var dnsOk=c&&!c.conflict&&c.dns.some(function(s){ var r=reach(c,s); return (r==='ok'&&s==='192.168.10.1')||r==='net'; });
-        if(!dnsOk||!DNSMAP[name]){ say('Ping request could not find host '+t+'. Please check the name and try again.'); if(c&&!c.conflict&&!c.dns.length) say('# DNS server yozilmagan — nom IP manzilga aylantirilmadi.','y'); return; }
+        if(!dnsOk||!DNSMAP[name]){ say('Ping request could not find host '+t+'. Please check the name and try again.'); if(c&&!c.conflict&&!c.dns.length) say('# DNS-сервер не указан — имя не преобразовано в IP-адрес.','y'); return; }
         ip=DNSMAP[name];
       }
       var r=reach(c,ip), L=[''];
@@ -938,7 +951,7 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
       L.push('','Ping statistics for '+ip+':','    Packets: Sent = 4, Received = '+rec+', Lost = '+(4-rec)+' ('+((4-rec)*25)+'% loss),');
       if(r==='ok'||r==='self'||r==='net'){ L.push('Approximate round trip times in milli-seconds:', r==='net'?'    Minimum = 28ms, Maximum = 36ms, Average = 32ms':'    Minimum = 0ms, Maximum = 1ms, Average = 0ms'); }
       say(L.join('\n'));
-      if(r==='unr') say('# Diqqat: «Received = 4», lekin javobni nishon emas, O‘ZINGIZNING kompyuteringiz berdi — manzil topilmadi.','y');
+      if(r==='unr') say('# Внимание: «Received = 4», но ответ дал не целевой узел, а ваш СОБСТВЕННЫЙ компьютер — адрес не найден.','y');
       var ok=(r==='ok'||r==='net'||r==='self');
       if(ok&&S.mode==='static'&&ip==='192.168.10.1') done('gw');
       if(ok&&S.mode==='static'&&name) done('name');
@@ -1006,7 +1019,7 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
   <div class="w-trials" data-title="Назовите результат заранее"><script type="application/json">
   [{"t":"Назначение адреса сети","task":"<p>В симуляторе укажите IP <code>192.168.10.0</code>, маску <code>255.255.255.0</code> и нажмите OK.</p>","predict":{"q":"Что произойдёт?","o":["Сохранится и будет работать","Windows отклонит: все биты хостовой части равны 0","Сохранится, но будет работать только Интернет","Автоматически изменится на .1"],"a":1},"result":"<i>The combination of IP address and subnet mask is invalid…</i>","why":"<code>.0</code> — собственное имя (адрес) сети. Компьютеру выдаётся только хостовый адрес в диапазоне 1…254.","more":"Попробуйте и <code>.255</code> — это широковещательный адрес."},
    {"t":"Интернет без DNS","task":"<p>Статика: <code>192.168.10.25 / 255.255.255.0 / 192.168.10.1</code>, поля DNS <b>пустые</b>. Затем <code>ping 8.8.8.8</code> и <code>ping google.com</code>.</p>","predict":{"q":"Что сработает?","o":["Оба","Только ping 8.8.8.8","Только ping google.com","Ни один"],"a":1},"result":"8.8.8.8 — ответ есть; google.com — <i>could not find host</i>","why":"Маршрут по IP готов (шлюз есть), но нет DNS, который превратил бы имя в IP.","more":"Пользователь объясняет это как «нет Интернета», хотя на самом деле нет только DNS. Попробовать открыть сайт в браузере по IP — быстрая диагностика."},
-   {"t":"/renew на статическом адаптере","task":"<p>При сохранённых статических настройках введите <code>ipconfig /renew</code>.</p>","predict":{"q":"Результат?","o":["Выдаётся новый IP","Ошибка: адаптер не в подходящем состоянии","Компьютер перезагрузится","IP изменится на .1"],"a":1},"result":"<i>The operation failed as no adapter is in the state permissible for this operation.</i>","why":"/release va /renew — faqat DHCP adapterlari uchun. Statik manzilning ijarasi yo‘q.","more":"Сначала выберите «Obtain automatically» в окне IPv4."},
+   {"t":"/renew на статическом адаптере","task":"<p>При сохранённых статических настройках введите <code>ipconfig /renew</code>.</p>","predict":{"q":"Результат?","o":["Выдаётся новый IP","Ошибка: адаптер не в подходящем состоянии","Компьютер перезагрузится","IP изменится на .1"],"a":1},"result":"<i>The operation failed as no adapter is in the state permissible for this operation.</i>","why":"/release и /renew — только для DHCP-адаптеров. У статического адреса нет аренды.","more":"Сначала выберите «Obtain automatically» в окне IPv4."},
    {"t":"Шлюз в другой сети","task":"<p>Статика: IP <code>192.168.10.25</code>, маска <code>255.255.255.0</code>, шлюз <code>192.168.1.1</code>, DNS <code>8.8.8.8</code>. Затем <code>ping 192.168.10.20</code> и <code>ping 8.8.8.8</code>.</p>","predict":{"q":"Каков результат?","o":["Принтер отвечает, 8.8.8.8 — General failure","Работают оба","Не работает ни один","Работает только 8.8.8.8"],"a":0},"result":"Printer: Reply…; 8.8.8.8: <i>PING: transmit failed. General failure.</i>","why":"Принтер находится в вашей сети, шлюз не нужен. Для внешнего адреса компьютер не может даже отправить ARP-запрос шлюзу: тот в другой сети.","more":"Windows сохраняет такие настройки, лишь выдав предупреждение, — найти ошибку предстоит вам. Эта тема продолжается на практическом занятии 7 (основной шлюз)."}]
   </script></div>
 </section>

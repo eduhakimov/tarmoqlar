@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -895,7 +908,7 @@ default via 192.168.1.1 dev wlan0 proto dhcp metric 600
   <h2>Самостоятельные задания</h2>
   <p class="lead-p">6 заданий: вы сами пишете небольшую «программу маршрутизатора». Используйте модуль <code>ipaddress</code> и пишите <code>input()</code> без приглашения.</p>
 
-  <div class="w-py" id="py-1" data-title="1. Поиск по самому длинному префиксу" data-desc="1-qatorda k, keyin k ta «tarmoq next_hop», oxirgi qatorda manzil IP. Eng uzun mos prefiksli yozuvni «tarmoq -> next_hop» ko‘rinishida chiqaring; mos yozuv bo‘lmasa — «Marshrut yo‘q»." data-stdin="3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.2.77">
+  <div class="w-py" id="py-1" data-title="1. Поиск по самому длинному префиксу" data-desc="В первой строке — k, затем k строк «tarmoq next_hop», в последней строке — IP-адрес. Выведите запись с самым длинным совпавшим префиксом в виде «tarmoq -> next_hop»; если подходящей записи нет — «Marshrut yo‘q»." data-stdin="3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.2.77">
   <script type="text/plain" class="kod">
 import ipaddress
 k = int(input())
@@ -953,7 +966,7 @@ for _ in range(k):
     print(f"L {i.ip}/32 is directly connected, {nom}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4. Путь пакета (три маршрутизатора)" data-desc="Kodda simulyatordagi tarmoq jadvallari berilgan («LAN» — ulangan tarmoq). Kirish: manzil IP va boshlang‘ich TTL. Paket R1 dan boshlab LPM bo‘yicha yuradi; har bir boshqa routerga uzatishda TTL 1 ga kamayadi. Chiqish — 2 qator: yo‘l («R1 -> R2 -> … -> IP» yetkazilsa) va natija: «Yetkazildi», «X: marshrut yo‘q, paket tashlandi» yoki «X: TTL tugadi, paket tashlandi» (yo‘lda IP yozilmaydi)." data-stdin="172.16.30.10\n64">
+  <div class="w-py" id="py-4" data-title="4. Путь пакета (три маршрутизатора)" data-desc="В коде заданы таблицы сетей симулятора («LAN» — подключённая сеть). Ввод: IP назначения и начальный TTL. Пакет идёт от R1 по LPM; при каждой передаче другому маршрутизатору TTL уменьшается на 1. Вывод — 2 строки: путь («R1 -> R2 -> … -> IP», если доставлен) и результат: «Yetkazildi», «X: marshrut yo‘q, paket tashlandi» или «X: TTL tugadi, paket tashlandi» (IP в пути не пишется)." data-stdin="172.16.30.10\n64">
   <script type="text/plain" class="kod">
 import ipaddress
 JADVAL = {
@@ -1150,7 +1163,7 @@ for _ in range(q):
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"В таблице есть 0.0.0.0/0, 172.16.0.0/12 и 172.16.8.0/21. Какая запись выбирается для 172.16.12.5?","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","Ни один"],"a":0,"e":"/21 blok 8.0–15.255 ni qamraydi va eng uzun."},
+  [{"q":"В таблице есть 0.0.0.0/0, 172.16.0.0/12 и 172.16.8.0/21. Какая запись выбирается для 172.16.12.5?","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","Ни один"],"a":0,"e":"Блок /21 охватывает 8.0–15.255 и является самым длинным."},
    {"q":"Один и тот же префикс пришёл от OSPF (110) и из статического маршрута (1). Какой попадёт в таблицу?","o":["Статический","OSPF","Оба делят нагрузку поровну","Тот, у которого метрика больше"],"a":0,"e":"Меньшая административная дистанция — больше доверия."},
    {"q":"Что маршрутизатор меняет в заголовке IP перед пересылкой пакета?","o":["Уменьшает TTL (и обновляет контрольную сумму)","IP-адрес источника","IP-адрес назначения","Номер порта"],"a":0,"e":"Без NAT адреса не меняются."},
    {"q":"Что означает результат ping «U.U.U»?","o":["Маршрутизатор на пути возвращает «Destination unreachable»","Всё прошло успешно","TTL истёк","Кабель оборван"],"a":0,"e":"U — ICMP unreachable; «.» — ответ не пришёл (timeout)."},

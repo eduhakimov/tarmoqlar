@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -843,8 +856,8 @@ i.netmask                    # 255.255.255.192</pre></div>
   <div class="w-trials" data-title="Predict the result in advance"><script type="application/json">
   [{"t":"Strict network notation","task":"<pre class=\"code\">import ipaddress\nprint(ipaddress.ip_network(\"192.168.10.77/26\"))</pre>","predict":{"q":"What happens?","o":["192.168.10.64/26","192.168.10.77/26","a ValueError","192.168.10.0/26"],"a":2},"result":"<b>ValueError</b>: 192.168.10.77/26 has host bits set","why":"<code>ip_network</code> is strict by default (strict=True): the host bits must be zero.","more":"Fix: <code>ip_network(\"192.168.10.77/26\", strict=False)</code> or <code>ip_interface(...)</code>.network."},
    {"t":"Hosts in 255.255.254.0","task":"<p>The mask is 255.255.254.0.</p>","predict":{"q":"How many host addresses are there?","o":["254","510","512","1022"],"a":1},"result":"<b>510</b>","why":"254 = 7 ones → /23. 2<sup>9</sup> − 2 = 510."},
-   {"t":"/31 dagi xostlar","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"What is the output?","o":["[] — empty","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Error"],"a":1},"result":"Both addresses are hosts.","why":"According to RFC 3021, on a /31 point-to-point link the network and broadcast addresses are not used — both addresses are given to the routers. Python 3.8+ counts it this way."},
-   {"t":"A host ending in 0","task":"<p>The address: <code>172.20.33.0/22</code>.</p>","predict":{"q":"What is this address?","o":["Network address","An ordinary host address","Broadcast address","Invalid notation"],"a":1},"result":"An ordinary host. The network is 172.20.32.0, the broadcast is 172.20.35.255.","why":"/22 da blok 3-oktetda 4 ga teng: 33 → 32. 172.20.33.0 blokning ichida."}]
+   {"t":"Hosts in /31","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"What is the output?","o":["[] — empty","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Error"],"a":1},"result":"Both addresses are hosts.","why":"According to RFC 3021, on a /31 point-to-point link the network and broadcast addresses are not used — both addresses are given to the routers. Python 3.8+ counts it this way."},
+   {"t":"A host ending in 0","task":"<p>The address: <code>172.20.33.0/22</code>.</p>","predict":{"q":"What is this address?","o":["Network address","An ordinary host address","Broadcast address","Invalid notation"],"a":1},"result":"An ordinary host. The network is 172.20.32.0, the broadcast is 172.20.35.255.","why":"In /22 the block in the 3rd octet equals 4: 33 → 32. 172.20.33.0 is inside the block."}]
   </script></div>
   <div class="w-py" id="py-1" data-title="Lab: experimenting with ipaddress" data-desc="Try any addresses and prefixes you like." data-rows="10">
   <script type="text/plain" class="kod">
@@ -867,7 +880,7 @@ print("Birinchi/oxirgi xost:", xostlar[0], xostlar[-1])
   <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks from easy to hard. Write <code>input()</code> without a prompt text. Try to solve the first three <b>without the ipaddress module</b> — with bits: that way you will feel what happens “inside” the router. In each one, the <b>Check</b> button runs the tests.</p>
 
-  <div class="w-py" id="py-2" data-title="1. From prefix to mask" data-desc="Prefiks uzunligi n (0–32) kiritiladi. Maskani o‘nli-nuqtali ko‘rinishda chiqaring. Maslahat: (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF, so‘ng har oktetni >> va & 255 bilan ajrating." data-stdin="20">
+  <div class="w-py" id="py-2" data-title="1. From prefix to mask" data-desc="The prefix length n (0–32) is entered. Output the mask in dotted-decimal form. Hint: split with (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF, so‘ng har oktetni >> and & 255." data-stdin="20">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -1058,10 +1071,10 @@ for _ in range(k):
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"/27 prefiksining maskasi qaysi?","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.224.0"],"a":0,"e":"27 = 8+8+8+3 → 3 ones in the 4th octet = 224."},
+  [{"q":"What is the mask of the /27 prefix?","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.224.0"],"a":0,"e":"27 = 8+8+8+3 → 3 ones in the 4th octet = 224."},
    {"q":"What is the network address of 172.20.77.200/21?","o":["172.20.72.0","172.20.77.0","172.20.64.0","172.20.76.0"],"a":0,"e":"The mask is 255.255.248.0, the block is 8: 77 → 72."},
    {"q":"What is the broadcast address of the network 10.10.10.10/28?","o":["10.10.10.15","10.10.10.255","10.10.10.16","10.10.10.31"],"a":0,"e":"Block 16: the network is 10.10.10.0, the broadcast is 10.10.10.15."},
-   {"q":"What is the smallest block for 120 hosts?","o":["/25","/24","/26","/27"],"a":0,"e":"/25 — 126 xost, /26 — atigi 62."},
+   {"q":"What is the smallest block for 120 hosts?","o":["/25","/24","/26","/27"],"a":0,"e":"/25 — 126 hosts, /26 — only 62."},
    {"q":"Why was CIDR introduced?","o":["To avoid wasting addresses and to shrink router tables","To replace IPv6","To shorten MAC addresses","To increase Wi-Fi speed"],"a":0,"e":"Two problems of the classful system: waste and growth of routing tables."}]
   </script></div>
 </section>

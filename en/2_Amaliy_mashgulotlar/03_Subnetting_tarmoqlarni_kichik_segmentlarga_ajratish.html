@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -832,8 +845,8 @@ for i, s in enumerate(ipaddress.ip_network("192.168.10.0/24").subnets(new_prefix
   </div>
 
   <div class="w-trials" data-title="Calculate by hand first, then check in the widget"><script type="application/json">
-  [{"t":"/28 da IP","task":"<p>10.1.1.200/28 — what is the network address?</p>","predict":{"q":"Answer?","o":["10.1.1.192","10.1.1.200","10.1.1.208","10.1.1.128"],"a":0},"result":"10.1.1.192","why":"Block 256 − 240 = 16. 200 // 16 = 12 → 12 × 16 = 192.","more":"Broadcast: 192 + 16 − 1 = 207."},
-   {"t":"Subnetting in the third octet","task":"<p>172.16.77.5/20 — network address?</p>","predict":{"q":"Answer?","o":["172.16.64.0","172.16.77.0","172.16.0.0","172.16.72.0"],"a":0},"result":"172.16.64.0","why":"/20: niqob 255.255.240.0 — qiziq oktet 3-oktet, blok 16. 77 // 16 = 4 → 64. To‘rtinchi oktet 0 bo‘ladi.","more":"Broadcast: 172.16.79.255 (64 + 16 − 1 = 79, last octet 255)."},
+  [{"t":"IP in /28","task":"<p>10.1.1.200/28 — what is the network address?</p>","predict":{"q":"Answer?","o":["10.1.1.192","10.1.1.200","10.1.1.208","10.1.1.128"],"a":0},"result":"10.1.1.192","why":"Block 256 − 240 = 16. 200 // 16 = 12 → 12 × 16 = 192.","more":"Broadcast: 192 + 16 − 1 = 207."},
+   {"t":"Subnetting in the third octet","task":"<p>172.16.77.5/20 — network address?</p>","predict":{"q":"Answer?","o":["172.16.64.0","172.16.77.0","172.16.0.0","172.16.72.0"],"a":0},"result":"172.16.64.0","why":"/20: the mask is 255.255.240.0 — the interesting octet is the 3rd, the block size is 16. 77 // 16 = 4 → 64. The fourth octet will be 0.","more":"Broadcast: 172.16.79.255 (64 + 16 − 1 = 79, last octet 255)."},
    {"t":"In the same subnet?","task":"<p>192.168.5.62/26 and 192.168.5.65/26.</p>","predict":{"q":"Are they in the same subnet?","o":["Yes, the addresses are next to each other","None","Only in /24","Cannot be determined"],"a":1},"result":"No: 192.168.5.0/26 and 192.168.5.64/26","why":"Block 64: 62 → block 0, 65 → block 64. Numbers being close does not mean they are in the same subnet!","more":"In this case they can talk to each other only through a router."},
    {"t":"Host requirement","task":"<p>Each subnet needs 30 computers + 1 router interface.</p>","predict":{"q":"Which prefix is enough and the most economical?","o":["/27","/26","/28","/25"],"a":1},"result":"/26","why":"31 addresses are needed. /27 → 30 hosts (not enough!), /26 → 62.","more":"A router interface also takes up a host address — forgetting this is a very common mistake."}]
   </script></div>
@@ -1032,11 +1045,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"/27 niqobi qaysi?","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.255.248"],"a":0,"e":"27 − 24 = 3 bits: 128 + 64 + 32 = 224."},
+  [{"q":"What is the /27 mask?","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.255.248"],"a":0,"e":"27 − 24 = 3 bits: 128 + 64 + 32 = 224."},
    {"q":"Which network does 192.168.1.150/26 belong to?","o":["192.168.1.128","192.168.1.64","192.168.1.150","192.168.1.192"],"a":0,"e":"Block 64: 150 // 64 = 2 → 128."},
-   {"q":"/24 tarmoqdan kamida 6 ta subnet kerak. Qaysi prefiks?","o":["/27","/26","/29","/25"],"a":0,"e":"2^3 = 8 ≥ 6 → 24 + 3 = 27."},
-   {"q":"/28 subnetda nechta xost bo‘lishi mumkin?","o":["14","16","30","6"],"a":0,"e":"h = 4: 2^4 − 2 = 14."},
-   {"q":"What is the broadcast address of 10.10.40.0/21?","o":["10.10.47.255","10.10.40.255","10.10.48.255","10.10.255.255"],"a":0,"e":"/21 — 3-oktetda blok 8: 40 + 8 − 1 = 47; 4-oktet 255."}]
+   {"q":"At least 6 subnets are needed from a /24 network. Which prefix?","o":["/27","/26","/29","/25"],"a":0,"e":"2^3 = 8 ≥ 6 → 24 + 3 = 27."},
+   {"q":"How many hosts can a /28 subnet have?","o":["14","16","30","6"],"a":0,"e":"h = 4: 2^4 − 2 = 14."},
+   {"q":"What is the broadcast address of 10.10.40.0/21?","o":["10.10.47.255","10.10.40.255","10.10.48.255","10.10.255.255"],"a":0,"e":"/21 — the block in the 3rd octet is 8: 40 + 8 − 1 = 47; the 4th octet is 255."}]
   </script></div>
 </section>
 

@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -1013,7 +1026,7 @@ R3(config)# ip route 0.0.0.0 0.0.0.0 10.0.23.1      <span class="tc"># R3: every
   [{"t":"Only R1 is configured","task":"<p>Press “Restore the initial state”. On R1 only, enter <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> and press “PC1 → ping 192.168.3.10”.</p>","predict":{"q":"What is the result?","o":["!!!!! — works","U.U.U — no route on R2","..... — no reply came back","R1 gives an error"],"a":1},"result":"U.U.U, note: R2 has no route for 192.168.3.10","why":"R1 passed the packet to R2, R2’s table has no 192.168.3.0 — the packet is dropped and an ICMP “unreachable” (U) goes back to the source."},
    {"t":"One-way path","task":"<p>Now add <code>ip route 192.168.3.0 255.255.255.0 10.0.23.2</code> on R2 and ping again.</p>","predict":{"q":"Result?","o":["!!!!!","U.U.U","..... — the request arrived, no reply came back","R3 shuts down"],"a":2},"result":".....  — the packet arrived, but NO REPLY came back","why":"PC3 sent a reply, but R3 does not know 192.168.1.0. Two-way connectivity needs the reverse routes too."},
    {"t":"Next hop is its own address","task":"<p>On R1 enter: <code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"What does the router say?","o":["Accepts it","%Invalid next hop address (it's this router)","%Inconsistent address and mask","A loop appears"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 is R1’s own interface. The next hop is always the address of a <b>neighbouring</b> router."},
-   {"t":"Route with a host address","task":"<p>On R1 enter: <code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"What happens?","o":["Accepts it","%Inconsistent address and mask","A route appears only for PC3","The router reboots"],"a":1},"result":"%Inconsistent address and mask","why":"/24 maska bilan tarmoq manzili 192.168.3.0 bo‘lishi kerak; xost bitlari nol emas. Faqat bitta xostga marshrut kerak bo‘lsa — /32 (255.255.255.255) maska bilan yoziladi."}]
+   {"t":"Route with a host address","task":"<p>On R1 enter: <code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"What happens?","o":["Accepts it","%Inconsistent address and mask","A route appears only for PC3","The router reboots"],"a":1},"result":"%Inconsistent address and mask","why":"With the /24 mask the network address must be 192.168.3.0; the host bits are not zero. If a route to a single host is needed — it is written with the /32 (255.255.255.255) mask."}]
   </script></div>
 
   <h3>The router’s brain in Python: longest prefix match lookup</h3>
@@ -1024,7 +1037,7 @@ ip = ipaddress.ip_address(<span class="ts">"192.168.3.10"</span>)
 <span class="tb">print</span>(ip <span class="tk">in</span> tarmoq)            <span class="tc"># True — the address belongs to this network</span>
 <span class="tb">print</span>(tarmoq.prefixlen)        <span class="tc"># 16 — prefix length</span>
 <span class="tb">print</span>(tarmoq.netmask)          <span class="tc"># 255.255.0.0</span></pre>
-  <div class="w-py" id="py-1" data-title="LPM: which route does the router choose?" data-desc="1-qator: yozuvlar soni n. Keyingi n qator: «prefiks next-hop». So‘ng har qatorda bitta manzil IP (EOF gacha). Har manzil uchun «IP -> next-hop (prefiks)» yoki mos yozuv bo‘lmasa «IP -> marshrut yo‘q, paket tashlandi» deb chiqaring." data-stdin="4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8">
+  <div class="w-py" id="py-1" data-title="LPM: which route does the router choose?" data-desc="Line 1: the number of entries n. The next n lines: «prefix next-hop». Then each line has one IP address (until EOF). For each address output «IP -> next-hop (prefix)», or, if there is no matching entry, «IP -> marshrut yo‘q, paket tashlandi»." data-stdin="4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1142,7 +1155,7 @@ else:
     print("Statik marshrut kerak emas")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="4. Parsing a Cisco command" data-desc="Har qatorda «ip route TARMOQ MASKA MAQSAD» buyrug‘i (EOF gacha). MAQSAD IP bo‘lsa «TARMOQ/PREFIKS -> MAQSAD (next-hop)», aks holda (interfeys nomi) «TARMOQ/PREFIKS -> MAQSAD (interfeys)». Prefiks maskadan hisoblanadi; buyruq oxirida AD soni bo‘lsa, « AD=…» qo‘shing." data-stdin="ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 0.0.0.0 0.0.0.0 g0/1\nip route 172.16.0.0 255.255.252.0 10.0.13.2 200">
+  <div class="w-py" id="py-5" data-title="4. Parsing a Cisco command" data-desc="Each line has an «ip route NETWORK MASK TARGET» command (until EOF). If TARGET is an IP, output «NETWORK/PREFIX -> TARGET (next-hop)», otherwise (an interface name) «NETWORK/PREFIX -> TARGET (interfeys)». The prefix is computed from the mask; if the command ends with an AD number, append « AD=…»." data-stdin="ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 0.0.0.0 0.0.0.0 g0/1\nip route 172.16.0.0 255.255.252.0 10.0.13.2 200">
   <script type="text/plain" class="kod">
 import ipaddress
 

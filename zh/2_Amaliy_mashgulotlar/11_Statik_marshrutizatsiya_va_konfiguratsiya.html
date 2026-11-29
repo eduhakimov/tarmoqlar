@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -1013,7 +1026,7 @@ R3(config)# ip route 0.0.0.0 0.0.0.0 10.0.23.1      <span class="tc"># R3：所�
   [{"t":"只配置了 R1","task":"<p>点击“恢复初始状态”。只在 R1 上输入 <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code>，然后点击“PC1 → ping 192.168.3.10”。</p>","predict":{"q":"结果如何？","o":["!!!!!——通了","U.U.U——R2 上没有路由","..... —— 没有收到应答","R1 报错"],"a":1},"result":"U.U.U，提示：R2 上没有 192.168.3.10 的路由","why":"R1 把数据包交给了 R2，而 R2 的路由表中没有 192.168.3.0——数据包被丢弃，并向源端返回 ICMP“unreachable”（U）。"},
    {"t":"单向路径","task":"<p>现在在 R2 上添加 <code>ip route 192.168.3.0 255.255.255.0 10.0.23.2</code>，然后再次 ping。</p>","predict":{"q":"结果如何？","o":["!!!!!","U.U.U","..... —— 请求已到达，但没有应答返回","R3 关机"],"a":2},"result":".....  —— 数据包已到达，但没有应答返回","why":"PC3 发出了回复，但 R3 不知道 192.168.1.0。双向连通还需要反向路由。"},
    {"t":"下一跳是自己的地址","task":"<p>在 R1 上输入：<code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"路由器会说什么？","o":["接受","%Invalid next hop address (it's this router)","%Inconsistent address and mask","出现环路"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 是 R1 自己的接口。下一跳始终是<b>相邻</b>路由器的地址。"},
-   {"t":"使用主机地址的路由","task":"<p>在 R1 上输入：<code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"会发生什么？","o":["接受","%Inconsistent address and mask","只会出现 PC3 的路由","路由器会重启"],"a":1},"result":"%Inconsistent address and mask","why":"/24 maska bilan tarmoq manzili 192.168.3.0 bo‘lishi kerak; xost bitlari nol emas. Faqat bitta xostga marshrut kerak bo‘lsa — /32 (255.255.255.255) maska bilan yoziladi."}]
+   {"t":"使用主机地址的路由","task":"<p>在 R1 上输入：<code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"会发生什么？","o":["接受","%Inconsistent address and mask","只会出现 PC3 的路由","路由器会重启"],"a":1},"result":"%Inconsistent address and mask","why":"使用 /24 掩码时，网络地址应为 192.168.3.0；这里主机位不为零。若只需要到单台主机的路由，则用 /32（255.255.255.255）掩码书写。"}]
   </script></div>
 
   <h3>用 Python 写路由器的“大脑”：最长前缀匹配查找</h3>
@@ -1024,7 +1037,7 @@ ip = ipaddress.ip_address(<span class="ts">"192.168.3.10"</span>)
 <span class="tb">print</span>(ip <span class="tk">in</span> tarmoq)            <span class="tc"># True——该地址属于这个网络</span>
 <span class="tb">print</span>(tarmoq.prefixlen)        <span class="tc"># 16——前缀长度</span>
 <span class="tb">print</span>(tarmoq.netmask)          <span class="tc"># 255.255.0.0</span></pre>
-  <div class="w-py" id="py-1" data-title="LPM：路由器会选择哪条路由？" data-desc="1-qator: yozuvlar soni n. Keyingi n qator: «prefiks next-hop». So‘ng har qatorda bitta manzil IP (EOF gacha). Har manzil uchun «IP -> next-hop (prefiks)» yoki mos yozuv bo‘lmasa «IP -> marshrut yo‘q, paket tashlandi» deb chiqaring." data-stdin="4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8">
+  <div class="w-py" id="py-1" data-title="LPM：路由器会选择哪条路由？" data-desc="第 1 行：条目数 n。接下来 n 行：“prefix next-hop”。然后每行一个 IP 地址（直到 EOF）。对每个地址输出«IP -> next-hop (prefix)»；若没有匹配条目，则输出«IP -> marshrut yo‘q, paket tashlandi»。" data-stdin="4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1142,7 +1155,7 @@ else:
     print("Statik marshrut kerak emas")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="4. 解析 Cisco 命令" data-desc="Har qatorda «ip route TARMOQ MASKA MAQSAD» buyrug‘i (EOF gacha). MAQSAD IP bo‘lsa «TARMOQ/PREFIKS -> MAQSAD (next-hop)», aks holda (interfeys nomi) «TARMOQ/PREFIKS -> MAQSAD (interfeys)». Prefiks maskadan hisoblanadi; buyruq oxirida AD soni bo‘lsa, « AD=…» qo‘shing." data-stdin="ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 0.0.0.0 0.0.0.0 g0/1\nip route 172.16.0.0 255.255.252.0 10.0.13.2 200">
+  <div class="w-py" id="py-5" data-title="4. 解析 Cisco 命令" data-desc="每行是一条“ip route 网络 掩码 目标”命令（直到 EOF）。若目标是 IP，则输出«网络/前缀 -> 目标 (next-hop)»，否则（接口名）输出«网络/前缀 -> 目标 (interfeys)»。前缀由掩码计算得出；若命令末尾带有 AD 数值，则追加« AD=…»。" data-stdin="ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 0.0.0.0 0.0.0.0 g0/1\nip route 172.16.0.0 255.255.252.0 10.0.13.2 200">
   <script type="text/plain" class="kod">
 import ipaddress
 

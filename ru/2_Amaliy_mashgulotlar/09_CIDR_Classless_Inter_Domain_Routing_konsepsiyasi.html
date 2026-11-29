@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -659,7 +672,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Суперсеть (supernet)","d":"Блок с префиксом короче классовой границы, например 200.1.0.0/22 вместо четырёх сетей класса C."},
    {"t":"Избыточный охват (over-summarization)","d":"Ситуация, когда суммарный маршрут охватывает и адреса, которые вам на самом деле не принадлежат. Он может направить трафик не туда или в «чёрную дыру»."},
    {"t":"VLSM","d":"Variable Length Subnet Mask — использование префиксов разной длины внутри одного блока: /25 для 100 хостов, /27 для 20 хостов, /30 для соединения."},
-   {"t":"Выравнивание по границе (alignment)","d":"/n blok faqat 2<sup>32−n</sup> ga karrali manzildan boshlanishi mumkin. 10.0.0.64/26 to‘g‘ri, 10.0.0.32/26 — yo‘q."},
+   {"t":"Выравнивание по границе (alignment)","d":"Блок /n может начинаться только с адреса, кратного 2<sup>32−n</sup>. 10.0.0.64/26 верно, 10.0.0.32/26 — нет."},
    {"t":"RIR","d":"Regional Internet Registry — региональный интернет-регистратор. Узбекистан входит в зону RIPE NCC (Амстердам)."},
    {"t":"Next hop (следующий переход)","d":"Адрес следующего маршрутизатора, которому отправляется пакет, чтобы приблизить его к месту назначения."},
    {"t":"collapse_addresses","d":"Функция ipaddress: объединяет список сетей в как можно меньшее число блоков (без избыточного охвата)."}
@@ -844,7 +857,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>Пробные запуски: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Ловушки ipaddress"><script type="application/json">
-  [{"t":"Какой блок вернёт supernet()?","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.1.5.0/24\")\nprint(n.supernet(new_prefix=22))</pre>","predict":{"q":"Результат?","o":["10.1.4.0/22","10.1.5.0/22","10.1.0.0/22","ValueError"],"a":0},"result":"<code>10.1.4.0/22</code>","why":"/22 blok 3-oktetda 4 ga karrali: 5 → 4. supernet tekislangan «ota» blokni qaytaradi."},
+  [{"t":"Какой блок вернёт supernet()?","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.1.5.0/24\")\nprint(n.supernet(new_prefix=22))</pre>","predict":{"q":"Результат?","o":["10.1.4.0/22","10.1.5.0/22","10.1.0.0/22","ValueError"],"a":0},"result":"<code>10.1.4.0/22</code>","why":"Блок /22 кратен 4 в 3-м октете: 5 → 4. supernet возвращает выровненный «родительский» блок."},
    {"t":"Объединение трёх сетей через collapse","task":"<pre class=\"code\">nets = [ipaddress.ip_network(x) for x in\n        (\"10.1.4.0/24\", \"10.1.5.0/24\", \"10.1.6.0/24\")]\nprint(list(ipaddress.collapse_addresses(nets)))</pre>","predict":{"q":"Сколько блоков вернётся?","o":["1 блок: 10.1.4.0/22","2 блока: 10.1.4.0/23 и 10.1.6.0/24","3 блока, без изменений","1 блок: 10.1.4.0/23"],"a":1},"result":"<code>[10.1.4.0/23, 10.1.6.0/24]</code>","why":"collapse никогда не добавляет лишних адресов: 10.1.7.0/24 вам не принадлежит, поэтому /22 не выдаётся."},
    {"t":"Невыровненная пара","task":"<pre class=\"code\">a = [ipaddress.ip_network(\"192.168.1.0/24\"),\n     ipaddress.ip_network(\"192.168.2.0/24\")]\nprint(list(ipaddress.collapse_addresses(a)))</pre>","predict":{"q":"Объединятся ли они?","o":["Да: 192.168.1.0/23","Да: 192.168.0.0/22","Нет: оба /24 остаются отдельными","Ошибка"],"a":2},"result":"Оба остаются отдельными.","why":"192.168.1.0/23 существовать не может (1 не кратно 2). Хотя они соседние, они не «близнецы»: близнец 1.0 — это 0.0, а у 2.0 — 3.0."},
    {"t":"Вложенные блоки","task":"<pre class=\"code\">a = ipaddress.ip_network(\"10.0.0.0/16\")\nb = ipaddress.ip_network(\"10.0.5.0/24\")\nprint(a.overlaps(b), a.subnet_of(b), b.subnet_of(a))</pre>","predict":{"q":"Результат?","o":["True False True","True True False","False False True","True True True"],"a":0},"result":"<code>True False True</code>","why":"Два блока CIDR либо вообще не пересекаются, либо один лежит внутри другого — «частичного пересечения» не бывает. b находится внутри a."}]
@@ -937,7 +950,7 @@ else:
     print("Ortiqcha:", ", ".join(str(b) for b in sorted(bosh)))
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="4. Распределение VLSM" data-desc="1-qatorda asosiy blok, 2-qatorda xostlar ehtiyoji (bo‘sh joy bilan, istalgan tartibda). Ehtiyojlarni kamayish tartibida saralab, ketma-ket eng kichik mos blok bering va «N xost -> tarmoq (sig‘im S)» qatorlarini chiqaring. Birortasi sig‘masa — faqat «Joy yetmadi»." data-stdin="192.168.10.0/24\n20 100 2 50">
+  <div class="w-py" id="py-5" data-title="4. Распределение VLSM" data-desc="В первой строке — основной блок, во второй — потребности в хостах (через пробел, в любом порядке). Отсортируйте потребности по убыванию, последовательно выдавайте наименьший подходящий блок и выведите строки «N xost -> tarmoq (sig‘im S)». Если что-то не помещается — только «Joy yetmadi»." data-stdin="192.168.10.0/24\n20 100 2 50">
   <script type="text/plain" class="kod">
 import ipaddress
 baza = ipaddress.ip_network(input().strip())
@@ -964,7 +977,7 @@ else:
         print(f"{x} xost -> {n} (sig‘im {s})")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="5. Провайдер: первый подходящий блок" data-desc="1-qatorda provayder bloki, 2-qatorda mijozlar so‘ragan prefikslar (kelish tartibida). Har so‘rovga bo‘sh bloklar ichidan manzili eng kichik mosini (prefiksi so‘ralgandan katta bo‘lmagan) tanlab, uning birinchi bo‘lagini bering: «/p -> tarmoq» yoki «/p -> joy yo‘q». Oxirida «Bo‘sh: » va qolgan bloklar (collapse qilingan, «, » bilan)." data-stdin="198.18.0.0/20\n22 23 24 24 26">
+  <div class="w-py" id="py-6" data-title="5. Провайдер: первый подходящий блок" data-desc="В первой строке — блок провайдера, во второй — префиксы, запрошенные клиентами (в порядке поступления). На каждый запрос из свободных блоков выберите подходящий с наименьшим адресом (его префикс не больше запрошенного) и выдайте его первую часть: «/p -> tarmoq» или «/p -> joy yo‘q». В конце — «Bo‘sh: » и оставшиеся блоки (после collapse, через «, »)." data-stdin="198.18.0.0/20\n22 23 24 24 26">
   <script type="text/plain" class="kod">
 import ipaddress
 blok = ipaddress.ip_network(input().strip())
@@ -1012,7 +1025,7 @@ if not topildi:
     print("Ustma-ust yo‘q")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="7. Сжатие таблицы маршрутов" data-desc="1-qatorda k, keyin k ta «tarmoq next_hop» qatori. Bir xil next hop’ga ketadigan tarmoqlarni collapse qiling. Next hop’larni IP bo‘yicha o‘sish tartibida, har birining bloklarini «tarmoq via next_hop» ko‘rinishida chiqaring; oxirida «Yozuvlar: k -> m»." data-stdin="4\n172.16.0.0/24 10.0.0.1\n172.16.1.0/24 10.0.0.1\n172.16.2.0/24 10.0.0.1\n172.16.3.0/24 10.0.0.1">
+  <div class="w-py" id="py-8" data-title="7. Сжатие таблицы маршрутов" data-desc="В первой строке — k, затем k строк «tarmoq next_hop». Выполните collapse для сетей, идущих на один и тот же next hop. Выведите next hop в порядке возрастания IP, блоки каждого — в виде «tarmoq via next_hop»; в конце выведите «Yozuvlar: k -> m»." data-stdin="4\n172.16.0.0/24 10.0.0.1\n172.16.1.0/24 10.0.0.1\n172.16.2.0/24 10.0.0.1\n172.16.3.0/24 10.0.0.1">
   <script type="text/plain" class="kod">
 import ipaddress
 k = int(input())
@@ -1101,7 +1114,7 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Какой точный суммарный маршрут у сетей 10.8.32.0/24, 10.8.33.0/24, 10.8.34.0/24, 10.8.35.0/24?","o":["10.8.32.0/22","10.8.32.0/21","10.8.0.0/16","10.8.32.0/23"],"a":0,"e":"32 = 00100000, 35 = 00100011 → 6 общих битов → /22; 32 кратно четырём."},
-   {"q":"Какую пару можно объединить в один /23?","o":["192.168.4.0/24 и 192.168.5.0/24","192.168.5.0/24 и 192.168.6.0/24","192.168.3.0/24 и 192.168.4.0/24","192.168.7.0/24 и 192.168.8.0/24"],"a":0,"e":"/23 juft sondan boshlanadi: 4 va 5 — egizaklar."},
+   {"q":"Какую пару можно объединить в один /23?","o":["192.168.4.0/24 и 192.168.5.0/24","192.168.5.0/24 и 192.168.6.0/24","192.168.3.0/24 и 192.168.4.0/24","192.168.7.0/24 и 192.168.8.0/24"],"a":0,"e":"/23 начинается с чётного числа: 4 и 5 — близнецы."},
    {"q":"Почему в VLSM самая большая сеть размещается первой?","o":["Чтобы избежать дыр от выравнивания и полностью использовать блок","Потому что большая сеть важнее","Потому что этого требует маршрутизатор","Чтобы уменьшить широковещание"],"a":0,"e":"Большие блоки выравниваются по большим границам; если их разместить первыми, малые поместятся в оставшееся место без дыр."},
    {"q":"В чём риск суммарного маршрута с избыточным охватом?","o":["Трафик для чужих адресов приходит к вам и отбрасывается (чёрная дыра)","Память маршрутизатора переполняется","Начинается широковещательный шторм","IP-адреса меняются автоматически"],"a":0,"e":"Пакеты для сетей, которые вы объявили, но которых у вас нет, пропадают."},
    {"q":"В зону какого регионального интернет-регистратора (RIR) входит Узбекистан?","o":["RIPE NCC","ARIN","APNIC","AFRINIC"],"a":0,"e":"RIPE NCC — Европа, Ближний Восток и Центральная Азия."}]

@@ -577,6 +577,19 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 /* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
 .minut li{overflow-wrap:anywhere}
 
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
 /* «Metro xaritasi — paketlar sayohati» mavzusi */
 :root{--accent:#F43F5E;--accent-2:#38BDF8;--accent-rgb:244,63,94;--bg:#0B1220;--bg-2:#111A2C;--text:#EEF3FB;--text-2:#AFBACD;--muted:#77839A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
   --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
@@ -924,9 +937,9 @@ C:\&gt; ping 10.20.2.150
 Request timed out.</pre></div>
   <div class="w-trials" data-title="Investigation: find the cause"><script type="application/json">
   [{"t":"Case 1: ping does not even reach the gateway","task":"<p>IP 10.20.2.170, mask 255.255.255.224, gateway 10.20.2.129. According to the plan, the department is 10.20.2.128/26.</p>","predict":{"q":"What is the cause?","o":["The mask is wrong: with /27 the computer thinks it is in 10.20.2.160/27, while the gateway stays in another subnet","The gateway address in the plan is wrong","The cable is cut","There is no DNS server"],"a":0},"result":"The mask should be /26 (255.255.255.192)","why":"If we calculate 170 with /27 (block 32): subnet 160–191. The gateway .129 is in 128–159. The computer thinks the gateway is “in another network” and cannot reach it.","more":"“Destination host unreachable” — the reply was returned by the computer itself (10.20.2.170): it did not know where to send the packet."},
-   {"t":"Case 2: Windows does not accept the address","task":"<p>IP 10.20.2.223/27, gateway 10.20.2.193.</p>","predict":{"q":"Why “invalid”?","o":["10.20.2.223 is the broadcast address of the 10.20.2.192/27 subnet","The gateway is wrong","/27 niqobi mavjud emas","IP in use"],"a":0},"result":"A broadcast address cannot be given to a host","why":"192 + 32 − 1 = 223 — broadcast. Valid hosts for the dean’s office: .194 – .222 (.193 is the gateway).","more":"The router also answers such an address with “Bad mask … for address” — try it in the console."},
+   {"t":"Case 2: Windows does not accept the address","task":"<p>IP 10.20.2.223/27, gateway 10.20.2.193.</p>","predict":{"q":"Why “invalid”?","o":["10.20.2.223 is the broadcast address of the 10.20.2.192/27 subnet","The gateway is wrong","The /27 mask does not exist","IP in use"],"a":0},"result":"A broadcast address cannot be given to a host","why":"192 + 32 − 1 = 223 — broadcast. Valid hosts for the dean’s office: .194 – .222 (.193 is the gateway).","more":"The router also answers such an address with “Bad mask … for address” — try it in the console."},
    {"t":"Case 3: ping to another department does not go through","task":"<p>A computer in the computer lab, 10.20.2.77/25, is pinging 10.20.2.150 in the department. Both have correct settings, and the interfaces on the router are up.</p>","predict":{"q":"The most likely cause?","o":["A subnetting error — the addresses are in the same subnet","A firewall on the receiving computer blocks ICMP, or the computer is off","The two addresses are identical","The /25 mask does not work"],"a":1},"result":"Subnetting is correct — the problem is elsewhere","why":"10.20.2.77 is in 10.20.2.0/25, 10.20.2.150 is in 10.20.2.128/26: different subnets, and the packet correctly goes out via the gateway. “Request timed out” means no reply came: most often the Windows firewall or the device is off.","more":"Order: first ping your own gateway, then the gateway on the other side, then the device itself — this is how you find “by splitting” where the problem is."},
-   {"t":"Case 4: an error in the router console","task":"<p>On R1 the administrator typed <code>ip address 10.20.2.200 255.255.255.128</code> on G0/2 (G0/1 already has the department gateway 10.20.2.129/26).</p>","predict":{"q":"What does the router say?","o":["Accepts it","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Says nothing, but it does not work"],"a":1},"result":"An overlap error","why":"/25 bilan 10.20.2.200 → 10.20.2.128/25 (128–255) — bu blok kafedraning 10.20.2.128/26 subnetini (G0/1) o‘z ichiga oladi, ya’ni kesishadi. Router bitta subnetni ikki interfeysga bermaydi.","more":"Try it in the console: first give G0/1 10.20.2.129/26, then enter this wrong command on G0/2."}]
+   {"t":"Case 4: an error in the router console","task":"<p>On R1 the administrator typed <code>ip address 10.20.2.200 255.255.255.128</code> on G0/2 (G0/1 already has the department gateway 10.20.2.129/26).</p>","predict":{"q":"What does the router say?","o":["Accepts it","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Says nothing, but it does not work"],"a":1},"result":"An overlap error","why":"/25 with 10.20.2.200 → 10.20.2.128/25 (128–255) — this block contains the department’s subnet 10.20.2.128/26 (G0/1), meaning they overlap. A router does not assign one subnet to two interfaces.","more":"Try it in the console: first give G0/1 10.20.2.129/26, then enter this wrong command on G0/2."}]
   </script></div>
 </section>
 
@@ -1209,9 +1222,9 @@ else:
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"In what order are the requirements placed when building a VLSM plan?","o":["In decreasing order of the number of hosts","In increasing order","In alphabetical order","Randomly"],"a":0,"e":"Starting from the largest ensures aligned placement of the blocks and minimal waste."},
-   {"q":"The most economical subnet for a router–router link?","o":["/31 (RFC 3021)","/30","/29","/24"],"a":0,"e":"/31 — 2 manzil, ikkalasi ham interfeyslarga beriladi. /30 ham keng qo‘llanadi (4 manzil)."},
+   {"q":"The most economical subnet for a router–router link?","o":["/31 (RFC 3021)","/30","/29","/24"],"a":0,"e":"/31 — 2 addresses, both are assigned to the interfaces. /30 is also widely used (4 addresses)."},
    {"q":"In 192.168.1.0/24, VLSM for A = 100, B = 50, C = 20 hosts: which subnet is B?","o":["192.168.1.128/26","192.168.1.64/26","192.168.1.0/26","192.168.1.192/27"],"a":0,"e":"A → .0/25 (0–127), then B → .128/26, C → .192/27."},
-   {"q":"Host: 10.20.2.170/27, gateway 10.20.2.129. What is the problem?","o":["The gateway is not in the host’s subnet (10.20.2.160/27)","There is no problem","The host address is the broadcast","The mask does not exist"],"a":0,"e":"/27 blok 32: 160–191 va 128–159 turli subnetlar."},
+   {"q":"Host: 10.20.2.170/27, gateway 10.20.2.129. What is the problem?","o":["The gateway is not in the host’s subnet (10.20.2.160/27)","There is no problem","The host address is the broadcast","The mask does not exist"],"a":0,"e":"/27 block is 32: 160–191 and 128–159 are different subnets."},
    {"q":"In the router console, what does the letter “C” mean in <code>show ip route</code>?","o":["A network directly connected to the interface","A static route","The Cisco brand","A faulty route"],"a":0,"e":"C — connected; L — the interface’s own address (/32). Covered in detail in the routing practical classes (10–15)."}]
   </script></div>
 </section>
