@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 6. Network Devices: Switch, Router, Hub, Modem — Computer Networks</title>
+<title>Lecture 6. Network devices: switch, router, hub, modem — Computer Networks</title>
 <meta name="description" content="A box at home called a “router” actually hides four devices: a modem, a router, a switch and a Wi-Fi access point. In a university server room they are separate, each doing its own job. In this lesson you will try out how a hub, switch, router and modem work in the lab simulator">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "net", "title": "Network Devices: Switch, Router, Hub, Modem", "lead": "A box at home called a “router” actually hides four devices: a modem, a router, a switch and a Wi-Fi access point. In a university server room they are separate, each doing its own job. In this lesson you will try out how a <b>hub</b>, a <b>switch</b>, a <b>router</b> and a <b>modem</b> work in the lab simulator: who the frame reaches, how a switch “learns” addresses, what a router stops, and how a modem turns bits into a wave.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the functions and operating principles of a hub, switch, router and modem", "demonstrate how a switch learns its MAC address table, and how it filters, forwards and floods", "distinguish collision domains from broadcast domains and count them in a given diagram", "explain how a router separates networks and forwards a packet to another network", "explain the types of modems (DSL, cable, optical ONT, mobile) and the idea of modulation", "place devices on the OSI layers and compare their roles in a LAN and a WAN"], "plan": ["Functions and operating principles of the switch, router, hub and modem", "Placing network devices on the OSI layers and comparing their roles in local and global networks"], "file": "06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "net", "title": "Network devices: switch, router, hub, modem", "lead": "A box at home called a “router” actually hides four devices: a modem, a router, a switch and a Wi-Fi access point. In a university server room they are separate, each doing its own job. In this lesson you will try out how a <b>hub</b>, a <b>switch</b>, a <b>router</b> and a <b>modem</b> work in the lab simulator: who the frame reaches, how a switch “learns” addresses, what a router stops, and how a modem turns bits into a wave.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the functions and operating principles of a hub, switch, router and modem", "demonstrate how a switch learns its MAC address table, and how it filters, forwards and floods", "distinguish collision domains from broadcast domains and count them in a given diagram", "explain how a router separates networks and forwards a packet to another network", "explain the types of modems (DSL, cable, optical ONT, mobile) and the idea of modulation", "place devices on the OSI layers and compare their roles in a LAN and a WAN"], "plan": ["Functions and operating principles of the switch, router, hub and modem", "Placing network devices on the OSI layers and comparing their roles in local and global networks"], "file": "06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>Network Devices: Switch, Router, Hub, Modem</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>Network devices: switch, router, hub, modem</h1>
   <p class="lead">A box at home called a “router” actually hides four devices: a modem, a router, a switch and a Wi-Fi access point. In a university server room they are separate, each doing its own job. In this lesson you will try out how a <b>hub</b>, a <b>switch</b>, a <b>router</b> and a <b>modem</b> work in the lab simulator: who the frame reaches, how a switch “learns” addresses, what a router stops, and how a modem turns bits into a wave.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 6</b></span>
@@ -944,7 +944,7 @@ C        203.0.113.0/30 is directly connected, GigabitEthernet0/2</pre></div>
   <div class="table-wrap"><div class="cap">Table 6.2. Comparison of devices</div>
   <table><thead><tr><th>Criterion</th><th>Hub</th><th>Switch</th><th>Router</th><th>Modem</th></tr></thead><tbody>
     <tr><td>OSI layer</td><td>1</td><td>2 (L3 switches — 3)</td><td>3</td><td>1 (with some Layer 2 functions)</td></tr>
-    <tr><td>Basis of decision</td><td>none</td><td>MAC address</td><td>IP address</td><td>none (signal conversion)</td></tr>
+    <tr><td>Basis of decision</td><td>no</td><td>MAC address</td><td>IP address</td><td>none (signal conversion)</td></tr>
     <tr><td>Data unit</td><td>bit</td><td>frame</td><td>packet</td><td>bit / signal</td></tr>
     <tr><td>Collision domains</td><td>1 shared</td><td>each port separate</td><td>each interface separate</td><td>—</td></tr>
     <tr><td>Broadcast domains</td><td>1</td><td>1 (without VLANs)</td><td>each interface separate</td><td>—</td></tr>
@@ -1043,7 +1043,7 @@ print("Broadcast domenlari:", bc)
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 6"><script type="application/json">
   [{"q":"Which information does a switch use to fill its MAC table?","o":["The source MAC address and the port of the incoming frame","The destination MAC address of the frame","IP manzildan","DHCP serverdan"],"a":0,"e":"Source MAC + incoming port → a table entry."},
@@ -1122,7 +1122,7 @@ print("Broadcast domenlari:", bc)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>← Previous lesson</small><b>Lecture 5. Network Operating Principles: Packet-Based and Stream-Based Transmission</b></a><a class="next" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>Next lesson →</small><b>Lecture 7. Network Cables and Connection Media: Twisted Pair, Coaxial, Optical Fiber and Others</b></a></nav>
+<nav class="pager"><a class="prev" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>← Previous lesson</small><b>Lecture 5. Principles of network operation: packet and stream transmission</b></a><a class="next" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>Next lesson →</small><b>Lecture 7. Network cables and connection media: twisted pair, coaxial, fiber-optic and others</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

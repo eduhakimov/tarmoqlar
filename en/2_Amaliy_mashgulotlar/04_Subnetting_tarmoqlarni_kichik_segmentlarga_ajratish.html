@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>Subnetting – dividing networks into smaller segments</h1>
   <p class="lead">In practical 3 we split a network into <b>equal</b> pieces. But in real life departments are not equal: the library Wi-Fi needs 300 addresses, while a router–router link needs only 2. This is <b>the 2nd class on subnetting</b>: subnets of different sizes (<b>VLSM</b>), a real address plan for a university building, point-to-point links (/30, /31), configuring interfaces in a Cisco-style router console, and finding faults such as a wrong mask, a wrong gateway and overlapping subnets.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Every department gets its own size</span>
+    <span class="chip">⚡ Each department gets its own size</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p><b>A reminder from practical 3:</b> block = 256 − mask octet; network = (octet // block) × block; hosts = 2<sup>h</sup> − 2; h from a requirement: 2<sup>h</sup> − 2 ≥ H. Today three new ideas are added to these.</p>
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Start with the largest</h4><p>Sort the requirements in decreasing order of the number of hosts and place them one after another. Then every block starts at an address “aligned” to its own size.</p></div>
@@ -1018,7 +1018,7 @@ b = ipaddress.ip_network(input().strip(), strict=False)
 print("Ustma-ust: ha" if a.overlaps(b) else "Ustma-ust: yo‘q")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4. Host configuration diagnostics" data-desc="Two lines: the host “IP/prefix” and the gateway IP. Print the first problem found: «Xato: tarmoq manzili», «Xato: broadcast manzili», «Xato: shlyuz boshqa subnetda», «Xato: shlyuz va xost bir xil». If there is no problem — «Sozlama to‘g‘ri»." data-stdin="10.20.2.170/27\n10.20.2.129">
+  <div class="w-py" id="py-4" data-title="4. Host configuration diagnostics" data-desc="Two lines: the host's “IP/prefix” and the gateway IP. Print the first problem found: «Xato: tarmoq manzili», «Xato: broadcast manzili», «Xato: shlyuz boshqa subnetda», «Xato: shlyuz va xost bir xil». If there is no problem — «Sozlama to‘g‘ri»." data-stdin="10.20.2.170/27\n10.20.2.129">
   <script type="text/plain" class="kod">
 import ipaddress
 xost = ipaddress.ip_interface(input().strip())

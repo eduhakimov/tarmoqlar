@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Агрегирование (route aggregation)","d":"Представление нескольких сетей одним маршрутом с более коротким префиксом, который охватывает их все. Синонимы: суммаризация, supernetting."},
    {"t":"Суперсеть (supernet)","d":"Блок с префиксом короче классовой границы, например 200.1.0.0/22 вместо четырёх сетей класса C."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>Напоминание с занятия 8: в блоке /n 2<sup>32−n</sup> адресов; адрес сети кратен размеру блока; если префикс сократить на 1, блок станет вдвое больше. Агрегирование — это в точности обратное последнему правилу: <b>два соседних «близнеца» /n — один блок /(n−1)</b>.</p>
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Непрерывность</h4><p>Среди объединяемых сетей не должно быть «дыр» (или дыра тоже должна быть вашей).</p></div>
@@ -693,7 +693,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>Функция</th><th>Пример</th><th>Результат</th></tr></thead><tbody>
     <tr><td><code>n.subnets(new_prefix=p)</code></td><td><code>ip_network("10.0.0.0/22").subnets(new_prefix=24)</code></td><td>10.0.0.0/24 … 10.0.3.0/24 (generator)</td></tr>
     <tr><td><code>n.supernet(new_prefix=p)</code></td><td><code>ip_network("10.0.5.0/24").supernet(new_prefix=22)</code></td><td>10.0.4.0/22</td></tr>
-    <tr><td><code>collapse_addresses(список)</code></td><td>10.0.0.0/24, 10.0.1.0/24</td><td>10.0.0.0/23</td></tr>
+    <tr><td><code>collapse_addresses(ro‘yxat)</code></td><td>10.0.0.0/24, 10.0.1.0/24</td><td>10.0.0.0/23</td></tr>
     <tr><td><code>a.address_exclude(b)</code></td><td><code>ip_network("10.0.0.0/24").address_exclude(ip_network("10.0.0.0/26"))</code></td><td>10.0.0.128/25, 10.0.0.64/26 (генератор, порядок не гарантирован — <code>sorted()</code>)</td></tr>
     <tr><td><code>a.overlaps(b)</code>, <code>a.subnet_of(b)</code></td><td>10.0.0.0/16 и 10.0.5.0/24</td><td>True, False / True (наоборот)</td></tr>
     <tr><td><code>summarize_address_range(a, b)</code></td><td>10.0.0.0 … 10.0.2.255</td><td>10.0.0.0/23, 10.0.2.0/24</td></tr>
@@ -1066,7 +1066,7 @@ print(f"Yozuvlar: {k} -> {jami}")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: план областей «Vodiy Telekom»</h3>
-    <p>Вы — главный инженер провайдера. Компании выделен блок (1-я строка). Во 2-й строке — число городов k, затем в каждой строке <code>Город число_хостов</code>. Задача: <span class="xp">+80 XP</span></p>
+    <p>Вы — главный инженер провайдера. Компании выделен блок (1-я строка). Во 2-й строке — число городов k, затем в каждой строке <code>Shahar xostlar_soni</code>. Задача: <span class="xp">+80 XP</span></p>
     <ol>
       <li>Разместите города последовательно методом VLSM в порядке убывания числа хостов (при равенстве — в порядке ввода). Город, который не помещается, пропускается, остальные продолжаются.</li>
       <li>Выведите города <b>в порядке ввода</b>: <code>Shahar: tarmoq</code> или <code>Shahar: joy yetmadi</code>.</li>
@@ -1185,7 +1185,7 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 8. Концепция CIDR (Classless Inter-Domain Routing)</b></a><a class="next" href="10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><small>Следующее занятие →</small><b>Практическое занятие 10. Что такое маршрутизация и как она работает</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

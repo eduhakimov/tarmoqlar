@@ -702,7 +702,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>图 18.1.</b> 管理者发出请求（161），代理作出响应，并主动报告事件（162）</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">表 18.1. SNMP 操作（PDU 类型）</div>
-  <table><thead><tr><th>操作</th><th>方向</th><th>作用</th><th>版本</th></tr></thead><tbody>
+  <table><thead><tr><th>操作</th><th>专业方向</th><th>作用</th><th>版本</th></tr></thead><tbody>
     <tr><td><code>GetRequest</code></td><td>管理者 → 代理</td><td>请求某个具体 OID 的值</td><td>v1+</td></tr>
     <tr><td><code>GetNextRequest</code></td><td>管理者 → 代理</td><td>请求给定 OID 之后的<b>下一个</b> OID 及其值——用于沿着树“遍历”（walk）</td><td>v1+</td></tr>
     <tr><td><code>GetBulkRequest</code></td><td>管理者 → 代理</td><td>在一次请求中获取多个后续值（用于大型表）</td><td>v2c+</td></tr>
@@ -717,7 +717,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>SNMPv2c</td><td>Community string，明文</td><td>GetBulk、Inform、64 位计数器（Counter64）；至今仍很普遍</td></tr>
     <tr><td>SNMPv3</td><td>USM：用户、身份验证（auth）和加密（priv）</td><td>模式：noAuthNoPriv、authNoPriv、authPriv。推荐使用的版本</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"代理在 UDP 161 端口接收管理者的请求。","a":true,"e":"而 trap 则发送到管理者的 162 端口。"},
    {"s":"trap 是作为对管理者请求的响应而发送的。","a":false,"e":"trap 是代理主动发送的消息。对请求的回复是 Response。"},
    {"s":"在 SNMPv2c 中，community string 是加密传输的。","a":false,"e":"在 v1 和 v2c 中，community 是明文的。只有 v3（authPriv）才有加密。"},
@@ -757,7 +757,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <h4 style="margin-top:0">:ik-xarita: OID 树与 GetNext 模拟器——教研室交换机</h4>
     <div class="a18-tree"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-next" type="button">▶ GetNext（从所选 OID 开始）</button> <button class="btn sm a18-walk" type="button">:ik-qadam: Walk: system (1.3.6.1.2.1.1)</button> <button class="btn sm a18-walk2" type="button">:ik-qadam: Walk: ifOperStatus</button></div>
-    <div class="a18-out">请点击一个节点。</div>
+    <div class="a18-out">请点击节点。</div>
   </div>
   <script>
   (function(){
@@ -818,7 +818,7 @@ $ snmpget -v2c -c notogri 192.168.10.2 sysName.0
 Timeout: No Response from 192.168.10.2.</pre></div>
   <ol class="steps">
     <li><div class="st-title">-v2c -c public</div><p>版本和 community string。对于错误的 community，代理根本不会响应——所以错误表现为“Timeout”（最后一个例子）。</p></li>
-    <li><div class="st-title">输出格式</div><p><code>MIB 名称::对象.索引 = 类型: 值</code>。<code>-On</code> 选项会显示数字形式的 OID。</p></li>
+    <li><div class="st-title">输出格式</div><p><code>MIB-NOMI::obyekt.indeks = TUR: qiymat</code>。<code>-On</code> 选项会显示数字形式的 OID。</p></li>
     <li><div class="st-title">Timeticks</div><p>93784512 个百分之一秒 = 937845.12 秒 = 10 天 20 小时 30 分 45.12 秒。sysUpTime 很小，说明设备最近重启过！</p></li>
     <li><div class="st-title">接口状态</div><p>ifOperStatus.2 = down(2) → 索引 2 对应的 ifDescr.2 = Gi0/2——这个端口不工作。</p></li>
   </ol>
@@ -850,12 +850,12 @@ print(f"Delta: {delta} bayt, {bps:.0f} bit/s, yuklama {foiz:.2f}%")
     <tr><td><code>linkDown</code> / <code>linkUp</code></td><td>接口断开 / 恢复</td></tr>
     <tr><td><code>authenticationFailure</code></td><td>收到了 community 错误的请求——有人在“猜密码”</td></tr>
   </tbody></table></div>
-  <pre class="code"><span class="code-cap">Cisco IOS — 配置 SNMP 代理</span>Switch(config)# snmp-server community public RO 10      <span class="tc">! 只读，由 ACL 10 限制</span>
+  <pre class="code"><span class="code-cap">Cisco IOS — 配置 SNMP 代理</span>Switch(config)# snmp-server community public RO 10      <span class="tc">! faqat o‘qish, ACL 10 bilan cheklangan</span>
 Switch(config)# snmp-server location 3-bino, 214-xona
 Switch(config)# snmp-server contact admin@adu.uz
-Switch(config)# snmp-server host 192.168.10.50 version 2c public   <span class="tc">! trap 接收端</span>
+Switch(config)# snmp-server host 192.168.10.50 version 2c public   <span class="tc">! trap qabul qiluvchi</span>
 Switch(config)# snmp-server enable traps snmp linkdown linkup
-<span class="tc">! SNMPv3（推荐）：</span>
+<span class="tc">! SNMPv3 (tavsiya etiladi):</span>
 Switch(config)# snmp-server group MONITOR v3 priv
 Switch(config)# snmp-server user nms MONITOR v3 auth sha AuthParol2026 priv aes 128 PrivParol2026</pre>
 
@@ -868,8 +868,8 @@ Switch(config)# snmp-server user nms MONITOR v3 auth sha AuthParol2026 priv aes 
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 个任务——你要亲自编写监控系统的“大脑”。使用 <code>input()</code> 时不要带提示语。</p>
 
   <div class="w-py" id="py-1" data-title="1. OID → 名称" data-desc="输入一个 OID（开头可能带一个点）。在表中找出最长的匹配前缀，并以“名称.剩余部分”的形式输出。表：1.3.6.1.2.1.1.1 sysDescr、1.3.6.1.2.1.1.3 sysUpTime、1.3.6.1.2.1.1.5 sysName、1.3.6.1.2.1.2.2.1.2 ifDescr、1.3.6.1.2.1.2.2.1.8 ifOperStatus、1.3.6.1.2.1.2.2.1.10 ifInOctets、1.3.6.1.2.1.2.2.1.16 ifOutOctets、1.3.6.1.4.1 enterprises。如果都不匹配，就输出 OID 本身。" data-stdin="1.3.6.1.2.1.2.2.1.10.3">
@@ -1086,7 +1086,7 @@ print("So‘rovlar:", sorov)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"trap 发送到管理者的哪个端口？","o":["UDP 162","UDP 161","TCP 161","TCP 22"],"a":0,"e":"请求发往代理的 161 端口，trap 发往管理者的 162 端口。"},
    {"q":"标准管理对象（mib-2）位于哪个 OID 之下？","o":["1.3.6.1.2.1","1.3.6.1.4.1","1.3.6.1.6","1.2.840"],"a":0,"e":"1.3.6.1.4.1——enterprises（各厂商）。"},
    {"q":"snmpwalk 基于哪种操作？","o":["GetNext（在 v2c 中还有 GetBulk）","Set","Trap","Inform"],"a":0,"e":"walk 就是一连串“给我下一个”的请求。"},
@@ -1145,8 +1145,8 @@ print("So‘rovlar:", sorov)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>← 上一课</small><b>实践课 17. FTP、TFTP 和 SFTP 协议</b></a><a class="next" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>下一课 →</small><b>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>← 上一课</small><b>实践课 17. FTP、TFTP和SFTP协议</b></a><a class="next" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>下一课 →</small><b>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

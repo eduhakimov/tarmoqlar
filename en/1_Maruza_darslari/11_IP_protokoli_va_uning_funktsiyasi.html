@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 11. The IP Protocol and Its Function — Computer Networks</title>
+<title>Lecture 11. The IP protocol and its function — Computer Networks</title>
 <meta name="description" content="The Instagram picture you send from Andijan reaches a server in Frankfurt through 15–20 routers — and not one of them knows you. All of them look at just one thing: the IP address on the packet’s “envelope”. Today you will look inside the IP protocol — the “postal service” of the Internet: ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
+  <span class="kicker">Lecture · Computer networks</span>
   <h1>The IP protocol and its function</h1>
   <p class="lead">The Instagram picture you send from Andijan reaches a server in Frankfurt through 15–20 routers — and not one of them knows you. All of them look at just one thing: the <b>IP address</b> on the packet’s “envelope”. Today you will look inside the IP protocol — the “postal service” of the Internet: you will assemble a packet header byte by byte, calculate the TTL and the checksum, and compare IPv4 with IPv6.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 11</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ An address and a TTL on every packet</span>
+    <span class="chip">⚡ Every packet gets an address and a TTL</span>
   </div>
   <div class="num">11</div>
 </header>
@@ -1013,12 +1013,12 @@ while data > 0:
   <div class="table-wrap"><div class="cap">Table 11.4. Comparing the IPv4 and IPv6 headers</div>
   <table><thead><tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
     <tr><td>Address length</td><td>32 bits, <code>192.168.1.10</code></td><td>128 bits, <code>2001:db8::1</code></td></tr>
-    <tr><td>Header</td><td>20–60 bytes, variable</td><td>40 bytes, <b>fixed</b> (extras go in extension headers)</td></tr>
+    <tr><td>Title</td><td>20–60 bytes, variable</td><td>40 bytes, <b>fixed</b> (extras go in extension headers)</td></tr>
     <tr><td>TTL</td><td>TTL</td><td>Hop Limit (the same function)</td></tr>
     <tr><td>Protocol field</td><td>Protocol</td><td>Next Header</td></tr>
     <tr><td>Header checksum</td><td>Present, recalculated at every router</td><td><b>None</b> — checking is left to the link and transport layers → routers are faster</td></tr>
     <tr><td>Fragmentation</td><td>Both routers and the source can fragment</td><td>Only the <b>source</b>; routers do not fragment (ICMPv6 “Packet Too Big”)</td></tr>
-    <tr><td>Flow label</td><td>None</td><td>Flow Label (20 bits) — marks the packets of one flow</td></tr>
+    <tr><td>Flow label</td><td>No</td><td>Flow Label (20 bits) — marks the packets of one flow</td></tr>
     <tr><td>Automatic configuration</td><td>DHCP</td><td>SLAAC (self-configuring) or DHCPv6</td></tr>
     <tr><td>Broadcast</td><td>Present</td><td>None — multicast and anycast are used</td></tr>
   </tbody></table></div>
@@ -1121,7 +1121,7 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 11"><script type="application/json">
   [{"q":"At which layer of the TCP/IP model does the IP protocol work?","o":["The Internet (network) layer","The transport layer","The application layer","The link layer"],"a":0,"e":"TCP/UDP are above it, Ethernet/Wi-Fi below it."},
@@ -1207,7 +1207,7 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>← Previous lesson</small><b>Lecture 10. Client-Server and Peer-to-Peer Architecture</b></a><a class="next" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>Next lesson →</small><b>Lecture 12. Differences Between the TCP and UDP Protocols</b></a></nav>
+<nav class="pager"><a class="prev" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>← Previous lesson</small><b>Lecture 10. Client-server and peer-to-peer architecture</b></a><a class="next" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>Next lesson →</small><b>Lecture 12. Differences between the TCP and UDP protocols</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

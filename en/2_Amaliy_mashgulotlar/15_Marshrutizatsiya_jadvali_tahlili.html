@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 15. Routing Table Analysis — Computer Networks</title>
+<title>Practical class 15. Analysis of the routing table — Computer Networks</title>
 <meta name="description" content="In previous practical classes you added routes manually (static) and with protocols (RIP, OSPF, BGP). Today is “detective” day: you read a ready-made routing table and work out which way a packet will go. You will analyze the output of route print on Windows, ip route on Linux and show ip route on Cisco…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "Routing Table Analysis", "lead": "In previous practical classes you added routes manually (static) and with protocols (RIP, OSPF, BGP). Today is “detective” day: you read a ready-made routing table and work out which way a packet will go. You will analyze the output of <code>route print</code> on Windows, <code>ip route</code> on Linux and <code>show ip route</code> on Cisco, apply the <b>longest prefix</b> rule, <b>administrative distance</b> and <b>metric</b> in practice, and automate all of this in Python.", "duration": "2 academic hours (80 minutes)", "goals": ["you can read every column and code in the output of show ip route, route print and ip route", "you can determine a packet’s next hop with the longest prefix match rule", "you can choose the best route among routes to the same network from several sources by administrative distance (AD) and metric", "you can explain the role of the default route (0.0.0.0/0) and directly connected (C, L) routes", "you can find errors in a routing table (a missing route, a wrong next-hop, a loop)", "you can write Python programs that analyze a table (parser, LPM, AD selection)"], "plan": ["Routing Table Analysis"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "Analysis of the routing table", "lead": "In previous practical classes you added routes manually (static) and with protocols (RIP, OSPF, BGP). Today is “detective” day: you read a ready-made routing table and work out which way a packet will go. You will analyze the output of <code>route print</code> on Windows, <code>ip route</code> on Linux and <code>show ip route</code> on Cisco, apply the <b>longest prefix</b> rule, <b>administrative distance</b> and <b>metric</b> in practice, and automate all of this in Python.", "duration": "2 academic hours (80 minutes)", "goals": ["you can read every column and code in the output of show ip route, route print and ip route", "you can determine a packet’s next hop with the longest prefix match rule", "you can choose the best route among routes to the same network from several sources by administrative distance (AD) and metric", "you can explain the role of the default route (0.0.0.0/0) and directly connected (C, L) routes", "you can find errors in a routing table (a missing route, a wrong next-hop, a loop)", "you can write Python programs that analyze a table (parser, LPM, AD selection)"], "plan": ["Analysis of the routing table"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,18 +651,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Routing Table Analysis</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Analysis of the routing table</h1>
   <p class="lead">In previous practical classes you added routes manually (static) and with protocols (RIP, OSPF, BGP). Today is “detective” day: you read a ready-made routing table and work out which way a packet will go. You will analyze the output of <code>route print</code> on Windows, <code>ip route</code> on Linux and <code>show ip route</code> on Cisco, apply the <b>longest prefix</b> rule, <b>administrative distance</b> and <b>metric</b> in practice, and automate all of this in Python.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 15</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Read the table — find the path</span>
+    <span class="chip">⚡ Read the table, find the path</span>
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can read every column and code in the output of show ip route, route print and ip route</li><li>you can determine a packet’s next hop with the longest prefix match rule</li><li>you can choose the best route among routes to the same network from several sources by administrative distance (AD) and metric</li><li>you can explain the role of the default route (0.0.0.0/0) and directly connected (C, L) routes</li><li>you can find errors in a routing table (a missing route, a wrong next-hop, a loop)</li><li>you can write Python programs that analyze a table (parser, LPM, AD selection)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Routing Table Analysis</li></ol></div></div><div class="pyto"><p>Memorize the rule: <b>first the longest prefix, then the smallest AD, then the smallest metric</b>. AD and metric are compared only between routes with the same prefix — a /24 always beats a /16, whatever the AD :ik-quti:</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can read every column and code in the output of show ip route, route print and ip route</li><li>you can determine a packet’s next hop with the longest prefix match rule</li><li>you can choose the best route among routes to the same network from several sources by administrative distance (AD) and metric</li><li>you can explain the role of the default route (0.0.0.0/0) and directly connected (C, L) routes</li><li>you can find errors in a routing table (a missing route, a wrong next-hop, a loop)</li><li>you can write Python programs that analyze a table (parser, LPM, AD selection)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Analysis of the routing table</li></ol></div></div><div class="pyto"><p>Memorize the rule: <b>first the longest prefix, then the smallest AD, then the smallest metric</b>. AD and metric are compared only between routes with the same prefix — a /24 always beats a /16, whatever the AD :ik-quti:</p></div></section>
 <div class="hook"><b class="q">Why did a packet to 10.1.1.5 go to the internal server rather than out to the Internet via the default route?</b><p>The router has two routes: <code>0.0.0.0/0</code> (everywhere) and <code>10.1.1.0/24</code>. Both “match” 10.1.1.5. The router chooses the <b>most specific</b> route — the one with the longest prefix. Just like in the metro: a precise sign such as “Novza station — exit 2” beats a general sign like “Chilonzor direction”. Today you will learn to apply this logic to tables.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>When a router receives a packet, it compares the destination IP address with <b>every</b> route in the table and decides in the following order:</p>
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Longest prefix</h4><p>Among the routes that contain the destination IP, the one with the longest prefix is chosen. /32 &gt; /24 &gt; /16 &gt; /0.</p></div>
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><code>R</code></td><td>RIP</td><td>120</td><td>Metric — hop count (max 15)</td></tr>
     <tr><td><code>B</code></td><td>BGP</td><td>20 (eBGP) / 200 (iBGP)</td><td>Between providers</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"For 10.1.1.5 there are routes 10.1.0.0/16 (AD 1) and 10.1.1.0/24 (AD 120). The router chooses /16 because its AD is smaller.","a":false,"e":"The longest prefix comes first: /24 is chosen. AD is compared only among identical prefixes."},
    {"s":"If OSPF and RIP both know the same network 172.16.0.0/16, the OSPF route goes into the table.","a":true,"e":"OSPF AD = 110 &lt; RIP AD = 120."},
    {"s":"The route 0.0.0.0/0 matches any IP address.","a":true,"e":"Prefix length 0 — no bits are checked. That is why it is the “last resort”."},
@@ -709,7 +709,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Table analysis" data-sub="Practical class 15">
-  <h2>Routing Table Analysis</h2>
+  <h2>Analysis of the routing table</h2>
   <p class="lead-p">We will work through three sample tasks step by step: reading a Cisco table, reading a Windows table and making a decision with LPM. Keep pressing the “Done” buttons.</p>
 
   <h3>Sample task 1. Reading Cisco show ip route</h3>
@@ -834,7 +834,7 @@ print("G‘olib:", eng[1], "→", eng[2])
   <div class="w-trials" data-title="Which route will the router choose?"><script type="application/json">
   [{"t":"Static vs OSPF","task":"<p>The router has received the same route from two sources: <code>ip route 172.16.0.0 255.255.0.0 10.0.0.9</code> (static) and from OSPF <code>172.16.0.0/16 [110/5] via 10.0.0.2</code>.</p>","predict":{"q":"Which one appears in the table?","o":["OSPF, because metric 5 is smaller","Static, because AD = 1","Both, ECMP","None of them"],"a":1},"result":"<code>S 172.16.0.0/16 [1/0] via 10.0.0.9</code>","why":"The prefix is the same, so AD is compared: static (1) &lt; OSPF (110). Metrics are not compared between different protocols.","more":"If the static route is given AD 115 (<code>ip route … 10.0.0.9 115</code>), it becomes a “backup” (floating static) for OSPF."},
    {"t":"/16 and /24","task":"<p>In the table: <code>O 10.1.0.0/16 [110/20] via A</code> and <code>R 10.1.5.0/24 [120/9] via B</code>. A packet is heading to 10.1.5.200.</p>","predict":{"q":"Which next-hop?","o":["A — OSPF is more trusted","B — /24 is more specific","Both in turn","The packet is dropped"],"a":1},"result":"<b>B</b> (the RIP route)","why":"The prefixes differ — AD is not compared, the longest prefix wins.","more":"For 10.1.6.1, only the /16 matches → A."},
-   {"t":"No default route","task":"<p>“Gateway of last resort is not set”. The table has only C and O routes: 10.0.0.0/30, 192.168.1.0/24, 10.1.0.0/16. A packet to 8.8.8.8.</p>","predict":{"q":"What happens?","o":["The packet is sent to the nearest router","The packet is dropped and ICMP Destination Unreachable is sent to the sender","The packet is broadcast","The router asks DNS"],"a":1},"result":"The packet is dropped, ICMP type 3 (network unreachable)","why":"There is no matching route and no default route is configured.","more":"Solution: <code>ip route 0.0.0.0 0.0.0.0 &lt;provider&gt;</code>."},
+   {"t":"No default route","task":"<p>“Gateway of last resort is not set”. The table has only C and O routes: 10.0.0.0/30, 192.168.1.0/24, 10.1.0.0/16. A packet to 8.8.8.8.</p>","predict":{"q":"What happens?","o":["The packet is sent to the nearest router","The packet is dropped and ICMP Destination Unreachable is sent to the sender","The packet is broadcast","The router asks DNS"],"a":1},"result":"The packet is dropped, ICMP type 3 (network unreachable)","why":"There is no matching route and no default route is configured.","more":"Solution: <code>ip route 0.0.0.0 0.0.0.0 &lt;provayder&gt;</code>."},
    {"t":"Windows: two default routes","task":"<p><code>route print</code> shows two lines: <code>0.0.0.0 0.0.0.0 192.168.1.1 … 35</code> (Wi-Fi) and <code>0.0.0.0 0.0.0.0 192.168.0.1 … 25</code> (Ethernet).</p>","predict":{"q":"Through which gateway does Internet traffic go?","o":["192.168.1.1 (Wi-Fi)","192.168.0.1 (Ethernet)","Equally through both","None of them"],"a":1},"result":"<code>192.168.0.1</code>","why":"The prefix is the same (/0), so Windows picks the smaller metric: 25 &lt; 35. A cable is usually given priority over Wi-Fi.","more":"The metric can be changed manually (turn off “Automatic metric” in the adapter settings)."}]
   </script></div>
 </section>
@@ -1023,7 +1023,7 @@ print(eng[0], "→", eng[1])
       <li>no matching route: <code>IP → tashlanadi</code>.</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="show ip route translator" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
+    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
     <script type="text/plain" class="kod">
 import ipaddress
 n = int(input())
@@ -1121,7 +1121,7 @@ for _ in range(k):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Previous lesson</small><b>Practical class 14. Dynamic Routing: RIP, OSPF and BGP Protocols</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>Next lesson →</small><b>Practical class 16. HTTP, HTTPS and How They Work</b></a></nav>
+<nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Previous lesson</small><b>Practical class 14. Dynamic routing: the RIP, OSPF and BGP protocols</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>Next lesson →</small><b>Practical class 16. HTTP, HTTPS and how they work</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

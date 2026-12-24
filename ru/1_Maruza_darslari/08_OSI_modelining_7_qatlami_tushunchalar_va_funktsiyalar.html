@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лекция 8. Семь уровней модели OSI: понятия и функции — Компьютерные сети</title>
+<title>Лекция 8. 7 уровней модели OSI — понятия и функции — Компьютерные сети</title>
 <meta name="description" content="Вы написали в Telegram «Привет!» и нажали «отправить». Меньше чем за секунду сообщение дошло до телефона друга. По пути оно прошло через руки семи разных «работников»: каждый надевал или снимал свой конверт. Эти работники — 7 уровней модели OSI. На занятии вы узнаете, что делает каждый уровень">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "net", "title": "Семь уровней модели OSI: понятия и функции", "lead": "Вы написали в Telegram «Привет!» и нажали «отправить». Меньше чем за секунду сообщение дошло до телефона друга. По пути оно прошло через руки семи разных «работников»: каждый надевал или снимал свой конверт. Эти работники — <b>7 уровней модели OSI</b>. На занятии вы узнаете, что делает каждый уровень, шаг за шагом в анимации увидите, как сообщение превращается в «матрёшку» (инкапсуляция), и потренируетесь искать сетевую проблему по уровням.", "duration": "2 академических часа (80 минут)", "goals": ["перечислять 7 уровней модели OSI по порядку и объяснять задачу каждого", "знать название единицы данных (PDU) каждого уровня — бит, кадр, пакет, сегмент, данные", "размещать протоколы и устройства (Ethernet, IP, TCP, HTTP, концентратор, коммутатор, маршрутизатор) на соответствующем уровне", "различать вертикальное (служебное) и горизонтальное (протокольное) взаимодействие между уровнями", "описывать процессы инкапсуляции и декапсуляции на уровне заголовков", "анализировать сетевую неисправность по уровням «снизу вверх»"], "plan": ["Физический, канальный, сетевой, транспортный, сеансовый, уровень представления и прикладной уровень модели OSI и их функции", "Взаимодействие между уровнями, процессы инкапсуляции и декапсуляции"], "file": "08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "net", "title": "7 уровней модели OSI — понятия и функции", "lead": "Вы написали в Telegram «Привет!» и нажали «отправить». Меньше чем за секунду сообщение дошло до телефона друга. По пути оно прошло через руки семи разных «работников»: каждый надевал или снимал свой конверт. Эти работники — <b>7 уровней модели OSI</b>. На занятии вы узнаете, что делает каждый уровень, шаг за шагом в анимации увидите, как сообщение превращается в «матрёшку» (инкапсуляция), и потренируетесь искать сетевую проблему по уровням.", "duration": "2 академических часа (80 минут)", "goals": ["перечислять 7 уровней модели OSI по порядку и объяснять задачу каждого", "знать название единицы данных (PDU) каждого уровня — бит, кадр, пакет, сегмент, данные", "размещать протоколы и устройства (Ethernet, IP, TCP, HTTP, концентратор, коммутатор, маршрутизатор) на соответствующем уровне", "различать вертикальное (служебное) и горизонтальное (протокольное) взаимодействие между уровнями", "описывать процессы инкапсуляции и декапсуляции на уровне заголовков", "анализировать сетевую неисправность по уровням «снизу вверх»"], "plan": ["Физический, канальный, сетевой, транспортный, сеансовый, уровень представления и прикладной уровень модели OSI и их функции", "Взаимодействие между уровнями, процессы инкапсуляции и декапсуляции"], "file": "08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Лекция · Компьютерные сети</span>
-  <h1>Семь уровней модели OSI: понятия и функции</h1>
+  <h1>7 уровней модели OSI — понятия и функции</h1>
   <p class="lead">Вы написали в Telegram «Привет!» и нажали «отправить». Меньше чем за секунду сообщение дошло до телефона друга. По пути оно прошло через руки семи разных «работников»: каждый надевал или снимал свой конверт. Эти работники — <b>7 уровней модели OSI</b>. На занятии вы узнаете, что делает каждый уровень, шаг за шагом в анимации увидите, как сообщение превращается в «матрёшку» (инкапсуляция), и потренируетесь искать сетевую проблему по уровням.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 8</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Семислойный конверт</span>
+    <span class="chip">⚡ Семиэтажный конверт</span>
   </div>
   <div class="num">08</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
   <p class="lead-p">Сначала вспомните термин сами, затем нажмите на карточку для проверки.</p>
-  <div class="w-flip" data-title="10 основных понятий"><script type="application/json">
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Модель OSI","d":"Эталонная 7-уровневая модель, принятая ISO в 1984 году (ISO 7498). Разделяет сетевые задачи на логические части."},
    {"t":"Уровень (layer)","d":"Группа определённых задач. Каждый уровень использует услуги нижнего уровня и оказывает услуги верхнему."},
@@ -757,8 +757,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>7</td><td>Прикладной</td><td>Какая служба нужна?</td><td>URL, доменное имя</td><td>данные</td><td>—</td></tr>
     <tr><td>6</td><td>Представления</td><td>В каком виде?</td><td>—</td><td>данные</td><td>—</td></tr>
     <tr><td>5</td><td>Сеансовый</td><td>Как управляется диалог?</td><td>идентификатор сеанса</td><td>данные</td><td>—</td></tr>
-    <tr><td>4</td><td>Транспорт</td><td>Какой программе, дошло ли надёжно?</td><td>порт</td><td>сегмент / датаграмма</td><td>(межсетевой экран)</td></tr>
-    <tr><td>3</td><td>Сетевой</td><td>В какую сеть, каким путём?</td><td>IP-адрес</td><td>пакет</td><td>маршрутизатор</td></tr>
+    <tr><td>4</td><td>Транспортный</td><td>Какой программе, дошло ли надёжно?</td><td>порт</td><td>сегмент / датаграмма</td><td>(межсетевой экран)</td></tr>
+    <tr><td>3</td><td>Сеть</td><td>В какую сеть, каким путём?</td><td>IP-адрес</td><td>пакет</td><td>маршрутизатор</td></tr>
     <tr><td>2</td><td>Канальный</td><td>Кому в этом сегменте?</td><td>MAC-адрес</td><td>кадр</td><td>коммутатор, сетевая карта</td></tr>
     <tr><td>1</td><td>Физический</td><td>Как биты становятся сигналом?</td><td>—</td><td>бит</td><td>концентратор, кабель, повторитель</td></tr>
   </tbody></table></div>
@@ -1136,8 +1136,8 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>← Предыдущее занятие</small><b>Лекция 7. Сетевые кабели и средства подключения: витая пара, коаксиал, оптоволокно и другие</b></a><a class="next" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>Следующее занятие →</small><b>Лекция 9. Модель TCP/IP и её сравнение с OSI</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>← Предыдущее занятие</small><b>Лекция 7. Сетевые кабели и средства подключения: витая пара, коаксиальный, оптоволоконный и другие</b></a><a class="next" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>Следующее занятие →</small><b>Лекция 9. Модель TCP/IP и её сравнение с OSI</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

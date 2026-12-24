@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 6：手动分配 IP 地址与自动获取 IP 地址（DHCP） — 计算机网络</title>
+<title>实践课 6. 手动分配IP地址与自动获取IP地址（DHCP） — 计算机网络</title>
 <meta name="description" content="这是一组两节课中的第 2 节。在实践课 5 中，你手动填写了地址，并用 ipconfig /renew 获取了地址。今天我们来“掀开盖子”：DHCP 客户端与服务器之间的四条消息的对话（DORA）、租约计时器、通往另一网络中服务器的中继、在 Cisco 路由器上配置 DHCP 服务器，以及最重要的 —— 真实的故障……">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "手动分配 IP 地址与自动获取 IP 地址（DHCP）", "lead": "这是一组两节课中的<b>第 2 节</b>。在实践课 5 中，你手动填写了地址，并用 <code>ipconfig /renew</code> 获取了地址。今天我们来“掀开盖子”：DHCP 客户端与服务器之间的四条消息的对话（<b>DORA</b>）、租约计时器、通往另一网络中服务器的<b>中继（relay）</b>、在 Cisco 路由器上配置 DHCP 服务器，以及最重要的 —— 真实的故障：169.254.x.x、地址池耗尽、非法 DHCP 服务器。", "duration": "2 个学时（80 分钟）", "goals": ["说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）", "计算租约时长以及 T1（50%）和 T2（87.5%）计时器", "用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器", "说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用", "根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突", "用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）"], "plan": ["手动分配 IP 地址与自动获取 IP 地址（DHCP）"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是一组两节课中的<b>第 2 节</b>。在实践课 5 中，你手动填写了地址，并用 <code>ipconfig /renew</code> 获取了地址。今天我们来“掀开盖子”：DHCP 客户端与服务器之间的四条消息的对话（<b>DORA</b>）、租约计时器、通往另一网络中服务器的<b>中继（relay）</b>、在 Cisco 路由器上配置 DHCP 服务器，以及最重要的 —— 真实的故障：169.254.x.x、地址池耗尽、非法 DHCP 服务器。", "duration": "2 个学时（80 分钟）", "goals": ["说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）", "计算租约时长以及 T1（50%）和 T2（87.5%）计时器", "用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器", "说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用", "根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突", "用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>手动分配 IP 地址与自动获取 IP 地址（DHCP）</h1>
+  <h1>手动分配IP地址与自动获取IP地址（DHCP）</h1>
   <p class="lead">这是一组两节课中的<b>第 2 节</b>。在实践课 5 中，你手动填写了地址，并用 <code>ipconfig /renew</code> 获取了地址。今天我们来“掀开盖子”：DHCP 客户端与服务器之间的四条消息的对话（<b>DORA</b>）、租约计时器、通往另一网络中服务器的<b>中继（relay）</b>、在 Cisco 路由器上配置 DHCP 服务器，以及最重要的 —— 真实的故障：169.254.x.x、地址池耗尽、非法 DHCP 服务器。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 6</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 掀开 DHCP 的盖子</span>
+    <span class="chip">⚡ 揭开DHCP的盖子</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）</li><li>计算租约时长以及 T1（50%）和 T2（87.5%）计时器</li><li>用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器</li><li>说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用</li><li>根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突</li><li>用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>手动分配 IP 地址与自动获取 IP 地址（DHCP）</li></ol></div></div><div class="pyto"><p>这一组课程的<b>第 2 节</b>：基础内容已在实践课 5 讲过，这里不再重复。今天的规则：遇到任何故障，先找<b>表现</b>（ipconfig 显示了什么？），再找<b>环节</b>（DORA 的哪条消息没有送达？）。在模拟器中逐步走完每个场景。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）</li><li>计算租约时长以及 T1（50%）和 T2（87.5%）计时器</li><li>用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器</li><li>说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用</li><li>根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突</li><li>用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>手动分配IP地址与自动获取IP地址（DHCP）</li></ol></div></div><div class="pyto"><p>这一组课程的<b>第 2 节</b>：基础内容已在实践课 5 讲过，这里不再重复。今天的规则：遇到任何故障，先找<b>表现</b>（ipconfig 显示了什么？），再找<b>环节</b>（DORA 的哪条消息没有送达？）。在模拟器中逐步走完每个场景。</p></div></section>
 <div class="hook"><b class="q">Wi-Fi 已连接，但“没有网络”。ipconfig 显示：169.254.37.12。发生了什么？</b><p>晚上在宿舍里，大家同时上线时，你的手机连上了 Wi-Fi，但什么也打不开。笔记本电脑上 <code>ipconfig</code> 显示一个奇怪的地址：<code>169.254.37.12</code>。这个地址不是谁分配的 —— 计算机<b>自己编了一个</b>，因为没有收到 DHCP 服务器的应答。为什么没有应答：服务器关了、地址用完了，还是网络里有另一台“服务器”？今天你将学会诊断这类情况。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -686,7 +686,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>理论提示</h2>
   <p class="lead-p">实践课 5 的提示：客户端设备从 DHCP 获取地址，静态设备则放在地址池之外。现在我们在表格中看看隐藏在 <code>ipconfig /renew</code> 背后的那段对话。完整理论见讲座 14（DHCP 协议）。</p>
   <div class="table-wrap"><div class="cap">表 6.1　DORA：谁、发给谁、从哪个地址发出</div>
-  <table><thead><tr><th>消息</th><th>方向</th><th>源 IP:端口</th><th>目的 IP:端口</th><th>为什么这样？</th></tr></thead><tbody>
+  <table><thead><tr><th>消息</th><th>专业方向</th><th>源 IP:端口</th><th>目的 IP:端口</th><th>为什么这样？</th></tr></thead><tbody>
     <tr><td><b>DISCOVER</b></td><td>客户端 → 所有人</td><td><code>0.0.0.0:68</code></td><td><code>255.255.255.255:67</code></td><td>客户端还没有 IP，也不知道服务器的地址</td></tr>
     <tr><td><b>OFFER</b></td><td>服务器 → 客户端</td><td><code>192.168.10.1:67</code></td><td>发给客户端（广播或单播）</td><td>提供：<code>yiaddr</code> = 所提供的 IP + 掩码、网关、DNS、租期</td></tr>
     <tr><td><b>REQUEST</b></td><td>客户端 → 所有人</td><td><code>0.0.0.0:68</code></td><td><code>255.255.255.255:67</code></td><td>广播 —— 让其他服务器也知道“你们的提议被拒绝了”</td></tr>
@@ -703,7 +703,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="DHCP：深入了解" data-sub="实践课 6">
-  <h2>手动分配 IP 地址与自动获取 IP 地址（DHCP）</h2>
+  <h2>手动分配IP地址与自动获取IP地址（DHCP）</h2>
   <p class="lead-p">三个部分：DORA 模拟器中的 6 个场景、在 Cisco 路由器上配置 DHCP 服务器，以及故障诊断。每一部分都是：先看表现，再找原因，最后给出解决办法。</p>
 
   <h3>实验 1：DORA 模拟器</h3>
@@ -1065,8 +1065,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 个程序：从计时器到小型 DHCP 服务器模型。<code>input()</code> 不要写提示文字；每个程序都有 :ik-tekshir: 检查。</p>
 
   <div class="w-py" id="py-1" data-title="1. 租约计时器" data-desc="以秒为单位输入租期。输出 T1（50%）、T2（87.5%）和到期时间，格式为 H:MM:SS（小时可以超过 24；分钟和秒为两位数）。" data-stdin="86400">
@@ -1185,7 +1185,7 @@ if not topildi:
     print("Soxta server topilmadi")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. 中继：按 giaddr 选择地址池" data-desc="输入地址池数量 k，然后是 k 行“名称 网络/前缀”，最后是 giaddr。giaddr 属于哪个地址池的网络，就输出“Hovuz: NOM”。如果 giaddr 为 0.0.0.0 —— “Relay yo‘q: mijoz server bilan bitta tarmoqda”。如果没有匹配的地址池 —— “Mos hovuz yo‘q: mijoz APIPA oladi”。" data-stdin="3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1">
+  <div class="w-py" id="py-6" data-title="6. 中继：按 giaddr 选择地址池" data-desc="先输入地址池数量k，接着k行“名称 网络/前缀”，最后是giaddr。giaddr属于哪个地址池的网络，就输出«Hovuz: NOM»。giaddr为0.0.0.0时输出«Relay yo‘q: mijoz server bilan bitta tarmoqda»。找不到合适的地址池时输出«Mos hovuz yo‘q: mijoz APIPA oladi»。" data-stdin="3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1">
   <script type="text/plain" class="kod">
 import ipaddress
 k = int(input())
@@ -1323,7 +1323,7 @@ for _ in range(e):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"DHCP 服务器监听哪个 UDP 端口？","o":["67","68","53","80"],"a":0,"e":"服务器 —— 67，客户端 —— 68。（53 —— DNS，80 —— HTTP。）"},
    {"q":"租期为 24 小时。T2 在何时？","o":["21 小时后","12 小时后","18 小时后","24 小时后"],"a":0,"e":"24 × 7/8 = 21 小时。"},
    {"q":"在 Cisco 上，哪种命令顺序是正确且安全的？","o":["excluded-address → ip dhcp pool → network → default-router","ip dhcp pool → network → excluded-address","network → ip dhcp pool → default-router","default-router → excluded-address → network"],"a":0,"e":"排除项在地址池之前；network 和 default-router 写在地址池内部。"},
@@ -1339,7 +1339,7 @@ for _ in range(e):
     <details class="qa"><summary>xid 字段有什么用？</summary><p>当许多客户端同时发送请求时，用来把应答对应到正确的客户端：服务器在应答中带回客户端的 xid。</p></details>
     <details class="qa"><summary>在 T1 和 T2 计时器到期时，客户端如何动作？</summary><p>T1（50%）—— 向自己的服务器发送单播 REQUEST；T2（87.5%）—— 向任意服务器发送广播 REQUEST；租期结束 —— 放弃地址，从 DISCOVER 重新开始。</p></details>
     <details class="qa"><summary>169.254.x.x 地址意味着什么，如何诊断？</summary><p>APIPA：DHCP 没有应答。如果所有设备都是 —— 服务器/路径问题；只有新设备 —— 地址池耗尽；只在一个网段 —— 缺少中继。</p></details>
-    <details class="qa"><summary>说出在 Cisco 路由器上配置 DHCP 服务器的主要命令。</summary><p><code>ip dhcp excluded-address</code>、<code>ip dhcp pool 名称</code>、<code>network</code>、<code>default-router</code>、<code>dns-server</code>、<code>lease</code>；检查：<code>show ip dhcp binding</code>、<code>show ip dhcp pool</code>。</p></details>
+    <details class="qa"><summary>说出在 Cisco 路由器上配置 DHCP 服务器的主要命令。</summary><p><code>ip dhcp excluded-address</code>、<code>ip dhcp pool NOM</code>、<code>network</code>、<code>default-router</code>、<code>dns-server</code>、<code>lease</code>；检查：<code>show ip dhcp binding</code>、<code>show ip dhcp pool</code>。</p></details>
     <details class="qa"><summary>DHCP 中继是如何工作的？giaddr 是什么？</summary><p>路由器接收客户端的广播消息，并以单播方式转交给服务器，同时把客户端一侧接口的地址写入 giaddr；服务器据此地址选择地址池，并把应答返回给中继。</p></details>
     <details class="qa"><summary>地址保留比静态 IP 方便在哪里？</summary><p>地址仍然是固定的，但由中心统一管理：设备上无需任何配置，修改只需在一处进行，也没有冲突风险。</p></details>
     <details class="qa"><summary>非法 DHCP 服务器会带来什么危险，如何防范？</summary><p>它会下发错误的网关/DNS：通信中断，或流量经过攻击者（MITM）。防护手段 —— 在交换机上启用 DHCP snooping，并禁止接入未经授权的设备。</p></details>
@@ -1394,8 +1394,8 @@ for _ in range(e):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← 上一课</small><b>实践课 5：手动分配 IP 地址与自动获取 IP 地址（DHCP）</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>下一课 →</small><b>实践课 7：默认网关的概念</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← 上一课</small><b>实践课 5. 手动分配IP地址与自动获取IP地址（DHCP）</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>下一课 →</small><b>实践课 7. 默认网关的概念</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

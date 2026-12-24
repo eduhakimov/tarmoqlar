@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 8：CIDR（Classless Inter-Domain Routing）概念 — 计算机网络</title>
+<title>实践课 8. CIDR（Classless Inter-Domain Routing）概念 — 计算机网络</title>
 <meta name="description" content="CIDR 这一主题共分两次课。这是第 1 次课：基础与手工计算。你将学会一眼读懂“/26”，在前缀与掩码之间互相转换，用纸和笔求出网络地址、广播地址和主机范围，再用 Python 的 ipaddress 模块检验结果。你将学会">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html">
@@ -693,7 +693,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>路由器路由表</td><td>每个有类别网络占一条表项</td><td>相邻的块可以合并为一条表项（第 9 次课）</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">你知道吗？</span><p>空闲 IPv4 地址的中央地址池（IANA）已于 2011 年 2 月耗尽。乌兹别克斯坦所属的欧洲—中亚区域注册机构 RIPE NCC 在 2019 年 11 月分配了最后一个空闲地址块。因此节约每一个地址——CIDR、NAT 和 IPv6——在今天尤为重要。</p></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"<code>/24</code> 和 <code>255.255.255.0</code> 是同一事物的两种写法。","a":true,"e":"24 个 1：11111111.11111111.11111111.00000000。"},
    {"s":"在 CIDR 中，10.x.x.x 地址一定属于 /8 网络。","a":false,"e":"类别不再重要：10.45.192.0/20 同样是完全合法的网络。"},
    {"s":"前缀每增加 1，块中的地址数就减少一半。","a":true,"e":"每多一个网络位就占用一个主机位：2<sup>32−n</sup>。"},
@@ -740,8 +740,8 @@ i.netmask                    # 255.255.255.192</pre></div>
   <h3>示例题 2：关键八位组是第 3 个：10.45.200.9/20</h3>
   <ol class="steps">
     <li><div class="st-title">掩码</div><p>20 = 8·2 + 4 → 255.255.<b>240</b>.0。关键八位组是第 3 个八位组。</p></li>
-    <li><div class="st-title">块</div><p>256 − 240 = <b>16</b>：在第 3 个八位组中，网络为 0、16、32、…、192、208、…</p></li>
-    <li><div class="st-title">网络层</div><p>200 以下最近的 16 的倍数是 192（16·12）。第 4 个八位组恒为 0 → <b>10.45.192.0</b>。</p></li>
+    <li><div class="st-title">电源</div><p>256 − 240 = <b>16</b>：在第 3 个八位组中，网络为 0、16、32、…、192、208、…</p></li>
+    <li><div class="st-title">网络</div><p>200 以下最近的 16 的倍数是 192（16·12）。第 4 个八位组恒为 0 → <b>10.45.192.0</b>。</p></li>
     <li><div class="st-title">广播（broadcast）</div><p>下一个网络是 10.45.208.0 → 前一个地址：<b>10.45.207.255</b>。主机 10.45.192.1 … 10.45.207.254，共 2<sup>12</sup> − 2 = <b>4094</b> 台。</p></li>
   </ol>
   <div class="callout warn"><span class="ct">陷阱</span><p><code>10.45.193.0/20</code> 虽然以 0 结尾，却是<b>普通的主机地址</b>！它位于 10.45.192.0/20 网络内部，网络地址只有 10.45.192.0。“以 .0 结尾是网络地址，.255 是广播地址”这条规则只适用于 /24 及更长的前缀。</p></div>
@@ -877,8 +877,8 @@ print("Birinchi/oxirgi xost:", xostlar[0], xostlar[-1])
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">共 7 道题，由易到难。<code>input()</code> 不要写提示文字。前三题请尝试<b>不使用 ipaddress 模块</b>，而用位运算解决：这样你就能体会路由器“内部”发生了什么。每道题中，<b>检查</b>按钮都会运行测试。</p>
 
   <div class="w-py" id="py-2" data-title="1. 由前缀求掩码" data-desc="输入前缀长度 n（0–32）。以点分十进制形式输出掩码。提示：使用 (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF, so‘ng har oktetni >> 和 & 255 来拆分。" data-stdin="20">
@@ -965,7 +965,7 @@ while 2 ** h - 2 < n:
 print(f"/{32 - h} ({2 ** h} ta manzil)")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="7. 有类别与 CIDR 视角" data-desc="输入“IP/n”。根据第一个八位组确定类别（0–127 为 A 类 /8，128–191 为 B 类 /16，192–223 为 C 类 /24），并输出三行：«Sinf: X (/p)»、«Sinfli tarmoq: …»、«CIDR tarmoq: …»。224 及以上输出一行：«Sinf: D/E (oddiy xostlar uchun emas)»。" data-stdin="200.1.2.3/22">
+  <div class="w-py" id="py-8" data-title="7. 有类别与 CIDR 视角" data-desc="输入«IP/n»。根据第一个八位组判断类别（0–127为A类 /8，128–191为B类 /16，192–223为C类 /24），输出三行：«Sinf: X (/p)»、«Sinfli tarmoq: …»、«CIDR tarmoq: …»。如果大于等于224，只输出一行：«Sinf: D/E (oddiy xostlar uchun emas)»。" data-stdin="200.1.2.3/22">
   <script type="text/plain" class="kod">
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
@@ -1027,12 +1027,12 @@ print(".".join(str((t >> s) & 255) for s in (24, 16, 8, 0)))
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level：校园网“调查员”</h3>
-    <p>大学的网络管理员给了你一份设备清单：每行是 <code>名称 IP/n 网关</code>。有些学生手工写错了地址（回想第 7 次课的默认网关主题）。第一行是设备数量 k。请按下面的顺序检查每台设备，并输出<b>第一个发现的</b>问题：<span class="xp">+60 XP</span></p>
+    <p>大学的网络管理员给了你一份设备清单：每行是 <code>nom IP/n shlyuz</code>。有些学生手工写错了地址（回想第 7 次课的默认网关主题）。第一行是设备数量 k。请按下面的顺序检查每台设备，并输出<b>第一个发现的</b>问题：<span class="xp">+60 XP</span></p>
     <ol>
       <li>IP 是网络地址 → <code>nom: IP tarmoq manzili</code></li>
       <li>IP 是广播地址 → <code>nom: IP broadcast manzili</code></li>
       <li>网关与 IP 不在同一网络 → <code>nom: shlyuz boshqa tarmoqda</code></li>
-      <li>网关就是设备自己的 IP → <code>nom: shlyuz IP bilan bir xil</code></li>
+      <li>网关是设备自己的IP → <code>nom: shlyuz IP bilan bir xil</code></li>
       <li>网关是网络地址或广播地址 → <code>nom: shlyuz yaroqsiz manzil</code></li>
       <li>一切正常 → <code>nom: OK</code></li>
     </ol>
@@ -1071,7 +1071,7 @@ for _ in range(k):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"/27 前缀的掩码是什么？","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.224.0"],"a":0,"e":"27 = 8+8+8+3 → 第 4 个八位组中有 3 个 1 = 224。"},
    {"q":"172.20.77.200/21 的网络地址是什么？","o":["172.20.72.0","172.20.77.0","172.20.64.0","172.20.76.0"],"a":0,"e":"掩码是 255.255.248.0，块大小为 8：77 → 72。"},
    {"q":"网络 10.10.10.10/28 的广播地址是什么？","o":["10.10.10.15","10.10.10.255","10.10.10.16","10.10.10.31"],"a":0,"e":"块大小 16：网络是 10.10.10.0，广播地址是 10.10.10.15。"},
@@ -1131,8 +1131,8 @@ for _ in range(k):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Standart_shlyuz_konsepsiyasi.html"><small>← 上一课</small><b>实践课 7：默认网关概念</b></a><a class="next" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>下一课 →</small><b>实践课 9：CIDR（Classless Inter-Domain Routing）概念</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_Standart_shlyuz_konsepsiyasi.html"><small>← 上一课</small><b>实践课 7. 默认网关的概念</b></a><a class="next" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>下一课 →</small><b>实践课 9. CIDR（Classless Inter-Domain Routing）概念</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

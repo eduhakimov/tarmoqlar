@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 8. The CIDR (Classless Inter-Domain Routing) Concept — Computer Networks</title>
+<title>Practical class 8. The CIDR (Classless Inter-Domain Routing) concept — Computer Networks</title>
 <meta name="description" content="The CIDR topic consists of two classes. This is class 1: the basics and manual calculation. You will learn to read “/26” at a glance, convert a prefix to a mask and back, find the network, broadcast and host range with pen and paper, and then check the result with Python’s ipaddress module. You will learn">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "net", "title": "The CIDR (Classless Inter-Domain Routing) Concept", "lead": "The CIDR topic consists of two classes. This is <b>class 1: the basics and manual calculation</b>. You will learn to read “/26” at a glance, convert a prefix to a mask and back, find the network, broadcast and host range with pen and paper, and then check the result with Python’s <code>ipaddress</code> module. In the next one, class 9 (class 2), we build on this to move on to route aggregation, VLSM and provider address allocation.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between classful (A, B, C) and classless (CIDR) addressing and why CIDR was introduced", "convert a /n prefix to a decimal mask and a mask back to a prefix by hand", "find the network, broadcast, first and last host for any IP/n in 1 minute using the “block size” method", "calculate the number of addresses and hosts from a prefix (including the /31 and /32 cases)", "choose the smallest prefix for a required number of hosts", "automate calculations with the ipaddress module (ip_interface, ip_network)"], "plan": ["The CIDR (Classless Inter-Domain Routing) Concept"], "file": "08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "net", "title": "The CIDR (Classless Inter-Domain Routing) concept", "lead": "The CIDR topic consists of two classes. This is <b>class 1: the basics and manual calculation</b>. You will learn to read “/26” at a glance, convert a prefix to a mask and back, find the network, broadcast and host range with pen and paper, and then check the result with Python’s <code>ipaddress</code> module. In the next one, class 9 (class 2), we build on this to move on to route aggregation, VLSM and provider address allocation.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between classful (A, B, C) and classless (CIDR) addressing and why CIDR was introduced", "convert a /n prefix to a decimal mask and a mask back to a prefix by hand", "find the network, broadcast, first and last host for any IP/n in 1 minute using the “block size” method", "calculate the number of addresses and hosts from a prefix (including the /31 and /32 cases)", "choose the smallest prefix for a required number of hosts", "automate calculations with the ipaddress module (ip_interface, ip_network)"], "plan": ["The CIDR (Classless Inter-Domain Routing) concept"], "file": "08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>The CIDR (Classless Inter-Domain Routing) Concept</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>The CIDR (Classless Inter-Domain Routing) concept</h1>
   <p class="lead">The CIDR topic consists of two classes. This is <b>class 1: the basics and manual calculation</b>. You will learn to read “/26” at a glance, convert a prefix to a mask and back, find the network, broadcast and host range with pen and paper, and then check the result with Python’s <code>ipaddress</code> module. In the next one, class 9 (class 2), we build on this to move on to route aggregation, VLSM and provider address allocation.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 8</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the difference between classful (A, B, C) and classless (CIDR) addressing and why CIDR was introduced</li><li>convert a /n prefix to a decimal mask and a mask back to a prefix by hand</li><li>find the network, broadcast, first and last host for any IP/n in 1 minute using the “block size” method</li><li>calculate the number of addresses and hosts from a prefix (including the /31 and /32 cases)</li><li>choose the smallest prefix for a required number of hosts</li><li>automate calculations with the ipaddress module (ip_interface, ip_network)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The CIDR (Classless Inter-Domain Routing) Concept</li></ol></div></div><div class="pyto"><p>A router knows which network my IP address belongs to without even looking at me — only at the <b>prefix</b>. Today, calculate on paper first, then check in Python — if both agree, you have understood!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the difference between classful (A, B, C) and classless (CIDR) addressing and why CIDR was introduced</li><li>convert a /n prefix to a decimal mask and a mask back to a prefix by hand</li><li>find the network, broadcast, first and last host for any IP/n in 1 minute using the “block size” method</li><li>calculate the number of addresses and hosts from a prefix (including the /31 and /32 cases)</li><li>choose the smallest prefix for a required number of hosts</li><li>automate calculations with the ipaddress module (ip_interface, ip_network)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The CIDR (Classless Inter-Domain Routing) concept</li></ol></div></div><div class="pyto"><p>A router knows which network my IP address belongs to without even looking at me — only at the <b>prefix</b>. Today, calculate on paper first, then check in Python — if both agree, you have understood!</p></div></section>
 <div class="hook"><b class="q">Why was a company with 2000 computers given 65,534 addresses?</b><p>In the 1980s IP addresses were “sold” in only three sizes: class A (over 16 million addresses), class B (65,534 hosts) and class C (254 hosts). 254 is too few and 65,534 is too many — nothing in between. As a result thousands of organizations took a class B and left more than 90% of the addresses unused, while the Internet routers’ tables swelled. In 1993 a solution appeared: <b>CIDR</b> — setting the size of an address block to any power of two with the <code>/n</code> notation. The <code>192.168.1.15/24</code> notation on your phone comes from exactly this idea.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>In practical class 1 you saw that an IPv4 address is 32 bits and learned classes A, B, C, and in classes 3–4 you studied subnetting. CIDR combines these ideas into one rule: <b>“address + prefix length = network”</b>. The class no longer matters.</p>
   <div class="table-wrap"><div class="cap">Table 8.1. Classful and classless approaches</div>
   <table><thead><tr><th></th><th>Classful (1981–1993)</th><th>CIDR (1993 – today)</th></tr></thead><tbody>
@@ -693,7 +693,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Router table</td><td>each classful network is a separate entry</td><td>adjacent blocks can be merged into one entry (class 9)</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Did you know?</span><p>The central pool of free IPv4 addresses (IANA) ran out in February 2011. RIPE NCC, the regional registry for Europe and Central Asia, which Uzbekistan belongs to, allocated its last free block in November 2019. That is why saving every address — CIDR, NAT and IPv6 — matters so much today.</p></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>/24</code> and <code>255.255.255.0</code> are two ways of writing the same thing.","a":true,"e":"24 ones: 11111111.11111111.11111111.00000000."},
    {"s":"In CIDR an address 10.x.x.x always belongs to a /8 network.","a":false,"e":"The class no longer matters: 10.45.192.0/20 is also a perfectly legitimate network."},
    {"s":"If the prefix increases by 1, the number of addresses in the block is halved.","a":true,"e":"Each extra network bit takes one of the host bits: 2<sup>32−n</sup>."},
@@ -702,7 +702,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="CIDR basics" data-sub="Class 8">
-  <h2>The CIDR (Classless Inter-Domain Routing) Concept</h2>
+  <h2>The CIDR (Classless Inter-Domain Routing) concept</h2>
   <p class="lead-p">This is <b>class 1</b>: we do all the calculations by hand first. The complex cases — aggregation, VLSM, provider scenarios — are in <b>class 9</b> (CIDR, class 2).</p>
 
   <h3>Prefix ↔ mask: memorize 8 numbers</h3>
@@ -740,7 +740,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   <h3>Worked example 2. The interesting octet is the 3rd: 10.45.200.9/20</h3>
   <ol class="steps">
     <li><div class="st-title">Mask</div><p>20 = 8·2 + 4 → 255.255.<b>240</b>.0. The interesting octet is the 3rd octet.</p></li>
-    <li><div class="st-title">Block</div><p>256 − 240 = <b>16</b>: in the 3rd octet the networks are 0, 16, 32, …, 192, 208, …</p></li>
+    <li><div class="st-title">PSU</div><p>256 − 240 = <b>16</b>: in the 3rd octet the networks are 0, 16, 32, …, 192, 208, …</p></li>
     <li><div class="st-title">Network</div><p>The nearest multiple of 16 below 200 is 192 (16·12). The 4th octet is always 0 → <b>10.45.192.0</b>.</p></li>
     <li><div class="st-title">Broadcast</div><p>The next network is 10.45.208.0 → one before it: <b>10.45.207.255</b>. Hosts 10.45.192.1 … 10.45.207.254, in total 2<sup>12</sup> − 2 = <b>4094</b>.</p></li>
   </ol>
@@ -965,7 +965,7 @@ while 2 ** h - 2 < n:
 print(f"/{32 - h} ({2 ** h} ta manzil)")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="7. Classful and CIDR views" data-desc="«IP/n» is entered. Determine the class by the first octet (0–127 — A /8, 128–191 — B /16, 192–223 — C /24) and print three lines: «Sinf: X (/p)», «Sinfli tarmoq: …», «CIDR tarmoq: …». For 224 and above — one line: «Sinf: D/E (oddiy xostlar uchun emas)»." data-stdin="200.1.2.3/22">
+  <div class="w-py" id="py-8" data-title="7. Classful and CIDR views" data-desc="«IP/n» is entered. Determine the class by the first octet (0–127 — A /8, 128–191 — B /16, 192–223 — C /24) and print three lines: «Sinf: X (/p)», «Sinfli tarmoq: …», «CIDR tarmoq: …». If it is 224 or greater — one line: «Sinf: D/E (oddiy xostlar uchun emas)»." data-stdin="200.1.2.3/22">
   <script type="text/plain" class="kod">
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
@@ -1027,12 +1027,12 @@ print(".".join(str((t >> s) & 255) for s in (24, 16, 8, 0)))
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: the campus network “investigator”</h3>
-    <p>The university network administrator gave you a list of devices: each line is <code>name IP/n gateway</code>. Some students wrote the addresses incorrectly by hand (recall the default gateway topic from class 7). The first line contains the number of devices k. Check each device in the order below and print the <b>first found</b> problem: <span class="xp">+60 XP</span></p>
+    <p>The university network administrator gave you a list of devices: each line is <code>nom IP/n shlyuz</code>. Some students wrote the addresses incorrectly by hand (recall the default gateway topic from class 7). The first line contains the number of devices k. Check each device in the order below and print the <b>first found</b> problem: <span class="xp">+60 XP</span></p>
     <ol>
       <li>the IP is the network address → <code>nom: IP tarmoq manzili</code></li>
       <li>the IP is the broadcast address → <code>nom: IP broadcast manzili</code></li>
       <li>the gateway is not on the same network as the IP → <code>nom: shlyuz boshqa tarmoqda</code></li>
-      <li>the gateway is the device’s own IP → <code>nom: shlyuz IP bilan bir xil</code></li>
+      <li>the gateway is the device's own IP → <code>nom: shlyuz IP bilan bir xil</code></li>
       <li>the gateway is the network or broadcast address → <code>nom: shlyuz yaroqsiz manzil</code></li>
       <li>everything is fine → <code>nom: OK</code></li>
     </ol>
@@ -1131,7 +1131,7 @@ for _ in range(k):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Standart_shlyuz_konsepsiyasi.html"><small>← Previous lesson</small><b>Practical class 7. The Default Gateway Concept</b></a><a class="next" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Next lesson →</small><b>Practical class 9. The CIDR (Classless Inter-Domain Routing) Concept</b></a></nav>
+<nav class="pager"><a class="prev" href="07_Standart_shlyuz_konsepsiyasi.html"><small>← Previous lesson</small><b>Practical class 7. The default gateway concept</b></a><a class="next" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Next lesson →</small><b>Practical class 9. The CIDR (Classless Inter-Domain Routing) concept</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 14. Dynamic Routing: RIP, OSPF and BGP Protocols — Computer Networks</title>
+<title>Practical class 14. Dynamic routing: the RIP, OSPF and BGP protocols — Computer Networks</title>
 <meta name="description" content="This is practical class 2 on dynamic routing (complex cases and faults). In practical class 13 you saw how the protocols work on a “good day”. Today is a “bad day”: a link goes down and RIP routers count up to 16, OSPF neighbors fail to “recognize” each other, a single BGP policy changes the routing of the whole…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "Dynamic Routing: RIP, OSPF and BGP Protocols", "lead": "This is <b>practical class 2 on dynamic routing (complex cases and faults)</b>. In practical class 13 you saw how the protocols work on a “good day”. Today is a “bad day”: a link goes down and RIP routers count up to 16, OSPF neighbors fail to “recognize” each other, and a single BGP policy changes the direction of all Internet traffic. You will see each problem in the simulator and model it in Python.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the “count to infinity” problem and show how split horizon, poison reverse and hold-down overcome it", "you can identify the OSPF reference bandwidth problem and recalculate costs", "you can use Dijkstra to calculate which routes change after a link failure (re-convergence)", "you can find why an OSPF adjacency fails to form (area, timers, subnet, MTU, authentication, router ID)", "you can apply the BGP best-path selection rules (LOCAL_PREF, AS_PATH, ORIGIN, MED…) and show the effect of a policy in the simulator", "you can make the final choice among routes learned from several protocols (AD + LPM)"], "plan": ["Dynamic Routing: RIP, OSPF and BGP Protocols"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "Dynamic routing: the RIP, OSPF and BGP protocols", "lead": "This is <b>practical class 2 on dynamic routing (complex cases and faults)</b>. In practical class 13 you saw how the protocols work on a “good day”. Today is a “bad day”: a link goes down and RIP routers count up to 16, OSPF neighbors fail to “recognize” each other, and a single BGP policy changes the direction of all Internet traffic. You will see each problem in the simulator and model it in Python.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the “count to infinity” problem and show how split horizon, poison reverse and hold-down overcome it", "you can identify the OSPF reference bandwidth problem and recalculate costs", "you can use Dijkstra to calculate which routes change after a link failure (re-convergence)", "you can find why an OSPF adjacency fails to form (area, timers, subnet, MTU, authentication, router ID)", "you can apply the BGP best-path selection rules (LOCAL_PREF, AS_PATH, ORIGIN, MED…) and show the effect of a policy in the simulator", "you can make the final choice among routes learned from several protocols (AD + LPM)"], "plan": ["Dynamic routing: the RIP, OSPF and BGP protocols"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Dynamic Routing: RIP, OSPF and BGP Protocols</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Dynamic routing: the RIP, OSPF and BGP protocols</h1>
   <p class="lead">This is <b>practical class 2 on dynamic routing (complex cases and faults)</b>. In practical class 13 you saw how the protocols work on a “good day”. Today is a “bad day”: a link goes down and RIP routers count up to 16, OSPF neighbors fail to “recognize” each other, and a single BGP policy changes the direction of all Internet traffic. You will see each problem in the simulator and model it in Python.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 14</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the “count to infinity” problem and show how split horizon, poison reverse and hold-down overcome it</li><li>you can identify the OSPF reference bandwidth problem and recalculate costs</li><li>you can use Dijkstra to calculate which routes change after a link failure (re-convergence)</li><li>you can find why an OSPF adjacency fails to form (area, timers, subnet, MTU, authentication, router ID)</li><li>you can apply the BGP best-path selection rules (LOCAL_PREF, AS_PATH, ORIGIN, MED…) and show the effect of a policy in the simulator</li><li>you can make the final choice among routes learned from several protocols (AD + LPM)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Dynamic Routing: RIP, OSPF and BGP Protocols</li></ol></div></div><div class="pyto"><p>Today we “learn by breaking things”. In every experiment, predict first: <b>what goes down, who finds out and when, and which path is the new one?</b> The basics are in practical class 13 (session 1) — if you do not remember Bellman–Ford or Dijkstra, go back to the simulators there.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the “count to infinity” problem and show how split horizon, poison reverse and hold-down overcome it</li><li>you can identify the OSPF reference bandwidth problem and recalculate costs</li><li>you can use Dijkstra to calculate which routes change after a link failure (re-convergence)</li><li>you can find why an OSPF adjacency fails to form (area, timers, subnet, MTU, authentication, router ID)</li><li>you can apply the BGP best-path selection rules (LOCAL_PREF, AS_PATH, ORIGIN, MED…) and show the effect of a policy in the simulator</li><li>you can make the final choice among routes learned from several protocols (AD + LPM)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Dynamic routing: the RIP, OSPF and BGP protocols</li></ol></div></div><div class="pyto"><p>Today we “learn by breaking things”. In every experiment, predict first: <b>what goes down, who finds out and when, and which path is the new one?</b> The basics are in practical class 13 (session 1) — if you do not remember Bellman–Ford or Dijkstra, go back to the simulators there.</p></div></section>
 <div class="hook"><b class="q">Can one wrong announcement leave the whole world without YouTube?</b><p>Yes — and it has happened. In 2008 an ISP in one country, trying to block YouTube locally, announced part of YouTube’s prefix via BGP as “its own”; the announcement leaked to neighboring providers and, thanks to the longest-prefix rule, YouTube traffic in a large part of the world flowed in the wrong direction for about two hours. Dynamic protocols repair the network by themselves — but they spread wrong information just as fast. Today we simulate exactly these “bad days”.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>From practical class 13: RIP — Bellman–Ford and the hop metric, OSPF — LSDB and Dijkstra, BGP — AS_PATH and policy. There the network was always “healthy” and everyone started from an empty state. In real life, the interesting things begin <b>after a change</b>: how long does convergence take, and where do packets go in the meantime?</p>
   <div class="table-wrap"><div class="cap">Table 14.1. How protocols “find out” after a failure</div>
   <table><thead><tr><th></th><th>RIP</th><th>OSPF</th><th>BGP</th></tr></thead><tbody>
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Recalculation</td><td>Bellman–Ford, messages spread hop by hop</td><td>SPF runs again on every router</td><td>The best path is re-selected in every AS</td></tr>
     <tr><td>Main risk</td><td>Count to infinity, temporary loops</td><td>Adjacency not forming, wrong cost</td><td>Wrong announcements (route leak, hijack), policy mistakes</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In OSPF, when a link goes down only the routers connected to that link recalculate SPF.","a":false,"e":"A new LSA is flooded across the whole area and all routers in the area run SPF again."},
    {"s":"In RIP, metric 16 means “unreachable”.","a":true,"e":"This stops counting to infinity at 16."},
    {"s":"In BGP, the path with the higher LOCAL_PREF is preferred.","a":true,"e":"LOCAL_PREF is a “preference” value advertised inside the AS; the default is 100."},
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Dynamic routing (part 2)" data-sub="Practical class 14">
-  <h2>Dynamic Routing: RIP, OSPF and BGP Protocols</h2>
+  <h2>Dynamic routing: the RIP, OSPF and BGP protocols</h2>
   <div class="callout info"><span class="ct">Session 2</span><p>This is <b>the second</b> of the two sessions with the same name in the course syllabus. In practical class 13 (session 1) you studied the idea of the three protocols and the Bellman–Ford and Dijkstra algorithms. Today: count to infinity in RIP and the countermeasures, OSPF cost and adjacency faults, re-convergence after a failure, and BGP policy between ASes.</p></div>
 
   <h3>Scenario 1. RIP: count to infinity</h3>
@@ -900,7 +900,7 @@ while any(d < 16 for d in dist) and raund < 30:
 print(f"Jami: {raund} raund")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. OSPF adjacency checker" data-desc="Two lines — the interfaces of two routers: “HUDUD HELLO DEAD IP/PREFIKS MTU AUTH RID”. Check the problems in this order and print each on a separate line: “Hudud mos emas (a va b)”, “Hello mos emas (a va b)”, “Dead mos emas (a va b)”, “Subnet mos emas (A va B)” (network address/prefix), “Autentifikatsiya mos emas”, “MTU mos emas (a va b): EXSTART/EXCHANGE da qotadi”, “Router ID takrorlangan (X)”. If there is no problem — “Qo‘shnichilik o‘rnatiladi: FULL”." data-stdin="0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2">
+  <div class="w-py" id="py-2" data-title="2. OSPF adjacency checker" data-desc="Two lines — the interfaces of two routers: «AREA HELLO DEAD IP/PREFIX MTU AUTH RID». Check the problems in this order and print each on a separate line: «Hudud mos emas (a va b)», «Hello mos emas (a va b)», «Dead mos emas (a va b)», «Subnet mos emas (A va B)» (network address/prefix), «Autentifikatsiya mos emas», «MTU mos emas (a va b): EXSTART/EXCHANGE da qotadi», «Router ID takrorlangan (X)». If there are no problems — «Qo‘shnichilik o‘rnatiladi: FULL»." data-stdin="0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1144,7 +1144,7 @@ else:
     <tr><td>Confusing LOCAL_PREF and prepending</td><td>Traffic does not shift in the expected direction</td><td>LOCAL_PREF is for outgoing, prepending is for incoming traffic</td></tr>
     <tr><td>The same prefix from two protocols: thinking “the smaller metric wins”</td><td>An unexpected protocol’s route in the table</td><td>Metrics of different protocols cannot be compared — AD first</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-bug data-title="Bug hunt: OSPF adjacency checker" data-desc="Two interfaces are given as “HUDUD HELLO SUBNET”. If everything matches print “FULL”, otherwise “Mos emas: …” (the name of the first mismatching parameter: hudud, hello or subnet). There are 3 bugs." data-stdin="0 10 10.0.12.0/30\n0 10 10.0.12.0/30">
+  <div class="w-py" id="py-7" data-bug data-title="Bug hunt: OSPF adjacency checker" data-desc="Two interfaces are given in the form «AREA HELLO SUBNET». If everything matches, print «FULL», otherwise «Mos emas: …» (the name of the first mismatched parameter: hudud, hello or subnet). There are 3 bugs." data-stdin="0 10 10.0.12.0/30\n0 10 10.0.12.0/30">
   <script type="text/plain" class="kod">
 a = input().split()
 b = input().split()
@@ -1317,7 +1317,7 @@ for a in sorted(qoshni):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Previous lesson</small><b>Practical class 13. Dynamic Routing: RIP, OSPF and BGP Protocols</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>Next lesson →</small><b>Practical class 15. Routing Table Analysis</b></a></nav>
+<nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Previous lesson</small><b>Practical class 13. Dynamic routing: the RIP, OSPF and BGP protocols</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>Next lesson →</small><b>Practical class 15. Analysis of the routing table</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

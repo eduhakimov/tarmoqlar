@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лекция 10. Архитектура «клиент-сервер» и одноранговая архитектура — Компьютерные сети</title>
+<title>Лекция 10. Архитектура клиент-сервер и одноранговая архитектура — Компьютерные сети</title>
 <meta name="description" content="Когда вы отправляете сообщение в Telegram, оно сначала идёт на сервер, а когда вы скачиваете игру через торрент, фрагменты файла приходят одновременно от сотен пиров (peer). Эти два пути — «клиент-сервер» и P2P — основа почти всех сервисов в Интернете. Сегодня вы измерите в симуляторах, как они устроены и когда выигрывает каждый">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "Архитектура «клиент-сервер» и одноранговая архитектура", "lead": "Когда вы отправляете сообщение в Telegram, оно сначала идёт на <b>сервер</b>, а когда вы скачиваете игру через торрент, фрагменты файла приходят одновременно от сотен <b>пиров</b> (peer). Эти два пути — «клиент-сервер» и P2P — основа почти всех сервисов в Интернете. Сегодня вы измерите в симуляторах, как они устроены и когда выигрывает каждый.", "duration": "2 академических часа (80 минут)", "goals": ["объяснить составные части архитектуры «клиент-сервер» и цикл «запрос → ответ»", "на примерах пояснить понятия сокета (IP:порт), серверной программы и служебных портов", "объяснить чистые и гибридные P2P-сети и принцип работы BitTorrent (фрагменты, сидер, трекер)", "сравнить две архитектуры по управлению ресурсами, масштабируемости, безопасности и области применения", "рассчитать время раздачи файла (D<sub>cs</sub> и D<sub>P2P</sub>) по формулам и истолковать результат", "обоснованно выбрать подходящую архитектуру для реального сервиса (Telegram, Zoom, Steam, my.gov.uz…)"], "plan": ["Устройство и принципы работы сетевых архитектур «клиент-сервер» и «peer-to-peer»", "Сравнение двух архитектур по управлению ресурсами, масштабируемости, безопасности и области применения"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "Архитектура клиент-сервер и одноранговая архитектура", "lead": "Когда вы отправляете сообщение в Telegram, оно сначала идёт на <b>сервер</b>, а когда вы скачиваете игру через торрент, фрагменты файла приходят одновременно от сотен <b>пиров</b> (peer). Эти два пути — «клиент-сервер» и P2P — основа почти всех сервисов в Интернете. Сегодня вы измерите в симуляторах, как они устроены и когда выигрывает каждый.", "duration": "2 академических часа (80 минут)", "goals": ["объяснить составные части архитектуры «клиент-сервер» и цикл «запрос → ответ»", "на примерах пояснить понятия сокета (IP:порт), серверной программы и служебных портов", "объяснить чистые и гибридные P2P-сети и принцип работы BitTorrent (фрагменты, сидер, трекер)", "сравнить две архитектуры по управлению ресурсами, масштабируемости, безопасности и области применения", "рассчитать время раздачи файла (D<sub>cs</sub> и D<sub>P2P</sub>) по формулам и истолковать результат", "обоснованно выбрать подходящую архитектуру для реального сервиса (Telegram, Zoom, Steam, my.gov.uz…)"], "plan": ["Устройство и принципы работы сетевых архитектур «клиент-сервер» и «peer-to-peer»", "Сравнение двух архитектур по управлению ресурсами, масштабируемости, безопасности и области применения"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Лекция · Компьютерные сети</span>
-  <h1>Архитектура «клиент-сервер» и одноранговая архитектура</h1>
+  <h1>Архитектура клиент-сервер и одноранговая архитектура</h1>
   <p class="lead">Когда вы отправляете сообщение в Telegram, оно сначала идёт на <b>сервер</b>, а когда вы скачиваете игру через торрент, фрагменты файла приходят одновременно от сотен <b>пиров</b> (peer). Эти два пути — «клиент-сервер» и P2P — основа почти всех сервисов в Интернете. Сегодня вы измерите в симуляторах, как они устроены и когда выигрывает каждый.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 10</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Один сервер или тысяча пиров</span>
+    <span class="chip">⚡ Один сервер или тысяча равных</span>
   </div>
   <div class="num">10</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
   <p class="lead-p">Сначала вспомните значение термина сами, затем нажмите на карточку, чтобы проверить.</p>
-  <div class="w-flip" data-title="10 ключевых понятий"><script type="application/json">
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Клиент (client)","d":"Программа или устройство, которое <b>запрашивает</b> услугу: браузер, приложение Telegram, банковское приложение. Общение всегда начинает клиент."},
    {"t":"Server","d":"Программа (и компьютер, на котором она работает), которая <b>ожидает запросы и отвечает на них</b>. Всегда включена, адрес (IP/домен) постоянный."},
@@ -795,7 +795,7 @@ while True:
 
   <h4>Чистый и гибридный P2P</h4>
   <div class="table-wrap"><div class="cap">Таблица 10.2. Виды P2P-сетей</div>
-  <table><thead><tr><th>Вид</th><th>Кто что знает?</th><th>Примеры</th></tr></thead><tbody>
+  <table><thead><tr><th>Тип</th><th>Кто что знает?</th><th>Примеры</th></tr></thead><tbody>
     <tr><td><b>Чистый (pure) P2P</b></td><td>Центрального сервера нет вообще; пиры находят друг друга, опрашивая друг друга (распределённая хеш-таблица — DHT)</td><td>BitTorrent в режиме DHT, блокчейн-сети (узлы Bitcoin)</td></tr>
     <tr><td><b>Гибридный (hybrid) P2P</b></td><td>Центральный сервер выполняет лишь роль «справочника»: кто в сети, у кого что есть. Основные данные передаются напрямую между пирами</td><td>BitTorrent с трекером; в видеозвонках — сервер для установки соединения + медиапоток напрямую</td></tr>
   </tbody></table></div>
@@ -1202,7 +1202,7 @@ for i in range(n):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>← Предыдущее занятие</small><b>Лекция 9. Модель TCP/IP и её сравнение с OSI</b></a><a class="next" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>Следующее занятие →</small><b>Лекция 11. Протокол IP и его функции</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По рабочей программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

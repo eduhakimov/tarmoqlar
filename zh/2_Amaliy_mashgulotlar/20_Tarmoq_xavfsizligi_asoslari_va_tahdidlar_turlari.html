@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>实践课 20</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 站在防御者而不是攻击者的角度思考</span>
+    <span class="chip">⚡ 要站在防守者而非攻击者的角度思考</span>
   </div>
   <div class="num">20</div>
 </header>
@@ -693,13 +693,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <circle cx="380" cy="34" r="30" fill="#0EA5E9"/><text x="380" y="39" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">C</text>
         <circle cx="180" cy="208" r="30" fill="#10B981"/><text x="180" y="213" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">I</text>
         <circle cx="580" cy="208" r="30" fill="#F59E0B"/><text x="580" y="213" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">A</text>
-        <text x="420" y="30" fill="currentColor" font-weight="700">保密性</text>
+        <text x="420" y="30" fill="currentColor" font-weight="700">机密性</text>
         <text x="420" y="48" fill="currentColor" font-size="12">加密（TLS、VPN）、访问控制</text>
         <text x="420" y="64" fill="currentColor" font-size="12" opacity=".75">威胁：嗅探、MITM、网络钓鱼</text>
         <text x="20" y="160" fill="currentColor" font-weight="700">完整性</text>
         <text x="20" y="178" fill="currentColor" font-size="12">哈希、HMAC、数字签名</text>
         <text x="20" y="194" fill="currentColor" font-size="12" opacity=".75">威胁：数据包篡改、DNS 欺骗</text>
-        <text x="620" y="160" fill="currentColor" font-weight="700">可用性</text>
+        <text x="620" y="160" fill="currentColor" font-weight="700">无障碍性</text>
         <text x="620" y="178" fill="currentColor" font-size="12">备份、冗余链路、</text>
         <text x="620" y="194" fill="currentColor" font-size="12">anti-DDoS；威胁：DoS</text>
         <text x="380" y="150" text-anchor="middle" fill="#F43F5E" font-weight="700" font-size="15">CIA</text>
@@ -725,7 +725,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>威胁地图：按 OSI 层次</h3>
   <div class="table-wrap"><div class="cap">表 20.2. 主要网络威胁及应对措施</div>
-  <table><thead><tr><th>威胁</th><th>层</th><th>要点（简述）</th><th>迹象</th><th>防护</th></tr></thead><tbody>
+  <table><thead><tr><th>威胁</th><th>层</th><th>要点（简述）</th><th>迹象</th><th>保护</th></tr></thead><tbody>
     <tr><td><b>嗅探</b>（监听）</td><td>1–2</td><td>截获并读取未加密的流量</td><td>往往难以察觉</td><td>加密（TLS、VPN、WPA3）、交换机</td></tr>
     <tr><td><b>ARP 欺骗</b></td><td>2</td><td>伪造的 ARP 应答——网关的 MAC 变成了攻击者的 MAC</td><td><code>arp -a</code> 中两个 IP 对应同一个 MAC</td><td>DAI + DHCP snooping、静态 ARP、网络分段</td></tr>
     <tr><td><b>MAC 泛洪</b></td><td>2</td><td>填满交换机的地址表，使其退化成“集线器”</td><td>地址表被填满，流量被发往所有端口</td><td>Port security（限制 MAC 数量）</td></tr>
@@ -972,11 +972,11 @@ Status for the jail: sshd
   </ol></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 个任务：从风险评估到 IDS 规则。所有数据都是教学用日志（地址取自专为文档保留的网段 192.0.2.x、198.51.100.x、203.0.113.x）。使用 <code>input()</code> 时不要带提示文字。</p>
 
-  <div class="w-py" id="py-2" data-title="1. 风险等级" data-desc="输入可能性和影响（1 到 5 的整数）。风险 = 可能性 × 影响。等级：不超过 4 为 «Past»（低），不超过 9 为 «O‘rta»（中），不超过 16 为 «Yuqori»（高），更大为 «Kritik»（严重）；等级名称请严格按所写输出。输出：«Risk: 12 (Yuqori)»。如果有一个值不在 1..5 范围内，输出 «Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak»。" data-stdin="3\n4">
+  <div class="w-py" id="py-2" data-title="1. 风险等级" data-desc="输入可能性和影响（1到5的整数）。风险 = 可能性 × 影响。等级：不超过4为Past，不超过9为O‘rta，不超过16为Yuqori，更高为Kritik。输出：«Risk: 12 (Yuqori)»。若某个值不在1..5范围内，输出«Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak»。" data-stdin="3\n4">
   <script type="text/plain" class="kod">
 e = int(input())
 t = int(input())
@@ -1233,7 +1233,7 @@ print(natija)
     <b>输出</b>（各部分按此顺序，部分内的 IP 按字母顺序，如果某部分为空则输出 <code>yo‘q</code>）：</p>
     <pre class="code">== Brute-force ==
 198.51.100.23 (5 ta xato)
-  ! keyin muvaffaqiyatli kirish: admin     <span class="tc">← 如果该 IP 在最后一次 FAIL 之后出现 OK（取第一个 OK 的登录名）</span>
+  ! keyin muvaffaqiyatli kirish: admin     <span class="tc">← shu IP’dan oxirgi FAIL’dan keyin OK bo‘lsa (birinchi OK logini)</span>
 == Skanerlash ==
 yo‘q
 == ARP ==
@@ -1316,7 +1316,7 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
   <div class="w-match" data-title="威胁——防护"><script type="application/json">
   [["ARP spoofing","Dynamic ARP Inspection + DHCP snooping"],["SYN flood","SYN cookies"],["Brute-force","限制尝试次数、封禁和 MFA"],["Fishing","培训用户和 MFA"],["端口扫描","防火墙和关闭不需要的服务"],["Ransomware","系统更新和离线备份"]]
   </script></div>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"DDoS 攻击打击的是 CIA 三要素中的哪一项？","o":["可用性（Availability）","保密性（Confidentiality）","完整性（Integrity）","都不是"],"a":0,"e":"DDoS 会使服务瘫痪——用户无法访问。"},
    {"q":"可能性 3，影响 5。风险分数和等级是什么（按教材的等级划分）？","o":["15——高","8——中","15——严重","35——严重"],"a":0,"e":"3 × 5 = 15；10–16 的区间为“高”。"},
    {"q":"在 arp -a 中，网关（192.168.1.1）和 192.168.1.66 的 MAC 相同。这是什么的迹象？","o":["ARP 欺骗 / MITM","DHCP ishlamayapti","DNS 缓存过期","正常情况"],"a":0,"e":"网关的 MAC 地址可能已被陌生设备的地址替换。"},
@@ -1389,8 +1389,8 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>← 上一课</small><b>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</b></a><a class="next" href="21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><small>下一课 →</small><b>实践课 21. 网络身份认证与授权</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>← 上一课</small><b>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</b></a><a class="next" href="21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><small>下一课 →</small><b>实践课 21. 网络身份验证与授权</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

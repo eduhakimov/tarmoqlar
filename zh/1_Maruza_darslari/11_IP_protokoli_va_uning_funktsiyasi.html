@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 11：IP 协议及其功能 — 计算机网络</title>
+<title>讲座 11. IP协议及其功能 — 计算机网络</title>
 <meta name="description" content="你从安集延发出的 Instagram 照片要经过 15–20 个路由器才能到达法兰克福的服务器——而其中没有一个认识你。它们只看一样东西：数据包“信封”上的 IP 地址。今天你将深入了解 IP 协议——Internet 的“邮政服务”：">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "IP 协议及其功能", "lead": "你从安集延发出的 Instagram 照片要经过 15–20 个路由器才能到达法兰克福的服务器——而其中没有一个认识你。它们只看一样东西：数据包“信封”上的 <b>IP 地址</b>。今天你将深入了解 IP 协议——Internet 的“邮政服务”：你将逐字节组装数据包报头，计算 TTL 和校验和，并比较 IPv4 与 IPv6。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则", "能够借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送", "能够解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用", "能够列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头", "能够计算报头校验和与分片", "能够比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址"], "plan": ["IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理", "IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "IP协议及其功能", "lead": "你从安集延发出的 Instagram 照片要经过 15–20 个路由器才能到达法兰克福的服务器——而其中没有一个认识你。它们只看一样东西：数据包“信封”上的 <b>IP 地址</b>。今天你将深入了解 IP 协议——Internet 的“邮政服务”：你将逐字节组装数据包报头，计算 TTL 和校验和，并比较 IPv4 与 IPv6。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则", "能够借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送", "能够解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用", "能够列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头", "能够计算报头校验和与分片", "能够比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址"], "plan": ["IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理", "IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>IP 协议及其功能</h1>
+  <h1>IP协议及其功能</h1>
   <p class="lead">你从安集延发出的 Instagram 照片要经过 15–20 个路由器才能到达法兰克福的服务器——而其中没有一个认识你。它们只看一样东西：数据包“信封”上的 <b>IP 地址</b>。今天你将深入了解 IP 协议——Internet 的“邮政服务”：你将逐字节组装数据包报头，计算 TTL 和校验和，并比较 IPv4 与 IPv6。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 11</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 每个数据包都带有地址和 TTL</span>
+    <span class="chip">⚡ 每个包都有地址和TTL</span>
   </div>
   <div class="num">11</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"IP (Internet Protocol)","d":"TCP/IP 协议栈中网络层（网际层）的协议：为数据包编址，并尽力通过多个网络把它们送到目的地。"},
    {"t":"数据报（IP 数据包）","d":"IP 层的数据单元：报头（header）+ 有效载荷（payload，例如 TCP 段）。"},
@@ -842,7 +842,7 @@ Trace complete.</pre></div>
         <g fill="currentColor">
           <text x="80" y="47">Version</text><text x="160" y="47">IHL</text><text x="280" y="47">DSCP / ECN</text><text x="520" y="47">Total Length（总长度）</text>
           <text x="200" y="81">Identification (ID)</text><text x="390" y="81">Flags</text><text x="550" y="81">Fragment Offset</text>
-          <text x="120" y="115">TTL</text><text x="280" y="115">Protocol</text><text x="520" y="115">Header Checksum</text>
+          <text x="120" y="115">TTL</text><text x="280" y="115">Protocol</text><text x="520" y="115">首部校验和</text>
           <text x="360" y="149">Source Address（源 IP，32 位）</text><text x="360" y="183">Destination Address（目的 IP，32 位）</text>
           <text x="360" y="215">Options（可选）……然后是有效载荷（TCP/UDP/ICMP）</text>
         </g>
@@ -856,12 +856,12 @@ Trace complete.</pre></div>
     <tr><td>Version</td><td>4</td><td>协议版本：IPv4 为 4</td></tr>
     <tr><td>IHL</td><td>4</td><td>以 32 位字为单位的报头长度；无选项时为 5（5×4 = 20 字节）</td></tr>
     <tr><td>DSCP / ECN</td><td>8</td><td>服务质量（例如给语音通话的数据包以优先级）以及拥塞通知</td></tr>
-    <tr><td>Total Length</td><td>16</td><td>报头 + 数据的长度，以字节为单位（最大 65 535）</td></tr>
+    <tr><td>总长度</td><td>16</td><td>报头 + 数据的长度，以字节为单位（最大 65 535）</td></tr>
     <tr><td>Identification, Flags, Fragment Offset</td><td>16 + 3 + 13</td><td>用于分片：同一个数据包各片共有的 ID、DF（“不要分片”）和 MF（“后面还有”）标志，以及分片的位置（以 8 字节为单位）</td></tr>
     <tr><td>TTL</td><td>8</td><td>剩余的跳数；每个路由器将其减 1</td></tr>
     <tr><td>Protocol</td><td>8</td><td>载荷属于哪个协议：1 — ICMP，6 — TCP，17 — UDP</td></tr>
-    <tr><td>Header Checksum</td><td>16</td><td>仅针对<b>报头</b>的校验和；每个路由器都要重新计算（因为 TTL 会变）</td></tr>
-    <tr><td>Source / Destination</td><td>32 + 32</td><td>源 IPv4 地址和目的 IPv4 地址</td></tr>
+    <tr><td>首部校验和</td><td>16</td><td>仅针对<b>报头</b>的校验和；每个路由器都要重新计算（因为 TTL 会变）</td></tr>
+    <tr><td>源 / 目的</td><td>32 + 32</td><td>源 IPv4 地址和目的 IPv4 地址</td></tr>
   </tbody></table></div>
 
   <h3>实验：亲自组装报头</h3>
@@ -965,7 +965,7 @@ print("Manzil:", ".".join(str(x) for x in b[16:20]))
   <h3>分片：大数据包如何通过狭窄的链路？</h3>
   <p>Ethernet 的 MTU 为 1500 字节。如果一个 4000 字节的 IPv4 数据包（20 字节报头 + 3980 字节数据）到达这样的链路，而 DF 标志未设置，路由器就会对它分片。每一片都有自己的报头（20 字节），数据部分必须是 <b>8 的倍数</b>（最后一片除外），因为偏移量（offset）是以 8 字节为单位书写的。</p>
   <div class="table-wrap"><div class="cap">表 11.3 4000 字节的数据包，MTU = 1500</div>
-  <table><thead><tr><th>分片</th><th>数据（字节）</th><th>Total Length</th><th>Offset (×8)</th><th>MF</th></tr></thead><tbody>
+  <table><thead><tr><th>分片</th><th>数据（字节）</th><th>总长度</th><th>Offset (×8)</th><th>MF</th></tr></thead><tbody>
     <tr><td>1</td><td>1480</td><td>1500</td><td>0</td><td>1</td></tr>
     <tr><td>2</td><td>1480</td><td>1500</td><td>185 (=1480/8)</td><td>1</td></tr>
     <tr><td>3</td><td>1020</td><td>1040</td><td>370</td><td>0</td></tr>
@@ -1013,9 +1013,9 @@ while data > 0:
   <div class="table-wrap"><div class="cap">表 11.4 IPv4 与 IPv6 报头的比较</div>
   <table><thead><tr><th>特性</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
     <tr><td>地址长度</td><td>32 位，<code>192.168.1.10</code></td><td>128 位，<code>2001:db8::1</code></td></tr>
-    <tr><td>报头</td><td>20–60 字节，可变</td><td>40 字节，<b>固定</b>（附加内容放在扩展报头中）</td></tr>
+    <tr><td>标题</td><td>20–60 字节，可变</td><td>40 字节，<b>固定</b>（附加内容放在扩展报头中）</td></tr>
     <tr><td>TTL</td><td>TTL</td><td>Hop Limit（功能相同）</td></tr>
-    <tr><td>Protocol 字段</td><td>Protocol</td><td>Next Header</td></tr>
+    <tr><td>Protocol 字段</td><td>Protocol</td><td>下一个首部</td></tr>
     <tr><td>报头校验和</td><td>有，每个路由器都要重新计算</td><td><b>没有</b>——校验交给链路层和传输层来做 → 路由器更快</td></tr>
     <tr><td>分片</td><td>路由器和源端都可以分片</td><td>只有<b>源端</b>；路由器不分片（ICMPv6 “Packet Too Big”）</td></tr>
     <tr><td>流标签</td><td>无</td><td>Flow Label（20 位）——标记同一数据流的数据包</td></tr>
@@ -1053,7 +1053,7 @@ while True:
   </script></div>
 
   <div class="w-match" data-title="IPv4 字段 → IPv6 中的对应项"><script type="application/json">
-  [["TTL","Hop Limit"],["Protocol","Next Header"],["Total Length","Payload Length"],["Header Checksum","无（已删除）"],["Options","扩展报头（Extension Headers）"],["32 位地址","128 位地址"]]
+  [["TTL","Hop Limit"],["Protocol","下一个首部"],["总长度","Payload Length"],["首部校验和","无（已删除）"],["Options","扩展报头（Extension Headers）"],["32 位地址","128 位地址"]]
   </script></div>
 
   <div class="w-trials" data-title="预测"><script type="application/json">
@@ -1121,8 +1121,8 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 11 结业测试"><script type="application/json">
   [{"q":"IP 协议工作在 TCP/IP 模型的哪一层？","o":["网际层（网络层）","传输层","应用层","链路层"],"a":0,"e":"TCP/UDP 在它上面，Ethernet/Wi-Fi 在它下面。"},
    {"q":"“Best effort”服务是什么意思？","o":["会尽力送达，但没有保证","数据包走最快的路径","每个数据包发送两次","100% 保证送达"],"a":0,"e":"可能出现丢失、延迟和乱序。"},
@@ -1132,7 +1132,7 @@ else:
    {"q":"Protocol 字段中的值 6 表示什么？","o":["TCP","UDP","ICMP","IPv6"],"a":0,"e":"6 — TCP，17 — UDP，1 — ICMP。"},
    {"q":"为什么 IPv4 校验和在每个路由器上都要重新计算？","o":["因为 TTL 变了","因为目的 IP 变了","因为数据被加密了","这不是必需的"],"a":0,"e":"报头变了——所以校验和也要更新。"},
    {"q":"紧跟在含 1480 字节数据的分片之后的那个分片，其 Fragment Offset 值是多少？","o":["185","1480","1500","370"],"a":0,"e":"Offset 以 8 字节为单位：1480/8 = 185。"},
-   {"q":"IPv6 报头中没有哪个字段？","o":["Header Checksum","Hop Limit","Next Header","Source Address"],"a":0,"e":"IPv6 中已取消报头校验和。"},
+   {"q":"IPv6 报头中没有哪个字段？","o":["首部校验和","Hop Limit","下一个首部","Source Address"],"a":0,"e":"IPv6 中已取消报头校验和。"},
    {"q":"<code>2001:0db8:0000:0000:0000:0000:0000:0001</code> 的简写形式是什么？","o":["2001:db8::1","2001:db8:0:0::1::","2001:db8::0001::","2001::db8::1"],"a":0,"e":"省略前导的 0，并把全零组用 :: 替换一次。"}]
   </script></div>
 </section>
@@ -1207,8 +1207,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>← 上一课</small><b>讲座 10：客户机/服务器与对等体系结构</b></a><a class="next" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>下一课 →</small><b>讲座 12：TCP 与 UDP 协议之间的区别</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>← 上一课</small><b>讲座 10. 客户端-服务器与对等架构</b></a><a class="next" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>下一课 →</small><b>讲座 12. TCP与UDP协议之间的区别</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -682,15 +682,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>Из занятия 7: если компьютер по маске определяет, что адрес не в его сети, он передаёт пакет <b>шлюзу по умолчанию</b> — маршрутизатору. Из занятий 8–9: сеть = адрес + префикс. Сегодня мы заглянем «внутрь» маршрутизатора: как он решает, куда переслать пакет?</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-xarita: Маршрутизация (control plane)</h4><p style="margin:0">«Каким путём добираться до какой сети?» — заполнение таблицы. Источники: подключённые интерфейсы, статические маршруты, записанные администратором (занятия 11–12), динамические протоколы — RIP, OSPF, BGP (занятия 13–14). Меняется за секунды и минуты.</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-tez: Пересылка (data plane)</h4><p style="margin:0">«На какой порт отправить этот пакет прямо сейчас?» — поиск по таблице для каждого пакета. Миллионы раз в секунду; в крупных маршрутизаторах это делают специальные микросхемы (ASIC).</p></div>
   </div>
   <div class="table-wrap"><div class="cap">Таблица 10.1. Коды в таблице Cisco и административная дистанция</div>
-  <table><thead><tr><th>Код</th><th>Отправитель</th><th>AD</th><th>Пояснение</th></tr></thead><tbody>
+  <table><thead><tr><th>Код</th><th>Источник</th><th>AD</th><th>Пояснение</th></tr></thead><tbody>
     <tr><td><b>C</b></td><td>Connected — подключённая сеть</td><td>0</td><td>появляется автоматически, когда интерфейсу назначен IP и он включён</td></tr>
     <tr><td><b>L</b></td><td>Local — собственный адрес маршрутизатора (/32)</td><td>0</td><td>для пакетов, адресованных самому маршрутизатору</td></tr>
     <tr><td><b>S</b></td><td>Static — статический</td><td>1</td><td>администратор записывает вручную; <b>S*</b> — маршрут по умолчанию</td></tr>
@@ -731,7 +731,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout warn"><span class="ct">Внимание</span><p>LPM работает <b>раньше административной дистанции</b>. AD и метрика нужны только для выбора среди записей с одинаковым префиксом (например, оба /16): если от RIP пришёл /24, а от OSPF — /16, и адрес подходит и под /24, будет выбран /24 от RIP, хотя его AD больше.</p></div>
 
   <h3>Маршрут по умолчанию и «gateway of last resort»</h3>
-  <p>Ваш домашний маршрутизатор не знает миллиарды адресов Интернета. У него одна строка: <code>0.0.0.0/0 via провайдер</code>. Запись с префиксом /0 подходит для любого адреса, но, будучи самой короткой, срабатывает лишь тогда, когда ничего другого не подошло. «Шлюз по умолчанию» на компьютере (занятие 7) — именно эта идея, как она выглядит на хосте. Посмотрите таблицу своего компьютера сами:</p>
+  <p>Ваш домашний маршрутизатор не знает миллиарды адресов Интернета. У него одна строка: <code>0.0.0.0/0 via provayder</code>. Запись с префиксом /0 подходит для любого адреса, но, будучи самой короткой, срабатывает лишь тогда, когда ничего другого не подошло. «Шлюз по умолчанию» на компьютере (занятие 7) — именно эта идея, как она выглядит на хосте. Посмотрите таблицу своего компьютера сами:</p>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd и bash — таблица маршрутизации</span></div><pre>C:\&gt; route print -4
 ...
 Network Destination        Netmask          Gateway       Interface  Metric
@@ -798,7 +798,7 @@ default via 192.168.1.1 dev wlan0 proto dhcp metric 600
       <g class="a10-n" data-n="SRV"><rect x="565" y="132" width="85" height="36" rx="8"/><text x="607" y="155" text-anchor="middle">Srv-SMQ</text></g>
       <g class="a10-n" data-n="DC"><rect x="285" y="222" width="90" height="34" rx="8"/><text x="330" y="244" text-anchor="middle">DC-TSH</text></g>
       <g class="a10-n" data-n="ISP"><rect x="295" y="14" width="70" height="34" rx="8"/><text x="330" y="36" text-anchor="middle">ISP</text></g>
-      <g class="a10-n" data-n="NET"><rect x="455" y="20" width="110" height="34" rx="17"/><text x="510" y="42" text-anchor="middle">Межсетевой</text></g>
+      <g class="a10-n" data-n="NET"><rect x="455" y="20" width="110" height="34" rx="17"/><text x="510" y="42" text-anchor="middle">Интернет</text></g>
       <text class="a10-ip" x="60" y="186" text-anchor="middle">192.168.1.10</text>
       <text class="a10-ip" x="110" y="142">.1</text><text class="a10-ip" x="210" y="142">10.0.12.1</text><text class="a10-ip" x="262" y="168">.2</text>
       <text class="a10-ip" x="370" y="142">10.0.23.1</text><text class="a10-ip" x="430" y="168">.2</text>
@@ -1239,8 +1239,8 @@ for _ in range(q):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 9. Концепция CIDR (Classless Inter-Domain Routing)</b></a><a class="next" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Следующее занятие →</small><b>Практическое занятие 11. Статическая маршрутизация и конфигурация</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 9. Концепция CIDR (Classless Inter-Domain Routing)</b></a><a class="next" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Следующее занятие →</small><b>Практическое занятие 11. Статическая маршрутизация и настройка</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

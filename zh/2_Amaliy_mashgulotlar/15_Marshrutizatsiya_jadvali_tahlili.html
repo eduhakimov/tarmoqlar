@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>实践课 15</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 读懂路由表——找到路径</span>
+    <span class="chip">⚡ 读懂路由表，找到路径</span>
   </div>
   <div class="num">15</div>
 </header>
@@ -690,7 +690,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="feature"><div class="ic">3</div><h4>度量值</h4><p>如果同一协议为某个前缀找到多条路径，选择度量值较小的；相等时——负载分担（ECMP）。</p></div>
   </div>
   <div class="table-wrap"><div class="cap">表 15.1. Cisco show ip route 代码及默认 AD</div>
-  <table><thead><tr><th>状态码</th><th>源</th><th>AD</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>状态码</th><th>来源</th><th>AD</th><th>说明</th></tr></thead><tbody>
     <tr><td><code>C</code></td><td>Connected——直连网络</td><td>0</td><td>接口配置了 IP 并处于“up”状态时出现</td></tr>
     <tr><td><code>L</code></td><td>Local——接口自身的地址（/32）</td><td>0</td><td>用于发给路由器自身的数据包</td></tr>
     <tr><td><code>S</code></td><td>Static——静态路由</td><td>1</td><td>通过 <code>ip route …</code> 命令</td></tr>
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><code>R</code></td><td>RIP</td><td>120</td><td>度量值——跳数（最大 15）</td></tr>
     <tr><td><code>B</code></td><td>BGP</td><td>20（eBGP）/ 200（iBGP）</td><td>运营商之间</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"对于 10.1.1.5，有路由 10.1.0.0/16（AD 1）和 10.1.1.0/24（AD 120）。路由器选择 /16，因为它的 AD 较小。","a":false,"e":"先看最长前缀：选择 /24。AD 只在相同前缀之间比较。"},
    {"s":"如果 OSPF 和 RIP 都知道同一网络 172.16.0.0/16，OSPF 路由进入路由表。","a":true,"e":"OSPF AD = 110 &lt; RIP AD = 120。"},
    {"s":"路由 0.0.0.0/0 匹配任何 IP 地址。","a":true,"e":"前缀长度为 0——不检查任何位。所以它是“最后手段”。"},
@@ -834,13 +834,13 @@ print("G‘olib:", eng[1], "→", eng[2])
   <div class="w-trials" data-title="路由器会选择哪条路径？"><script type="application/json">
   [{"t":"静态路由与 OSPF 的冲突","task":"<p>路由器从两个来源收到了同一条路由：<code>ip route 172.16.0.0 255.255.0.0 10.0.0.9</code>（静态）和来自 OSPF 的 <code>172.16.0.0/16 [110/5] via 10.0.0.2</code>。</p>","predict":{"q":"路由表中显示哪一条？","o":["OSPF，因为度量值 5 较小","静态路由，因为 AD = 1","两条都显示，ECMP","都不使用"],"a":1},"result":"<code>S 172.16.0.0/16 [1/0] via 10.0.0.9</code>","why":"前缀相同，所以比较 AD：静态（1）&lt; OSPF（110）。不同协议之间不比较度量值。","more":"如果给静态路由设置 AD 115（<code>ip route … 10.0.0.9 115</code>），它就成为 OSPF 的“备份”（floating static）。"},
    {"t":"/16 和 /24","task":"<p>表中有：<code>O 10.1.0.0/16 [110/20] via A</code> 和 <code>R 10.1.5.0/24 [120/9] via B</code>。数据包发往 10.1.5.200。</p>","predict":{"q":"哪个 next-hop？","o":["A——OSPF 更可信","B——/24 更精确","两者轮流","数据包被丢弃"],"a":1},"result":"<b>B</b>（RIP 路由）","why":"前缀不同——不比较 AD，最长前缀获胜。","more":"对于 10.1.6.1，只有 /16 匹配 → A。"},
-   {"t":"没有默认路由","task":"<p>“Gateway of last resort is not set”。路由表中只有 C 和 O 路由：10.0.0.0/30、192.168.1.0/24、10.1.0.0/16。数据包发往 8.8.8.8。</p>","predict":{"q":"会发生什么？","o":["数据包被发给最近的路由器","数据包被丢弃，并向发送方返回 ICMP Destination Unreachable","数据包被广播","路由器向 DNS 查询"],"a":1},"result":"数据包被丢弃，ICMP type 3（network unreachable）","why":"没有匹配的路由，也没有配置默认路由。","more":"解决办法：<code>ip route 0.0.0.0 0.0.0.0 &lt;provider&gt;</code>。"},
+   {"t":"没有默认路由","task":"<p>“Gateway of last resort is not set”。路由表中只有 C 和 O 路由：10.0.0.0/30、192.168.1.0/24、10.1.0.0/16。数据包发往 8.8.8.8。</p>","predict":{"q":"会发生什么？","o":["数据包被发给最近的路由器","数据包被丢弃，并向发送方返回 ICMP Destination Unreachable","数据包被广播","路由器向 DNS 查询"],"a":1},"result":"数据包被丢弃，ICMP type 3（network unreachable）","why":"没有匹配的路由，也没有配置默认路由。","more":"解决办法：<code>ip route 0.0.0.0 0.0.0.0 &lt;provayder&gt;</code>。"},
    {"t":"Windows：两条默认路由","task":"<p><code>route print</code> 中有两行：<code>0.0.0.0 0.0.0.0 192.168.1.1 … 35</code>（Wi-Fi）和 <code>0.0.0.0 0.0.0.0 192.168.0.1 … 25</code>（以太网）。</p>","predict":{"q":"互联网流量走哪个网关？","o":["192.168.1.1（Wi-Fi）","192.168.0.1（以太网）","两个均分","都不使用"],"a":1},"result":"<code>192.168.0.1</code>","why":"前缀相同（/0），Windows 选择度量值较小的：25 &lt; 35。有线网络通常优先于 Wi-Fi。","more":"度量值可以手动修改（在适配器设置中关闭“自动跃点”）。"}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 个任务，由易到难。<code>input()</code> 不要写提示语。每个任务中的 <b>:ik-tekshir: 检查</b> 按钮会用多组测试用例进行测试。</p>
 
   <div class="w-py" id="py-1" data-title="1. 路由代码" data-desc="输入一个 Cisco 代码（C、L、S、S*、D、O、R、B）。输出“来源, AD = X”：C → «Connected, AD = 0»，L → «Local, AD = 0»，S → «Static, AD = 1»，S* → «Static default, AD = 1»，D → «EIGRP, AD = 90»，O → «OSPF, AD = 110»，R → «RIP, AD = 120»，B → «eBGP, AD = 20»。其他——«Noma’lum kod»。" data-stdin="O">
@@ -1023,7 +1023,7 @@ print(eng[0], "→", eng[1])
       <li>没有匹配的路由：<code>IP → tashlanadi</code>。</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="show ip route 翻译器" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
+    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
     <script type="text/plain" class="kod">
 import ipaddress
 n = int(input())
@@ -1062,7 +1062,7 @@ for _ in range(k):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"在 <code>O 10.1.0.0/16 [110/20] via 10.0.0.2</code> 这一行中，20 表示什么？","o":["OSPF 度量值（cost）","管理距离","跳数","路由存在时间（秒）"],"a":0,"e":"[AD/metrika]: 110 — AD, 20 — cost."},
    {"q":"对于 10.5.5.5，路由表中有 0.0.0.0/0、10.0.0.0/8 和 10.5.0.0/16。选哪一条？","o":["10.5.0.0/16","10.0.0.0/8","0.0.0.0/0","AD 最小的"],"a":0,"e":"三条都匹配，最长前缀是 /16。"},
    {"q":"同一个 172.16.0.0/16 既通过静态路由（AD 1）又通过 RIP（AD 120）得知。哪一条进入路由表？","o":["静态路由","RIP","两条都进入（ECMP）","度量值较小的"],"a":0,"e":"前缀相同——AD 较小者。"},
@@ -1121,8 +1121,8 @@ for _ in range(k):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← 上一课</small><b>实践课 14. 动态路由：RIP、OSPF、BGP 协议</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>下一课 →</small><b>实践课 16. HTTP、HTTPS 及其工作机制</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← 上一课</small><b>实践课 14. 动态路由：RIP、OSPF、BGP协议</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>下一课 →</small><b>实践课 16. HTTP、HTTPS及其工作机制</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 1. The Concept of a Computer Network and Why It Is Needed — Computer Networks</title>
+<title>Lecture 1. The concept of a computer network and why it is needed — Computer Networks</title>
 <meta name="description" content="You type a message in Telegram and press “Send” — in less than a second a ✓✓ appears on your friend’s phone in Tashkent. In that one second your message passes through dozens of devices, cables and radio waves. In this lesson you will learn what a computer network is, what “bricks” it is built from, and why today t">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M01", "kind": "maruza", "num": 1, "prog": "net", "title": "The Concept of a Computer Network and Why It Is Needed", "lead": "You type a message in Telegram and press “Send” — in less than a second a ✓✓ appears on your friend’s phone in Tashkent. In that one second your message passes through dozens of devices, cables and radio waves. In this lesson, using the example of a metro map, you will learn what a <b>computer network</b> is, what “bricks” it is built from, and why today neither banks, nor universities, nor games can work without a network.", "duration": "2 academic hours (80 minutes)", "goals": ["give a precise definition of a computer network and tell it apart from a mere set of devices", "identify the main components of a network (end and intermediary devices, transmission medium, protocols) with examples", "explain what role each component plays as a message travels across the network", "name the reasons networks appeared and the main historical stages (ARPANET, Ethernet, TCP/IP, WWW, Wi-Fi)", "justify, with calculations, the benefit of resource sharing (hardware, data, software, computing power)", "assess how modern information systems (banking, public services, education, trade) rely on the network"], "plan": ["The concept of a computer network, its main components and their functions in information exchange", "Reasons for the emergence of computer networks, resource sharing and the importance of networks in modern information systems"], "file": "01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M01", "kind": "maruza", "num": 1, "prog": "net", "title": "The concept of a computer network and why it is needed", "lead": "You type a message in Telegram and press “Send” — in less than a second a ✓✓ appears on your friend’s phone in Tashkent. In that one second your message passes through dozens of devices, cables and radio waves. In this lesson, using the example of a metro map, you will learn what a <b>computer network</b> is, what “bricks” it is built from, and why today neither banks, nor universities, nor games can work without a network.", "duration": "2 academic hours (80 minutes)", "goals": ["give a precise definition of a computer network and tell it apart from a mere set of devices", "identify the main components of a network (end and intermediary devices, transmission medium, protocols) with examples", "explain what role each component plays as a message travels across the network", "name the reasons networks appeared and the main historical stages (ARPANET, Ethernet, TCP/IP, WWW, Wi-Fi)", "justify, with calculations, the benefit of resource sharing (hardware, data, software, computing power)", "assess how modern information systems (banking, public services, education, trade) rely on the network"], "plan": ["The concept of a computer network, its main components and their functions in information exchange", "Reasons for the emergence of computer networks, resource sharing and the importance of networks in modern information systems"], "file": "01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>The Concept of a Computer Network and Why It Is Needed</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>The concept of a computer network and why it is needed</h1>
   <p class="lead">You type a message in Telegram and press “Send” — in less than a second a ✓✓ appears on your friend’s phone in Tashkent. In that one second your message passes through dozens of devices, cables and radio waves. In this lesson, using the example of a metro map, you will learn what a <b>computer network</b> is, what “bricks” it is built from, and why today neither banks, nor universities, nor games can work without a network.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 1</b></span>
@@ -964,7 +964,7 @@ for n in [2, 5, 10, 50, 100, 1000]:
 
   <div class="boss">
     <h3>Mini-task: the cable counter</h3>
-    <p>Input: the number of computers <code>n</code>. If every computer is connected to all the others with a <b>separate cable</b>, how many cables are needed? The output must look exactly like this: <code>Kabellar: 10</code>. If n &lt; 2 — <code>Tarmoq emas</code>. <span class="xp">+30 XP</span></p>
+    <p>Input: the number of computers <code>n</code>. If we connect every computer to all the others with a <b>separate cable</b>, how many cables are needed? The output must be exactly like this: <code>Kabellar: 10</code>. If n &lt; 2 — <code>Tarmoq emas</code>. <span class="xp">+30 XP</span></p>
     <div class="w-py" id="py-2" data-title="Cable counter" data-stdin="5">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1039,7 +1039,7 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 1"><script type="application/json">
   [{"q":"Which triple fully matches the definition of a computer network?","o":["Autonomous devices, a transmission medium, common protocols","Computer, monitor, keyboard","Server, printer, flash drive","Only the Internet and Wi-Fi"],"a":0,"e":"The devices must be independent, connected through a medium, and talk by the same rules."},
@@ -1114,7 +1114,7 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><span class="ph"></span><a class="next" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>Next lesson →</small><b>Lecture 2. Classification of Computer Networks: LAN, MAN, WAN, WLAN</b></a></nav>
+<nav class="pager"><span class="ph"></span><a class="next" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>Next lesson →</small><b>Lecture 2. Classification of computer networks: LAN, MAN, WAN, WLAN</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

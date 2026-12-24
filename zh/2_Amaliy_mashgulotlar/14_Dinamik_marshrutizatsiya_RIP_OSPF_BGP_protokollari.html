@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 14. 动态路由：RIP、OSPF、BGP 协议 — 计算机网络</title>
+<title>实践课 14. 动态路由：RIP、OSPF、BGP协议 — 计算机网络</title>
 <meta name="description" content="这是动态路由的第 2 次课（复杂情况与故障）。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略改变整个…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP 协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2 个学时（80 分钟）", "goals": ["你能解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "你能找出 OSPF 参考带宽问题并重新计算 cost", "你能用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "你能找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "你能应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "你能在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP 协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2 个学时（80 分钟）", "goals": ["你能解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "你能找出 OSPF 参考带宽问题并重新计算 cost", "你能用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "你能找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "你能应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "你能在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>动态路由：RIP、OSPF、BGP 协议</h1>
+  <h1>动态路由：RIP、OSPF、BGP协议</h1>
   <p class="lead">这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 14</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 坏日子里的协议</span>
+    <span class="chip">⚡ 糟糕日子里的协议</span>
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它</li><li>你能找出 OSPF 参考带宽问题并重新计算 cost</li><li>你能用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）</li><li>你能找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）</li><li>你能应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果</li><li>你能在来自多个协议的路由中做出最终选择（AD + LPM）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>动态路由：RIP、OSPF、BGP 协议</li></ol></div></div><div class="pyto"><p>今天我们“边破坏边学习”。每个实验都先预测：<b>什么会中断，谁在何时得知，新路径是哪一条？</b> 基础在实践课 13（第 1 次课）——如果忘了 Bellman–Ford 或 Dijkstra，请回到那里的模拟器。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它</li><li>你能找出 OSPF 参考带宽问题并重新计算 cost</li><li>你能用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）</li><li>你能找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）</li><li>你能应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果</li><li>你能在来自多个协议的路由中做出最终选择（AD + LPM）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>动态路由：RIP、OSPF、BGP协议</li></ol></div></div><div class="pyto"><p>今天我们“边破坏边学习”。每个实验都先预测：<b>什么会中断，谁在何时得知，新路径是哪一条？</b> 基础在实践课 13（第 1 次课）——如果忘了 Bellman–Ford 或 Dijkstra，请回到那里的模拟器。</p></div></section>
 <div class="hook"><b class="q">一条错误的通告，能让全世界打不开 YouTube 吗？</b><p>能——而且真的发生过。2008 年，某国的运营商为了在本地封锁 YouTube，通过 BGP 把 YouTube 前缀的一部分通告为“自己的”；这条通告意外传到了相邻运营商，并因最长前缀规则，世界上大部分地区的 YouTube 流量约两个小时都流向了错误的方向。动态协议能自己修复网络——但同样会很快传播错误信息。今天我们就来模拟这样的“坏日子”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -670,7 +670,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"数到无穷（count to infinity）","d":"距离向量协议中一种缓慢的环路状况：到已断开网络的距离在相邻路由器之间一步步增大，直到达到“无穷”（RIP 中为 16）。"},
-   {"t":"水平分割（split horizon）","d":"路由器不会把路由从学到它的接口再通告回去：“从你那里听来的，我不再告诉你。”"},
+   {"t":"水平分割","d":"路由器不会把路由从学到它的接口再通告回去：“从你那里听来的，我不再告诉你。”"},
    {"t":"毒性逆转（poison reverse）","d":"水平分割的加强版：把路由以度量值 16（不可达）回传给学到它的一侧——错误路径立即消失。"},
    {"t":"抑制计时器（hold-down）","d":"路由变差（被标记为不可达）之后的一段时间内（RIP 中为 180 秒），不相信关于它的、不优于原始度量值的新消息——防止路由震荡。"},
    {"t":"触发更新（triggered update）","d":"发生变化时立即发送更新，不等 30 秒。"},
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>重新计算</td><td>Bellman–Ford，消息逐跳传播</td><td>每台路由器重新运行 SPF</td><td>每个 AS 重新选择最佳路径</td></tr>
     <tr><td>主要风险</td><td>数到无穷，临时环路</td><td>邻接关系无法建立，cost 错误</td><td>错误通告（route leak、hijack），策略错误</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"OSPF 中链路中断时，只有连接该链路的路由器重新计算 SPF。","a":false,"e":"新的 LSA 洪泛到整个区域，区域内所有路由器重新执行 SPF。"},
    {"s":"RIP 中度量值 16 表示“不可达”。","a":true,"e":"这使数到无穷在 16 处停止。"},
    {"s":"BGP 中 LOCAL_PREF 较大的路径更优先。","a":true,"e":"LOCAL_PREF 是在 AS 内部通告的“偏好”值；默认为 100。"},
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="动态路由（第 2 部分）" data-sub="实践课 14">
-  <h2>动态路由：RIP、OSPF、BGP 协议</h2>
+  <h2>动态路由：RIP、OSPF、BGP协议</h2>
   <div class="callout info"><span class="ct">第 2 次课</span><p>这是教学大纲中同名两次课的<b>第二次</b>。在实践课 13（第 1 次课）中学习了三种协议的思想以及 Bellman–Ford 和 Dijkstra 算法。今天：RIP 中的数到无穷及对策，OSPF 的 cost 与邻接故障，故障后的重新收敛，AS 之间的 BGP 策略。</p></div>
 
   <h3>场景 1. RIP：数到无穷</h3>
@@ -768,7 +768,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script>
   <ol class="steps">
     <li><div class="st-title">普通 RIP</div><p>度量值每次“跳”2：B 和 C 轮流相信对方的旧值。到 16 需要 15 轮——真实 RIP 中要 7–8 分钟！正因如此，上限 16 才选得这么小。</p></li>
-    <li><div class="st-title">水平分割（split horizon）</div><p>B 从 C 学到了 D——所以它<b>不会</b>把 D 的信息告诉 C。C 没有其他来源 → 立即变为 16。三轮之内所有人都知道了。</p></li>
+    <li><div class="st-title">水平分割</div><p>B 从 C 学到了 D——所以它<b>不会</b>把 D 的信息告诉 C。C 没有其他来源 → 立即变为 16。三轮之内所有人都知道了。</p></li>
     <li><div class="st-title">毒性逆转（poison reverse）</div><p>B 不保持沉默，而是告诉 C“D — 16”。在真实 RIP 中，这会不等计时器结束就删除错误路径。在我们的简化模型中，两者结果相同。</p></li>
     <li><div class="st-title">抑制计时器与触发更新</div><p>抑制计时器：对已变差的路由，180 秒内不相信其他邻居发来的可疑消息。触发更新：不等 30 秒，立即通知。注意：在有环的拓扑中（3 台及以上路由器成环），仅靠水平分割还不够。</p></li>
   </ol>
@@ -860,8 +860,8 @@ R1# show ip ospf interface brief                          <span class="tc"># 检
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">6 个任务：每个都是真实故障或决策的模型。不要写 <code>input()</code> 的提示语。</p>
 
   <div class="w-py" id="py-1" data-title="1. 数到无穷模型" data-desc="链 R1 — R2 — … — Rn（n ≥ 3），每条链路 1 跳。收敛后 R(n−1)–Rn 链路中断。第 1 行：n，第 2 行：模式（oddiy 或 split）。每一轮按“Raund k: R1=… R2=…”的格式输出 R1…R(n−1) 到 Rn 的距离（16 及以上——inf），全部变为 inf 后输出“Jami: K raund”。每一轮所有路由器同时根据邻居的旧值计算；split 模式下，如果邻居 j 的 next-hop 是 i，则向 i 通告 16。" data-stdin="4\nsplit">
@@ -900,7 +900,7 @@ while any(d < 16 for d in dist) and raund < 30:
 print(f"Jami: {raund} raund")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. OSPF 邻接检查器" data-desc="两行——两台路由器的接口：“HUDUD HELLO DEAD IP/PREFIKS MTU AUTH RID”。按以下顺序检查问题，每个问题单独一行输出：“Hudud mos emas (a va b)”、“Hello mos emas (a va b)”、“Dead mos emas (a va b)”、“Subnet mos emas (A va B)”（网络地址/前缀）、“Autentifikatsiya mos emas”、“MTU mos emas (a va b): EXSTART/EXCHANGE da qotadi”、“Router ID takrorlangan (X)”。如果没有问题——“Qo‘shnichilik o‘rnatiladi: FULL”。" data-stdin="0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2">
+  <div class="w-py" id="py-2" data-title="2. OSPF 邻接检查器" data-desc="两行输入——两台路由器的接口：“区域 HELLO DEAD IP/前缀 MTU AUTH RID”。按以下顺序检查问题，每个问题单独输出一行：«Hudud mos emas (a va b)»、«Hello mos emas (a va b)»、«Dead mos emas (a va b)»、«Subnet mos emas (A va B)»（网络地址/前缀）、«Autentifikatsiya mos emas»、«MTU mos emas (a va b): EXSTART/EXCHANGE da qotadi»、«Router ID takrorlangan (X)»。如果没有问题，输出«Qo‘shnichilik o‘rnatiladi: FULL»。" data-stdin="0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1144,7 +1144,7 @@ else:
     <tr><td>混淆 LOCAL_PREF 和 prepending</td><td>流量没有按预期方向改变</td><td>LOCAL_PREF 用于出站流量，prepending 用于入站流量</td></tr>
     <tr><td>同一前缀来自两个协议：以为“度量值小的获胜”</td><td>路由表中出现意想不到的协议路由</td><td>不同协议的度量值不可比较——先看 AD</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-bug data-title="Bug hunt：OSPF 邻接检查器" data-desc="两个接口以“HUDUD HELLO SUBNET”的形式给出。全部匹配则输出“FULL”，否则输出“Mos emas: …”（第一个不匹配的参数名：hudud、hello 或 subnet）。这里有 3 个错误。" data-stdin="0 10 10.0.12.0/30\n0 10 10.0.12.0/30">
+  <div class="w-py" id="py-7" data-bug data-title="Bug hunt：OSPF 邻接检查器" data-desc="两个接口以“区域 HELLO SUBNET”的形式给出。全部匹配时输出“FULL”，否则输出«Mos emas: …»（第一个不匹配参数的名称：hudud、hello或subnet）。有3处错误。" data-stdin="0 10 10.0.12.0/30\n0 10 10.0.12.0/30">
   <script type="text/plain" class="kod">
 a = input().split()
 b = input().split()
@@ -1240,7 +1240,7 @@ for a in sorted(qoshni):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"水平分割规则禁止什么？","o":["把路由从学到它的接口再通告回去","与多个邻居协同工作","大于 16 的度量值","发送触发更新"],"a":0,"e":"“从你那里听来的，我不再告诉你。”"},
    {"q":"两台 OSPF 路由器能互相看到，但卡在 EXSTART 状态。最可能的原因是什么？","o":["MTU 不匹配","区域号不同","Hello 计时器不同","线缆断了"],"a":0,"e":"区域和计时器不匹配时，完全看不到邻居；MTU 则是 LSDB 交换阶段的问题。"},
    {"q":"参考带宽为 100 Mbit/s。1G 和 10G 链路的 cost 是多少？","o":["1 和 1","10 和 1","100 和 10","1 和 0.1"],"a":0,"e":"取整数部分，至少为 1——所以需要调大参考带宽。"},
@@ -1317,8 +1317,8 @@ for a in sorted(qoshni):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← 上一课</small><b>实践课 13. 动态路由：RIP、OSPF、BGP 协议</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>下一课 →</small><b>实践课 15. 路由表分析</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← 上一课</small><b>实践课 13. 动态路由：RIP、OSPF、BGP协议</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>下一课 →</small><b>实践课 15. 路由表分析</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

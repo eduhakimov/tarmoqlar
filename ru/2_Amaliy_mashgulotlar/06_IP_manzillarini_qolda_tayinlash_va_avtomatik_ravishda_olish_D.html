@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 6. Ручное назначение IP-адресов и их автоматическое получение (DHCP) — Компьютерные сети</title>
+<title>Практическое занятие 6. Назначение IP-адресов вручную и их автоматическое получение (DHCP) — Компьютерные сети</title>
 <meta name="description" content="Это второе занятие из пары. На практическом занятии 5 вы вписали адрес вручную и получили его командой ipconfig /renew. Сегодня мы «поднимаем крышку»: диалог из четырёх сообщений между DHCP-клиентом и сервером (DORA), таймеры аренды, relay к серверу в другой сети, настройка DHCP-сервера на маршрутизаторе Cisco и, главное, реальные неисправности…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "Ручное назначение IP-адресов и их автоматическое получение (DHCP)", "lead": "Это <b>второе занятие</b> из пары. На практическом занятии 5 вы вписали адрес вручную и получили его командой <code>ipconfig /renew</code>. Сегодня мы «поднимаем крышку»: диалог из четырёх сообщений между DHCP-клиентом и сервером (<b>DORA</b>), таймеры аренды, <b>relay</b> к серверу в другой сети, настройка DHCP-сервера на маршрутизаторе Cisco и, главное, реальные неисправности: 169.254.x.x, исчерпанный пул, поддельный DHCP-сервер.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять исходные/целевые IP, MAC и UDP-порты (67/68) на каждом этапе DORA", "рассчитывать срок аренды и таймеры T1 (50%) и T2 (87,5%)", "настраивать DHCP-сервер на маршрутизаторе Cisco IOS командами excluded-address, pool, network, default-router, dns-server, lease", "объяснять, зачем нужен ip helper-address (DHCP relay) и какую роль играет поле giaddr", "определять по признакам 169.254.x.x, исчерпанный пул, поддельный (rogue) DHCP-сервер и конфликт IP", "моделировать на Python логику DHCP-сервера (выдача, резервирование, освобождение)"], "plan": ["Ручное назначение IP-адресов и их автоматическое получение (DHCP)"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "Назначение IP-адресов вручную и их автоматическое получение (DHCP)", "lead": "Это <b>второе занятие</b> из пары. На практическом занятии 5 вы вписали адрес вручную и получили его командой <code>ipconfig /renew</code>. Сегодня мы «поднимаем крышку»: диалог из четырёх сообщений между DHCP-клиентом и сервером (<b>DORA</b>), таймеры аренды, <b>relay</b> к серверу в другой сети, настройка DHCP-сервера на маршрутизаторе Cisco и, главное, реальные неисправности: 169.254.x.x, исчерпанный пул, поддельный DHCP-сервер.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять исходные/целевые IP, MAC и UDP-порты (67/68) на каждом этапе DORA", "рассчитывать срок аренды и таймеры T1 (50%) и T2 (87,5%)", "настраивать DHCP-сервер на маршрутизаторе Cisco IOS командами excluded-address, pool, network, default-router, dns-server, lease", "объяснять, зачем нужен ip helper-address (DHCP relay) и какую роль играет поле giaddr", "определять по признакам 169.254.x.x, исчерпанный пул, поддельный (rogue) DHCP-сервер и конфликт IP", "моделировать на Python логику DHCP-сервера (выдача, резервирование, освобождение)"], "plan": ["Назначение IP-адресов вручную и их автоматическое получение (DHCP)"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,7 +652,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Ручное назначение IP-адресов и их автоматическое получение (DHCP)</h1>
+  <h1>Назначение IP-адресов вручную и их автоматическое получение (DHCP)</h1>
   <p class="lead">Это <b>второе занятие</b> из пары. На практическом занятии 5 вы вписали адрес вручную и получили его командой <code>ipconfig /renew</code>. Сегодня мы «поднимаем крышку»: диалог из четырёх сообщений между DHCP-клиентом и сервером (<b>DORA</b>), таймеры аренды, <b>relay</b> к серверу в другой сети, настройка DHCP-сервера на маршрутизаторе Cisco и, главное, реальные неисправности: 169.254.x.x, исчерпанный пул, поддельный DHCP-сервер.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 6</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>объяснять исходные/целевые IP, MAC и UDP-порты (67/68) на каждом этапе DORA</li><li>рассчитывать срок аренды и таймеры T1 (50%) и T2 (87,5%)</li><li>настраивать DHCP-сервер на маршрутизаторе Cisco IOS командами excluded-address, pool, network, default-router, dns-server, lease</li><li>объяснять, зачем нужен ip helper-address (DHCP relay) и какую роль играет поле giaddr</li><li>определять по признакам 169.254.x.x, исчерпанный пул, поддельный (rogue) DHCP-сервер и конфликт IP</li><li>моделировать на Python логику DHCP-сервера (выдача, резервирование, освобождение)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Ручное назначение IP-адресов и их автоматическое получение (DHCP)</li></ol></div></div><div class="pyto"><p><b>Занятие 2</b> пары: основы мы прошли на практическом занятии 5 и здесь их не повторяем. Правило на сегодня: при любой неисправности сначала найдите <b>признак</b> (что говорит ipconfig?), затем <b>этап</b> (какое сообщение DORA не дошло?). В симуляторе проходите каждый сценарий шаг за шагом.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>объяснять исходные/целевые IP, MAC и UDP-порты (67/68) на каждом этапе DORA</li><li>рассчитывать срок аренды и таймеры T1 (50%) и T2 (87,5%)</li><li>настраивать DHCP-сервер на маршрутизаторе Cisco IOS командами excluded-address, pool, network, default-router, dns-server, lease</li><li>объяснять, зачем нужен ip helper-address (DHCP relay) и какую роль играет поле giaddr</li><li>определять по признакам 169.254.x.x, исчерпанный пул, поддельный (rogue) DHCP-сервер и конфликт IP</li><li>моделировать на Python логику DHCP-сервера (выдача, резервирование, освобождение)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Назначение IP-адресов вручную и их автоматическое получение (DHCP)</li></ol></div></div><div class="pyto"><p><b>Занятие 2</b> пары: основы мы прошли на практическом занятии 5 и здесь их не повторяем. Правило на сегодня: при любой неисправности сначала найдите <b>признак</b> (что говорит ipconfig?), затем <b>этап</b> (какое сообщение DORA не дошло?). В симуляторе проходите каждый сценарий шаг за шагом.</p></div></section>
 <div class="hook"><b class="q">Wi-Fi подключён, но «Интернета нет». ipconfig: 169.254.37.12. Что случилось?</b><p>Вечером в общежитии, когда все заходят одновременно, ваш телефон подключается к Wi-Fi, но ничего не открывается. На ноутбуке <code>ipconfig</code> показывает странный адрес: <code>169.254.37.12</code>. Этот адрес никто не выдавал — компьютер <b>придумал его сам</b>, потому что от DHCP-сервера не пришло ответа. Почему не пришло: сервер выключен, адреса закончились или в сети есть другой «сервер»? Сегодня вы научитесь диагностировать такие случаи.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p class="lead-p">Напоминание из практического занятия 5: клиентские устройства получают адрес от DHCP, а статические устройства стоят вне пула. Теперь в таблице посмотрим на диалог, скрытый за этим <code>ipconfig /renew</code>. Полная теория — в лекции 14 (протокол DHCP).</p>
   <div class="table-wrap"><div class="cap">Таблица 6.1. DORA: кто, кому, с какого адреса</div>
   <table><thead><tr><th>Сообщение</th><th>Направление</th><th>Источник IP:порт</th><th>Назначение IP:порт</th><th>Почему так?</th></tr></thead><tbody>
@@ -703,7 +703,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="DHCP: глубже" data-sub="Практическое занятие 6">
-  <h2>Ручное назначение IP-адресов и их автоматическое получение (DHCP)</h2>
+  <h2>Назначение IP-адресов вручную и их автоматическое получение (DHCP)</h2>
   <p class="lead-p">Три части: 6 сценариев в симуляторе DORA, настройка DHCP-сервера на маршрутизаторе Cisco и диагностика неисправностей. В каждой — сначала признак, затем причина, в конце решение.</p>
 
   <h3>Лаборатория 1: симулятор DORA</h3>
@@ -758,7 +758,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <g class="a06-pk" opacity="0"><rect x="-38" y="-11" width="76" height="22" rx="11" fill="#E11D48"/><text x="0" y="4" text-anchor="middle" style="font:700 11px var(--f-mono);fill:#fff">DISCOVER</text></g>
     </svg>
     <div class="a06-info">
-      <table><tbody class="a06-tb"><tr><td>Состояние</td><td>Выберите сценарий и нажмите «Next step».</td></tr></tbody></table>
+      <table><tbody class="a06-tb"><tr><td>Статус</td><td>Выберите сценарий и нажмите «Next step».</td></tr></tbody></table>
       <div><div class="a06-note">Клиент только что подключился к сети: IP-адреса у него нет (<code>0.0.0.0</code>).</div><div class="a06-res"></div></div>
     </div>
   </div>
@@ -1185,7 +1185,7 @@ if not topildi:
     print("Soxta server topilmadi")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. Relay: выбор пула по giaddr" data-desc="Вводятся число пулов k, затем k строк «ИМЯ сеть/префикс», в конце — giaddr. К сети какого пула относится giaddr — «Hovuz: NOM». Если giaddr равен 0.0.0.0 — «Relay yo‘q: mijoz server bilan bitta tarmoqda». Если подходящего пула нет — «Mos hovuz yo‘q: mijoz APIPA oladi»." data-stdin="3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1">
+  <div class="w-py" id="py-6" data-title="6. Relay: выбор пула по giaddr" data-desc="Количество пулов k, затем k строк «ИМЯ сеть/префикс», в конце giaddr. К сети какого пула относится giaddr — «Hovuz: NOM». Если giaddr равен 0.0.0.0 — «Relay yo‘q: mijoz server bilan bitta tarmoqda». Если подходящий пул не найден — «Mos hovuz yo‘q: mijoz APIPA oladi»." data-stdin="3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1">
   <script type="text/plain" class="kod">
 import ipaddress
 k = int(input())
@@ -1339,7 +1339,7 @@ for _ in range(e):
     <details class="qa"><summary>Зачем нужно поле xid?</summary><p>Чтобы сопоставлять ответы с нужным клиентом, когда много клиентов отправляют запросы одновременно: сервер возвращает в ответе xid клиента.</p></details>
     <details class="qa"><summary>Как ведёт себя клиент при таймерах T1 и T2?</summary><p>T1 (50%) — unicast REQUEST своему серверу; T2 (87,5%) — broadcast REQUEST любому серверу; по окончании срока — отказывается от адреса и начинает с DISCOVER.</p></details>
     <details class="qa"><summary>Что означает адрес 169.254.x.x и как его диагностировать?</summary><p>APIPA: DHCP не ответил. Если у всех — проблема сервера/пути; только у новых — пул исчерпан; в одном сегменте — нет relay.</p></details>
-    <details class="qa"><summary>Назовите основные команды настройки DHCP-сервера на маршрутизаторе Cisco.</summary><p><code>ip dhcp excluded-address</code>, <code>ip dhcp pool ИМЯ</code>, <code>network</code>, <code>default-router</code>, <code>dns-server</code>, <code>lease</code>; проверка: <code>show ip dhcp binding</code>, <code>show ip dhcp pool</code>.</p></details>
+    <details class="qa"><summary>Назовите основные команды настройки DHCP-сервера на маршрутизаторе Cisco.</summary><p><code>ip dhcp excluded-address</code>, <code>ip dhcp pool NOM</code>, <code>network</code>, <code>default-router</code>, <code>dns-server</code>, <code>lease</code>; проверка: <code>show ip dhcp binding</code>, <code>show ip dhcp pool</code>.</p></details>
     <details class="qa"><summary>Как работает DHCP relay? Что такое giaddr?</summary><p>Маршрутизатор принимает broadcast-сообщение клиента и передаёт его серверу как unicast, записывая в giaddr адрес интерфейса со стороны клиента; по этому адресу сервер выбирает пул и возвращает ответ релею.</p></details>
     <details class="qa"><summary>Чем резервирование удобнее статического IP?</summary><p>Адрес всё равно постоянный, но управляется централизованно: на устройстве настраивать ничего не нужно, изменение делается в одном месте, риска конфликта нет.</p></details>
     <details class="qa"><summary>Какую опасность создаёт поддельный DHCP-сервер и как от него защищаются?</summary><p>Выдаёт неверный шлюз/DNS: связь пропадает или трафик идёт через злоумышленника (MITM). Защита — DHCP snooping на коммутаторе и запрет подключения несанкционированных устройств.</p></details>
@@ -1394,8 +1394,8 @@ for _ in range(e):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Предыдущее занятие</small><b>Практическое занятие 5. Ручное назначение IP-адресов и их автоматическое получение (DHCP)</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>Следующее занятие →</small><b>Практическое занятие 7. Концепция основного шлюза</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Предыдущее занятие</small><b>Практическое занятие 5. Назначение IP-адресов вручную и их автоматическое получение (DHCP)</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>Следующее занятие →</small><b>Практическое занятие 7. Концепция шлюза по умолчанию</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

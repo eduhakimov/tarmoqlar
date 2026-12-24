@@ -701,7 +701,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <svg viewBox="0 0 640 260" role="img" aria-label="4 уровня модели TCP/IP">
       <g font-family="Barlow, sans-serif" font-size="14">
         <rect x="20" y="10" width="290" height="54" rx="10" fill="#E11D48"/><text x="36" y="36" fill="#fff" font-weight="700">4 · Прикладной (Application)</text><text x="36" y="55" fill="#fff" font-size="12">HTTP, HTTPS, DNS, SMTP, DHCP, SSH</text>
-        <rect x="20" y="72" width="290" height="54" rx="10" fill="#22C55E"/><text x="36" y="98" fill="#fff" font-weight="700">3 · Транспортный (Transport)</text><text x="36" y="117" fill="#fff" font-size="12">TCP, UDP (QUIC — UDP ustida)</text>
+        <rect x="20" y="72" width="290" height="54" rx="10" fill="#22C55E"/><text x="36" y="98" fill="#fff" font-weight="700">3 · Транспортный (Transport)</text><text x="36" y="117" fill="#fff" font-size="12">TCP, UDP (QUIC — поверх UDP)</text>
         <rect x="20" y="134" width="290" height="54" rx="10" fill="#06B6D4"/><text x="36" y="160" fill="#fff" font-weight="700">2 · Межсетевой (Internet)</text><text x="36" y="179" fill="#fff" font-size="12">IPv4, IPv6, ICMP</text>
         <rect x="20" y="196" width="290" height="54" rx="10" fill="#3B82F6"/><text x="36" y="222" fill="#fff" font-weight="700">1 · Сетевой доступ (Link)</text><text x="36" y="241" fill="#fff" font-size="12">Ethernet, Wi-Fi, PPP, ARP</text>
         <text x="330" y="36" class="svg-text">«Язык» программ: что мы запрашиваем?</text><text x="330" y="55" class="svg-muted">идентификатор: URL, домен</text>
@@ -739,7 +739,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>Номера портов: мост между транспортным и прикладным уровнями</h3>
   <div class="table-wrap"><div class="cap">Таблица 9.1. Популярные порты</div>
-  <table><thead><tr><th>Порт</th><th>Протокол</th><th>Транспорт</th><th>Назначение</th></tr></thead><tbody>
+  <table><thead><tr><th>Порт</th><th>Протокол</th><th>Транспортный</th><th>Назначение</th></tr></thead><tbody>
     <tr><td>20, 21</td><td>FTP</td><td>TCP</td><td>передача файлов (данные, управление)</td></tr>
     <tr><td>22</td><td>SSH</td><td>TCP</td><td>безопасное удалённое управление</td></tr>
     <tr><td>25</td><td>SMTP</td><td>TCP</td><td>отправка почты (между серверами)</td></tr>
@@ -795,8 +795,8 @@ print(portlar.get(port, "Noma’lum port"))
   (function(){
     var w=document.getElementById('m09-map'); if(!w) return;
     var O=[[7,'7 · Прикладной','#E11D48'],[6,'6 · Представления','#F97316'],[5,'5 · Сеансовый','#EAB308'],[4,'4 · Транспортный','#22C55E'],[3,'3 · Сетевой','#06B6D4'],[2,'2 · Канальный','#3B82F6'],[1,'1 · Физический','#8B5CF6']];
-    var T4=[['app','Прикладной',[7,6,5],'#E11D48'],['tr','Транспорт',[4],'#22C55E'],['net','Межсетевой',[3],'#06B6D4'],['link','Сетевой доступ (Link)',[2,1],'#3B82F6']];
-    var T5=[['app','Прикладной',[7,6,5],'#E11D48'],['tr','Транспорт',[4],'#22C55E'],['net','Сетевой',[3],'#06B6D4'],['link','Канальный',[2],'#3B82F6'],['phy','Физический',[1],'#8B5CF6']];
+    var T4=[['app','Прикладной',[7,6,5],'#E11D48'],['tr','Транспортный',[4],'#22C55E'],['net','Межсетевой',[3],'#06B6D4'],['link','Сетевой доступ (Link)',[2,1],'#3B82F6']];
+    var T5=[['app','Прикладной',[7,6,5],'#E11D48'],['tr','Транспортный',[4],'#22C55E'],['net','Сетевой',[3],'#06B6D4'],['link','Канальный',[2],'#3B82F6'],['phy','Физический',[1],'#8B5CF6']];
     var P={'HTTP':[[7],'app','Запросы и ответы веб-страниц. Поверх TCP (порт 80).'],'HTTPS':[[7,6],'app','HTTP + шифрование TLS (порт 443). В OSI шифрование объясняют как функцию уровня представления.'],'DNS':[[7],'app','Преобразует доменное имя в IP-адрес, в основном по UDP 53.'],'SMTP':[[7],'app','Отправка почты, TCP 25.'],'DHCP':[[7],'app','Автоматическая выдача IP (лекция 14). Прикладной протокол, работающий поверх UDP 67/68.'],'SSH':[[7],'app','Зашифрованный удалённый терминал, TCP 22.'],'TLS':[[6,5],'app','Шифрование и защищённый сеанс. В TCP/IP это библиотека, стоящая между прикладным и транспортным уровнями.'],'UTF-8, JPEG':[[6],'app','Форматы кодирования и сжатия — уровень представления OSI; в TCP/IP — внутри приложения.'],'RPC, NetBIOS':[[5],'app','Управление сеансом — 5-й уровень OSI, в TCP/IP — прикладной уровень.'],'TCP':[[4],'tr','Надёжный транспорт с установлением соединения.'],'UDP':[[4],'tr','Быстрый транспорт без установления соединения.'],'IPv4 / IPv6':[[3],'net','Логическая адресация и маршрутизация.'],'ICMP':[[3],'net','Служебные сообщения и сообщения об ошибках (ping, traceroute). Переносится внутри IP, но относится к 3-му уровню.'],'ARP':[[2,3],'link','Сопоставляет IP-адрес с MAC-адресом. В OSI находится на границе уровней 2 и 3; RFC 1122 относит его к канальному уровню (link).'],'Ethernet':[[2,1],'link','Формат кадра (2) и стандарты кабеля и сигнала (1).'],'Wi-Fi 802.11':[[2,1],'link','Передача кадров по радиоканалу.'],'Switch':[[2],'link','Устройство, которое пересылает кадры по MAC-адресу.'],'Router':[[3],'net','Устройство, которое маршрутизирует пакеты по IP-адресу.'],'Оптическое волокно, UTP':[[1],'link','Физическая среда (лекция 7).']};
     var v=4,sel=null;
     function draw(){
@@ -942,8 +942,8 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
   [{"q":"Сколько уровней в модели TCP/IP по RFC 1122?","o":["4","7","5","3"],"a":0,"e":"Link, Internet, Transport, Application."},
-   {"q":"Какому уровню TCP/IP соответствуют сеансовый уровень, уровень представления и прикладной уровень OSI?","o":["Прикладной","Транспорт","Межсетевой","Сетевой доступ"],"a":0,"e":"Все три функции объединены в прикладном уровне."},
-   {"q":"На каком уровне модели TCP/IP находится протокол IP?","o":["Межсетевой","Транспорт","Прикладной","Сетевой доступ"],"a":0,"e":"Межсетевой уровень — соответствует OSI 3."},
+   {"q":"Какому уровню TCP/IP соответствуют сеансовый уровень, уровень представления и прикладной уровень OSI?","o":["Прикладной","Транспортный","Межсетевой","Сетевой доступ"],"a":0,"e":"Все три функции объединены в прикладном уровне."},
+   {"q":"На каком уровне модели TCP/IP находится протокол IP?","o":["Межсетевой","Транспортный","Прикладной","Сетевой доступ"],"a":0,"e":"Межсетевой уровень — соответствует OSI 3."},
    {"q":"Когда ARPANET полностью перешла на TCP/IP?","o":["1 января 1983 года","1969 год","1991 год","1974 год"],"a":0,"e":"«День флага» — 1 января 1983 года."},
    {"q":"Какое утверждение правильно выражает отличие OSI от TCP/IP?","o":["OSI — сначала модель, потом протоколы; TCP/IP — сначала протоколы, потом модель","Обе созданы одновременно одной организацией","В TCP/IP больше уровней, чем в OSI","OSI предназначена только для беспроводных сетей"],"a":0,"e":"Поэтому OSI теоретически чиста, а TCP/IP практична."},
    {"q":"Какой транспортный протокол и порт обычно используют DNS-запросы?","o":["UDP, 53","TCP, 80","UDP, 67","TCP, 443"],"a":0,"e":"TCP 53 также используется для больших ответов."},
@@ -1021,8 +1021,8 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>← Предыдущее занятие</small><b>Лекция 8. 7 уровней модели OSI — понятия и функции</b></a><a class="next" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>Следующее занятие →</small><b>Лекция 10. Архитектура «клиент-сервер» и одноранговая архитектура</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По рабочей программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>← Предыдущее занятие</small><b>Лекция 8. 7 уровней модели OSI — понятия и функции</b></a><a class="next" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>Следующее занятие →</small><b>Лекция 10. Архитектура клиент-сервер и одноранговая архитектура</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

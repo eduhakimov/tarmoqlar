@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Практическое занятие 17</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Файл — тоже пассажир</span>
+    <span class="chip">⚡ Файл тоже пассажир</span>
   </div>
   <div class="num">17</div>
 </header>
@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"FTP (File Transfer Protocol)","d":"Классический протокол передачи файлов поверх TCP (RFC 959). Два канала: управляющий — порт 21, данных — отдельное соединение. Пароль передаётся открытым текстом."},
    {"t":"Управляющий канал (control)","d":"Постоянное TCP-соединение, по которому обмениваются командами (USER, PASS, LIST, RETR…) и кодами ответов (220, 331, 230…); порт сервера 21."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 17.1. Три протокола с первого взгляда</div>
   <table><thead><tr><th>Особенность</th><th>FTP</th><th>TFTP</th><th>SFTP</th></tr></thead><tbody>
     <tr><td>Транспорт / порт</td><td>TCP 21 (+ канал данных)</td><td>UDP 69 (затем динамический порт)</td><td>TCP 22 (SSH)</td></tr>
@@ -696,15 +696,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>(соединение)</td><td>Подключение к TCP 21</td><td><code>220</code></td><td>Сервер готов (приветствие при подключении)</td></tr>
     <tr><td><code>USER aziz</code></td><td>Вход (логин)</td><td><code>331</code></td><td>Логин принят, нужен пароль</td></tr>
     <tr><td><code>PASS ****</code></td><td>Пароль</td><td><code>230</code> / <code>530</code></td><td>Вход выполнен / неверный логин или пароль</td></tr>
-    <tr><td><code>PWD</code>, <code>CWD папка</code></td><td>Текущая папка, переход в папку</td><td><code>257</code> / <code>250</code></td><td>Текущая папка показана / папка изменена</td></tr>
+    <tr><td><code>PWD</code>, <code>CWD papka</code></td><td>Текущая папка, переход в папку</td><td><code>257</code> / <code>250</code></td><td>Текущая папка показана / папка изменена</td></tr>
     <tr><td><code>PASV</code> / <code>PORT h1,h2,h3,h4,p1,p2</code></td><td>Режим канала данных</td><td><code>227</code> / <code>200</code></td><td>Переход в пассивный режим (с адресом) / команда выполнена</td></tr>
     <tr><td><code>LIST</code></td><td>Список папок</td><td><code>150</code></td><td>Канал данных открывается</td></tr>
-    <tr><td><code>RETR файл</code> / <code>STOR файл</code></td><td>Скачивание / загрузка</td><td><code>226</code> / <code>550</code></td><td>Передача завершена, канал данных закрыт / файл не найден или нет доступа</td></tr>
+    <tr><td><code>RETR fayl</code> / <code>STOR fayl</code></td><td>Скачивание / загрузка</td><td><code>226</code> / <code>550</code></td><td>Передача завершена, канал данных закрыт / файл не найден или нет доступа</td></tr>
     <tr><td><code>TYPE I</code> / <code>TYPE A</code></td><td>Двоичный / текстовый режим</td><td><code>200</code></td><td>Команда выполнена</td></tr>
     <tr><td><code>QUIT</code></td><td>Выход</td><td><code>221</code></td><td>До свидания</td></tr>
   </tbody></table></div>
   <p>Первая цифра кода ответа — самая важная: <b>1</b> — процесс начался, подождите; <b>2</b> — успешно завершено; <b>3</b> — нужна дополнительная информация; <b>4</b> — временная ошибка (попробуйте ещё раз); <b>5</b> — постоянная ошибка.</p>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"FTP передаёт файлы по управляющему каналу (порт 21).","a":false,"e":"Порт 21 — только команды и ответы; файлы идут по отдельному каналу данных."},
    {"s":"TFTP запрашивает имя пользователя и пароль.","a":false,"e":"В TFTP нет аутентификации вообще — поэтому его используют только в доверенной локальной сети."},
    {"s":"SFTP — это вариант FTP с шифрованием TLS.","a":false,"e":"Это FTPS. А SFTP — совершенно другой протокол внутри SSH."},
@@ -860,7 +860,7 @@ sftp&gt; bye</pre></div>
   <h2>Самостоятельные задания</h2>
   <p class="lead-p">7 заданий: вычисление, построение и разбор сообщений протоколов. Используйте <code>input()</code> без приглашения.</p>
 
-  <div class="w-py" id="py-1" data-title="1. Код ответа FTP" data-desc="Вводится трёхзначный код ответа FTP. По первой цифре: 1 → «Kuting: jarayon boshlandi» (подождите: процесс начался), 2 → «Muvaffaqiyat» (успех), 3 → «Qo‘shimcha ma’lumot kerak» (нужна дополнительная информация), 4 → «Vaqtinchalik xato» (временная ошибка), 5 → «Doimiy xato» (постоянная ошибка), иначе → «Noto‘g‘ri kod» (неверный код). Выводите узбекские тексты точно так, как они записаны." data-stdin="331">
+  <div class="w-py" id="py-1" data-title="1. Код ответа FTP" data-desc="Вводится трёхзначный код ответа FTP. По первой цифре: 1 → «Kuting: jarayon boshlandi», 2 → «Muvaffaqiyat», 3 → «Qo‘shimcha ma’lumot kerak», 4 → «Vaqtinchalik xato», 5 → «Doimiy xato», другое → «Noto‘g‘ri kod»." data-stdin="331">
   <script type="text/plain" class="kod">
 kod = input().strip()
   </script>
@@ -993,11 +993,11 @@ print("Xatolar:", xato)
     <p>Виртуальный FTP-сервер. Пользователь: <code>aziz</code>, пароль: <code>adu2026</code>. Файловая система: в <code>/</code> есть папка <code>lab</code> и файл <code>readme.txt</code>; в <code>/lab</code> — <code>topologiya.pkt</code> и <code>hisobot.docx</code>. Вход: число команд n и n команд. На каждую команду выведите одну строку ответа:</p>
     <ul>
       <li>В начале сеанса (перед первой командой) — <code>220 Xush kelibsiz</code>.</li>
-      <li><code>USER имя</code> → <code>331 Parol kerak</code>. <code>PASS p</code> → если предыдущий USER был aziz и пароль верный — <code>230 Kirildi</code>, иначе <code>530 Login xato</code>.</li>
+      <li><code>USER nom</code> → <code>331 Parol kerak</code>. <code>PASS p</code> → если перед этим был USER aziz и пароль верный — <code>230 Kirildi</code>, иначе <code>530 Login xato</code>.</li>
       <li>Если вход не выполнен, любая команда, кроме USER, PASS, QUIT → <code>530 Avval kiring</code>.</li>
-      <li><code>PWD</code> → <code>257 "/текущая"</code>. <code>CWD папка</code> (только <code>lab</code>, <code>..</code> или <code>/</code>) → <code>250 OK</code>; если не существует — <code>550 Papka yo‘q</code>.</li>
+      <li><code>PWD</code> → <code>257 "/joriy"</code>. <code>CWD papka</code> (только <code>lab</code>, <code>..</code> или <code>/</code>) → <code>250 OK</code>; если не существует — <code>550 Papka yo‘q</code>.</li>
       <li><code>LIST</code> → <code>226 </code> + имена в текущей папке в алфавитном порядке, через запятую и пробел.</li>
-      <li><code>RETR файл</code> → если файл есть в текущей папке — <code>226 fayl yuborildi</code>, иначе <code>550 Fayl yo‘q</code>.</li>
+      <li><code>RETR fayl</code> → если файл есть в текущей папке — <code>226 fayl yuborildi</code>, иначе <code>550 Fayl yo‘q</code>.</li>
       <li><code>QUIT</code> → <code>221 Xayr</code>, и остальные команды не выполняются. Неизвестная команда → <code>502 Buyruq qo‘llanmaydi</code>.</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
@@ -1122,8 +1122,8 @@ for _ in range(n):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>← Предыдущий урок</small><b>Практическое занятие 16. HTTP, HTTPS и механизм их работы</b></a><a class="next" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>Следующий урок →</small><b>Практическое занятие 18. SNMP — протокол мониторинга сети</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 16. HTTP, HTTPS и механизм их работы</b></a><a class="next" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>Следующее занятие →</small><b>Практическое занятие 18. SNMP — протокол мониторинга сети</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

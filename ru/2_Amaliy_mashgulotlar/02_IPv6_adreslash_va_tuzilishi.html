@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Практическое занятие 2</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ 128 бит — практически неограниченное число адресов</span>
+    <span class="chip">⚡ 128 бит — бесконечные адреса</span>
   </div>
   <div class="num">02</div>
 </header>
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>Адрес IPv6 — это <b>128 бит</b>. Он делится на 8 групп по 16 бит, и каждая группа записывается 4 шестнадцатеричными (hex) цифрами (одна hex-цифра = 4 бита). Например:</p>
   <pre class="code"><span class="code-cap">полная (exploded) форма</span>2001:0db8:0000:0000:0000:ff00:0042:8329
  г1   г2   г3   г4   г5   г6   г7   г8
@@ -698,7 +698,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>6</td><td>Буквы пишутся строчными</td><td><code>2001:DB8::FF</code> → <code>2001:db8::ff</code></td></tr>
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">Таблица 2.2. Основные типы адресов IPv6</div>
-  <table><thead><tr><th>Вид</th><th>Префикс</th><th>Начинается с</th><th>Аналог в IPv4</th></tr></thead><tbody>
+  <table><thead><tr><th>Тип</th><th>Префикс</th><th>Начинается с</th><th>Аналог в IPv4</th></tr></thead><tbody>
     <tr><td>Global unicast</td><td>2000::/3</td><td>2… или 3…</td><td>публичный (public) адрес</td></tr>
     <tr><td>Link-local</td><td>fe80::/10</td><td>fe80:…</td><td>169.254.x.x (APIPA)</td></tr>
     <tr><td>Уникальный локальный (ULA)</td><td>fc00::/7</td><td>fc… или fd…</td><td>10.x, 172.16–31.x, 192.168.x</td></tr>
@@ -1164,8 +1164,8 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="01_IPv4_adreslash_va_manzil_sinflari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 1. Адресация IPv4 и классы адресов</b></a><a class="next" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>Следующее занятие →</small><b>Практическое занятие 3. Subnetting – разделение сетей на более мелкие сегменты</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="01_IPv4_adreslash_va_manzil_sinflari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 1. Адресация IPv4 и классы адресов</b></a><a class="next" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>Следующее занятие →</small><b>Практическое занятие 3. Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

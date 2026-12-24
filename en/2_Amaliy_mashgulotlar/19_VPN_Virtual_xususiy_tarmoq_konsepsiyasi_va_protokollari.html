@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 19. VPN – the Virtual Private Network Concept and Protocols (PPTP, L2TP, IPSec) — Computer Networks</title>
+<title>Practical class 19. VPN – the Virtual Private Network concept and protocols (PPTP, L2TP, IPSec) — Computer Networks</title>
 <meta name="description" content="Logging in to the university’s internal portal from a café’s Wi-Fi, or making the Andijan branch “one network” with the head office in Tashkent — that is the job of a VPN. Today you will work out by hand how a packet is wrapped into a tunnel (encapsulation), how many bytes each protocol “eats”, why PPTP became history and how an IPSec tunnel…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>VPN – the Virtual Private Network concept and protocols (PPTP, L2TP, IPSec)</h1>
   <p class="lead">Logging in to the university’s internal portal from a café’s Wi-Fi, or making the Andijan branch “one network” with the head office in Tashkent — that is the job of a VPN. Today you will work out by hand how a packet is <b>wrapped</b> into a tunnel (encapsulation), how many bytes each protocol “eats”, why PPTP became history and how an IPSec tunnel is negotiated, then see it in a simulator and check it in Python.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 19</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Wrap it, encrypt it, deliver it</span>
+    <span class="chip">⚡ Wrap the packet, encrypt it, deliver it</span>
   </div>
   <div class="num">19</div>
 </header>
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>A VPN does three jobs: <b>confidentiality</b> (encryption — an outside observer cannot read the content), <b>integrity</b> (if a packet is altered on the way, the receiver notices) and <b>authentication</b> (assurance that the party at the other end of the tunnel is exactly the expected gateway or user). We will look at this triad more deeply in the next lesson as the CIA triad.</p>
   <figure class="fig">
     <svg viewBox="0 0 760 210" role="img" aria-label="Site-to-site VPN diagram" style="width:100%;height:auto">
@@ -774,15 +774,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="tab" data-label="OpenVPN / WireGuard">
       <p><b>OpenVPN</b> — an open-source VPN based on TLS; it works with certificates, over UDP or TCP (over TCP 443 it passes through firewalls easily). Flexible, but its configuration is larger.</p>
       <p><b>WireGuard</b> — a modern protocol with very compact code; included in the Linux kernel since 2020. Its cryptography is fixed (ChaCha20-Poly1305, Curve25519), there is no “algorithm negotiation” — so the chance of a configuration mistake is small. The overhead over IPv4 is about 60 bytes.</p>
-      <pre class="code"><span class="code-cap">wg0.conf (example, placeholders instead of keys)</span>[Interface]
-PrivateKey = &lt;client-private-key&gt;
+      <pre class="code"><span class="code-cap">wg0.conf (sample, placeholders instead of keys)</span>[Interface]
+PrivateKey = &lt;mijoz-maxfiy-kaliti&gt;
 Address    = 10.8.0.5/32
 DNS        = 10.2.0.53
 
 [Peer]
-PublicKey  = &lt;server-public-key&gt;
+PublicKey  = &lt;server-ochiq-kaliti&gt;
 Endpoint   = vpn.misol.uz:51820
-AllowedIPs = 10.2.0.0/16, 10.8.0.0/24   # only these networks go into the tunnel (split tunneling)
+AllowedIPs = 10.2.0.0/16, 10.8.0.0/24   # faqat shu tarmoqlar tunnelga (split tunneling)
 PersistentKeepalive = 25</pre>
     </div>
   </div>
@@ -1161,9 +1161,9 @@ print("Jami:", jami)
     <h3>Boss level: “Why won’t the tunnel come up?” — a configuration auditor</h3>
     <p>You are the department’s network engineer. The simplified configuration of two gateways arrives one per line: <code>enc=aes256;hash=sha256;dh=14;psk=Kalit;local=10.1.0.0/16;remote=10.2.0.0/16</code> (the order of the keys may differ). The program must check the following <b>in this order</b> <span class="xp">+60 XP</span>:</p>
     <ol>
-      <li>if <code>enc</code>, <code>hash</code>, <code>dh</code> differ — for each one <code>IKE xato: enc mos emas (aes256 / aes128)</code> (A’s value / B’s value);</li>
-      <li>if <code>psk</code> differs — <code>IKE xato: psk mos emas</code> (do not print the key to the screen!);</li>
-      <li>if A.local ≠ B.remote or A.remote ≠ B.local — <code>Proxy-ID mos emas</code>;</li>
+      <li>If <code>enc</code>, <code>hash</code> or <code>dh</code> differ — for each one <code>IKE xato: enc mos emas (aes256 / aes128)</code> (A's value / B's value);</li>
+      <li>If <code>psk</code> differs — <code>IKE xato: psk mos emas</code> (do not print the key on screen!);</li>
+      <li>If A.local ≠ B.remote or A.remote ≠ B.local — <code>Proxy-ID mos emas</code>;</li>
       <li>if the networks A.local and A.remote overlap — <code>Subnetlar ustma-ust</code>;</li>
       <li>if there are no errors <code>Tunnel UP</code>, otherwise at the end <code>Tunnel DOWN</code>;</li>
       <li>regardless of the errors, <b>at the very end</b>: if A’s dh is 1, 2 or 5 — <code>Ogohlantirish: DH guruhi zaif</code>; if enc is des or 3des — <code>Ogohlantirish: shifr eskirgan</code>.</li>
@@ -1293,7 +1293,7 @@ if A["enc"] in ("des", "3des"):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>← Previous lesson</small><b>Practical class 18. SNMP – the Network Monitoring Protocol</b></a><a class="next" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>Next lesson →</small><b>Practical class 20. Fundamentals of Network Security and Types of Threats</b></a></nav>
+<nav class="pager"><a class="prev" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>← Previous lesson</small><b>Practical class 18. SNMP – the network monitoring protocol</b></a><a class="next" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>Next lesson →</small><b>Practical class 20. Fundamentals of network security and types of threats</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

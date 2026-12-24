@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 10. What Is Routing and How Does It Work — Computer Networks</title>
+<title>Practical class 10. What routing is and how it works — Computer Networks</title>
 <meta name="description" content="In classes 8–9 you learned to measure, split and merge networks. Now the main question: how does a packet find its way from one network to another? In this class you will meet the router’s “brain” — the routing table, apply the longest prefix rule by hand and in Python, and in the command line of a virtual Cisco router">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "net", "title": "What Is Routing and How Does It Work", "lead": "In classes 8–9 you learned to measure, split and merge networks. Now the main question: how does a packet find its way from one network to another? In this class you will meet the router’s “brain” — the <b>routing table</b>, apply the <b>longest prefix</b> rule by hand and in Python, and, by entering the <code>show ip route</code>, <code>ping</code> and <code>traceroute</code> commands in the command line of a virtual Cisco router, follow a packet’s path from Andijan to Samarkand — and even “catch” a routing loop.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish the concepts of routing (path selection) and forwarding (packet transmission)", "explain step by step how a router processes each packet (TTL, lookup, ARP, a new frame)", "read the C, L, S, O, R entries in a routing table, the administrative distance and the metric", "find the outgoing route with the longest prefix match (LPM) rule", "explain the role of the default route (0.0.0.0/0) and the “gateway of last resort”", "identify routing problems (no route, a loop) from the output of show ip route, ping and traceroute"], "plan": ["What Is Routing and How Does It Work"], "file": "10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "net", "title": "What routing is and how it works", "lead": "In classes 8–9 you learned to measure, split and merge networks. Now the main question: how does a packet find its way from one network to another? In this class you will meet the router’s “brain” — the <b>routing table</b>, apply the <b>longest prefix</b> rule by hand and in Python, and, by entering the <code>show ip route</code>, <code>ping</code> and <code>traceroute</code> commands in the command line of a virtual Cisco router, follow a packet’s path from Andijan to Samarkand — and even “catch” a routing loop.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish the concepts of routing (path selection) and forwarding (packet transmission)", "explain step by step how a router processes each packet (TTL, lookup, ARP, a new frame)", "read the C, L, S, O, R entries in a routing table, the administrative distance and the metric", "find the outgoing route with the longest prefix match (LPM) rule", "explain the role of the default route (0.0.0.0/0) and the “gateway of last resort”", "identify routing problems (no route, a loop) from the output of show ip route, ping and traceroute"], "plan": ["What routing is and how it works"], "file": "10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>What Is Routing and How Does It Work</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>What routing is and how it works</h1>
   <p class="lead">In classes 8–9 you learned to measure, split and merge networks. Now the main question: how does a packet find its way from one network to another? In this class you will meet the router’s “brain” — the <b>routing table</b>, apply the <b>longest prefix</b> rule by hand and in Python, and, by entering the <code>show ip route</code>, <code>ping</code> and <code>traceroute</code> commands in the command line of a virtual Cisco router, follow a packet’s path from Andijan to Samarkand — and even “catch” a routing loop.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 10</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>distinguish the concepts of routing (path selection) and forwarding (packet transmission)</li><li>explain step by step how a router processes each packet (TTL, lookup, ARP, a new frame)</li><li>read the C, L, S, O, R entries in a routing table, the administrative distance and the metric</li><li>find the outgoing route with the longest prefix match (LPM) rule</li><li>explain the role of the default route (0.0.0.0/0) and the “gateway of last resort”</li><li>identify routing problems (no route, a loop) from the output of show ip route, ping and traceroute</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>What Is Routing and How Does It Work</li></ol></div></div><div class="pyto"><p>I know my address, but not the way. Every router looks at the signpost at the crossroads: “towards 172.16 — turn right, everything else — straight ahead.” Today you will learn to read these signposts. Be careful: if two crossroads point at each other, I will go round and round until I perish!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>distinguish the concepts of routing (path selection) and forwarding (packet transmission)</li><li>explain step by step how a router processes each packet (TTL, lookup, ARP, a new frame)</li><li>read the C, L, S, O, R entries in a routing table, the administrative distance and the metric</li><li>find the outgoing route with the longest prefix match (LPM) rule</li><li>explain the role of the default route (0.0.0.0/0) and the “gateway of last resort”</li><li>identify routing problems (no route, a loop) from the output of show ip route, ping and traceroute</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>What routing is and how it works</li></ol></div></div><div class="pyto"><p>I know my address, but not the way. Every router looks at the signpost at the crossroads: “towards 172.16 — turn right, everything else — straight ahead.” Today you will learn to read these signposts. Be careful: if two crossroads point at each other, I will go round and round until I perish!</p></div></section>
 <div class="hook"><b class="q">How does a packet sent from Andijan to a server in Samarkand know the way?</b><p>A Yandex Go driver enters the whole route into the navigator in advance. A packet, though, has no map at all — only an address. At every crossroads a “guide” — the <b>router</b> — moves it one step closer: “go to the next router.” Then the next one takes another step… The whole Internet is built on these “one-step” decisions. Today we look at how these decisions are made from the inside.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>From class 7: if a computer determines with the mask that the address is not on its own network, it hands the packet to the <b>default gateway</b> — the router. From classes 8–9: network = address + prefix. Today we go “inside” the router: how does it decide where to forward a packet?</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-xarita: Routing (control plane)</h4><p style="margin:0">“Which way do we reach which network?” — filling the table. Sources: connected interfaces, static routes written by the administrator (classes 11–12), dynamic protocols — RIP, OSPF, BGP (classes 13–14). It changes over seconds and minutes.</p></div>
@@ -702,7 +702,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="How routing works" data-sub="Class 10">
-  <h2>What Is Routing and How Does It Work</h2>
+  <h2>What routing is and how it works</h2>
   <p class="lead-p">First we look at how a router processes each packet, then we work with the main rule of decision making — the longest prefix — and finally try everything out on a virtual router.</p>
 
   <h3>What does a router do with a packet?</h3>
@@ -731,7 +731,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout warn"><span class="ct">Warning</span><p>LPM works <b>before the administrative distance</b>. AD and the metric are only for choosing among entries with the same prefix (for example both /16): if a /24 comes from RIP and a /16 from OSPF, and the address also matches the /24, RIP’s /24 is chosen, even though its AD is larger.</p></div>
 
   <h3>The default route and the “gateway of last resort”</h3>
-  <p>Your home router does not know the billions of addresses on the Internet. It has a single line: <code>0.0.0.0/0 via provider</code>. An entry with a /0 prefix matches any address, but because it is the shortest, it works only when nothing else matches. The “default gateway” on a computer (class 7) is exactly this idea as seen on a host. See your computer’s table for yourself:</p>
+  <p>Your home router does not know the billions of addresses on the Internet. It has a single line: <code>0.0.0.0/0 via provayder</code>. An entry with a /0 prefix matches any address, but because it is the shortest, it works only when nothing else matches. The “default gateway” on a computer (class 7) is exactly this idea as seen on a host. See your computer’s table for yourself:</p>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd and bash — the routing table</span></div><pre>C:\&gt; route print -4
 ...
 Network Destination        Netmask          Gateway       Interface  Metric
@@ -1239,7 +1239,7 @@ for _ in range(q):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← Previous lesson</small><b>Practical class 9. The CIDR (Classless Inter-Domain Routing) Concept</b></a><a class="next" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Next lesson →</small><b>Practical class 11. Static Routing and Configuration</b></a></nav>
+<nav class="pager"><a class="prev" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← Previous lesson</small><b>Practical class 9. The CIDR (Classless Inter-Domain Routing) concept</b></a><a class="next" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Next lesson →</small><b>Practical class 11. Static routing and configuration</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

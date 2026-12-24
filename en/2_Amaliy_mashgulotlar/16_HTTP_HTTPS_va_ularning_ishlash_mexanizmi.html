@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 16. HTTP, HTTPS and How They Work — Computer Networks</title>
+<title>Practical class 16. HTTP, HTTPS and how they work — Computer Networks</title>
 <meta name="description" content="Every time you open a product on Uzum, pay through Payme or log in to HEMIS, your browser sends an HTTP request to a server and receives an HTTP response. Today you open and read these “letters”: the request line, headers, status codes, cookies. Then HTTPS — that is, how HTTP works inside the TLS “armor” ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP, HTTPS and How They Work", "lead": "Every time you open a product on Uzum, pay through Payme or log in to HEMIS, your browser sends an <b>HTTP request</b> to a server and receives an <b>HTTP response</b>. Today you open and read these “letters”: the request line, headers, status codes, cookies. Then you will see in the simulator how <b>HTTPS</b> — that is, HTTP inside the TLS “armor” — works, what handshake lies behind the padlock icon, and you will write Python programs that analyze HTTP messages.", "duration": "2 academic hours (80 minutes)", "goals": ["you can read and write the structure of an HTTP request and response (start line, headers, blank line, body)", "you can distinguish the main methods (GET, POST, PUT, DELETE, HEAD) and the classes of status codes (1xx–5xx)", "you can split a URL into parts and identify the port, path and query parameters", "you can explain that HTTPS = HTTP + TLS, the stages of the TLS 1.3 handshake and the role of the certificate", "you can read the output of curl -v and netstat and analyze a connection", "you can write Python programs that parse and build HTTP messages"], "plan": ["HTTP, HTTPS and How They Work"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP, HTTPS and how they work", "lead": "Every time you open a product on Uzum, pay through Payme or log in to HEMIS, your browser sends an <b>HTTP request</b> to a server and receives an <b>HTTP response</b>. Today you open and read these “letters”: the request line, headers, status codes, cookies. Then you will see in the simulator how <b>HTTPS</b> — that is, HTTP inside the TLS “armor” — works, what handshake lies behind the padlock icon, and you will write Python programs that analyze HTTP messages.", "duration": "2 academic hours (80 minutes)", "goals": ["you can read and write the structure of an HTTP request and response (start line, headers, blank line, body)", "you can distinguish the main methods (GET, POST, PUT, DELETE, HEAD) and the classes of status codes (1xx–5xx)", "you can split a URL into parts and identify the port, path and query parameters", "you can explain that HTTPS = HTTP + TLS, the stages of the TLS 1.3 handshake and the role of the certificate", "you can read the output of curl -v and netstat and analyze a connection", "you can write Python programs that parse and build HTTP messages"], "plan": ["HTTP, HTTPS and how they work"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,18 +651,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>HTTP, HTTPS and How They Work</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>HTTP, HTTPS and how they work</h1>
   <p class="lead">Every time you open a product on Uzum, pay through Payme or log in to HEMIS, your browser sends an <b>HTTP request</b> to a server and receives an <b>HTTP response</b>. Today you open and read these “letters”: the request line, headers, status codes, cookies. Then you will see in the simulator how <b>HTTPS</b> — that is, HTTP inside the TLS “armor” — works, what handshake lies behind the padlock icon, and you will write Python programs that analyze HTTP messages.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 16</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Request goes — response comes</span>
+    <span class="chip">⚡ A request goes, a response comes</span>
   </div>
   <div class="num">16</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can read and write the structure of an HTTP request and response (start line, headers, blank line, body)</li><li>you can distinguish the main methods (GET, POST, PUT, DELETE, HEAD) and the classes of status codes (1xx–5xx)</li><li>you can split a URL into parts and identify the port, path and query parameters</li><li>you can explain that HTTPS = HTTP + TLS, the stages of the TLS 1.3 handshake and the role of the certificate</li><li>you can read the output of curl -v and netstat and analyze a connection</li><li>you can write Python programs that parse and build HTTP messages</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>HTTP, HTTPS and How They Work</li></ol></div></div><div class="pyto"><p>HTTP is a text protocol: a request and a response can be read with the naked eye. That is why the best way to learn it is to write and analyze messages yourself. In every task, pay attention to the blank line at the end of the lines: it marks the end of the headers :ik-quti:</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can read and write the structure of an HTTP request and response (start line, headers, blank line, body)</li><li>you can distinguish the main methods (GET, POST, PUT, DELETE, HEAD) and the classes of status codes (1xx–5xx)</li><li>you can split a URL into parts and identify the port, path and query parameters</li><li>you can explain that HTTPS = HTTP + TLS, the stages of the TLS 1.3 handshake and the role of the certificate</li><li>you can read the output of curl -v and netstat and analyze a connection</li><li>you can write Python programs that parse and build HTTP messages</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>HTTP, HTTPS and how they work</li></ol></div></div><div class="pyto"><p>HTTP is a text protocol: a request and a response can be read with the naked eye. That is why the best way to learn it is to write and analyze messages yourself. In every task, pay attention to the blank line at the end of the lines: it marks the end of the headers :ik-quti:</p></div></section>
 <div class="hook"><b class="q">Why is it risky to enter a password on a site opened with http://, but not with https://?</b><p>With plain HTTP, your request — password, card number, message — travels across the network as <b>plain text</b>. On open Wi-Fi in a cafe, the person sitting next to you can read it word for word with Wireshark. With HTTPS, the same text is encrypted with TLS and reaches only the real server. Today we open up the “inner world” of both.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>An HTTP message is plain text. Each line ends with <code>\r\n</code> (CRLF), after the headers comes a <b>blank line</b>, and then (if present) the <b>body</b>.</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-yuborish: Request</h4><pre class="code">GET /katalog?q=telefon HTTP/1.1
@@ -711,7 +711,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
     <tr><td><code>405 Method Not Allowed</code></td><td>This address does not accept this method</td><td>A form needs POST instead of GET</td></tr>
     <tr><td><code>500 / 502 / 503</code></td><td>Internal server error / gateway error / service temporarily unavailable</td><td>When exam results are published</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In HTTP, the headers are separated from the body by a blank line.","a":true,"e":"The blank line (CRLF CRLF) is the “headers are finished” marker."},
    {"s":"404 is a server error.","a":false,"e":"4xx is a client error (the requested resource does not exist). Server errors are 5xx."},
    {"s":"HTTPS runs on port 443 by default.","a":true,"e":"HTTP — 80, HTTPS — 443."},
@@ -720,7 +720,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
 </section>
 
 <section class="sec" data-toc="HTTP and HTTPS in practice" data-sub="Practical class 16">
-  <h2>HTTP, HTTPS and How They Work</h2>
+  <h2>HTTP, HTTPS and how they work</h2>
   <p class="lead-p">Three sample tasks: “assembling” a request by hand, reading the output of curl -v, and watching a TLS handshake.</p>
 
   <h3>Sample task 1. Assemble the request yourself</h3>
@@ -1070,7 +1070,7 @@ print(host, yol)
       <li><code>GET /</code> → <code>200 OK</code>, body «Bosh sahifa».</li>
       <li><code>GET /talaba?id=N</code> → if id is 1 or 2 then <code>200 OK</code> and the body «Aziz» / «Malika» respectively; any other id → <code>404 Not Found</code>, «Talaba topilmadi».</li>
       <li><code>POST /login</code> → if the body is «parol=adu2026» then <code>200 OK</code>, «Xush kelibsiz»; otherwise <code>401 Unauthorized</code>, «Parol noto‘g‘ri».</li>
-      <li>Another method on an existing path (/, /talaba, /login) → <code>405 Method Not Allowed</code>, «Metod mumkin emas».</li>
+      <li>A different method on an existing path (/, /talaba, /login) → <code>405 Method Not Allowed</code>, «Metod mumkin emas».</li>
       <li>Any other path → <code>404 Not Found</code>, «Sahifa topilmadi».</li>
     </ul>
     <p>Output: the status line, <code>Content-Length: N</code> (UTF-8 bytes), a blank line, the body. <span class="xp">+60 XP</span></p>
@@ -1202,7 +1202,7 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>← Previous lesson</small><b>Practical class 15. Routing Table Analysis</b></a><a class="next" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>Next lesson →</small><b>Practical class 17. FTP, TFTP and SFTP Protocols</b></a></nav>
+<nav class="pager"><a class="prev" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>← Previous lesson</small><b>Practical class 15. Analysis of the routing table</b></a><a class="next" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>Next lesson →</small><b>Practical class 17. The FTP, TFTP and SFTP protocols</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

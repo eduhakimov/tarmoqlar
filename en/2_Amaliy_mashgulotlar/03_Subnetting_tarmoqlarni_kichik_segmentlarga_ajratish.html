@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>Subnetting – dividing networks into smaller segments</h1>
   <p class="lead">The university received one 192.168.10.0/24 network from the provider, but the dean’s office, the computer lab, the library and the guest Wi-Fi must not get mixed up in it. The solution is <b>subnetting</b>: splitting one large network into several smaller segments. This is <b>the 1st class on subnetting</b>: you will learn to calculate the mask, prefix, AND operation, the “magic number” and equal-sized subnets <b>by hand</b>, then check the result with Python. In the 2nd class (practical 4) this knowledge is used for VLSM, a real project and troubleshooting.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ One network — many segments</span>
+    <span class="chip">⚡ One network, many segments</span>
   </div>
   <div class="num">03</div>
 </header>
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>In practical 1 we looked at classful addresses: class C is /24, i.e. 254 hosts. Subnetting “moves” the rigid boundary of the class: we take a few bits from the host part and add them to the network part. The more bits we take, the more subnets we get, but the smaller they are.</p>
   <div class="table-wrap"><div class="cap">Table 3.1. Masks for the last octet (the main cheat sheet)</div>
   <table><thead><tr><th>Prefix</th><th>Mask</th><th>Last octet (binary)</th><th>Magic number</th><th>Subnets within /24</th><th>Hosts/subnet</th></tr></thead><tbody>
@@ -697,7 +697,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Number of subnets</h4><p><code>2<sup>s</sup></code>, where s is the number of borrowed bits.</p></div>
     <div class="feature"><div class="ic">2</div><h4>Number of hosts</h4><p><code>2<sup>h</sup> − 2</code>, where h is the number of remaining host bits (h = 32 − prefix).</p></div>
-    <div class="feature"><div class="ic">3</div><h4>Block size</h4><p><code>256 − mask octet</code> — subnets start at this step.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Block size</h4><p><code>256 − niqob okteti</code> — subnets start at this step.</p></div>
   </div>
   <pre class="code"><span class="code-cap">Python: bitwise operations and ipaddress</span>ip   = <span class="tn">0xC0A80A4D</span>                     <span class="tc"># 192.168.10.77 as a single number</span>
 mask = (<span class="tn">0xFFFFFFFF</span> &lt;&lt; (<span class="tn">32</span> - <span class="tn">26</span>)) &amp; <span class="tn">0xFFFFFFFF</span>   <span class="tc"># /26 mask</span>

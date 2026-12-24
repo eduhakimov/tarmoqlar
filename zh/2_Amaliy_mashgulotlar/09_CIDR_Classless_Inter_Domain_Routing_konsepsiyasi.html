@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 9：CIDR（Classless Inter-Domain Routing）概念 — 计算机网络</title>
+<title>实践课 9. CIDR（Classless Inter-Domain Routing）概念 — 计算机网络</title>
 <meta name="description" content="这是 CIDR 主题的第 2 次课：复杂情形。在第 8 次课（第 1 次课）中你学会了手工分析单个地址。现在你要扮演运营商的工程师：把几十个网络合并成一条路由（聚合），用 VLSM 给不同规模的部门分配地址">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html">
@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>实践课 9</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 多个网络——一条路由</span>
+    <span class="chip">⚡ 多个网络，一条路由</span>
   </div>
   <div class="num">09</div>
 </header>
@@ -693,7 +693,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>函数</th><th>示例</th><th>结果</th></tr></thead><tbody>
     <tr><td><code>n.subnets(new_prefix=p)</code></td><td><code>ip_network("10.0.0.0/22").subnets(new_prefix=24)</code></td><td>10.0.0.0/24 … 10.0.3.0/24 (generator)</td></tr>
     <tr><td><code>n.supernet(new_prefix=p)</code></td><td><code>ip_network("10.0.5.0/24").supernet(new_prefix=22)</code></td><td>10.0.4.0/22</td></tr>
-    <tr><td><code>collapse_addresses(列表)</code></td><td>10.0.0.0/24, 10.0.1.0/24</td><td>10.0.0.0/23</td></tr>
+    <tr><td><code>collapse_addresses(ro‘yxat)</code></td><td>10.0.0.0/24, 10.0.1.0/24</td><td>10.0.0.0/23</td></tr>
     <tr><td><code>a.address_exclude(b)</code></td><td><code>ip_network("10.0.0.0/24").address_exclude(ip_network("10.0.0.0/26"))</code></td><td>10.0.0.128/25、10.0.0.64/26（生成器，顺序不保证——请用 <code>sorted()</code>）</td></tr>
     <tr><td><code>a.overlaps(b)</code>, <code>a.subnet_of(b)</code></td><td>10.0.0.0/16 和 10.0.5.0/24</td><td>True, False / True（反过来）</td></tr>
     <tr><td><code>summarize_address_range(a, b)</code></td><td>10.0.0.0 … 10.0.2.255</td><td>10.0.0.0/23, 10.0.2.0/24</td></tr>
@@ -882,8 +882,8 @@ print("Oraliq bloklari:", [str(n) for n in oraliq])
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">共 7 道题——比第 8 次课的更难：涉及列表、块和算法。<code>input()</code> 不要写提示。如果你还没有做第 8 次课的题目，请先从它们开始。</p>
 
   <div class="w-py" id="py-2" data-title="1. 最小汇总路由（手工）" data-desc="第 1 行是 k，随后是 k 个网络。输出能覆盖所有网络且前缀最长的那一个网络（允许过度覆盖）。不要使用 collapse_addresses：请找出最小地址和最大地址的公共位。" data-stdin="4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24">
@@ -1005,7 +1005,7 @@ for p in sorovlar:
 print("Bo‘sh:", ", ".join(str(b) for b in ipaddress.collapse_addresses(bosh)))
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="6. 找出重叠的网络" data-desc="第 1 行是 k，随后是 k 个网络（已分配给客户）。对每一对重叠的网络（按输入顺序，i &lt; j）输出«A va B ustma-ust»。如果没有这样的一对——输出«Ustma-ust yo‘q»。" data-stdin="4\n172.16.0.0/22\n172.16.2.0/24\n172.16.4.0/24\n172.16.3.128/25">
+  <div class="w-py" id="py-7" data-title="6. 找出重叠的网络" data-desc="第1行为k，接着是k个网络（分配给客户的）。对每一对重叠的网络（按输入顺序，i &lt; j）输出«A va B ustma-ust»。如果没有这样的网络对，输出«Ustma-ust yo‘q»。" data-stdin="4\n172.16.0.0/22\n172.16.2.0/24\n172.16.4.0/24\n172.16.3.128/25">
   <script type="text/plain" class="kod">
 import ipaddress
 k = int(input())
@@ -1066,7 +1066,7 @@ print(f"Yozuvlar: {k} -> {jami}")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level：“Vodiy Telekom”的地区规划</h3>
-    <p>你是运营商的总工程师。公司分到了一个地址块（第 1 行）。第 2 行是城市数量 k，随后每行是 <code>城市 主机数</code>。任务：<span class="xp">+80 XP</span></p>
+    <p>你是运营商的总工程师。公司分到了一个地址块（第 1 行）。第 2 行是城市数量 k，随后每行是 <code>Shahar xostlar_soni</code>。任务：<span class="xp">+80 XP</span></p>
     <ol>
       <li>按主机数从大到小（相同则按输入顺序）用 VLSM 依次放置各城市。放不下的城市跳过，后面的继续。</li>
       <li>按<b>输入顺序</b>输出城市：<code>Shahar: tarmoq</code> 或 <code>Shahar: joy yetmadi</code>。</li>
@@ -1113,7 +1113,7 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"网络 10.8.32.0/24、10.8.33.0/24、10.8.34.0/24、10.8.35.0/24 的精确汇总路由是什么？","o":["10.8.32.0/22","10.8.32.0/21","10.8.0.0/16","10.8.32.0/23"],"a":0,"e":"32 = 00100000，35 = 00100011 → 6 个公共位 → /22；32 是 4 的倍数。"},
    {"q":"哪一对可以合并成一个 /23？","o":["192.168.4.0/24 和 192.168.5.0/24","192.168.5.0/24 和 192.168.6.0/24","192.168.3.0/24 和 192.168.4.0/24","192.168.7.0/24 和 192.168.8.0/24"],"a":0,"e":"/23 从偶数开始：4 和 5 是“孪生”块。"},
    {"q":"为什么在 VLSM 中先放最大的网络？","o":["为了避免对齐造成的空洞，并充分利用地址块","因为大网络更重要","因为路由器要求这样","为了减少广播"],"a":0,"e":"大块要对齐到大的边界；先放大块，小块就能无空洞地放进剩余空间。"},
@@ -1184,8 +1184,8 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← 上一课</small><b>实践课 8：CIDR（Classless Inter-Domain Routing）概念</b></a><a class="next" href="10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><small>下一课 →</small><b>实践课 10：路由是什么以及它如何工作</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← 上一课</small><b>实践课 8. CIDR（Classless Inter-Domain Routing）概念</b></a><a class="next" href="10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><small>下一课 →</small><b>实践课 10. 什么是路由以及它如何工作</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

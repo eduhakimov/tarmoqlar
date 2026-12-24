@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 1：计算机网络的概念及其必要性 — 计算机网络</title>
+<title>讲座 1. 计算机网络的概念及其必要性 — 计算机网络</title>
 <meta name="description" content="你在 Telegram 里写好消息并按下“发送”——不到一秒，塔什干朋友的手机上就出现了 ✓✓。就在这一秒里，你的消息穿过了数十台设备、电缆和无线电波。在本课中，你将了解什么是计算机网络、它由哪些“砖块”搭建而成，以及为什么如今">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/01_Kompyuter_tarmogi_tushunchasi_va_uning_zarurati.html">
@@ -673,7 +673,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"计算机网络 (computer network)","d":"为了交换数据和共享资源，通过传输介质连接起来并按共同规则（协议）工作的设备集合。"},
    {"t":"节点 (node)","d":"接入网络的任何设备：计算机、手机、打印机、交换机、路由器。"},
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"协议 (protocol)","d":"让设备能够相互“交谈”的一套约定规则：消息格式、顺序、对错误的处理。例如：Ethernet、IP、TCP、HTTP。"},
    {"t":"数据包 (packet)","d":"在网络中发送的一段数据：报头（来自谁、发给谁）+ 有效载荷（消息本身）。"},
    {"t":"资源共享 (resource sharing)","d":"多个用户通过网络共同使用打印机、磁盘、数据库、程序或计算能力。"},
-   {"t":"Internet（互联网）","d":"基于 TCP/IP 协议把全世界数百万个网络连接起来的“网络的网络” (network of networks)。"}
+   {"t":"互联网","d":"基于 TCP/IP 协议把全世界数百万个网络连接起来的“网络的网络” (network of networks)。"}
   ]
   </script></div>
 </section>
@@ -709,8 +709,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <rect x="70" y="105" width="100" height="40" rx="10" fill="rgba(2,132,199,.12)" stroke="#0284C7"/><text class="t" x="120" y="130">笔记本电脑</text>
         <rect x="70" y="170" width="100" height="40" rx="10" fill="rgba(2,132,199,.12)" stroke="#0284C7"/><text class="t" x="120" y="195">智能电视</text>
         <circle cx="300" cy="125" r="34" fill="rgba(225,29,72,.12)" stroke="#E11D48" stroke-width="2"/><text class="t" x="300" y="122">Wi-Fi</text><text class="t" x="300" y="138">路由器</text>
-        <rect x="420" y="100" width="100" height="50" rx="10" fill="rgba(245,158,11,.14)" stroke="#F59E0B"/><text class="t" x="470" y="122">运营商</text><text class="m" x="470" y="140" font-size="11">(ISP)</text>
-        <ellipse cx="640" cy="125" rx="62" ry="40" fill="rgba(16,185,129,.12)" stroke="#10B981"/><text class="t" x="640" y="122">Internet（互联网）</text><text class="m" x="640" y="140" font-size="11">服务器</text>
+        <rect x="420" y="100" width="100" height="50" rx="10" fill="rgba(245,158,11,.14)" stroke="#F59E0B"/><text class="t" x="470" y="122">提供商</text><text class="m" x="470" y="140" font-size="11">(ISP)</text>
+        <ellipse cx="640" cy="125" rx="62" ry="40" fill="rgba(16,185,129,.12)" stroke="#10B981"/><text class="t" x="640" y="122">互联网</text><text class="m" x="640" y="140" font-size="11">服务器</text>
         <text class="m" x="200" y="40" font-size="11">无线电 (Wi-Fi)</text>
         <text class="m" x="385" y="112" font-size="11">电缆 / 光纤</text>
         <text class="m" x="560" y="112" font-size="11">骨干光纤</text>
@@ -964,7 +964,7 @@ for n in [2, 5, 10, 50, 100, 1000]:
 
   <div class="boss">
     <h3>小任务：线缆计数器</h3>
-    <p>输入：计算机数量 <code>n</code>。如果每台计算机都用<b>单独的一根线缆</b>与其余所有计算机相连，需要多少根线缆？输出必须与下面完全一致：<code>Kabellar: 10</code>。若 n &lt; 2——输出 <code>Tarmoq emas</code>。<span class="xp">+30 XP</span></p>
+    <p>输入：计算机数量<code>n</code>。如果每台计算机都用<b>单独的线缆</b>与其余所有计算机相连，需要多少根线缆？输出必须完全如下：<code>Kabellar: 10</code>。如果n &lt; 2——则输出<code>Tarmoq emas</code>。<span class="xp">+30 XP</span></p>
     <div class="w-py" id="py-2" data-title="线缆计数器" data-stdin="5">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1039,8 +1039,8 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 1 结业测试"><script type="application/json">
   [{"q":"下列哪一组完整符合计算机网络的定义？","o":["自治设备、传输介质、共同的协议","计算机、显示器、键盘","服务器、打印机、U 盘","只有 Internet 和 Wi-Fi"],"a":0,"e":"设备必须相互独立，通过介质相连，并按同样的规则交谈。"},
    {"q":"下列哪一项是中间设备？","o":["交换机","智能手机","网络打印机","Veb-server"],"a":0,"e":"交换机自己不产生数据，只负责转发。"},
@@ -1114,8 +1114,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><span class="ph"></span><a class="next" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>下一课 →</small><b>讲座 2：计算机网络的分类：LAN、MAN、WAN、WLAN</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><span class="ph"></span><a class="next" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>下一课 →</small><b>讲座 2. 计算机网络的分类：LAN、MAN、WAN、WLAN</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

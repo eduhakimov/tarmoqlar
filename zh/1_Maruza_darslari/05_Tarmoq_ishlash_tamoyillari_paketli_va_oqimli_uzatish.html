@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 5：网络工作原理：分组传输与流式传输 — 计算机网络</title>
+<title>讲座 5. 网络工作原理：分组传输与流式传输 — 计算机网络</title>
 <meta name="description" content="当你在 Telegram 上发送一个 2 GB 的视频时，它不是作为一整“块”飞过去的——它会被拆成成千上万个小数据包，经由不同的路线传输，并在目的地重新拼装起来。而普通电话通话在历史上的工作方式则完全不同：整个通话期间会为你分配一条专用信道，声音作为不间断的 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>讲座 5</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 拆开发送，再拼起来</span>
+    <span class="chip">⚡ 拆开发送，重新组装</span>
   </div>
   <div class="num">05</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"数据包（packet）","d":"在网络中单独传送的一段数据：首部（来自谁、发给谁、第几个）+ 有效载荷（数据本身）。"},
    {"t":"分组交换","d":"报文被拆分成数据包，每个数据包在网络中独立选路；不预先占用信道。互联网就是这样工作的。"},
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="分组与流式" data-sub="主题 5.1">
+<section class="sec" data-toc="分组与流式" data-sub="主题5.1">
   <h2>把数据拆分成数据包在网络中传输的原理，以及流式传输的原理</h2>
   <p class="lead-p">如果两台计算机之间没有直接的线路（而且几乎从来没有），数据就要经过中间节点。问题是：这些节点和链路的资源该如何分配？历史上形成了两种答案。</p>
 
@@ -829,7 +829,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>示例</td><td>经典电话网络（PSTN），旧式 GSM 语音信道</td><td>互联网、Ethernet、4G/5G 数据、Telegram、YouTube</td></tr>
   </tbody></table></div>
   <div class="callout note"><span class="ct">现代实践</span><p>如今，甚至电话通话也主要运行在数据包之上（VoIP，4G 中的 VoLTE）。但“流”的思想并没有消失：YouTube 视频或网络电台在用户看来是<b>不间断的流</b>，其实是建立在数据包之上的——接收方的缓冲区收集数据包，形成平稳的流。也就是说，“流式传输”这一术语如今有两种含义：（1）电路交换，（2）分组网络之上不间断的媒体流（streaming）。</p></div>
-  <div class="w-tf" data-title="快速检测：主题 5.1"><script type="application/json">
+  <div class="w-tf" data-title="快速检查：主题5.1"><script type="application/json">
   [{"s":"在流式传输中，如果用户沉默，信道会自动让给另一路通话。","a":false,"e":"信道会一直被占用到会话结束——这是它的主要缺点。"},
    {"s":"在分组传输中，同一条消息的数据包可以走不同的路线。","a":true,"e":"每个数据包独立选路；所以需要序号。"},
    {"s":"在分组传输中，延迟是恒定的，并且事先已知。","a":false,"e":"由于队列，延迟是可变的（抖动）。"},
@@ -837,7 +837,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="数据包的一生" data-sub="主题 5.2">
+<section class="sec" data-toc="数据包的一生" data-sub="主题5.2">
   <h2>数据包的形成、编址、传输和接收，以及适合不同类型流量的传输方式的特点</h2>
   <p class="lead-p">现在我们来追踪一个数据包从“出生”到抵达目的地的路程。四个阶段：形成 → 编址 → 传输 → 接收。</p>
 
@@ -997,9 +997,9 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="复习">
-  <h2>结业测试</h2>
-  <div class="w-quiz" data-title="讲座 5 结业测试"><script type="application/json">
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
+  <div class="w-quiz" data-title="第5讲总测验"><script type="application/json">
   [{"q":"电路交换（流式传输）的主要特征是什么？","o":["会话期间预先占用资源","每个数据包独立选路","数据被拆分成带首部的片段","使用序号"],"a":0,"e":"Setup → 被占用的信道 → 拆除。"},
    {"q":"分组交换相对于电路交换的主要优点是什么？","o":["链路利用率高、容错能力强","延迟恒定","不带首部的传输","必须建立连接"],"a":0,"e":"链路不会空闲，通路断了，数据包可以绕行。"},
    {"q":"Ethernet 网络中通常的 MTU 是多少？","o":["1500 字节","64 字节","9000 字节","65 535 字节"],"a":0,"e":"标准 Ethernet MTU 为 1500 字节（9000 是“jumbo”帧，需要特殊配置）。"},
@@ -1076,8 +1076,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>← 上一课</small><b>讲座 4：网络的物理与逻辑架构</b></a><a class="next" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>下一课 →</small><b>讲座 6：网络设备：交换机、路由器、集线器、调制解调器</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>← 上一课</small><b>讲座 4. 网络的物理与逻辑架构</b></a><a class="next" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>下一课 →</small><b>讲座 6. 网络设备：交换机、路由器、集线器、调制解调器</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

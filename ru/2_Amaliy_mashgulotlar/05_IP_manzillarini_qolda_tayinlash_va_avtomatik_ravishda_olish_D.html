@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 5. Ручное назначение IP-адресов и их автоматическое получение (DHCP) — Компьютерные сети</title>
+<title>Практическое занятие 5. Назначение IP-адресов вручную и их автоматическое получение (DHCP) — Компьютерные сети</title>
 <meta name="description" content="Это первое занятие из пары: вы своими руками впишете IP-адрес вручную (статический) и получите его автоматически (DHCP). Вы настроите всё в симуляторе окна адаптера Windows и терминала ipconfig, проверите ping, а с помощью модуля ipaddress языка Python составите план адресации. Внутренний «диалог» DHCP (DORA), неисправности и настройка DHCP-сервера на Cisco — на практическом занятии 6.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "Ручное назначение IP-адресов и их автоматическое получение (DHCP)", "lead": "Это <b>первое занятие</b> из пары: вы своими руками впишете IP-адрес <b>вручную</b> (статический) и получите его <b>автоматически</b> (DHCP). Вы настроите всё в симуляторе окна адаптера Windows и терминала <code>ipconfig</code>, проверите <code>ping</code>, а с помощью модуля <code>ipaddress</code> языка Python составите план адресации. Внутренний «диалог» DHCP (DORA), неисправности и настройка DHCP-сервера на Cisco — на практическом занятии 6.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять роль четырёх основных параметров: IP-адреса, маски подсети, основного шлюза и DNS-сервера", "вручную назначать статический IP в Windows — в графическом окне и командой netsh", "возвращать адаптер в режим DHCP и получать новый адрес с помощью ipconfig /release и /renew", "читать вывод ipconfig /all и определять, статический адаптер или динамический", "находить ошибку в настройках (маска, шлюз, DNS, конфликт IP) по результатам ping", "писать на Python с модулем ipaddress программы, которые проверяют настройки и составляют план адресации"], "plan": ["Ручное назначение IP-адресов и их автоматическое получение (DHCP)"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "Назначение IP-адресов вручную и их автоматическое получение (DHCP)", "lead": "Это <b>первое занятие</b> из пары: вы своими руками впишете IP-адрес <b>вручную</b> (статический) и получите его <b>автоматически</b> (DHCP). Вы настроите всё в симуляторе окна адаптера Windows и терминала <code>ipconfig</code>, проверите <code>ping</code>, а с помощью модуля <code>ipaddress</code> языка Python составите план адресации. Внутренний «диалог» DHCP (DORA), неисправности и настройка DHCP-сервера на Cisco — на практическом занятии 6.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять роль четырёх основных параметров: IP-адреса, маски подсети, основного шлюза и DNS-сервера", "вручную назначать статический IP в Windows — в графическом окне и командой netsh", "возвращать адаптер в режим DHCP и получать новый адрес с помощью ipconfig /release и /renew", "читать вывод ipconfig /all и определять, статический адаптер или динамический", "находить ошибку в настройках (маска, шлюз, DNS, конфликт IP) по результатам ping", "писать на Python с модулем ipaddress программы, которые проверяют настройки и составляют план адресации"], "plan": ["Назначение IP-адресов вручную и их автоматическое получение (DHCP)"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Ручное назначение IP-адресов и их автоматическое получение (DHCP)</h1>
+  <h1>Назначение IP-адресов вручную и их автоматическое получение (DHCP)</h1>
   <p class="lead">Это <b>первое занятие</b> из пары: вы своими руками впишете IP-адрес <b>вручную</b> (статический) и получите его <b>автоматически</b> (DHCP). Вы настроите всё в симуляторе окна адаптера Windows и терминала <code>ipconfig</code>, проверите <code>ping</code>, а с помощью модуля <code>ipaddress</code> языка Python составите план адресации. Внутренний «диалог» DHCP (DORA), неисправности и настройка DHCP-сервера на Cisco — на практическом занятии 6.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 5</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Назначаю адрес сам</span>
+    <span class="chip">⚡ Адрес задаю сам</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>объяснять роль четырёх основных параметров: IP-адреса, маски подсети, основного шлюза и DNS-сервера</li><li>вручную назначать статический IP в Windows — в графическом окне и командой netsh</li><li>возвращать адаптер в режим DHCP и получать новый адрес с помощью ipconfig /release и /renew</li><li>читать вывод ipconfig /all и определять, статический адаптер или динамический</li><li>находить ошибку в настройках (маска, шлюз, DNS, конфликт IP) по результатам ping</li><li>писать на Python с модулем ipaddress программы, которые проверяют настройки и составляют план адресации</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Ручное назначение IP-адресов и их автоматическое получение (DHCP)</li></ol></div></div><div class="pyto"><p>Это <b>первое занятие</b> пары. Сегодня — «ручная работа»: вы сами впишете каждое число и поймёте, почему оно именно такое. На практическом занятии 6 мы заглянем внутрь DHCP и разберём реальные неисправности. Выполняйте задания в симуляторе по порядку — каждое отмечается значком :ik-ok:.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>объяснять роль четырёх основных параметров: IP-адреса, маски подсети, основного шлюза и DNS-сервера</li><li>вручную назначать статический IP в Windows — в графическом окне и командой netsh</li><li>возвращать адаптер в режим DHCP и получать новый адрес с помощью ipconfig /release и /renew</li><li>читать вывод ipconfig /all и определять, статический адаптер или динамический</li><li>находить ошибку в настройках (маска, шлюз, DNS, конфликт IP) по результатам ping</li><li>писать на Python с модулем ipaddress программы, которые проверяют настройки и составляют план адресации</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Назначение IP-адресов вручную и их автоматическое получение (DHCP)</li></ol></div></div><div class="pyto"><p>Это <b>первое занятие</b> пары. Сегодня — «ручная работа»: вы сами впишете каждое число и поймёте, почему оно именно такое. На практическом занятии 6 мы заглянем внутрь DHCP и разберём реальные неисправности. Выполняйте задания в симуляторе по порядку — каждое отмечается значком :ik-ok:.</p></div></section>
 <div class="hook"><b class="q">Кто выдаёт адреса 30 компьютерам в компьютерном классе?</b><p>В 214-ю аудиторию университета привезли 30 новых компьютеров. Чтобы подключить их к сети, каждому нужны уникальный IP-адрес, маска, шлюз и DNS. Есть два пути: подойти к каждому компьютеру и <b>вписать числа вручную</b> или сказать <b>DHCP-серверу</b> на маршрутизаторе: «раздавай сам». А принтеру и серверу адрес почему-то всегда задают вручную. Почему? Сегодня вы пройдёте оба пути сами.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p class="lead-p">Чтобы любой компьютер работал в сети IPv4, ему нужны <b>четыре параметра</b>. На практическом занятии 1 вы изучили структуру IPv4-адреса, на занятиях 3–4 — маски и подсети. Сегодня мы «запишем» эти знания в настоящий адаптер.</p>
   <div class="table-wrap"><div class="cap">Таблица 5.1. Четыре основных параметра адаптера</div>
   <table><thead><tr><th>Параметр</th><th>Пример</th><th>На какой вопрос отвечает</th><th>Что будет при ошибке?</th></tr></thead><tbody>
@@ -710,7 +710,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <text x="340" y="50" text-anchor="middle" fill="#64748B">192.168.10.1</text>
         <line x1="340" y1="58" x2="340" y2="96" stroke="#64748B" stroke-width="2"/>
         <line x1="410" y1="36" x2="560" y2="36" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="600" y="40" text-anchor="middle" fill="#0284C7" font-weight="700">Межсетевой</text>
+        <text x="600" y="40" text-anchor="middle" fill="#0284C7" font-weight="700">Интернет</text>
         <rect x="280" y="96" width="120" height="34" rx="8" fill="none" stroke="#0284C7" stroke-width="2"/>
         <text x="340" y="118" text-anchor="middle" fill="#0284C7" font-weight="700">Коммутатор</text>
         <g stroke="#64748B" stroke-width="2"><line x1="300" y1="130" x2="80" y2="176"/><line x1="320" y1="130" x2="230" y2="176"/><line x1="360" y1="130" x2="430" y2="176"/><line x1="380" y1="130" x2="590" y2="176"/></g>
@@ -723,7 +723,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>Рис. 5.1.</b> Сеть сегодняшнего занятия: <code>192.168.10.0/24</code>. Маршрутизатор, сервер и принтер — статические; компьютеры и телефоны получают адреса из пула DHCP (<code>.100–.199</code>).</figcaption>
   </figure>
 
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Если шлюз указан неверно, то нельзя печатать и на принтере в этой же комнате.","a":false,"e":"Вы с принтером в одной сети — пакет вообще не идёт к шлюзу. Шлюз нужен только для выхода <b>в другую сеть</b>."},
    {"s":"Серверу задают статический IP, потому что его адрес никогда не должен меняться.","a":true,"e":"Клиенты находят сервер по постоянному адресу. Если бы адрес менялся, настройки пришлось бы обновлять везде."},
    {"s":"На компьютере без указанного DNS-сервера <code>ping 8.8.8.8</code> не работает.","a":false,"e":"Для ping по IP-адресу DNS не нужен. DNS нужен только для превращения имени (google.com) в IP."},
@@ -732,7 +732,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Статика и DHCP на практике" data-sub="Практическое занятие 5">
-  <h2>Ручное назначение IP-адресов и их автоматическое получение (DHCP)</h2>
+  <h2>Назначение IP-адресов вручную и их автоматическое получение (DHCP)</h2>
   <p class="lead-p">Мы шаг за шагом выполним два образцовых задания, а затем вы попробуете сами в симуляторе. Если вы делаете это на настоящем компьютере, сначала запишите текущие настройки — потом их легко вернуть.</p>
 
   <h3>Образцовое задание 1. Назначение статического IP в Windows</h3>
@@ -1065,7 +1065,7 @@ print("Oxirgi:", net.broadcast_address - 1)
 print("Xostlar soni:", net.num_addresses - 2)
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. Валидатор статических настроек" data-desc="Три строки: IP, маска, шлюз. Порядок проверок: 1) корректна ли маска → «Xato: niqob noto‘g‘ri»; 2) не является ли IP адресом сети → «Xato: bu tarmoq manzili»; 3) не широковещательный ли он → «Xato: bu broadcast manzil»; 4) находится ли шлюз в этой сети → «Xato: shlyuz boshqa tarmoqda»; 5) не является ли шлюз адресом сети/широковещательным адресом → «Xato: shlyuz manzili yaroqsiz»; 6) различаются ли IP и шлюз → «Xato: IP va shlyuz bir xil». Если всё в порядке — «To‘g‘ri»." data-stdin="192.168.10.25\n255.255.255.0\n192.168.10.1" data-rows="16">
+  <div class="w-py" id="py-3" data-title="3. Валидатор статических настроек" data-desc="Три строки: IP, маска, шлюз. Порядок проверки: 1) верна ли маска → «Xato: niqob noto‘g‘ri»; 2) не является ли IP адресом сети → «Xato: bu tarmoq manzili»; 3) не broadcast ли это → «Xato: bu broadcast manzil»; 4) находится ли шлюз в этой сети → «Xato: shlyuz boshqa tarmoqda»; 5) не адрес ли сети/broadcast у шлюза → «Xato: shlyuz manzili yaroqsiz»; 6) не совпадают ли IP и шлюз → «Xato: IP va shlyuz bir xil». Если всё в порядке — «To‘g‘ri»." data-stdin="192.168.10.25\n255.255.255.0\n192.168.10.1" data-rows="16">
   <script type="text/plain" class="kod">
 import ipaddress
 ip_s = input()
@@ -1223,7 +1223,7 @@ else:
     <h3>Boss level: скрипт настройки для аудитории 214</h3>
     <p>Заведующий кафедрой попросил: «DHCP-сервер на ремонте. Временно сделайте компьютеры в аудитории 214 статическими, но не ходите и не вписывайте на каждом — подготовьте скрипт». Вводятся: сеть (CIDR), число компьютеров <code>n</code>, хостовый номер первого компьютера <code>s</code> (каким по счёту от адреса сети). Шлюз — первый хостовый адрес. Для каждого компьютера выведите одну строку:</p>
     <pre class="code">PC01: netsh interface ip set address name="Ethernet" static 192.168.10.30 255.255.255.0 192.168.10.1</pre>
-    <p>Имена двузначные: PC01, PC02, … Если очередной адрес равен шлюзу или не является хостовым (адрес сети/широковещательный либо вне сети), выведите для этого компьютера <code>Xato: PCxx uchun manzil yo‘q</code> и остановитесь. В конце (если ошибки не было) выведите <code>Qaytarish: netsh interface ip set address name="Ethernet" dhcp</code>. <span class="xp">+50 XP</span></p>
+    <p>Имена двузначные: PC01, PC02, … Если очередной адрес равен шлюзу или не является адресом хоста (сеть/broadcast или вне сети), выведите для этого компьютера <code>Xato: PCxx uchun manzil yo‘q</code> и остановитесь. В конце (если ошибок нет) <code>Qaytarish: netsh interface ip set address name="Ethernet" dhcp</code>. <span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-8" data-title="Генератор скрипта netsh" data-stdin="192.168.10.0/24\n3\n30" data-rows="16">
     <script type="text/plain" class="kod">
 import ipaddress
@@ -1327,8 +1327,8 @@ if not xato:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Предыдущее занятие</small><b>Практическое занятие 4. Subnetting – разделение сетей на более мелкие сегменты</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Следующее занятие →</small><b>Практическое занятие 6. Ручное назначение IP-адресов и их автоматическое получение (DHCP)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Предыдущее занятие</small><b>Практическое занятие 4. Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Следующее занятие →</small><b>Практическое занятие 6. Назначение IP-адресов вручную и их автоматическое получение (DHCP)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

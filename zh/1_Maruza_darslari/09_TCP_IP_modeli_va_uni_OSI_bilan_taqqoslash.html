@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 9：TCP/IP 模型及其与 OSI 的比较 — 计算机网络</title>
+<title>讲座 9. TCP/IP模型及其与OSI的比较 — 计算机网络</title>
 <meta name="description" content="OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP 模型及其与 OSI 的比较", "lead": "OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。", "duration": "2 个学时（80 分钟）", "goals": ["能够说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能", "能够解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上", "能够把 OSI 与 TCP/IP 的各层相互对应起来", "能够把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中", "能够按层拆分真实数据包的字节并读出报头字段", "能够有理有据地比较两种模型的优缺点"], "plan": ["TCP/IP 模型的各层及其在 Internet 网络中的实际意义", "TCP/IP 与 OSI 模型的层次、功能和协议的相互比较"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP模型及其与OSI的比较", "lead": "OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。", "duration": "2 个学时（80 分钟）", "goals": ["能够说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能", "能够解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上", "能够把 OSI 与 TCP/IP 的各层相互对应起来", "能够把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中", "能够按层拆分真实数据包的字节并读出报头字段", "能够有理有据地比较两种模型的优缺点"], "plan": ["TCP/IP 模型的各层及其在 Internet 网络中的实际意义", "TCP/IP 与 OSI 模型的层次、功能和协议的相互比较"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>TCP/IP 模型及其与 OSI 的比较</h1>
+  <h1>TCP/IP模型及其与OSI的比较</h1>
   <p class="lead">OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 9</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 地图与真实的道路</span>
+    <span class="chip">⚡ 地图与真实道路</span>
   </div>
   <div class="num">09</div>
 </header>
@@ -701,7 +701,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <svg viewBox="0 0 640 260" role="img" aria-label="TCP/IP 模型的 4 个层">
       <g font-family="Barlow, sans-serif" font-size="14">
         <rect x="20" y="10" width="290" height="54" rx="10" fill="#E11D48"/><text x="36" y="36" fill="#fff" font-weight="700">4 · 应用层（Application）</text><text x="36" y="55" fill="#fff" font-size="12">HTTP, HTTPS, DNS, SMTP, DHCP, SSH</text>
-        <rect x="20" y="72" width="290" height="54" rx="10" fill="#22C55E"/><text x="36" y="98" fill="#fff" font-weight="700">3 · 传输层（Transport）</text><text x="36" y="117" fill="#fff" font-size="12">TCP, UDP (QUIC — UDP ustida)</text>
+        <rect x="20" y="72" width="290" height="54" rx="10" fill="#22C55E"/><text x="36" y="98" fill="#fff" font-weight="700">3 · 传输层（Transport）</text><text x="36" y="117" fill="#fff" font-size="12">TCP、UDP（QUIC运行在UDP之上）</text>
         <rect x="20" y="134" width="290" height="54" rx="10" fill="#06B6D4"/><text x="36" y="160" fill="#fff" font-weight="700">2 · 网际层（Internet）</text><text x="36" y="179" fill="#fff" font-size="12">IPv4, IPv6, ICMP</text>
         <rect x="20" y="196" width="290" height="54" rx="10" fill="#3B82F6"/><text x="36" y="222" fill="#fff" font-weight="700">1 · 网络接入层（Link）</text><text x="36" y="241" fill="#fff" font-size="12">Ethernet, Wi-Fi, PPP, ARP</text>
         <text x="330" y="36" class="svg-text">程序的“语言”：我们请求什么？</text><text x="330" y="55" class="svg-muted">标识符：URL、域名</text>
@@ -739,7 +739,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>端口号：连接传输层与应用层的桥梁</h3>
   <div class="table-wrap"><div class="cap">表 9.1 常用端口</div>
-  <table><thead><tr><th>端口</th><th>协议</th><th>传输层协议</th><th>用途</th></tr></thead><tbody>
+  <table><thead><tr><th>端口</th><th>协议</th><th>传输层</th><th>用途</th></tr></thead><tbody>
     <tr><td>20, 21</td><td>FTP</td><td>TCP</td><td>文件传输（数据、控制）</td></tr>
     <tr><td>22</td><td>SSH</td><td>TCP</td><td>安全的远程管理</td></tr>
     <tr><td>25</td><td>SMTP</td><td>TCP</td><td>发送邮件（服务器之间）</td></tr>
@@ -795,8 +795,8 @@ print(portlar.get(port, "Noma’lum port"))
   (function(){
     var w=document.getElementById('m09-map'); if(!w) return;
     var O=[[7,'7 · 应用层','#E11D48'],[6,'6 · 表示层','#F97316'],[5,'5 · 会话层','#EAB308'],[4,'4 · 传输层','#22C55E'],[3,'3 · 网络层','#06B6D4'],[2,'2 · 数据链路层','#3B82F6'],[1,'1 · 物理层','#8B5CF6']];
-    var T4=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输层协议',[4],'#22C55E'],['net','网际层',[3],'#06B6D4'],['link','网络接入层（Link）',[2,1],'#3B82F6']];
-    var T5=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输层协议',[4],'#22C55E'],['net','网络层',[3],'#06B6D4'],['link','链路层',[2],'#3B82F6'],['phy','物理层',[1],'#8B5CF6']];
+    var T4=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输层',[4],'#22C55E'],['net','网际层',[3],'#06B6D4'],['link','网络接入层（Link）',[2,1],'#3B82F6']];
+    var T5=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输层',[4],'#22C55E'],['net','网络层',[3],'#06B6D4'],['link','链路层',[2],'#3B82F6'],['phy','物理层',[1],'#8B5CF6']];
     var P={'HTTP':[[7],'app','网页的请求与响应。基于 TCP（80 端口）。'],'HTTPS':[[7,6],'app','HTTP + TLS 加密（443 端口）。在 OSI 中，加密被解释为表示层的功能。'],'DNS':[[7],'app','把域名转换为 IP 地址，主要使用 UDP 53。'],'SMTP':[[7],'app','发送邮件，TCP 25。'],'DHCP':[[7],'app','自动分配 IP（讲座 14）。运行在 UDP 67/68 之上的应用层协议。'],'SSH':[[7],'app','加密的远程终端，TCP 22。'],'TLS':[[6,5],'app','加密与安全会话。在 TCP/IP 中，它是位于应用层与传输层之间的一个库。'],'UTF-8, JPEG':[[6],'app','编码与压缩格式——属于 OSI 的表示层；在 TCP/IP 中则位于应用程序内部。'],'RPC, NetBIOS':[[5],'app','会话管理——OSI 第 5 层，在 TCP/IP 中属于应用层。'],'TCP':[[4],'tr','可靠的、面向连接的传输。'],'UDP':[[4],'tr','快速的、无连接的传输。'],'IPv4 / IPv6':[[3],'net','逻辑编址与路由选择。'],'ICMP':[[3],'net','服务消息与错误消息（ping、traceroute）。虽然封装在 IP 内部传送，但属于第 3 层。'],'ARP':[[2,3],'link','把 IP 地址映射为 MAC 地址。在 OSI 中它处于第 2 层和第 3 层的交界处；RFC 1122 将其放在链路层。'],'Ethernet':[[2,1],'link','帧格式（第 2 层）以及线缆/信号标准（第 1 层）。'],'Wi-Fi 802.11':[[2,1],'link','通过无线电传输帧。'],'Switch':[[2],'link','按 MAC 地址转发帧的设备。'],'Router':[[3],'net','按 IP 地址对数据包进行路由的设备。'],'光纤、UTP':[[1],'link','物理介质（讲座 7）。']};
     var v=4,sel=null;
     function draw(){
@@ -938,12 +938,12 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
   [{"q":"按照 RFC 1122，TCP/IP 模型由几个层组成？","o":["4","7","5","3"],"a":0,"e":"Link、Internet、Transport、Application。"},
-   {"q":"OSI 的会话层、表示层和应用层对应 TCP/IP 的哪一层？","o":["应用层","传输层协议","网际层","网络接入层"],"a":0,"e":"这三种功能都合并在应用层中。"},
-   {"q":"IP 协议位于 TCP/IP 模型的哪一层？","o":["网际层","传输层协议","应用层","网络接入层"],"a":0,"e":"网际层——对应 OSI 第 3 层。"},
+   {"q":"OSI 的会话层、表示层和应用层对应 TCP/IP 的哪一层？","o":["应用层","传输层","网际层","网络接入层"],"a":0,"e":"这三种功能都合并在应用层中。"},
+   {"q":"IP 协议位于 TCP/IP 模型的哪一层？","o":["网际层","传输层","应用层","网络接入层"],"a":0,"e":"网际层——对应 OSI 第 3 层。"},
    {"q":"ARPANET 是什么时候全面切换到 TCP/IP 的？","o":["1983 年 1 月 1 日","1969 年","1991 年","1974 年"],"a":0,"e":"“旗日”——1983 年 1 月 1 日。"},
    {"q":"下列哪种说法正确地表达了 OSI 与 TCP/IP 的区别？","o":["OSI——先有模型，后有协议；TCP/IP——先有协议，后有模型","两者由同一个组织同时创建","TCP/IP 的层数比 OSI 多","OSI 只适用于无线网络"],"a":0,"e":"因此 OSI 在理论上很严谨，而 TCP/IP 则很实用。"},
    {"q":"DNS 查询通常使用哪种传输层协议和端口？","o":["UDP, 53","TCP, 80","UDP, 67","TCP, 443"],"a":0,"e":"较大的响应也会使用 TCP 53。"},
@@ -1021,8 +1021,8 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>← 上一课</small><b>讲座 8：OSI 模型的 7 个层——概念与功能</b></a><a class="next" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>下一课 →</small><b>讲座 10：客户机/服务器与对等体系结构</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>← 上一课</small><b>讲座 8. OSI模型的7个层次——概念与功能</b></a><a class="next" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>下一课 →</small><b>讲座 10. 客户端-服务器与对等架构</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

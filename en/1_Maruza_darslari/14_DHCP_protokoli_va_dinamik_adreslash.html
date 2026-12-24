@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 14. The DHCP Protocol and Dynamic Addressing — Computer Networks</title>
+<title>Lecture 14. The DHCP protocol and dynamic addressing — Computer Networks</title>
 <meta name="description" content="You connected to the dormitory Wi-Fi — and Instagram opened without your configuring anything. Who gave you the IP address, the mask, the gateway and the DNS server? DHCP did this in a few milliseconds. Today you will watch in a simulator the four-step “negotiation” called “Discover → Offer → Request → Acknowledge”, and learn how the IP address “lease” is">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "The DHCP Protocol and Dynamic Addressing", "lead": "You connected to the dormitory Wi-Fi — and Instagram opened without your configuring anything. Who gave you the IP address, the mask, the gateway and the DNS server? <b>DHCP</b> did this in a few milliseconds. Today you will watch in a simulator the four-step “negotiation” called “Discover → Offer → Request → Acknowledge”, learn how the IP address “lease” is renewed, and find out why a computer sometimes gets a strange address such as 169.254.x.x.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the task of DHCP, the client-server model and its use of UDP ports 67/68", "name the main settings of a DHCP server (address pool, exclusions, reservation, options, lease time)", "describe each message of the DORA process (source/destination IP and MAC, broadcast/unicast)", "calculate the lease time and the T1 (renewal) and T2 (rebinding) timers", "read the results of ipconfig /all, /release, /renew and identify DHCP problems (APIPA, NAK, pool exhaustion)", "explain why a DHCP relay agent is needed", "model DHCP logic (pool allocation, lease state) in Python"], "plan": ["The role of the DHCP protocol in automatic IP address distribution and its client-server operating principle", "The Discover, Offer, Request and Acknowledge stages of DHCP and the process of managing an IP address lease"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "The DHCP protocol and dynamic addressing", "lead": "You connected to the dormitory Wi-Fi — and Instagram opened without your configuring anything. Who gave you the IP address, the mask, the gateway and the DNS server? <b>DHCP</b> did this in a few milliseconds. Today you will watch in a simulator the four-step “negotiation” called “Discover → Offer → Request → Acknowledge”, learn how the IP address “lease” is renewed, and find out why a computer sometimes gets a strange address such as 169.254.x.x.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the task of DHCP, the client-server model and its use of UDP ports 67/68", "name the main settings of a DHCP server (address pool, exclusions, reservation, options, lease time)", "describe each message of the DORA process (source/destination IP and MAC, broadcast/unicast)", "calculate the lease time and the T1 (renewal) and T2 (rebinding) timers", "read the results of ipconfig /all, /release, /renew and identify DHCP problems (APIPA, NAK, pool exhaustion)", "explain why a DHCP relay agent is needed", "model DHCP logic (pool allocation, lease state) in Python"], "plan": ["The role of the DHCP protocol in automatic IP address distribution and its client-server operating principle", "The Discover, Offer, Request and Acknowledge stages of DHCP and the process of managing an IP address lease"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>The DHCP Protocol and Dynamic Addressing</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>The DHCP protocol and dynamic addressing</h1>
   <p class="lead">You connected to the dormitory Wi-Fi — and Instagram opened without your configuring anything. Who gave you the IP address, the mask, the gateway and the DNS server? <b>DHCP</b> did this in a few milliseconds. Today you will watch in a simulator the four-step “negotiation” called “Discover → Offer → Request → Acknowledge”, learn how the IP address “lease” is renewed, and find out why a computer sometimes gets a strange address such as 169.254.x.x.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 14</b></span>
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>Criterion</th><th>Static (manual)</th><th>Dynamic (DHCP)</th></tr></thead><tbody>
     <tr><td>Configuration</td><td>Separately on every device</td><td>Once — on the server</td></tr>
     <tr><td>Probability of error</td><td>High (IP conflict, mask error)</td><td>Low</td></tr>
-    <tr><td>Address stability</td><td>Permanent</td><td>May change (with a reservation — permanent)</td></tr>
+    <tr><td>Address stability</td><td>Ubiquitous</td><td>May change (with a reservation — permanent)</td></tr>
     <tr><td>Where it is used</td><td>Servers, routers, network printers</td><td>User devices, guest Wi-Fi</td></tr>
     <tr><td>Use of addresses</td><td>An occupied address stays allocated even if idle</td><td>After the lease ends the address is given to someone else</td></tr>
   </tbody></table></div>
@@ -902,7 +902,7 @@ C:\Users\Talaba&gt; ipconfig
   </script></div>
 </section>
 
-<section class="sec" data-toc="DHCP in Python" data-sub="Hands-on">
+<section class="sec" data-toc="DHCP in Python" data-sub="Practice">
   <h2>Modeling DHCP logic in Python</h2>
   <p class="lead-p">Inside a DHCP server simple algorithms actually run: finding a free address in the pool, calculating the lease time, determining the state. Try writing them yourself. Use <code>input()</code> without a prompt and click the <b>:ik-tekshir: Check</b> button.</p>
 
@@ -1083,7 +1083,7 @@ for _ in range(n):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 14"><script type="application/json">
   [{"q":"Which transport protocol and ports does DHCP use?","o":["UDP, server 67, client 68","TCP, server 67, client 68","UDP, port 53","TCP, port 80"],"a":0,"e":"DHCP works over UDP: 67 — server, 68 — client."},
@@ -1157,7 +1157,7 @@ for _ in range(n):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>← Previous lesson</small><b>Lecture 13. Operating Principles of the ICMP and ARP Protocols</b></a><a class="next" href="15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><small>Next lesson →</small><b>Lecture 15. The DNS System and How a Domain Name Works. NAT and PAT Technologies</b></a></nav>
+<nav class="pager"><a class="prev" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>← Previous lesson</small><b>Lecture 13. Operating principles of the ICMP and ARP protocols</b></a><a class="next" href="15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><small>Next lesson →</small><b>Lecture 15. The DNS system and how a domain name works. NAT and PAT technologies</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

@@ -683,8 +683,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <figure class="fig">
     <svg viewBox="0 0 760 200" role="img" aria-label="Этапы AAA" style="width:100%;height:auto">
       <defs><marker id="a21-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F43F5E"/></marker></defs>
@@ -712,7 +712,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout info"><p><b>MFA = факторы разных видов.</b> Пароль + секретный вопрос — оба «вы знаете», значит, это не MFA. Пароль + код в телефоне — настоящая двухфакторная аутентификация (2FA). На порталах государственных услуг для входа тоже применяют, помимо пароля, дополнительные факторы: SMS-код, электронную цифровую подпись (ЭЦП) или ID-карту.</p></div>
   <div class="table-wrap"><div class="cap">Таблица 21.2. RADIUS и TACACS+</div>
   <table><thead><tr><th>Особенность</th><th>RADIUS</th><th>TACACS+</th></tr></thead><tbody>
-    <tr><td>Транспорт</td><td>UDP 1812 (auth), 1813 (accounting); старые: 1645/1646</td><td>TCP 49</td></tr>
+    <tr><td>Транспортный</td><td>UDP 1812 (auth), 1813 (accounting); старые: 1645/1646</td><td>TCP 49</td></tr>
     <tr><td>Шифрование</td><td>Скрывается только поле пароля</td><td>Шифруется всё тело сообщения</td></tr>
     <tr><td>Разделение AAA</td><td>Аутентификация и авторизация в одном ответе (Access-Accept)</td><td>Все три A раздельны — можно авторизовать каждую команду отдельно</td></tr>
     <tr><td>Стандарт</td><td>Открытый стандарт (RFC 2865, 2866)</td><td>Возник в Cisco, описан в RFC 8907</td></tr>
@@ -733,13 +733,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>Образцовое задание 1. Как нужно хранить пароль?</h3>
   <p><b>Условие:</b> допустим, таблица пользователей сайта кафедры утекла. Чего добьётся злоумышленник при каждом из трёх способов хранения?</p>
-  <div class="table-wrap"><table><thead><tr><th>Способ</th><th>Что лежит в базе</th><th>Если утекло</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>Метод</th><th>Что лежит в базе</th><th>Если утекло</th></tr></thead><tbody>
     <tr><td>Открытый текст</td><td><code>aziz | Andijon#2026</code></td><td>Все пароли сразу известны — худший случай</td></tr>
     <tr><td>Быстрый хеш без соли (SHA-256)</td><td><code>aziz | 3f1a…</code></td><td>Одинаковые пароли дают одинаковые хеши; популярные пароли мгновенно находятся по готовым таблицам; остальные подбираются на GPU по миллиарду в секунду</td></tr>
     <tr><td>Соль + медленный хеш (bcrypt, scrypt, Argon2, PBKDF2)</td><td><code>aziz | $argon2id$…tuz…xesh</code></td><td>Каждый пароль нужно подбирать отдельно и очень медленно — сильные пароли практически не находятся</td></tr>
   </tbody></table></div>
   <ol class="steps">
-    <li><div class="st-title">При регистрации</div><p>Для каждого пользователя создайте случайную соль (например, 16 байт), вычислите <code>хеш = H(соль + пароль)</code> и запишите в базу <b>соль и хеш</b>. Сам пароль нигде не хранится.</p></li>
+    <li><div class="st-title">При регистрации</div><p>Для каждого пользователя создайте случайную соль (например, 16 байт), вычислите <code>xesh = H(tuz + parol)</code> и запишите в базу <b>соль и хеш</b>. Сам пароль нигде не хранится.</p></li>
     <li><div class="st-title">При входе</div><p>Возьмите из базы соль пользователя, заново вычислите хеш с введённым паролем и сравните с сохранённым (<code>hmac.compare_digest</code> — сравнение, безопасное по времени).</p></li>
     <li><div class="st-title">Почему «медленный»?</div><p>0,1 секунды для пользователя незаметна, но если для злоумышленника каждая догадка занимает 0,1 секунды, миллиарды попыток потребуют лет. Для простоты в заданиях этого занятия мы используем SHA-256, а в настоящей системе — Argon2id или bcrypt.</p></li>
   </ol>
@@ -767,7 +767,7 @@ for login in ("aziz", "malika"):
       #a21-pw ul{margin:10px 0 0;padding-left:18px;font-size:.92rem}
       #a21-pw li.ok{color:var(--ok)} #a21-pw li.no{color:var(--bad)}
     </style>
-    <h4 style="margin-top:0">:ik-qulf: Парольная лаборатория</h4>
+    <h4 style="margin-top:0">:ik-qulf: Лаборатория паролей</h4>
     <input type="text" class="a21-in" value="Andijon2026" spellcheck="false" autocomplete="off" aria-label="Образец пароля">
     <div class="a21-meter"><div></div></div>
     <div class="a21-grid">
@@ -938,7 +938,7 @@ interface GigabitEthernet1/0/5
   </script></div>
 
   <h3>Одноразовые коды: как работают HOTP и TOTP?</h3>
-  <p>Приложение-аутентификатор в телефоне и сервер знают один и тот же <b>секретный ключ</b> (однажды переданный через QR-код). Вычисление кода: <code>HMAC-SHA1(ключ, счётчик)</code> → «динамическое усечение» (младшие 4 бита последнего байта задают смещение, с этого места берутся 4 байта, старший бит отбрасывается) → <code>mod 10<sup>6</sup></code>. В TOTP счётчик = <code>Unix-время // 30</code>, поэтому код обновляется каждые 30 секунд и работает даже без Интернета.</p>
+  <p>Приложение-аутентификатор в телефоне и сервер знают один и тот же <b>секретный ключ</b> (однажды переданный через QR-код). Вычисление кода: <code>HMAC-SHA1(kalit, hisoblagich)</code> → «динамическое усечение» (младшие 4 бита последнего байта задают смещение, с этого места берутся 4 байта, старший бит отбрасывается) → <code>mod 10<sup>6</sup></code>. В TOTP счётчик = <code>Unix vaqti // 30</code>, поэтому код обновляется каждые 30 секунд и работает даже без Интернета.</p>
   <div class="w-py" id="py-2" data-title="Образец: тестовые векторы RFC 4226" data-desc="Первые 5 кодов с официальным ключом из приложения RFC 4226. Результат должен быть 755224, 287082, 359152, 969429, 338314.">
   <script type="text/plain" class="kod">
 import hmac, hashlib, struct
@@ -972,7 +972,7 @@ for n in range(5):
   <h2>Самостоятельные задания</h2>
   <p class="lead-p">7 заданий — от политики паролей до accounting. Используйте <code>input()</code> без текста приглашения. Все логины и пароли — учебные образцы.</p>
 
-  <div class="w-py" id="py-3" data-title="1. Проверка политики паролей" data-desc="Вводится пароль. Правила в таком порядке: не менее 12 символов; заглавная буква; строчная буква; цифра; специальный символ (не буква и не цифра); после приведения к нижнему регистру отсутствует в списке LUGAT. Невыполненные выведите в виде «Yetishmaydi: kamida 12 belgi, raqam» (названия: kamida 12 belgi — не менее 12 символов, katta harf — заглавная буква, kichik harf — строчная буква, raqam — цифра, maxsus belgi — специальный символ, mashhur parol emas — не популярный пароль). Если выполнены все — «Parol siyosatga mos»." data-stdin="Andijon2026">
+  <div class="w-py" id="py-3" data-title="1. Проверка политики паролей" data-desc="Вводится пароль. Правила в таком порядке: не менее 12 символов; заглавная буква; строчная буква; цифра; специальный символ (не буква и не цифра); отсутствие в списке LUGAT после перевода в нижний регистр. Невыполненные выведите в виде «Yetishmaydi: kamida 12 belgi, raqam» (названия: kamida 12 belgi, katta harf, kichik harf, raqam, maxsus belgi, mashhur parol emas). Если всё выполнено — «Parol siyosatga mos»." data-stdin="Andijon2026">
   <script type="text/plain" class="kod">
 LUGAT = ["qwerty123456", "password1234", "123456789012", "admin1234567", "andijon2026!"]
 p = input()
@@ -1166,7 +1166,7 @@ print(f"Ochiq portlar: {ochiq}/{n}")
     <tr><td>Нет политики блокировки</td><td>Неограниченный brute-force</td><td>Ограничение попыток, задержки, MFA</td></tr>
     <tr><td>Сообщение об ошибке различает «Нет такого логина» / «Пароль неверный»</td><td>Злоумышленник выясняет, какие логины существуют</td><td>Для внешнего пользователя — общее «Неверный логин или пароль»</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-10" data-bug data-title="Bug hunt: 3 ошибки в проверке входа" data-desc="Программа должна прочитать логин и пароль, проверить их по SHA-256 с солью и вывести «OK» или «Login yoki parol noto‘g‘ri» («Неверный логин или пароль»; именно это сообщение и для неизвестного логина). Найдите три ошибки." data-stdin="aziz\nAndijon#2026">
+  <div class="w-py" id="py-10" data-bug data-title="Bug hunt: 3 ошибки в проверке входа" data-desc="Программа должна считать логин и пароль, проверить их с помощью SHA-256 с солью и вывести «OK» или «Login yoki parol noto‘g‘ri» (то же самое сообщение и для неизвестного логина). Найдите три ошибки." data-stdin="aziz\nAndijon#2026">
   <script type="text/plain" class="kod">
 import hashlib
 BAZA = {"aziz": ("x7Qp", "df729a6e260314a0e9b926dfc602b7194cf886386f04cfb3770abc4efa0c1d71")}
@@ -1202,7 +1202,7 @@ else:
   <div class="boss">
     <h3>Boss level: мини-сервер RADIUS с MFA</h3>
     <p>Напишите упрощённый сервер AAA для Wi-Fi кафедры <span class="xp">+70 XP</span>. База пользователей — в коде: соль, хеш, роль, ключ HOTP (или <code>None</code> — без MFA) и счётчик.</p>
-    <p><b>Ввод:</b> n, затем n строк <code>login password otp</code> (для пользователя без MFA вместо otp ставится <code>-</code>).<br>
+    <p><b>Ввод:</b> n, затем n строк <code>login parol otp</code> (для пользователя без MFA вместо otp ставится <code>-</code>).<br>
     <b>Правила</b> (в таком порядке): логина нет → <code>Access-Reject: login (foydalanuvchi yo‘q)</code>; хеш не совпал → <code>(parol xato)</code>; если ключ есть, otp должен равняться одному из кодов HOTP от текущего значения счётчика c до c+2, иначе <code>(OTP xato)</code>; при совпадении счётчик = найденное значение + 1 (поэтому один код нельзя использовать повторно!).<br>
     Успех: <code>Access-Accept: login (rol=talaba, VLAN=20)</code>. В конце <code>Accept: a, Reject: b</code>.</p>
     <div class="w-py" id="py-11" data-title="Мини-RADIUS + MFA" data-stdin="7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508" data-rows="18">
@@ -1303,13 +1303,13 @@ print(f"Accept: {qabul}, Reject: {rad}")
     </svg>
     <figcaption>Рис. 21.2. «Карта метро» курса: остановки практических занятий и две соединяющие их линии.</figcaption>
   </figure>
-  <p><b>Задача:</b> программа-аудитор, проверяющая инвентарь устройств кампусной сети. Строка каждого устройства: <code>имя ip/префикс шлюз службы</code> (службы через запятую, например <code>ssh,https</code>). Проверки и сообщения (в таком порядке) <span class="xp">+100 XP</span>:</p>
+  <p><b>Задача:</b> программа-аудитор, проверяющая инвентарь устройств кампусной сети. Строка каждого устройства: <code>nom ip/prefiks shlyuz xizmatlar</code> (службы через запятую, например <code>ssh,https</code>). Проверки и сообщения (в таком порядке) <span class="xp">+100 XP</span>:</p>
   <ol>
     <li>IP является адресом сети или broadcast-адресом своей подсети (если префикс 30 или меньше) → <code>IP tarmoq/broadcast manzili</code> <i>(subnetting)</i>;</li>
     <li>шлюз не принадлежит подсети устройства → <code>Shlyuz boshqa subnetda</code> <i>(шлюз по умолчанию, CIDR)</i>;</li>
     <li>в службах есть <code>telnet</code> → <code>Telnet (SSH ishlating)</code>; <code>ftp</code> → <code>FTP (SFTP ishlating)</code>; <code>http</code> есть, а <code>https</code> нет → <code>HTTP (HTTPS qo‘shing)</code>; <code>snmp-public</code> → <code>SNMP community public</code>; <code>pptp</code> → <code>PPTP (IKEv2/WireGuard)</code> <i>(службы, SNMP, VPN, безопасность)</i>.</li>
   </ol>
-  <p>Для каждого устройства выведите <code>имя: OK</code> или <code>имя: сообщение1; сообщение2</code>, а в конце <code>Moslik: k/n</code> (число устройств без проблем).</p>
+  <p>Для каждого устройства выведите <code>nom: OK</code> или <code>nom: xabar1; xabar2</code>, а в конце <code>Moslik: k/n</code> (число устройств без проблем).</p>
   <div class="w-py" id="py-12" data-title="Capstone: аудит кампусной сети" data-stdin="5\nR1 10.10.0.1/24 10.10.0.1 ssh\nSW1 10.10.20.5/24 10.10.20.1 ssh,snmp-public\nSRV 10.10.30.10/24 10.10.31.1 https,ssh\nCAM 10.10.40.255/24 10.10.40.1 http,telnet\nVPN 203.0.113.2/30 203.0.113.1 pptp,https" data-rows="18">
   <script type="text/plain" class="kod">
 import ipaddress
@@ -1441,8 +1441,8 @@ print(f"Moslik: {ok}/{n}")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>← Предыдущий урок</small><b>Практическое занятие 20. Основы сетевой безопасности и виды угроз</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 20. Основы сетевой безопасности и виды угроз</b></a><span class="ph"></span></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Практическое занятие 14</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Протоколы в плохой день</span>
+    <span class="chip">⚡ Протоколы в неудачный день</span>
   </div>
   <div class="num">14</div>
 </header>
@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Счёт до бесконечности (count to infinity)","d":"Медленная циклическая ситуация в дистанционно-векторном протоколе: расстояние до оборвавшейся сети шаг за шагом растёт между соседними маршрутизаторами, пока не достигнет «бесконечности» (в RIP — 16)."},
    {"t":"Split horizon","d":"Маршрутизатор не объявляет маршрут обратно через интерфейс, с которого он был изучен: «Что услышал от тебя — тебе не скажу»."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>Из практического занятия 13: RIP — Беллман — Форд и метрика в хопах, OSPF — LSDB и Дейкстра, BGP — AS_PATH и политика. Там сеть всегда была «здоровой», и все начинали с пустого состояния. В реальной жизни интересное начинается <b>после изменения</b>: сколько длится конвергенция и куда в это время идут пакеты?</p>
   <div class="table-wrap"><div class="cap">Таблица 14.1. Как протоколы «узнают» после обрыва</div>
   <table><thead><tr><th></th><th>RIP</th><th>OSPF</th><th>BGP</th></tr></thead><tbody>
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Пересчёт</td><td>Беллман — Форд, сообщения распространяются хоп за хопом</td><td>На каждом маршрутизаторе заново запускается SPF</td><td>В каждой AS заново выбирается лучший путь</td></tr>
     <tr><td>Главный риск</td><td>Счёт до бесконечности, временные петли</td><td>Несостоявшееся соседство, неверный cost</td><td>Неверные объявления (route leak, hijack), ошибки политики</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"В OSPF при обрыве канала SPF пересчитывают только маршрутизаторы, подключённые к этому каналу.","a":false,"e":"Новый LSA распространяется по всей области, и все маршрутизаторы области заново выполняют SPF."},
    {"s":"В RIP метрика 16 означает «недостижимо».","a":true,"e":"Это останавливает счёт до бесконечности на 16."},
    {"s":"В BGP предпочтительнее путь с большим LOCAL_PREF.","a":true,"e":"LOCAL_PREF — значение «предпочтения», объявляемое внутри AS; по умолчанию 100."},
@@ -900,7 +900,7 @@ while any(d < 16 for d in dist) and raund < 30:
 print(f"Jami: {raund} raund")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. Проверка соседства OSPF" data-desc="Две строки — интерфейсы двух маршрутизаторов: «HUDUD HELLO DEAD IP/PREFIKS MTU AUTH RID». Проверяйте проблемы в этом порядке и выводите каждую отдельной строкой: «Hudud mos emas (a va b)», «Hello mos emas (a va b)», «Dead mos emas (a va b)», «Subnet mos emas (A va B)» (адрес сети/префикс), «Autentifikatsiya mos emas», «MTU mos emas (a va b): EXSTART/EXCHANGE da qotadi», «Router ID takrorlangan (X)». Если проблем нет — «Qo‘shnichilik o‘rnatiladi: FULL»." data-stdin="0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2">
+  <div class="w-py" id="py-2" data-title="2. Проверка соседства OSPF" data-desc="Две строки — интерфейсы двух маршрутизаторов: «ОБЛАСТЬ HELLO DEAD IP/ПРЕФИКС MTU AUTH RID». Проверьте проблемы в таком порядке и выведите каждую отдельной строкой: «Hudud mos emas (a va b)», «Hello mos emas (a va b)», «Dead mos emas (a va b)», «Subnet mos emas (A va B)» (адрес сети/префикс), «Autentifikatsiya mos emas», «MTU mos emas (a va b): EXSTART/EXCHANGE da qotadi», «Router ID takrorlangan (X)». Если проблем нет — «Qo‘shnichilik o‘rnatiladi: FULL»." data-stdin="0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1144,7 +1144,7 @@ else:
     <tr><td>Путаница между LOCAL_PREF и prepending</td><td>Трафик не меняет направление так, как ожидалось</td><td>LOCAL_PREF — для исходящего, prepending — для входящего трафика</td></tr>
     <tr><td>Один префикс от двух протоколов: мнение «побеждает меньшая метрика»</td><td>В таблице неожиданный маршрут другого протокола</td><td>Метрики разных протоколов не сравниваются — сначала AD</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-bug data-title="Bug hunt: проверка соседства OSPF" data-desc="Два интерфейса задаются в виде «HUDUD HELLO SUBNET». Если всё совпадает — «FULL», иначе «Mos emas: …» (название первого несовпавшего параметра: hudud, hello или subnet). Здесь 3 ошибки." data-stdin="0 10 10.0.12.0/30\n0 10 10.0.12.0/30">
+  <div class="w-py" id="py-7" data-bug data-title="Bug hunt: проверка соседства OSPF" data-desc="Даны два интерфейса в виде «ОБЛАСТЬ HELLO SUBNET». Если всё совпадает — «FULL», иначе «Mos emas: …» (имя первого несовпавшего параметра: hudud, hello или subnet). Есть 3 ошибки." data-stdin="0 10 10.0.12.0/30\n0 10 10.0.12.0/30">
   <script type="text/plain" class="kod">
 a = input().split()
 b = input().split()
@@ -1317,8 +1317,8 @@ for a in sorted(qoshni):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Предыдущий урок</small><b>Практическое занятие 13. Динамическая маршрутизация: протоколы RIP, OSPF, BGP</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>Следующий урок →</small><b>Практическое занятие 15. Анализ таблицы маршрутизации</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 13. Динамическая маршрутизация: протоколы RIP, OSPF, BGP</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>Следующее занятие →</small><b>Практическое занятие 15. Анализ таблицы маршрутизации</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

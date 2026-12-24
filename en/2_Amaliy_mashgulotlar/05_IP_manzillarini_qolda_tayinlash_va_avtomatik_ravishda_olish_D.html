@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 5. Manual IP Address Assignment and Automatic IP Configuration (DHCP) — Computer Networks</title>
+<title>Practical class 5. Assigning IP addresses manually and obtaining them automatically (DHCP) — Computer Networks</title>
 <meta name="description" content="This is the first class of a two-class block: you will write an IP address manually (static) and obtain one automatically (DHCP) with your own hands. You will configure it in a simulator of the Windows adapter window and the ipconfig terminal, check it with ping, and build an address plan with Python’s ipaddress module. The inner “conversation” of DHCP (DORA), faults and setting up a DHCP server on Cisco are covered in Practical class 6.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "Manual IP Address Assignment and Automatic IP Configuration (DHCP)", "lead": "This is the <b>first class</b> of a two-class block: you will write an IP address <b>manually</b> (static) and obtain one <b>automatically</b> (DHCP) with your own hands. You will configure it in a simulator of the Windows adapter window and the <code>ipconfig</code> terminal, check it with <code>ping</code>, and build an address plan with Python’s <code>ipaddress</code> module. The inner “conversation” of DHCP (DORA), faults and setting up a DHCP server on Cisco are covered in Practical class 6.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the role of the four basic parameters: IP address, subnet mask, default gateway and DNS server", "assign a static IP in Windows manually, both in the graphical window and with the netsh command", "switch the adapter back to DHCP mode and get a new address with ipconfig /release and /renew", "read the ipconfig /all output and tell whether the adapter is static or dynamic", "find a configuration error (mask, gateway, DNS, IP conflict) from the ping results", "write programs with Python’s ipaddress module that check a configuration and build an address plan"], "plan": ["Manual IP Address Assignment and Automatic IP Configuration (DHCP)"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "Assigning IP addresses manually and obtaining them automatically (DHCP)", "lead": "This is the <b>first class</b> of a two-class block: you will write an IP address <b>manually</b> (static) and obtain one <b>automatically</b> (DHCP) with your own hands. You will configure it in a simulator of the Windows adapter window and the <code>ipconfig</code> terminal, check it with <code>ping</code>, and build an address plan with Python’s <code>ipaddress</code> module. The inner “conversation” of DHCP (DORA), faults and setting up a DHCP server on Cisco are covered in Practical class 6.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the role of the four basic parameters: IP address, subnet mask, default gateway and DNS server", "assign a static IP in Windows manually, both in the graphical window and with the netsh command", "switch the adapter back to DHCP mode and get a new address with ipconfig /release and /renew", "read the ipconfig /all output and tell whether the adapter is static or dynamic", "find a configuration error (mask, gateway, DNS, IP conflict) from the ping results", "write programs with Python’s ipaddress module that check a configuration and build an address plan"], "plan": ["Assigning IP addresses manually and obtaining them automatically (DHCP)"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Manual IP Address Assignment and Automatic IP Configuration (DHCP)</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Assigning IP addresses manually and obtaining them automatically (DHCP)</h1>
   <p class="lead">This is the <b>first class</b> of a two-class block: you will write an IP address <b>manually</b> (static) and obtain one <b>automatically</b> (DHCP) with your own hands. You will configure it in a simulator of the Windows adapter window and the <code>ipconfig</code> terminal, check it with <code>ping</code>, and build an address plan with Python’s <code>ipaddress</code> module. The inner “conversation” of DHCP (DORA), faults and setting up a DHCP server on Cisco are covered in Practical class 6.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 5</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the role of the four basic parameters: IP address, subnet mask, default gateway and DNS server</li><li>assign a static IP in Windows manually, both in the graphical window and with the netsh command</li><li>switch the adapter back to DHCP mode and get a new address with ipconfig /release and /renew</li><li>read the ipconfig /all output and tell whether the adapter is static or dynamic</li><li>find a configuration error (mask, gateway, DNS, IP conflict) from the ping results</li><li>write programs with Python’s ipaddress module that check a configuration and build an address plan</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Manual IP Address Assignment and Automatic IP Configuration (DHCP)</li></ol></div></div><div class="pyto"><p>This is the <b>first class</b> of the block. Today is “hands-on work”: you write every number yourself and understand why it is exactly that number. In Practical class 6 we will look inside DHCP and fix real faults. Complete the simulator tasks one after another — each one is marked with :ik-ok:.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the role of the four basic parameters: IP address, subnet mask, default gateway and DNS server</li><li>assign a static IP in Windows manually, both in the graphical window and with the netsh command</li><li>switch the adapter back to DHCP mode and get a new address with ipconfig /release and /renew</li><li>read the ipconfig /all output and tell whether the adapter is static or dynamic</li><li>find a configuration error (mask, gateway, DNS, IP conflict) from the ping results</li><li>write programs with Python’s ipaddress module that check a configuration and build an address plan</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Assigning IP addresses manually and obtaining them automatically (DHCP)</li></ol></div></div><div class="pyto"><p>This is the <b>first class</b> of the block. Today is “hands-on work”: you write every number yourself and understand why it is exactly that number. In Practical class 6 we will look inside DHCP and fix real faults. Complete the simulator tasks one after another — each one is marked with :ik-ok:.</p></div></section>
 <div class="hook"><b class="q">Who gives out addresses to the 30 computers in a computer lab?</b><p>30 new computers have arrived in room 214 of the university. To connect them to the network, each one needs a unique IP address, a mask, a gateway and DNS. There are two ways: go to every computer and <b>type the numbers manually</b>, or tell the <b>DHCP server</b> on the router, “hand them out yourself”. Yet the printer and the server are always set manually. Why? Today you will walk both paths yourself.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">For any computer to work on an IPv4 network, it needs <b>four parameters</b>. In Practical class 1 you saw the structure of an IPv4 address, and in classes 3–4 masks and subnets. Today we “write” this knowledge onto a real adapter.</p>
   <div class="table-wrap"><div class="cap">Table 5.1. The four basic parameters of an adapter</div>
   <table><thead><tr><th>Parameter</th><th>Example</th><th>Question it answers</th><th>What happens if it is wrong?</th></tr></thead><tbody>
@@ -723,7 +723,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>Fig. 5.1.</b> The network of today’s class: <code>192.168.10.0/24</code>. The router, server and printer are static; computers and phones come from the DHCP pool (<code>.100–.199</code>).</figcaption>
   </figure>
 
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If the gateway is written wrongly, you cannot print to the printer in the same room either.","a":false,"e":"You are on the same network as the printer — the packet never goes to the gateway at all. The gateway is needed only when going out <b>to another network</b>."},
    {"s":"A server is given a static IP because its address must never change.","a":true,"e":"Clients find the server by a permanent address. If the address changed, the settings would have to be updated everywhere."},
    {"s":"On a computer with no DNS server written, <code>ping 8.8.8.8</code> does not work.","a":false,"e":"Pinging an IP address does not need DNS. DNS is only for turning a name (google.com) into an IP."},
@@ -732,7 +732,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Static and DHCP in practice" data-sub="Practical class 5">
-  <h2>Manual IP Address Assignment and Automatic IP Configuration (DHCP)</h2>
+  <h2>Assigning IP addresses manually and obtaining them automatically (DHCP)</h2>
   <p class="lead-p">We will do two sample tasks step by step, then you try them yourself in the simulator. If you are doing this on a real computer, first write down the current settings — it will then be easy to restore them.</p>
 
   <h3>Sample task 1. Assigning a static IP in Windows</h3>
@@ -1065,7 +1065,7 @@ print("Oxirgi:", net.broadcast_address - 1)
 print("Xostlar soni:", net.num_addresses - 2)
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. Static settings validator" data-desc="Three lines: IP, mask, gateway. Order of checks: 1) is the mask valid → “Xato: niqob noto‘g‘ri”; 2) is the IP a network address → “Xato: bu tarmoq manzili”; 3) is it a broadcast → “Xato: bu broadcast manzil”; 4) is the gateway on this network → “Xato: shlyuz boshqa tarmoqda”; 5) is the gateway not a network/broadcast address → “Xato: shlyuz manzili yaroqsiz”; 6) are the IP and the gateway different → “Xato: IP va shlyuz bir xil”. If everything is fine — “To‘g‘ri”." data-stdin="192.168.10.25\n255.255.255.0\n192.168.10.1" data-rows="16">
+  <div class="w-py" id="py-3" data-title="3. Static settings validator" data-desc="Three lines: IP, mask, gateway. Order of checks: 1) is the mask valid → «Xato: niqob noto‘g‘ri»; 2) is the IP a network address → «Xato: bu tarmoq manzili»; 3) is it the broadcast → «Xato: bu broadcast manzil»; 4) is the gateway in this network → «Xato: shlyuz boshqa tarmoqda»; 5) is the gateway not the network/broadcast address → «Xato: shlyuz manzili yaroqsiz»; 6) are the IP and gateway different → «Xato: IP va shlyuz bir xil». If everything is fine — «To‘g‘ri»." data-stdin="192.168.10.25\n255.255.255.0\n192.168.10.1" data-rows="16">
   <script type="text/plain" class="kod">
 import ipaddress
 ip_s = input()
@@ -1223,7 +1223,7 @@ else:
     <h3>Boss level: a setup script for room 214</h3>
     <p>The head of the department asked: “The DHCP server is under repair. Temporarily make the computers in room 214 static, but don’t go and type it on each one — prepare a script.” The input is: the network (CIDR), the number of computers <code>n</code>, and the host number of the first computer <code>s</code> (which address counting from the network address). The gateway is the first host address. Print one line for each computer:</p>
     <pre class="code">PC01: netsh interface ip set address name="Ethernet" static 192.168.10.30 255.255.255.0 192.168.10.1</pre>
-    <p>The names are two-digit: PC01, PC02, … If the next address equals the gateway or is not a host address (network/broadcast or outside the network), print <code>Xato: PCxx uchun manzil yo‘q</code> for that computer and stop. At the end (if there was no error) print <code>Qaytarish: netsh interface ip set address name="Ethernet" dhcp</code>. <span class="xp">+50 XP</span></p>
+    <p>Names have two digits: PC01, PC02, … If the next address equals the gateway or is not a host address (network/broadcast or outside the network), print <code>Xato: PCxx uchun manzil yo‘q</code> for that computer and stop. At the end (if there is no error) <code>Qaytarish: netsh interface ip set address name="Ethernet" dhcp</code>. <span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-8" data-title="netsh script generator" data-stdin="192.168.10.0/24\n3\n30" data-rows="16">
     <script type="text/plain" class="kod">
 import ipaddress
@@ -1327,7 +1327,7 @@ if not xato:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Previous lesson</small><b>Practical class 4. Subnetting – Dividing Networks into Smaller Segments</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Next lesson →</small><b>Practical class 6. Manual IP Address Assignment and Automatic IP Configuration (DHCP)</b></a></nav>
+<nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Previous lesson</small><b>Practical class 4. Subnetting – dividing networks into smaller segments</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Next lesson →</small><b>Practical class 6. Assigning IP addresses manually and obtaining them automatically (DHCP)</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

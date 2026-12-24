@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 7. The Concept of the Default Gateway — Computer Networks</title>
+<title>Practical class 7. The default gateway concept — Computer Networks</title>
 <meta name="description" content="In Practical classes 5–6 you filled in the “Default Gateway” line and received it through DHCP. Today we look at the inner mechanics of that line: how a computer decides whether to send a packet straight to its neighbor or hand it to the gateway, why the MAC address changes along the way but the IP does not, and how Windows “speaks” when the gateway is wrong…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "The Concept of the Default Gateway", "lead": "In Practical classes 5–6 you filled in the “Default Gateway” line and received it through DHCP. Today we look at the <b>inner mechanics</b> of that line: how a computer decides whether to send a packet straight to its neighbor or hand it to the gateway, why <b>the MAC address changes along the way but the IP does not</b>, and how Windows “speaks” when the gateway is wrong. You will fix the router yourself in a Cisco console.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of the default gateway and its role in a local network", "determine whether an address is local or remote by a bitwise AND of the IP and the mask", "show how the Ethernet frame (MAC) and the IP header change when a packet passes through a gateway", "find the gateway in the output of route print, arp -a, tracert and Cisco show ip route", "diagnose by their signs the cases where there is no gateway, it is on another network, or the router interface is down", "model with Python’s ipaddress the local/remote decision and route selection by the longest prefix"], "plan": ["The Concept of the Default Gateway"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "The default gateway concept", "lead": "In Practical classes 5–6 you filled in the “Default Gateway” line and received it through DHCP. Today we look at the <b>inner mechanics</b> of that line: how a computer decides whether to send a packet straight to its neighbor or hand it to the gateway, why <b>the MAC address changes along the way but the IP does not</b>, and how Windows “speaks” when the gateway is wrong. You will fix the router yourself in a Cisco console.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of the default gateway and its role in a local network", "determine whether an address is local or remote by a bitwise AND of the IP and the mask", "show how the Ethernet frame (MAC) and the IP header change when a packet passes through a gateway", "find the gateway in the output of route print, arp -a, tracert and Cisco show ip route", "diagnose by their signs the cases where there is no gateway, it is on another network, or the router interface is down", "model with Python’s ipaddress the local/remote decision and route selection by the longest prefix"], "plan": ["The default gateway concept"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>The Concept of the Default Gateway</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>The default gateway concept</h1>
   <p class="lead">In Practical classes 5–6 you filled in the “Default Gateway” line and received it through DHCP. Today we look at the <b>inner mechanics</b> of that line: how a computer decides whether to send a packet straight to its neighbor or hand it to the gateway, why <b>the MAC address changes along the way but the IP does not</b>, and how Windows “speaks” when the gateway is wrong. You will fix the router yourself in a Cisco console.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 7</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the concept of the default gateway and its role in a local network</li><li>determine whether an address is local or remote by a bitwise AND of the IP and the mask</li><li>show how the Ethernet frame (MAC) and the IP header change when a packet passes through a gateway</li><li>find the gateway in the output of route print, arp -a, tracert and Cisco show ip route</li><li>diagnose by their signs the cases where there is no gateway, it is on another network, or the router interface is down</li><li>model with Python’s ipaddress the local/remote decision and route selection by the longest prefix</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The Concept of the Default Gateway</li></ol></div></div><div class="pyto"><p>Today there is one main question: <b>“Is this address on the same network as me?”</b> Yes — the packet goes straight to the neighbor. No — to the gateway. Everything else is a consequence of this question. In the simulator first see the mistake, then fix it in the console.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the concept of the default gateway and its role in a local network</li><li>determine whether an address is local or remote by a bitwise AND of the IP and the mask</li><li>show how the Ethernet frame (MAC) and the IP header change when a packet passes through a gateway</li><li>find the gateway in the output of route print, arp -a, tracert and Cisco show ip route</li><li>diagnose by their signs the cases where there is no gateway, it is on another network, or the router interface is down</li><li>model with Python’s ipaddress the local/remote decision and route selection by the longest prefix</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The default gateway concept</li></ol></div></div><div class="pyto"><p>Today there is one main question: <b>“Is this address on the same network as me?”</b> Yes — the packet goes straight to the neighbor. No — to the gateway. Everything else is a consequence of this question. In the simulator first see the mistake, then fix it in the console.</p></div></section>
 <div class="hook"><b class="q">The printer prints, but YouTube does not open. Why?</b><p>In the department a new computer was set up by hand. A document goes to the printer in the room, and the shared folder on the neighboring computer opens — so both the cable and the IP are in place. But no site opens in the browser. In <code>ipconfig</code> everything is there, except for one empty line: <b>Default Gateway</b>. The local network is a corridor inside the room, and the gateway is the only door out of the building. If the door is not indicated, you cannot leave the building.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -671,7 +671,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"Default gateway","d":"The IP address of the router interface on the local network. Any packet going to another network is handed to exactly this address."},
    {"t":"Local / remote address","d":"If the network parts are the same when you AND the address and your own IP with the mask — it is local, otherwise remote."},
-   {"t":"Bitwise AND","d":"If both bits are 1, the result is 1, otherwise 0. <code>IP AND mask</code> = the network address."},
+   {"t":"Bitwise AND","d":"If both bits are 1, the result is 1, otherwise 0. <code>IP AND niqob</code> = the network address."},
    {"t":"ARP","d":"Address Resolution Protocol: “Who has IP X? Tell me your MAC address.” A MAC is needed for local delivery (more in Lecture 13)."},
    {"t":"Default route (0.0.0.0/0)","d":"The “everywhere else” route. On a computer it points to the gateway, on a router to the provider. On Cisco: Gateway of last resort."},
    {"t":"TTL (Time To Live)","d":"A counter in the IP header: every router decreases it by 1, and when it reaches 0 the packet is dropped. tracert uses this."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">Before sending each packet, a computer makes one decision. It uses the mask operation from Practical classes 3–4:</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--ok)">Local (the networks are equal)</h4><pre class="code">192.168.1.10 AND 255.255.255.0 = <span class="tn">192.168.1.0</span>
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 8.8.8.8      AND 255.255.255.0 = <span class="tn">8.8.8.0</span></pre><p style="margin:0">→ ARP: “Who has 192.168.1.1 (the gateway)?” → the frame goes to the <b>router’s MAC</b> address, while the IP address remains 8.8.8.8.</p></div>
   </div>
   <div class="callout def"><span class="ct">Definition</span><p><strong>The default gateway</strong> is the next-hop address of the <code>0.0.0.0/0</code> entry in a host’s routing table: the local router interface to which packets for all addresses outside its own network are handed. The gateway <b>must be on the same network as the host</b> — otherwise the host cannot reach it with ARP.</p></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"When a packet passes through a gateway, the address in the IP header (dst IP) is replaced by the router’s address.","a":false,"e":"The dst IP remains the final address (8.8.8.8). What changes is the dst MAC in the Ethernet frame: it becomes equal to the router’s MAC."},
    {"s":"The gateway must be on the same subnet as the computer.","a":true,"e":"The computer finds the gateway’s MAC with ARP, and ARP works only on the local network."},
    {"s":"Two computers on one network use the gateway to talk to each other.","a":false,"e":"A packet to a local address is sent directly; the router does not take part."},
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="The gateway in practice" data-sub="Practical class 7">
-  <h2>The Concept of the Default Gateway</h2>
+  <h2>The default gateway concept</h2>
   <p class="lead-p">Two labs and two sample tasks. The network is as follows: room 1 (<code>192.168.1.0/24</code>), room 2 (<code>192.168.2.0/24</code>) and between them the router R1, and R1 reaches the Internet through a provider.</p>
 
   <h3>Sample task 1. Three ways to find the gateway in Windows</h3>
@@ -1168,7 +1168,7 @@ else:
     <p>You are a help-desk engineer. The program, from a computer’s setting and the list of devices on the local network, tells the <code>ping</code> result and its cause. The input: IP/prefix; the gateway (<code>-</code> means none); the devices on the network on one line separated by spaces (routers marked with <code>:R</code>, for example <code>192.168.1.1:R</code>); an address. The output is two lines: <code>Qaror: lokal</code> or <code>Qaror: shlyuz orqali</code>, then <code>Natija: …</code> <span class="xp">+60 XP</span></p>
     <ul>
       <li>Local: if the address is among the devices — <code>Natija: Reply from MANZIL</code>, otherwise <code>Natija: Destination host unreachable (ARP javobsiz)</code>.</li>
-      <li>Through the gateway: no gateway → <code>Natija: General failure (shlyuz yo‘q)</code>; the gateway is on another network → <code>Natija: General failure (shlyuz boshqa tarmoqda)</code>; the gateway is not among the devices → <code>Natija: Destination host unreachable (shlyuz javob bermadi)</code>; the gateway exists but is not a router → <code>Natija: Request timed out (shlyuz router emas)</code>; otherwise <code>Natija: paket shlyuzga topshirildi</code>.</li>
+      <li>Via the gateway: no gateway → <code>Natija: General failure (shlyuz yo‘q)</code>; gateway in a different network → <code>Natija: General failure (shlyuz boshqa tarmoqda)</code>; gateway not among the devices → <code>Natija: Destination host unreachable (shlyuz javob bermadi)</code>; gateway exists but is not a router → <code>Natija: Request timed out (shlyuz router emas)</code>; otherwise <code>Natija: paket shlyuzga topshirildi</code>.</li>
     </ul>
     <div class="w-py" id="py-8" data-title="A ping predictor" data-stdin="192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n8.8.8.8" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1285,7 +1285,7 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Previous lesson</small><b>Practical class 6. Manual IP Address Assignment and Automatic IP Configuration (DHCP)</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Next lesson →</small><b>Practical class 8. The Concept of CIDR (Classless Inter-Domain Routing)</b></a></nav>
+<nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Previous lesson</small><b>Practical class 6. Assigning IP addresses manually and obtaining them automatically (DHCP)</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Next lesson →</small><b>Practical class 8. The CIDR (Classless Inter-Domain Routing) concept</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

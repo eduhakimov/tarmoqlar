@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 7. Концепция основного шлюза — Компьютерные сети</title>
+<title>Практическое занятие 7. Концепция шлюза по умолчанию — Компьютерные сети</title>
 <meta name="description" content="На практических занятиях 5–6 вы заполняли строку «Default Gateway» и получали её через DHCP. Сегодня мы разберём внутреннюю механику этой строки: как компьютер решает, отправить ли пакет соседу напрямую или передать шлюзу, почему по пути меняется MAC-адрес, а IP — нет, и как «говорит» Windows, когда шлюз указан неверно…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "Концепция основного шлюза", "lead": "На практических занятиях 5–6 вы заполняли строку «Default Gateway» и получали её через DHCP. Сегодня мы разберём <b>внутреннюю механику</b> этой строки: как компьютер решает, отправить ли пакет соседу напрямую или передать шлюзу, почему <b>по пути меняется MAC-адрес, а IP — нет</b>, и как «говорит» Windows, когда шлюз указан неверно. Маршрутизатор вы исправите сами в консоли Cisco.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять понятие основного шлюза и его роль в локальной сети", "определять, локальный адрес или удалённый, побитовым AND IP и маски", "показывать, как меняются кадр Ethernet (MAC) и IP-заголовок, когда пакет проходит через шлюз", "находить шлюз в выводе route print, arp -a, tracert и Cisco show ip route", "диагностировать по признакам случаи, когда шлюза нет, он находится в другой сети или интерфейс маршрутизатора выключен", "моделировать на Python с ipaddress решение «локально/удалённо» и выбор маршрута по самому длинному префиксу"], "plan": ["Концепция основного шлюза"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "Концепция шлюза по умолчанию", "lead": "На практических занятиях 5–6 вы заполняли строку «Default Gateway» и получали её через DHCP. Сегодня мы разберём <b>внутреннюю механику</b> этой строки: как компьютер решает, отправить ли пакет соседу напрямую или передать шлюзу, почему <b>по пути меняется MAC-адрес, а IP — нет</b>, и как «говорит» Windows, когда шлюз указан неверно. Маршрутизатор вы исправите сами в консоли Cisco.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять понятие основного шлюза и его роль в локальной сети", "определять, локальный адрес или удалённый, побитовым AND IP и маски", "показывать, как меняются кадр Ethernet (MAC) и IP-заголовок, когда пакет проходит через шлюз", "находить шлюз в выводе route print, arp -a, tracert и Cisco show ip route", "диагностировать по признакам случаи, когда шлюза нет, он находится в другой сети или интерфейс маршрутизатора выключен", "моделировать на Python с ipaddress решение «локально/удалённо» и выбор маршрута по самому длинному префиксу"], "plan": ["Концепция шлюза по умолчанию"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,7 +652,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Концепция основного шлюза</h1>
+  <h1>Концепция шлюза по умолчанию</h1>
   <p class="lead">На практических занятиях 5–6 вы заполняли строку «Default Gateway» и получали её через DHCP. Сегодня мы разберём <b>внутреннюю механику</b> этой строки: как компьютер решает, отправить ли пакет соседу напрямую или передать шлюзу, почему <b>по пути меняется MAC-адрес, а IP — нет</b>, и как «говорит» Windows, когда шлюз указан неверно. Маршрутизатор вы исправите сами в консоли Cisco.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 7</b></span>
@@ -662,16 +662,16 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>объяснять понятие основного шлюза и его роль в локальной сети</li><li>определять, локальный адрес или удалённый, побитовым AND IP и маски</li><li>показывать, как меняются кадр Ethernet (MAC) и IP-заголовок, когда пакет проходит через шлюз</li><li>находить шлюз в выводе route print, arp -a, tracert и Cisco show ip route</li><li>диагностировать по признакам случаи, когда шлюза нет, он находится в другой сети или интерфейс маршрутизатора выключен</li><li>моделировать на Python с ipaddress решение «локально/удалённо» и выбор маршрута по самому длинному префиксу</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Концепция основного шлюза</li></ol></div></div><div class="pyto"><p>Сегодня главный вопрос один: <b>«Этот адрес в одной сети со мной?»</b> Да — пакет идёт напрямую соседу. Нет — шлюзу. Всё остальное — следствие этого вопроса. В симуляторе сначала увидьте ошибку, затем исправьте её в консоли.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>объяснять понятие основного шлюза и его роль в локальной сети</li><li>определять, локальный адрес или удалённый, побитовым AND IP и маски</li><li>показывать, как меняются кадр Ethernet (MAC) и IP-заголовок, когда пакет проходит через шлюз</li><li>находить шлюз в выводе route print, arp -a, tracert и Cisco show ip route</li><li>диагностировать по признакам случаи, когда шлюза нет, он находится в другой сети или интерфейс маршрутизатора выключен</li><li>моделировать на Python с ipaddress решение «локально/удалённо» и выбор маршрута по самому длинному префиксу</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Концепция шлюза по умолчанию</li></ol></div></div><div class="pyto"><p>Сегодня главный вопрос один: <b>«Этот адрес в одной сети со мной?»</b> Да — пакет идёт напрямую соседу. Нет — шлюзу. Всё остальное — следствие этого вопроса. В симуляторе сначала увидьте ошибку, затем исправьте её в консоли.</p></div></section>
 <div class="hook"><b class="q">Принтер печатает, а YouTube не открывается. Почему?</b><p>На кафедре вручную настроили новый компьютер. Документ уходит на принтер в комнате, общая папка на соседнем компьютере открывается — значит, и кабель, и IP на месте. Но в браузере не открывается ни один сайт. В <code>ipconfig</code> есть всё, кроме одной пустой строки: <b>Default Gateway</b>. Локальная сеть — коридор внутри комнаты, а шлюз — единственная дверь из здания. Если дверь не указана, из здания не выйти.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Основной шлюз (default gateway)","d":"IP-адрес интерфейса маршрутизатора в локальной сети. Любой пакет, идущий в другую сеть, передаётся именно на этот адрес."},
    {"t":"Локальный / удалённый адрес","d":"Если после операции AND адреса и вашего IP с маской сетевые части совпадают — адрес локальный, иначе удалённый (remote)."},
-   {"t":"Побитовое И","d":"Если оба бита равны 1, результат 1, иначе 0. <code>IP AND маска</code> = адрес сети."},
+   {"t":"Побитовое И","d":"Если оба бита равны 1, результат 1, иначе 0. <code>IP AND niqob</code> = адрес сети."},
    {"t":"ARP","d":"Address Resolution Protocol: «У кого IP X? Сообщите свой MAC-адрес». Для локальной доставки нужен MAC (подробнее — в лекции 13)."},
    {"t":"Маршрут по умолчанию (0.0.0.0/0)","d":"Маршрут «во все остальные места». На компьютере он указывает на шлюз, на маршрутизаторе — на провайдера. В Cisco: Gateway of last resort."},
    {"t":"TTL (Time To Live)","d":"Счётчик в заголовке IP: каждый маршрутизатор уменьшает его на 1, при 0 пакет отбрасывается. На этом основан tracert."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p class="lead-p">Перед отправкой каждого пакета компьютер принимает одно решение. Он использует операцию с маской из практических занятий 3–4:</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--ok)">Локально (сети равны)</h4><pre class="code">192.168.1.10 AND 255.255.255.0 = <span class="tn">192.168.1.0</span>
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 8.8.8.8      AND 255.255.255.0 = <span class="tn">8.8.8.0</span></pre><p style="margin:0">→ ARP: «У кого 192.168.1.1 (шлюз)?» → кадр идёт на <b>MAC-адрес маршрутизатора</b>, а IP-адрес остаётся 8.8.8.8.</p></div>
   </div>
   <div class="callout def"><span class="ct">Определение</span><p><strong>Основной шлюз</strong> — адрес следующего перехода (next hop) записи <code>0.0.0.0/0</code> в таблице маршрутизации хоста: интерфейс локального маршрутизатора, которому передаются пакеты для всех адресов вне собственной сети. Шлюз <b>обязательно должен находиться в одной сети с хостом</b> — иначе хост не сможет достучаться до него по ARP.</p></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Когда пакет проходит через шлюз, адрес в IP-заголовке (dst IP) заменяется адресом маршрутизатора.","a":false,"e":"Dst IP остаётся конечным адресом (8.8.8.8). Меняется dst MAC в кадре Ethernet: он становится равным MAC маршрутизатора."},
    {"s":"Шлюз обязан находиться в одной подсети с компьютером.","a":true,"e":"Компьютер находит MAC шлюза по ARP, а ARP работает только в локальной сети."},
    {"s":"Два компьютера в одной сети используют шлюз, чтобы общаться друг с другом.","a":false,"e":"Пакет на локальный адрес отправляется напрямую, маршрутизатор не участвует."},
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Шлюз на практике" data-sub="Практическое занятие 7">
-  <h2>Концепция основного шлюза</h2>
+  <h2>Концепция шлюза по умолчанию</h2>
   <p class="lead-p">Две лаборатории и два образцовых задания. Сеть такая: комната 1 (<code>192.168.1.0/24</code>), комната 2 (<code>192.168.2.0/24</code>) и между ними маршрутизатор R1, а R1 выходит в Интернет через провайдера.</p>
 
   <h3>Образцовое задание 1. Три способа найти шлюз в Windows</h3>
@@ -1285,8 +1285,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Предыдущее занятие</small><b>Практическое занятие 6. Ручное назначение IP-адресов и их автоматическое получение (DHCP)</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Следующее занятие →</small><b>Практическое занятие 8. Концепция CIDR (Classless Inter-Domain Routing)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Предыдущее занятие</small><b>Практическое занятие 6. Назначение IP-адресов вручную и их автоматическое получение (DHCP)</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Следующее занятие →</small><b>Практическое занятие 8. Концепция CIDR (Classless Inter-Domain Routing)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

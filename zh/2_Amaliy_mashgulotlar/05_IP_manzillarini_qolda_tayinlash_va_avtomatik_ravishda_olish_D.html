@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 5：手动分配 IP 地址与自动获取 IP 地址（DHCP） — 计算机网络</title>
+<title>实践课 5. 手动分配IP地址与自动获取IP地址（DHCP） — 计算机网络</title>
 <meta name="description" content="这是一组两节课中的第 1 节：你将亲手手动填写 IP 地址（静态），并自动获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 ipconfig 终端模拟器中完成配置，用 ping 检查，并用 Python 的 ipaddress 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "手动分配 IP 地址与自动获取 IP 地址（DHCP）", "lead": "这是一组两节课中的<b>第 1 节</b>：你将亲手<b>手动</b>填写 IP 地址（静态），并<b>自动</b>获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 <code>ipconfig</code> 终端模拟器中完成配置，用 <code>ping</code> 检查，并用 Python 的 <code>ipaddress</code> 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。", "duration": "2 个学时（80 分钟）", "goals": ["说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器", "在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP", "把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址", "读懂 ipconfig /all 的输出，判断适配器是静态还是动态", "根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）", "用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序"], "plan": ["手动分配 IP 地址与自动获取 IP 地址（DHCP）"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是一组两节课中的<b>第 1 节</b>：你将亲手<b>手动</b>填写 IP 地址（静态），并<b>自动</b>获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 <code>ipconfig</code> 终端模拟器中完成配置，用 <code>ping</code> 检查，并用 Python 的 <code>ipaddress</code> 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。", "duration": "2 个学时（80 分钟）", "goals": ["说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器", "在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP", "把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址", "读懂 ipconfig /all 的输出，判断适配器是静态还是动态", "根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）", "用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>手动分配 IP 地址与自动获取 IP 地址（DHCP）</h1>
+  <h1>手动分配IP地址与自动获取IP地址（DHCP）</h1>
   <p class="lead">这是一组两节课中的<b>第 1 节</b>：你将亲手<b>手动</b>填写 IP 地址（静态），并<b>自动</b>获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 <code>ipconfig</code> 终端模拟器中完成配置，用 <code>ping</code> 检查，并用 Python 的 <code>ipaddress</code> 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 5</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 我自己分配地址</span>
+    <span class="chip">⚡ 地址由我来分配</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器</li><li>在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP</li><li>把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址</li><li>读懂 ipconfig /all 的输出，判断适配器是静态还是动态</li><li>根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）</li><li>用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>手动分配 IP 地址与自动获取 IP 地址（DHCP）</li></ol></div></div><div class="pyto"><p>这是这一组课程的<b>第 1 节</b>。今天是“动手实践”：每个数字都由你亲手填写，并弄清它为什么是这个数字。在实践课 6 中，我们将深入 DHCP 内部，排查真实的故障。请在模拟器中依次完成任务，每完成一个都会标上 :ik-ok:。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器</li><li>在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP</li><li>把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址</li><li>读懂 ipconfig /all 的输出，判断适配器是静态还是动态</li><li>根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）</li><li>用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>手动分配IP地址与自动获取IP地址（DHCP）</li></ol></div></div><div class="pyto"><p>这是这一组课程的<b>第 1 节</b>。今天是“动手实践”：每个数字都由你亲手填写，并弄清它为什么是这个数字。在实践课 6 中，我们将深入 DHCP 内部，排查真实的故障。请在模拟器中依次完成任务，每完成一个都会标上 :ik-ok:。</p></div></section>
 <div class="hook"><b class="q">谁来给机房里的 30 台电脑分配地址？</b><p>大学 214 室新到了 30 台电脑。要把它们接入网络，每台都需要唯一的 IP 地址、掩码、网关和 DNS。有两种办法：逐台走到电脑前<b>手动输入数字</b>，或者让路由器上的 <b>DHCP 服务器</b>“自己去分发”。可打印机和服务器为什么总是手动设置？今天这两条路你都会亲自走一遍。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -710,7 +710,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <text x="340" y="50" text-anchor="middle" fill="#64748B">192.168.10.1</text>
         <line x1="340" y1="58" x2="340" y2="96" stroke="#64748B" stroke-width="2"/>
         <line x1="410" y1="36" x2="560" y2="36" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="600" y="40" text-anchor="middle" fill="#0284C7" font-weight="700">网际层</text>
+        <text x="600" y="40" text-anchor="middle" fill="#0284C7" font-weight="700">互联网</text>
         <rect x="280" y="96" width="120" height="34" rx="8" fill="none" stroke="#0284C7" stroke-width="2"/>
         <text x="340" y="118" text-anchor="middle" fill="#0284C7" font-weight="700">交换机</text>
         <g stroke="#64748B" stroke-width="2"><line x1="300" y1="130" x2="80" y2="176"/><line x1="320" y1="130" x2="230" y2="176"/><line x1="360" y1="130" x2="430" y2="176"/><line x1="380" y1="130" x2="590" y2="176"/></g>
@@ -723,7 +723,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>图 5.1</b>　本节课的网络：<code>192.168.10.0/24</code>。路由器、服务器和打印机使用静态地址；计算机和手机从 DHCP 地址池（<code>.100–.199</code>）获取地址。</figcaption>
   </figure>
 
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果网关写错了，连同一房间里的打印机也无法打印。","a":false,"e":"你和打印机在同一个网络里 —— 数据包根本不会去网关。只有访问<b>其他网络</b>时才需要网关。"},
    {"s":"服务器使用静态 IP，是因为它的地址绝对不能变化。","a":true,"e":"客户端通过固定地址找到服务器。如果地址变了，就得到处更新设置。"},
    {"s":"没有填写 DNS 服务器的计算机上，<code>ping 8.8.8.8</code> 无法工作。","a":false,"e":"ping IP 地址不需要 DNS。DNS 只用于把名称（google.com）转换成 IP。"},
@@ -732,7 +732,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="静态地址与 DHCP 实战" data-sub="实践课 5">
-  <h2>手动分配 IP 地址与自动获取 IP 地址（DHCP）</h2>
+  <h2>手动分配IP地址与自动获取IP地址（DHCP）</h2>
   <p class="lead-p">我们先一步步完成两个示例任务，然后你在模拟器中自己尝试。如果你在真实计算机上操作，请先记下当前设置，以后恢复就很容易。</p>
 
   <h3>示例任务 1：在 Windows 中设置静态 IP</h3>
@@ -1025,8 +1025,8 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">6 个程序，由易到难。全部使用 Python 标准库的 <code>ipaddress</code> 模块 —— 管理员的口袋计算器。<code>input()</code> 不要写提示文字，然后点击 :ik-tekshir: 检查按钮。</p>
   <div class="callout tip"><span class="ct">1 分钟了解 ipaddress</span><p><code>i = ipaddress.ip_interface("192.168.10.25/24")</code> → <code>i.ip</code>、<code>i.netmask</code>、<code>i.network</code>。<code>n = ipaddress.ip_network("192.168.10.0/255.255.255.0")</code> → <code>n.network_address</code>、<code>n.broadcast_address</code>、<code>n.num_addresses</code>。地址可以加上一个整数：<code>n.network_address + 1</code>。成员判断：<code>ip in n</code>。从主机位不为 0 的地址获取网络时，要加上 <code>strict=False</code>。</p></div>
 
@@ -1065,7 +1065,7 @@ print("Oxirgi:", net.broadcast_address - 1)
 print("Xostlar soni:", net.num_addresses - 2)
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. 静态设置校验器" data-desc="三行：IP、掩码、网关。检查顺序：1）掩码是否合法 → “Xato: niqob noto‘g‘ri”；2）IP 是否为网络地址 → “Xato: bu tarmoq manzili”；3）是否为广播地址 → “Xato: bu broadcast manzil”；4）网关是否在该网络中 → “Xato: shlyuz boshqa tarmoqda”；5）网关是否不是网络/广播地址 → “Xato: shlyuz manzili yaroqsiz”；6）IP 与网关是否不同 → “Xato: IP va shlyuz bir xil”。如果一切正常 → “To‘g‘ri”。" data-stdin="192.168.10.25\n255.255.255.0\n192.168.10.1" data-rows="16">
+  <div class="w-py" id="py-3" data-title="3. 静态设置校验器" data-desc="三行输入：IP、掩码、网关。检查顺序：1) 掩码是否正确 → «Xato: niqob noto‘g‘ri»；2) IP是否为网络地址 → «Xato: bu tarmoq manzili»；3) 是否为广播地址 → «Xato: bu broadcast manzil»；4) 网关是否在本网络内 → «Xato: shlyuz boshqa tarmoqda»；5) 网关是否为网络/广播地址 → «Xato: shlyuz manzili yaroqsiz»；6) IP与网关是否相同 → «Xato: IP va shlyuz bir xil»。全部正常则输出«To‘g‘ri»。" data-stdin="192.168.10.25\n255.255.255.0\n192.168.10.1" data-rows="16">
   <script type="text/plain" class="kod">
 import ipaddress
 ip_s = input()
@@ -1223,7 +1223,7 @@ else:
     <h3>Boss level：214 室的配置脚本</h3>
     <p>教研室主任说：“DHCP 服务器在维修。请把 214 室的计算机临时改成静态地址，但不要一台一台去填 —— 准备一个脚本。”输入：网络（CIDR）、计算机数量 <code>n</code>、第一台计算机的主机序号 <code>s</code>（从网络地址算起的第几个）。网关是第一个主机地址。为每台计算机输出一行：</p>
     <pre class="code">PC01: netsh interface ip set address name="Ethernet" static 192.168.10.30 255.255.255.0 192.168.10.1</pre>
-    <p>名称为两位数：PC01、PC02、……如果下一个地址等于网关，或者不是主机地址（网络/广播地址或在网络之外），就为该计算机输出 <code>Xato: PCxx uchun manzil yo‘q</code> 并停止。最后（如果没有出错）输出 <code>Qaytarish: netsh interface ip set address name="Ethernet" dhcp</code>。<span class="xp">+50 XP</span></p>
+    <p>名称编号为两位数：PC01、PC02……如果下一个地址等于网关，或者不是主机地址（网络/广播地址或超出网络范围），就为该计算机输出<code>Xato: PCxx uchun manzil yo‘q</code>并停止。最后（如无错误）输出<code>Qaytarish: netsh interface ip set address name="Ethernet" dhcp</code>。<span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-8" data-title="netsh 脚本生成器" data-stdin="192.168.10.0/24\n3\n30" data-rows="16">
     <script type="text/plain" class="kod">
 import ipaddress
@@ -1256,7 +1256,7 @@ if not xato:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"计算机对 <code>ping 192.168.10.20</code>（同一房间的打印机）有应答，但 <code>ping 8.8.8.8</code> 显示 General failure。最可能的原因是什么？","o":["网关没有填写或在另一个网络中","DNS yozilmagan","IP ziddiyati","线缆断了"],"a":0,"e":"本地通信正常 → IP 和掩码没问题。无法访问外部是网关的问题。"},
    {"q":"在 <code>192.168.10.0/24</code> 网络中，DHCP 地址池是 <code>.100–.199</code>。新打印机最合适的静态地址是哪个？","o":["192.168.10.21","192.168.10.150","192.168.10.255","192.168.10.0"],"a":0,"e":".150 — hovuz ichida (kelajakda ziddiyat), .0 va .255 — tarmoq va broadcast."},
    {"q":"在 <code>ipconfig /all</code> 中，哪一行<b>最明确</b>地表明适配器从 DHCP 获得了地址？","o":["DHCP Enabled: Yes 以及 Lease Obtained/Expires 行","Physical Address","Link-local IPv6 Address","Subnet Mask"],"a":0,"e":"只有通过 DHCP 获得的地址才会有 Lease 行。"},
@@ -1327,8 +1327,8 @@ if not xato:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← 上一课</small><b>实践课 4：Subnetting —— 把网络划分为更小的网段</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>下一课 →</small><b>实践课 6：手动分配 IP 地址与自动获取 IP 地址（DHCP）</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← 上一课</small><b>实践课 4. 子网划分（Subnetting）——将网络划分为较小的网段</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>下一课 →</small><b>实践课 6. 手动分配IP地址与自动获取IP地址（DHCP）</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

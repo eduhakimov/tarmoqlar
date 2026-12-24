@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 10：客户机/服务器与对等体系结构 — 计算机网络</title>
+<title>讲座 10. 客户端-服务器与对等架构 — 计算机网络</title>
 <meta name="description" content="当你在 Telegram 上发送消息时，它先发往服务器；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个对等节点（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户机/服务器与对等体系结构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "能够举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "能够解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "能够从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "能够用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "能够为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户端-服务器与对等架构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "能够举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "能够解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "能够从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "能够用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "能够为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>客户机/服务器与对等体系结构</h1>
+  <h1>客户端-服务器与对等架构</h1>
   <p class="lead">当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 10</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 一台服务器还是一千个对等节点</span>
+    <span class="chip">⚡ 一台服务器，还是上千个对等节点</span>
   </div>
   <div class="num">10</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"客户机（client）","d":"<b>请求</b>服务的程序或设备：浏览器、Telegram 应用、银行应用。通信总是由客户机发起。"},
    {"t":"Server","d":"<b>等待请求并作出响应</b>的程序（以及运行它的计算机）。始终开机，地址（IP/域名）固定不变。"},
@@ -752,7 +752,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>域名</td><td>DNS</td><td>53</td><td>kun.uz → IP 地址</td></tr>
     <tr><td>远程管理</td><td>SSH</td><td>22</td><td>管理员连接到服务器</td></tr>
     <tr><td>发送邮件</td><td>SMTP</td><td>25 / 587</td><td>从大学邮箱发送邮件</td></tr>
-    <tr><td>文件传输</td><td>FTP</td><td>21</td><td>把网站文件上传到主机服务</td></tr>
+    <tr><td>传输文件</td><td>FTP</td><td>21</td><td>把网站文件上传到主机服务</td></tr>
   </tbody></table></div>
 
   <h4>两层与三层结构</h4>
@@ -1002,7 +1002,7 @@ print(f"P2P: {d_p2p:.1f} s")
     <div class="card"><h4 style="margin-top:0">:ik-oyin: 为什么游戏更新偏爱 P2P？</h4><p>更新是一个对所有人<b>相同</b>、且所有人同时都需要的大文件。这恰恰是 P2P 最强的场景。因此，一些游戏和系统更新的分发会借助对等节点（例如在 Windows 中，可以从本地网络中的计算机获取更新——Delivery Optimization）。</p></div>
   </div>
   <div class="table-wrap"><div class="cap">表 10.4 威胁与防护方法</div>
-  <table><thead><tr><th>威胁</th><th>在哪种体系结构中危险</th><th>防护</th></tr></thead><tbody>
+  <table><thead><tr><th>威胁</th><th>在哪种体系结构中危险</th><th>保护</th></tr></thead><tbody>
     <tr><td>DDoS——用请求“压垮”服务器</td><td>客户机/服务器（单一目标）</td><td>负载均衡、CDN、流量过滤</td></tr>
     <tr><td>入侵服务器的数据库并窃取数据</td><td>客户机/服务器</td><td>加密、限制权限、更新</td></tr>
     <tr><td>伪造或恶意的分块（poisoning）</td><td>P2P</td><td>用哈希校验每个分块</td></tr>
@@ -1115,8 +1115,8 @@ for i in range(n):
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
   [{"q":"在客户机/服务器体系结构中，由谁发起通信？","o":["Mijoz","Server","路由器","两者同时"],"a":0,"e":"服务器等待，客户机发送请求。"},
    {"q":"什么是套接字？","o":["IP 地址与端口的组合","插入线缆的插口","服务器的操作系统","数据包报头"],"a":0,"e":"例如 192.168.1.10:51834。"},
@@ -1201,8 +1201,8 @@ for i in range(n):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>← 上一课</small><b>讲座 9：TCP/IP 模型及其与 OSI 的比较</b></a><a class="next" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>下一课 →</small><b>讲座 11：IP 协议及其功能</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>← 上一课</small><b>讲座 9. TCP/IP模型及其与OSI的比较</b></a><a class="next" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>下一课 →</small><b>讲座 11. IP协议及其功能</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

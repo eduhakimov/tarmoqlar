@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Практическое занятие 19</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Упакуй, зашифруй, доставь</span>
+    <span class="chip">⚡ Упакуй пакет, зашифруй, доставь</span>
   </div>
   <div class="num">19</div>
 </header>
@@ -682,8 +682,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>VPN выполняет три задачи: <b>конфиденциальность</b> (шифрование — внешний наблюдатель не может прочитать содержимое), <b>целостность</b> (если пакет изменён по дороге, получатель это заметит) и <b>аутентификация</b> (уверенность, что на другом конце туннеля именно ожидаемый шлюз или пользователь). Эту тройку мы подробнее рассмотрим на следующем занятии как триаду CIA.</p>
   <figure class="fig">
     <svg viewBox="0 0 760 210" role="img" aria-label="Схема site-to-site VPN" style="width:100%;height:auto">
@@ -774,15 +774,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="tab" data-label="OpenVPN / WireGuard">
       <p><b>OpenVPN</b> — VPN с открытым кодом на основе TLS; работает с сертификатами, поверх UDP или TCP (через TCP 443 легко проходит межсетевые экраны). Гибкий, но конфигурация объёмнее.</p>
       <p><b>WireGuard</b> — современный протокол с очень компактным кодом; включён в ядро Linux с 2020 года. Криптография жёстко выбрана (ChaCha20-Poly1305, Curve25519), «согласования алгоритмов» нет — вероятность ошибки настройки мала. Накладные расходы поверх IPv4 — около 60 байт.</p>
-      <pre class="code"><span class="code-cap">wg0.conf (пример, вместо ключей — метки)</span>[Interface]
-PrivateKey = &lt;секретный-ключ-клиента&gt;
+      <pre class="code"><span class="code-cap">wg0.conf (пример, вместо ключей — заполнители)</span>[Interface]
+PrivateKey = &lt;mijoz-maxfiy-kaliti&gt;
 Address    = 10.8.0.5/32
 DNS        = 10.2.0.53
 
 [Peer]
-PublicKey  = &lt;открытый-ключ-сервера&gt;
+PublicKey  = &lt;server-ochiq-kaliti&gt;
 Endpoint   = vpn.misol.uz:51820
-AllowedIPs = 10.2.0.0/16, 10.8.0.0/24   # только эти сети идут в туннель (split tunneling)
+AllowedIPs = 10.2.0.0/16, 10.8.0.0/24   # faqat shu tarmoqlar tunnelga (split tunneling)
 PersistentKeepalive = 25</pre>
     </div>
   </div>
@@ -916,7 +916,7 @@ if jami > 1500:
 
   <h3>Образцовое задание 2. Чтение настройки site-to-site IPSec на маршрутизаторе Cisco</h3>
   <p><b>Условие:</b> На шлюзе филиала в Андижане (внешний адрес 198.51.100.7) есть приведённая ниже настройка. Шлюз главного офиса — 203.0.113.2. Определите, что делает каждый блок.</p>
-  <pre class="code"><span class="code-cap">Шлюз A (Cisco IOS, классическая crypto map)</span><span class="tc">! Фаза 1: политика IKE (ISAKMP SA)</span>
+  <pre class="code"><span class="code-cap">Шлюз A (Cisco IOS, классический crypto map)</span><span class="tc">! Фаза 1: политика IKE (ISAKMP SA)</span>
 crypto isakmp policy 10
  encryption aes 256
  hash sha256
@@ -1161,9 +1161,9 @@ print("Jami:", jami)
     <h3>Boss level: «Почему не поднимается туннель?» — аудитор конфигураций</h3>
     <p>Вы сетевой инженер кафедры. Упрощённая конфигурация двух шлюзов приходит по одной в строке: <code>enc=aes256;hash=sha256;dh=14;psk=Kalit;local=10.1.0.0/16;remote=10.2.0.0/16</code> (порядок ключей может быть разным). Программа должна проверить следующее <b>в таком порядке</b> <span class="xp">+60 XP</span>:</p>
     <ol>
-      <li>если <code>enc</code>, <code>hash</code>, <code>dh</code> различаются — для каждого <code>IKE xato: enc mos emas (aes256 / aes128)</code> (значение A / значение B);</li>
-      <li>если <code>psk</code> различается — <code>IKE xato: psk mos emas</code> (не выводите ключ на экран!);</li>
-      <li>если A.local ≠ B.remote или A.remote ≠ B.local — <code>Proxy-ID mos emas</code>;</li>
+      <li>Если различаются <code>enc</code>, <code>hash</code>, <code>dh</code> — для каждого <code>IKE xato: enc mos emas (aes256 / aes128)</code> (значение A / значение B);</li>
+      <li>Если различается <code>psk</code> — <code>IKE xato: psk mos emas</code> (не выводите ключ на экран!);</li>
+      <li>Если A.local ≠ B.remote или A.remote ≠ B.local — <code>Proxy-ID mos emas</code>;</li>
       <li>если сети A.local и A.remote пересекаются — <code>Subnetlar ustma-ust</code>;</li>
       <li>если ошибок нет — <code>Tunnel UP</code>, иначе в конце <code>Tunnel DOWN</code>;</li>
       <li>независимо от ошибок, <b>в самом конце</b>: если dh у A равен 1, 2 или 5 — <code>Ogohlantirish: DH guruhi zaif</code>; если enc — des или 3des — <code>Ogohlantirish: shifr eskirgan</code>.</li>
@@ -1293,8 +1293,8 @@ if A["enc"] in ("des", "3des"):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>← Предыдущий урок</small><b>Практическое занятие 18. SNMP — протокол мониторинга сети</b></a><a class="next" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>Следующий урок →</small><b>Практическое занятие 20. Основы сетевой безопасности и виды угроз</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>← Предыдущее занятие</small><b>Практическое занятие 18. SNMP — протокол мониторинга сети</b></a><a class="next" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>Следующее занятие →</small><b>Практическое занятие 20. Основы сетевой безопасности и виды угроз</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

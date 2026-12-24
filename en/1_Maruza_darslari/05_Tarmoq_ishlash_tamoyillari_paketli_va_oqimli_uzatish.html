@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 5. Principles of Network Operation: Packet and Stream Transmission — Computer Networks</title>
+<title>Lecture 5. Principles of network operation: packet and stream transmission — Computer Networks</title>
 <meta name="description" content="When you send a 2 GB video on Telegram, it does not fly as a single “piece” — it is split into thousands of small packets that travel by different routes and are put back together at the destination. An ordinary phone call, by contrast, historically worked quite differently: for the whole conversation a separate channel was set aside for you, and the voice flowed as a continuous ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "net", "title": "Principles of Network Operation: Packet and Stream Transmission", "lead": "When you send a 2 GB video on Telegram, it does not fly as a single “piece” — it is split into thousands of small <b>packets</b> that travel by different routes and are put back together at the destination. An ordinary phone call, by contrast, historically worked quite differently: for the whole conversation a <b>separate channel</b> was set aside for you, and the voice flowed as a continuous <b>stream</b>. In this lesson you will compare the two principles in a simulator and see step by step how a packet is born, addressed, sent on its way and received.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the principles of packet transmission (packet switching) and stream transmission (circuit switching)", "compare the two methods by resource use, delay, reliability and cost", "describe the structure of a packet (header, payload, check part) and the idea of encapsulation", "tell apart the roles of MAC, IP and port addresses in a packet", "calculate transmission, propagation, queuing and processing delays", "justify a suitable transmission method and protocol for traffic types (voice, video, file, web)"], "plan": ["The principles of splitting data into packets and sending it across a network, and of stream transmission", "How packets are formed, addressed, transmitted and received, and the features of transmission methods suited to different traffic types"], "file": "05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "net", "title": "Principles of network operation: packet and stream transmission", "lead": "When you send a 2 GB video on Telegram, it does not fly as a single “piece” — it is split into thousands of small <b>packets</b> that travel by different routes and are put back together at the destination. An ordinary phone call, by contrast, historically worked quite differently: for the whole conversation a <b>separate channel</b> was set aside for you, and the voice flowed as a continuous <b>stream</b>. In this lesson you will compare the two principles in a simulator and see step by step how a packet is born, addressed, sent on its way and received.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the principles of packet transmission (packet switching) and stream transmission (circuit switching)", "compare the two methods by resource use, delay, reliability and cost", "describe the structure of a packet (header, payload, check part) and the idea of encapsulation", "tell apart the roles of MAC, IP and port addresses in a packet", "calculate transmission, propagation, queuing and processing delays", "justify a suitable transmission method and protocol for traffic types (voice, video, file, web)"], "plan": ["The principles of splitting data into packets and sending it across a network, and of stream transmission", "How packets are formed, addressed, transmitted and received, and the features of transmission methods suited to different traffic types"], "file": "05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>Principles of Network Operation: Packet and Stream Transmission</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>Principles of network operation: packet and stream transmission</h1>
   <p class="lead">When you send a 2 GB video on Telegram, it does not fly as a single “piece” — it is split into thousands of small <b>packets</b> that travel by different routes and are put back together at the destination. An ordinary phone call, by contrast, historically worked quite differently: for the whole conversation a <b>separate channel</b> was set aside for you, and the voice flowed as a continuous <b>stream</b>. In this lesson you will compare the two principles in a simulator and see step by step how a packet is born, addressed, sent on its way and received.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 5</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Split it up, put it back together</span>
+    <span class="chip">⚡ Split it up, put it together</span>
   </div>
   <div class="num">05</div>
 </header>
@@ -997,9 +997,9 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
-  <div class="w-quiz" data-title="Final test for Lecture 5"><script type="application/json">
+  <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
   [{"q":"The main feature of circuit switching (stream transmission)?","o":["The resource is reserved in advance for the whole session","Each packet is routed independently","Data is split into pieces with headers","Sequence numbers are used"],"a":0,"e":"Setup → reserved channel → teardown."},
    {"q":"The main advantage of packet switching over circuit switching?","o":["Efficient use of lines and fault tolerance","Constant delay","Transmission without a header","A mandatory connection setup"],"a":0,"e":"The line is never idle, and if a path breaks the packets go around it."},
    {"q":"What is the usual MTU in an Ethernet network?","o":["1500 bytes","64 bytes","9000 bytes","65,535 bytes"],"a":0,"e":"The standard Ethernet MTU is 1500 bytes (9000 is a “jumbo” frame, with special configuration)."},
@@ -1076,7 +1076,7 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>← Previous lesson</small><b>Lecture 4. Physical and Logical Architecture of the Network</b></a><a class="next" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>Next lesson →</small><b>Lecture 6. Network Devices: Switch, Router, Hub, Modem</b></a></nav>
+<nav class="pager"><a class="prev" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>← Previous lesson</small><b>Lecture 4. Physical and logical architecture of a network</b></a><a class="next" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>Next lesson →</small><b>Lecture 6. Network devices: switch, router, hub, modem</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

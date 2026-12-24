@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 3. Subnetting（子网划分）——将网络划分为更小的网段 — 计算机网络</title>
+<title>实践课 3. 子网划分（Subnetting）——将网络划分为较小的网段 — 计算机网络</title>
 <meta name="description" content="大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 subnetting（子网划分）：把一个大网络分成几个较小的网段。这是子网划分的第 1 次课：掩码、前缀、AND 运算">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "Subnetting（子网划分）——将网络划分为更小的网段", "lead": "大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。", "duration": "2 个学时（80 分钟）", "goals": ["你能够在子网掩码和前缀（/n）两种写法之间相互转换", "你能够对 IP 地址和掩码做 AND 运算，手工求出网络地址", "你能够用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围", "你能够根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数", "你能够把网络划分为等大小的子网，并列出完整的子网表", "你能够通过计算说明两个地址是否在同一个子网中"], "plan": ["Subnetting（子网划分）——将网络划分为更小的网段"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。", "duration": "2 个学时（80 分钟）", "goals": ["你能够在子网掩码和前缀（/n）两种写法之间相互转换", "你能够对 IP 地址和掩码做 AND 运算，手工求出网络地址", "你能够用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围", "你能够根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数", "你能够把网络划分为等大小的子网，并列出完整的子网表", "你能够通过计算说明两个地址是否在同一个子网中"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>Subnetting（子网划分）——将网络划分为更小的网段</h1>
+  <h1>子网划分（Subnetting）——将网络划分为较小的网段</h1>
   <p class="lead">大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 3</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 一个网络——多个网段</span>
+    <span class="chip">⚡ 一个网络，多个网段</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够在子网掩码和前缀（/n）两种写法之间相互转换</li><li>你能够对 IP 地址和掩码做 AND 运算，手工求出网络地址</li><li>你能够用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围</li><li>你能够根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数</li><li>你能够把网络划分为等大小的子网，并列出完整的子网表</li><li>你能够通过计算说明两个地址是否在同一个子网中</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Subnetting（子网划分）——将网络划分为更小的网段</li></ol></div></div><div class="pyto"><p>这节课请把计算器放一边！先手算，再用 Python 题目或小部件检验。在考试和实际工作中最能帮到你的是 <b>魔数</b>：256 − 掩码中的“关键”八位组。在实践课 4 中，我们的 VLSM 正是建立在这项技能之上。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够在子网掩码和前缀（/n）两种写法之间相互转换</li><li>你能够对 IP 地址和掩码做 AND 运算，手工求出网络地址</li><li>你能够用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围</li><li>你能够根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数</li><li>你能够把网络划分为等大小的子网，并列出完整的子网表</li><li>你能够通过计算说明两个地址是否在同一个子网中</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>子网划分（Subnetting）——将网络划分为较小的网段</li></ol></div></div><div class="pyto"><p>这节课请把计算器放一边！先手算，再用 Python 题目或小部件检验。在考试和实际工作中最能帮到你的是 <b>魔数</b>：256 − 掩码中的“关键”八位组。在实践课 4 中，我们的 VLSM 正是建立在这项技能之上。</p></div></section>
 <div class="hook"><b class="q">为什么一个大网络不好？</b><p>假设宿舍里的 500 部手机、教务处的财务计算机和图书馆的打印机都在同一个网络里：每条广播消息所有人都能听到（网络很“嘈杂”），一个学生的病毒很容易传到财务室，而排查故障就像大海捞针。地铁也不是一条巨大的线路，而是分成了若干条线路。今天我们就学习如何把网络同样地分成“线路”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -697,7 +697,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>子网数量</h4><p><code>2<sup>s</sup></code>，s 是借用的位数。</p></div>
     <div class="feature"><div class="ic">2</div><h4>主机数量</h4><p><code>2<sup>h</sup> − 2</code>，h 是剩余的主机位数（h = 32 − 前缀）。</p></div>
-    <div class="feature"><div class="ic">3</div><h4>块大小</h4><p><code>256 − 掩码八位组</code>——子网按这个步长依次开始。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>块大小</h4><p><code>256 − niqob okteti</code>——子网按这个步长依次开始。</p></div>
   </div>
   <pre class="code"><span class="code-cap">Python：位运算与 ipaddress</span>ip   = <span class="tn">0xC0A80A4D</span>                     <span class="tc"># 把 192.168.10.77 当作一个整数</span>
 mask = (<span class="tn">0xFFFFFFFF</span> &lt;&lt; (<span class="tn">32</span> - <span class="tn">26</span>)) &amp; <span class="tn">0xFFFFFFFF</span>   <span class="tc"># /26 掩码</span>
@@ -709,7 +709,7 @@ n = ipaddress.ip_network(<span class="ts">"192.168.10.77/26"</span>, strict=<spa
 </section>
 
 <section class="sec" data-toc="子网划分：第 1 次课" data-sub="实践 3">
-  <h2>Subnetting（子网划分）——将网络划分为更小的网段</h2>
+  <h2>子网划分（Subnetting）——将网络划分为较小的网段</h2>
   <div class="callout info"><span class="ct">第 1 次课 · 基础</span><p>这是子网划分两次课中的 <b>第一次</b>：掩码、AND、魔数和等大小（FLSM）划分——全部手算。<b>第 2 次课（实践课 4）</b>将讲授不同大小的子网（VLSM）、大学项目、点对点链路、路由器控制台和故障排查。</p></div>
 
   <h3>示例任务 1. 192.168.10.77/26 在哪个子网？（AND 方法）</h3>
@@ -739,7 +739,7 @@ n = ipaddress.ip_network(<span class="ts">"192.168.10.77/26"</span>, strict=<spa
     <li><div class="st-title">用块大小列表</div><p>按步长 256 − 192 = 64 依次写出：</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">表 3.2. 192.168.10.0/24 → 4 × /26</div>
-  <table><thead><tr><th>№</th><th>网络层</th><th>第一个主机</th><th>最后一个主机</th><th>广播（broadcast）</th><th>用于</th></tr></thead><tbody>
+  <table><thead><tr><th>№</th><th>网络</th><th>第一个主机</th><th>最后一个主机</th><th>广播（broadcast）</th><th>用于</th></tr></thead><tbody>
     <tr><td>1</td><td>192.168.10.0/26</td><td>.1</td><td>.62</td><td>.63</td><td>教务处</td></tr>
     <tr><td>2</td><td>192.168.10.64/26</td><td>.65</td><td>.126</td><td>.127</td><td>机房</td></tr>
     <tr><td>3</td><td>192.168.10.128/26</td><td>.129</td><td>.190</td><td>.191</td><td>图书馆</td></tr>
@@ -853,8 +853,8 @@ for i, s in enumerate(ipaddress.ip_network("192.168.10.0/24").subnets(new_prefix
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">共 7 道题。第 1–4 题请尽量 <b>不用 ipaddress</b>（用位运算或算术）来写——这样你才能明白“机器内部”发生了什么。第 5–7 题可以放心使用该模块。</p>
 
   <div class="w-py" id="py-2" data-title="1. 前缀 → 掩码" data-desc="输入一个 0 到 32 的前缀。以点分十进制输出掩码。" data-stdin="26">
@@ -1045,7 +1045,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"/27 的掩码是什么？","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.255.248"],"a":0,"e":"27 − 24 = 3 位：128 + 64 + 32 = 224。"},
    {"q":"192.168.1.150/26 属于哪个网络？","o":["192.168.1.128","192.168.1.64","192.168.1.150","192.168.1.192"],"a":0,"e":"块大小 64：150 // 64 = 2 → 128。"},
    {"q":"需要从 /24 网络划分出至少 6 个子网。应使用哪个前缀？","o":["/27","/26","/29","/25"],"a":0,"e":"2^3 = 8 ≥ 6 → 24 + 3 = 27."},
@@ -1110,8 +1110,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_IPv6_adreslash_va_tuzilishi.html"><small>← 上一课</small><b>实践课 2. IPv6 编址与结构</b></a><a class="next" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>下一课 →</small><b>实践课 4. Subnetting（子网划分）——将网络划分为更小的网段</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_IPv6_adreslash_va_tuzilishi.html"><small>← 上一课</small><b>实践课 2. IPv6寻址及其结构</b></a><a class="next" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>下一课 →</small><b>实践课 4. 子网划分（Subnetting）——将网络划分为较小的网段</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

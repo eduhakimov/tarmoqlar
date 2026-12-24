@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 13. Operating Principles of the ICMP and ARP Protocols — Computer Networks</title>
+<title>Lecture 13. Operating principles of the ICMP and ARP protocols — Computer Networks</title>
 <meta name="description" content="You type ping 8.8.8.8 — and in an instant the reply “Reply from 8.8.8.8: time=34ms” arrives. It is ICMP that brings this reply. But before the packet leaves your computer, one more small “survey” takes place: “Who has 192.168.1.1? Tell me your MAC address!” — that is ARP. Today you will meet two “invisible helpers” of the network: one reports errors and diagnostics, the other">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "Operating Principles of the ICMP and ARP Protocols", "lead": "You type <code>ping 8.8.8.8</code> — and in an instant the reply “Reply from 8.8.8.8: time=34ms” arrives. It is <b>ICMP</b> that brings this reply. But before the packet leaves your computer, one more small “survey” takes place: “Who has 192.168.1.1? Tell me your MAC address!” — that is <b>ARP</b>. Today you will meet two “invisible helpers” of the network: one reports errors and diagnostics, the other binds an IP address to a MAC address.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the task and main types of ICMP messages (Echo Request/Reply, Destination Unreachable, Time Exceeded, Redirect)", "read the results of ping and tracert (traceroute) and guess where the problem in the network is", "explain the TTL field and the mechanism of tracert through ICMP Time Exceeded", "describe step by step the process of an ARP request (broadcast) and reply (unicast)", "read the arp -a table and explain dynamic and static entries and the ageing of the ARP cache", "determine whom ARP is sent to when accessing a local or a remote address, and model it in Python", "name the danger of ARP spoofing and ways to protect against it"], "plan": ["The tasks of the ICMP protocol in network diagnostics and in carrying service messages", "The process of mapping an IPv4 address to a MAC address with the ARP protocol and the interaction of the protocols in a local network"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "Operating principles of the ICMP and ARP protocols", "lead": "You type <code>ping 8.8.8.8</code> — and in an instant the reply “Reply from 8.8.8.8: time=34ms” arrives. It is <b>ICMP</b> that brings this reply. But before the packet leaves your computer, one more small “survey” takes place: “Who has 192.168.1.1? Tell me your MAC address!” — that is <b>ARP</b>. Today you will meet two “invisible helpers” of the network: one reports errors and diagnostics, the other binds an IP address to a MAC address.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the task and main types of ICMP messages (Echo Request/Reply, Destination Unreachable, Time Exceeded, Redirect)", "read the results of ping and tracert (traceroute) and guess where the problem in the network is", "explain the TTL field and the mechanism of tracert through ICMP Time Exceeded", "describe step by step the process of an ARP request (broadcast) and reply (unicast)", "read the arp -a table and explain dynamic and static entries and the ageing of the ARP cache", "determine whom ARP is sent to when accessing a local or a remote address, and model it in Python", "name the danger of ARP spoofing and ways to protect against it"], "plan": ["The tasks of the ICMP protocol in network diagnostics and in carrying service messages", "The process of mapping an IPv4 address to a MAC address with the ARP protocol and the interaction of the protocols in a local network"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>Operating Principles of the ICMP and ARP Protocols</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>Operating principles of the ICMP and ARP protocols</h1>
   <p class="lead">You type <code>ping 8.8.8.8</code> — and in an instant the reply “Reply from 8.8.8.8: time=34ms” arrives. It is <b>ICMP</b> that brings this reply. But before the packet leaves your computer, one more small “survey” takes place: “Who has 192.168.1.1? Tell me your MAC address!” — that is <b>ARP</b>. Today you will meet two “invisible helpers” of the network: one reports errors and diagnostics, the other binds an IP address to a MAC address.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 13</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Who is there? Answer!</span>
+    <span class="chip">⚡ Who's there? Answer!</span>
   </div>
   <div class="num">13</div>
 </header>
@@ -989,7 +989,7 @@ Interface: 192.168.1.10 --- 0x7
   </script></div>
 </section>
 
-<section class="sec" data-toc="Modeling in Python" data-sub="Hands-on">
+<section class="sec" data-toc="Modeling in Python" data-sub="Practice">
   <h2>Modeling ICMP and ARP logic in Python</h2>
   <p class="lead-p">Writing the logic of a protocol in code is the best way to understand it deeply. In every task use <code>input()</code> without a prompt and click the <b>:ik-tekshir: Check</b> button. Python’s standard <code>ipaddress</code> module makes working with IP addresses easier.</p>
 
@@ -1054,7 +1054,7 @@ else:
     print("ARP:", gw)
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="4. The ARP cache ages" data-desc="The first line is the lifetime of an entry (seconds). Then the number of commands n and n commands: “add IP MAC time” (the entry is added/updated at that time) or “get IP time”. For get: if the entry exists and (time − added time) &lt; the lifetime — print the MAC, otherwise “ARP so‘rovi kerak”." data-stdin="60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61">
+  <div class="w-py" id="py-5" data-title="4. The ARP cache ages" data-desc="The first line contains the record lifetime (seconds). Then come the number of commands n and n commands: «add IP MAC time» (the record is added/updated at that time) or «get IP time». For get: if the record exists and (time − time added) &lt; lifetime, print the MAC; otherwise «ARP so‘rovi kerak»." data-stdin="60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61">
   <script type="text/plain" class="kod">
 umr = int(input())
 n = int(input())
@@ -1143,7 +1143,7 @@ if not topildi:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 13"><script type="application/json">
   [{"q":"Where is an ICMP message carried?","o":["Inside an IP packet (Protocol = 1)","Inside a TCP segment","In a UDP datagram, port 53","Directly in an Ethernet frame, EtherType 0x0806"],"a":0,"e":"ICMP is placed in an IP packet; 0x0806 is the EtherType of ARP."},
@@ -1217,7 +1217,7 @@ if not topildi:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>← Previous lesson</small><b>Lecture 12. Differences Between the TCP and UDP Protocols</b></a><a class="next" href="14_DHCP_protokoli_va_dinamik_adreslash.html"><small>Next lesson →</small><b>Lecture 14. The DHCP Protocol and Dynamic Addressing</b></a></nav>
+<nav class="pager"><a class="prev" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>← Previous lesson</small><b>Lecture 12. Differences between the TCP and UDP protocols</b></a><a class="next" href="14_DHCP_protokoli_va_dinamik_adreslash.html"><small>Next lesson →</small><b>Lecture 14. The DHCP protocol and dynamic addressing</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

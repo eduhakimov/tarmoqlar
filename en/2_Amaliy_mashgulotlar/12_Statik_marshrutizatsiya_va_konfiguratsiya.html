@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>Static routing and configuration</h1>
   <p class="lead">This is <b>session 2 on static routing (complex cases)</b>. In practical class 11 you configured a chain of three routers; today you work on a four-router network with a <b>backup link</b>: administrative distance and floating routes, summarization, recursive lookup — and, most importantly, you “heal” a <b>broken network</b> that someone else configured, using ping and traceroute.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 12</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Let’s heal the broken network</span>
+    <span class="chip">⚡ Curing a broken network</span>
   </div>
   <div class="num">12</div>
 </header>
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>In practical class 11 we saw that the router chooses the <b>longest prefix</b> from the table. But what if routes to the same prefix come from two different sources (or with two different next hops)? Then the router first looks at the <b>administrative distance</b>: the route from the source it trusts more enters the table; the rest wait “in reserve”.</p>
   <div class="table-wrap"><div class="cap">Table 12.1. Main administrative distances (Cisco)</div>
   <table><thead><tr><th>Source</th><th>AD</th><th>Note</th></tr></thead><tbody>
@@ -695,7 +695,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Unreliable</td><td>255</td><td>Never enters the table</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">Order</span><p>The router makes the route decision in two stages: (1) <b>when installing into the table</b> — the smallest AD for the same prefix; (2) <b>when forwarding a packet</b> — the longest prefix among the matching entries in the table. AD does not compare prefixes of different lengths: a /24 RIP route is still “more specific” than a /16 static route.</p></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If there are two static routes to the same network with AD=1 and AD=200, the one with AD=1 is shown in the table.","a":true,"e":"A smaller AD is more trusted. The AD=200 one waits in reserve."},
    {"s":"A 10.0.0.0/8 route with AD=1 beats a 10.1.1.0/24 route with AD=120, because the AD is smaller.","a":false,"e":"The prefixes differ — both will be in the table, and for 10.1.1.x the longest prefix (/24) is chosen."},
    {"s":"The AD of a static route can be specified at the end of the command.","a":true,"e":"<code>ip route 172.16.0.0 255.255.252.0 10.0.13.2 200</code>"},
@@ -1259,7 +1259,7 @@ if not topildi:
     print("Ortiqcha marshrut yo‘q")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. Floating route: an outage scenario" data-desc="Line 1: main route «NH AD», line 2: backup «NH AD». Line 3: the sequence of events (for example «down up down»): the state of the main link. After each event print «hodisa: NH (AD x)». Assume the backup always works. If the backup AD is not greater than the main one, print «Xato: zaxira AD asosiydan katta bo‘lishi kerak» on the first line and finish." data-stdin="10.0.12.2 1\n10.0.13.2 200\ndown up down">
+  <div class="w-py" id="py-6" data-title="6. Floating route: an outage scenario" data-desc="Line 1: the primary route «NH AD», line 2: the backup «NH AD». Line 3: a sequence of events (for example, «down up down»): the state of the primary link. After each event print «hodisa: NH (AD x)». Assume the backup always works. If the backup AD is not greater than the primary one, print «Xato: zaxira AD asosiydan katta bo‘lishi kerak» on the first line and finish." data-stdin="10.0.12.2 1\n10.0.13.2 200\ndown up down">
   <script type="text/plain" class="kod">
 asosiy_nh, asosiy_ad = input().split()
 zaxira_nh, zaxira_ad = input().split()
@@ -1460,7 +1460,7 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← Previous lesson</small><b>Practical class 11. Static routing and configuration</b></a><a class="next" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>Next lesson →</small><b>Practical class 13. Dynamic routing: RIP, OSPF, BGP protocols</b></a></nav>
+<nav class="pager"><a class="prev" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← Previous lesson</small><b>Practical class 11. Static routing and configuration</b></a><a class="next" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>Next lesson →</small><b>Practical class 13. Dynamic routing: the RIP, OSPF and BGP protocols</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

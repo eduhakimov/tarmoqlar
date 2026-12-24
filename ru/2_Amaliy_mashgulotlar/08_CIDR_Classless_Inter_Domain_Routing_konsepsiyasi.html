@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Практическое занятие 8</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Число после косой черты</span>
+    <span class="chip">⚡ Число после слэша</span>
   </div>
   <div class="num">08</div>
 </header>
@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"CIDR","d":"Classless Inter-Domain Routing — бесклассовая междоменная маршрутизация. Граница сети определяется длиной префикса, а не классом (RFC 1518/1519, 1993; RFC 4632)."},
    {"t":"Префикс (/n)","d":"Показывает, сколько бит с начала IP-адреса относится к сетевой части. <code>/24</code> — 24 бита сети, 8 бит хоста."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>На практическом занятии 1 вы узнали, что адрес IPv4 состоит из 32 бит, и классы A, B, C, а на занятиях 3–4 изучали разбиение на подсети. CIDR объединяет эти идеи в одно правило: <b>«адрес + длина префикса = сеть»</b>. Класс больше не важен.</p>
   <div class="table-wrap"><div class="cap">Таблица 8.1. Классовый и бесклассовый подходы</div>
   <table><thead><tr><th></th><th>Классовый (1981–1993)</th><th>CIDR (1993 — по сегодняшний день)</th></tr></thead><tbody>
@@ -693,7 +693,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Таблица маршрутизатора</td><td>каждая классовая сеть — отдельная запись</td><td>соседние блоки можно объединить в одну запись (занятие 9)</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Центральный пул свободных адресов IPv4 (IANA) закончился в феврале 2011 года. Региональный реестр RIPE NCC (Европа и Центральная Азия, куда входит и Узбекистан) распределил свой последний свободный блок в ноябре 2019 года. Поэтому экономия каждого адреса — CIDR, NAT и IPv6 — сегодня особенно важна.</p></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"<code>/24</code> и <code>255.255.255.0</code> — две записи одного и того же.","a":true,"e":"24 единицы: 11111111.11111111.11111111.00000000."},
    {"s":"В CIDR адрес 10.x.x.x обязательно относится к сети /8.","a":false,"e":"Класс больше не важен: 10.45.192.0/20 — тоже вполне законная сеть."},
    {"s":"Если префикс увеличивается на 1, количество адресов в блоке уменьшается вдвое.","a":true,"e":"Каждый дополнительный бит сети забирает один из битов хоста: 2<sup>32−n</sup>."},
@@ -741,7 +741,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   <ol class="steps">
     <li><div class="st-title">Маска</div><p>20 = 8·2 + 4 → 255.255.<b>240</b>.0. Интересный октет — 3-й.</p></li>
     <li><div class="st-title">Блок</div><p>256 − 240 = <b>16</b>: в 3-м октете сети — 0, 16, 32, …, 192, 208, …</p></li>
-    <li><div class="st-title">Сетевой</div><p>Ближайшее снизу к 200 число, кратное 16, — 192 (16·12). 4-й октет всегда 0 → <b>10.45.192.0</b>.</p></li>
+    <li><div class="st-title">Сеть</div><p>Ближайшее снизу к 200 число, кратное 16, — 192 (16·12). 4-й октет всегда 0 → <b>10.45.192.0</b>.</p></li>
     <li><div class="st-title">Широковещание (broadcast)</div><p>Следующая сеть — 10.45.208.0 → на единицу меньше: <b>10.45.207.255</b>. Хосты 10.45.192.1 … 10.45.207.254, всего 2<sup>12</sup> − 2 = <b>4094</b>.</p></li>
   </ol>
   <div class="callout warn"><span class="ct">Ловушка</span><p><code>10.45.193.0/20</code> — это <b>обычный адрес хоста</b>, хотя и оканчивается на 0! Он находится внутри сети 10.45.192.0/20, а адрес сети — только 10.45.192.0. Правило «оканчивается на .0 — сеть, .255 — широковещательный» работает только для префиксов /24 и длиннее.</p></div>
@@ -965,7 +965,7 @@ while 2 ** h - 2 < n:
 print(f"/{32 - h} ({2 ** h} ta manzil)")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="7. Классовое и CIDR-представление" data-desc="Вводится «IP/n». Определите класс по первому октету (0–127 — A /8, 128–191 — B /16, 192–223 — C /24) и выведите три строки: «Sinf: X (/p)», «Sinfli tarmoq: …», «CIDR tarmoq: …». Для 224 и выше — одна строка: «Sinf: D/E (oddiy xostlar uchun emas)»." data-stdin="200.1.2.3/22">
+  <div class="w-py" id="py-8" data-title="7. Классовое и CIDR-представление" data-desc="Вводится «IP/n». Определите класс по первому октету (0–127 — A /8, 128–191 — B /16, 192–223 — C /24) и выведите три строки: «Sinf: X (/p)», «Sinfli tarmoq: …», «CIDR tarmoq: …». Если 224 и больше — одна строка: «Sinf: D/E (oddiy xostlar uchun emas)»." data-stdin="200.1.2.3/22">
   <script type="text/plain" class="kod">
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
@@ -1027,7 +1027,7 @@ print(".".join(str((t >> s) & 255) for s in (24, 16, 8, 0)))
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: «следователь» кампусной сети</h3>
-    <p>Сетевой администратор университета дал вам список устройств: в каждой строке <code>имя IP/n шлюз</code>. Некоторые студенты вручную записали адреса неверно (вспомните тему шлюза по умолчанию на занятии 7). В первой строке — число устройств k. Проверьте каждое устройство в порядке ниже и выведите <b>первую найденную</b> проблему: <span class="xp">+60 XP</span></p>
+    <p>Сетевой администратор университета дал вам список устройств: в каждой строке <code>nom IP/n shlyuz</code>. Некоторые студенты вручную записали адреса неверно (вспомните тему шлюза по умолчанию на занятии 7). В первой строке — число устройств k. Проверьте каждое устройство в порядке ниже и выведите <b>первую найденную</b> проблему: <span class="xp">+60 XP</span></p>
     <ol>
       <li>IP — адрес сети → <code>nom: IP tarmoq manzili</code></li>
       <li>IP — широковещательный адрес → <code>nom: IP broadcast manzili</code></li>
@@ -1132,7 +1132,7 @@ for _ in range(k):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Standart_shlyuz_konsepsiyasi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 7. Концепция шлюза по умолчанию</b></a><a class="next" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Следующее занятие →</small><b>Практическое занятие 9. Концепция CIDR (Classless Inter-Domain Routing)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

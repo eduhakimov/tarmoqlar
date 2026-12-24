@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 13：ICMP 和 ARP 协议的工作原理 — 计算机网络</title>
+<title>讲座 13. ICMP和ARP协议的工作原理 — 计算机网络</title>
 <meta name="description" content="你输入 ping 8.8.8.8——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 ICMP。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 ARP。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "ICMP 和 ARP 协议的工作原理", "lead": "你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）", "能够读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里", "能够通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制", "能够逐步描述 ARP 请求（广播）和应答（单播）的过程", "能够读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化", "能够判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模", "能够说出 ARP 欺骗的危险以及防范方法"], "plan": ["ICMP 协议在网络诊断和传递服务消息中的作用", "借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "ICMP和ARP协议的工作原理", "lead": "你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）", "能够读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里", "能够通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制", "能够逐步描述 ARP 请求（广播）和应答（单播）的过程", "能够读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化", "能够判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模", "能够说出 ARP 欺骗的危险以及防范方法"], "plan": ["ICMP 协议在网络诊断和传递服务消息中的作用", "借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>ICMP 和 ARP 协议的工作原理</h1>
+  <h1>ICMP和ARP协议的工作原理</h1>
   <p class="lead">你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 13</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 谁在那儿？请回答！</span>
+    <span class="chip">⚡ 谁在？请回答！</span>
   </div>
   <div class="num">13</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"ICMP (Internet Control Message Protocol)","d":"在 IP 网络中传送服务消息和错误消息的协议。它携带的不是用户数据，而是“数据包未送达”“TTL 已耗尽”之类的消息。"},
    {"t":"Echo Request / Echo Reply","d":"ICMP 的 8 型（请求）和 0 型（应答）。<code>ping</code> 命令用的正是这一对。"},
@@ -1054,7 +1054,7 @@ else:
     print("ARP:", gw)
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="4. ARP 缓存老化" data-desc="第一行是条目的生存时间（秒）。然后是命令数 n 和 n 条命令：“add IP MAC time”（条目在该时刻添加/更新）或“get IP time”。对于 get：如果条目存在并且（时间 − 添加时间）&lt; 生存时间——输出 MAC，否则输出“ARP so‘rovi kerak”。" data-stdin="60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61">
+  <div class="w-py" id="py-5" data-title="4. ARP 缓存老化" data-desc="第一行是记录的生存时间（秒）。接着是命令条数n和n条命令：“add IP MAC 时间”（记录在该时间被添加/更新）或“get IP 时间”。对于get：如果记录存在且（当前时间 − 添加时间）&lt; 生存时间，则输出MAC，否则输出«ARP so‘rovi kerak»。" data-stdin="60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61">
   <script type="text/plain" class="kod">
 umr = int(input())
 n = int(input())
@@ -1143,8 +1143,8 @@ if not topildi:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 13 结业测试"><script type="application/json">
   [{"q":"ICMP 消息承载在哪里？","o":["在 IP 数据包内部（Protocol = 1）","在 TCP 段内部","在 UDP 数据报中，53 端口","直接在以太网帧中，EtherType 0x0806"],"a":0,"e":"ICMP 放在 IP 数据包中；0x0806 是 ARP 的 EtherType。"},
    {"q":"ping 命令使用哪些 ICMP 消息？","o":["Type 8 和 Type 0","Type 3 和 Type 11","Type 5 和 Type 0","Type 11 和 Type 8"],"a":0,"e":"发送 Echo Request (8)，返回 Echo Reply (0)。"},
@@ -1217,8 +1217,8 @@ if not topildi:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>← 上一课</small><b>讲座 12：TCP 与 UDP 协议之间的区别</b></a><a class="next" href="14_DHCP_protokoli_va_dinamik_adreslash.html"><small>下一课 →</small><b>讲座 14：DHCP 协议与动态编址</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>← 上一课</small><b>讲座 12. TCP与UDP协议之间的区别</b></a><a class="next" href="14_DHCP_protokoli_va_dinamik_adreslash.html"><small>下一课 →</small><b>讲座 14. DHCP协议与动态寻址</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

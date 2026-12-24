@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 16. HTTP、HTTPS 及其工作机制 — 计算机网络</title>
+<title>实践课 16. HTTP、HTTPS及其工作机制 — 计算机网络</title>
 <meta name="description" content="每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送 HTTP 请求并收到 HTTP 响应。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后是 HTTPS——也就是 HTTP 如何在 TLS 的“铠甲”内工作 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP、HTTPS 及其工作机制", "lead": "每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）", "你能区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）", "你能把 URL 拆分成各个部分，并识别端口、路径和查询参数", "你能解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用", "你能读懂 curl -v 和 netstat 的输出并分析连接", "你能编写解析和构造 HTTP 消息的 Python 程序"], "plan": ["HTTP、HTTPS 及其工作机制"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP、HTTPS及其工作机制", "lead": "每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）", "你能区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）", "你能把 URL 拆分成各个部分，并识别端口、路径和查询参数", "你能解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用", "你能读懂 curl -v 和 netstat 的输出并分析连接", "你能编写解析和构造 HTTP 消息的 Python 程序"], "plan": ["HTTP、HTTPS及其工作机制"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>HTTP、HTTPS 及其工作机制</h1>
+  <h1>HTTP、HTTPS及其工作机制</h1>
   <p class="lead">每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 16</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 请求发出——响应返回</span>
+    <span class="chip">⚡ 请求发出，响应返回</span>
   </div>
   <div class="num">16</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）</li><li>你能区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）</li><li>你能把 URL 拆分成各个部分，并识别端口、路径和查询参数</li><li>你能解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用</li><li>你能读懂 curl -v 和 netstat 的输出并分析连接</li><li>你能编写解析和构造 HTTP 消息的 Python 程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>HTTP、HTTPS 及其工作机制</li></ol></div></div><div class="pyto"><p>HTTP 是文本协议：请求和响应肉眼就能读懂。因此学习它的最佳方式就是亲自编写和分析消息。在每个任务中，请注意各行末尾的空行：它表示头部结束 :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）</li><li>你能区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）</li><li>你能把 URL 拆分成各个部分，并识别端口、路径和查询参数</li><li>你能解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用</li><li>你能读懂 curl -v 和 netstat 的输出并分析连接</li><li>你能编写解析和构造 HTTP 消息的 Python 程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>HTTP、HTTPS及其工作机制</li></ol></div></div><div class="pyto"><p>HTTP 是文本协议：请求和响应肉眼就能读懂。因此学习它的最佳方式就是亲自编写和分析消息。在每个任务中，请注意各行末尾的空行：它表示头部结束 :ik-quti:</p></div></section>
 <div class="hook"><b class="q">为什么在以 http:// 打开的网站上输入密码有风险，而 https:// 没有？</b><p>在普通 HTTP 中，你的请求——密码、银行卡号、消息——以<b>明文</b>形式在网络上传输。在咖啡馆的开放 Wi-Fi 中，坐在你旁边的人可以用 Wireshark 逐字读出来。而在 HTTPS 中，同样的文本经 TLS 加密，只会到达真正的服务器。今天我们来揭开两者的“内部世界”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -711,7 +711,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
     <tr><td><code>405 Method Not Allowed</code></td><td>该地址不接受此方法</td><td>表单需要 POST 而不是 GET</td></tr>
     <tr><td><code>500 / 502 / 503</code></td><td>服务器内部错误 / 网关错误 / 服务暂时不可用</td><td>考试成绩公布的时候</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在 HTTP 中，头部与正文之间用空行分隔。","a":true,"e":"空行（CRLF CRLF）是“头部结束”的标志。"},
    {"s":"404 是服务器错误。","a":false,"e":"4xx 是客户端错误（所请求的资源不存在）。服务器错误是 5xx。"},
    {"s":"HTTPS 默认使用 443 端口。","a":true,"e":"HTTP——80，HTTPS——443。"},
@@ -720,7 +720,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
 </section>
 
 <section class="sec" data-toc="HTTP 和 HTTPS 实战" data-sub="实践课 16">
-  <h2>HTTP、HTTPS 及其工作机制</h2>
+  <h2>HTTP、HTTPS及其工作机制</h2>
   <p class="lead-p">三个示范任务：手工“拼装”请求、读懂 curl -v 的输出、观察 TLS 握手。</p>
 
   <h3>示范任务 1. 自己拼装请求</h3>
@@ -870,7 +870,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   })();
   </script>
   <div class="table-wrap"><div class="cap">表 16.2. HTTP 各版本概览</div>
-  <table><thead><tr><th>版本</th><th>传输层协议</th><th>主要特点</th></tr></thead><tbody>
+  <table><thead><tr><th>版本</th><th>传输层</th><th>主要特点</th></tr></thead><tbody>
     <tr><td>HTTP/1.1</td><td>TCP</td><td>基于文本；连接复用（keep-alive）；同一连接上的请求依次进行</td></tr>
     <tr><td>HTTP/2</td><td>TCP（实际上与 TLS 一起使用）</td><td>二进制帧；同一连接上多个并行流（多路复用）；头部压缩</td></tr>
     <tr><td>HTTP/3</td><td>QUIC（基于 UDP）</td><td>内置 TLS 1.3；连接更快；丢包时其他流不会停顿</td></tr>
@@ -885,8 +885,8 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 个任务：解析和构造 HTTP 消息。<code>input()</code> 不要写提示语。头部列表以<b>空行</b>结束——和真正的 HTTP 一样。</p>
 
   <div class="w-py" id="py-1" data-title="1. 状态码类别" data-desc="输入一个三位状态码。输出其类别：1xx——«Axborot»，2xx——«Muvaffaqiyat»，3xx——«Qayta yo‘naltirish»，4xx——«Mijoz xatosi»，5xx——«Server xatosi»。在 100–599 范围之外——«Noto‘g‘ri kod»。" data-stdin="404">
@@ -1142,7 +1142,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"HTTP 请求的第一行包含什么？","o":["方法、路径、版本","版本、状态码、原因短语","Host、端口、路径","方法、Host、Cookie"],"a":0,"e":"版本 + 状态码 + 原因短语——这是响应的状态行。"},
    {"q":"服务器认出了用户，但不允许访问该页面。哪个状态码合适？","o":["403 Forbidden","401 Unauthorized","404 Not Found","500 Internal Server Error"],"a":0,"e":"401——未认证，403——无权限。"},
    {"q":"在 TLS 1.3 握手中，哪些消息尚未加密？","o":["ClientHello 和 ServerHello","Certificate 和 Finished","HTTP 请求","全部都已加密"],"a":0,"e":"密钥协商发生在 Hello 消息中；此后的一切都已加密。"},
@@ -1202,8 +1202,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>← 上一课</small><b>实践课 15. 路由表分析</b></a><a class="next" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>下一课 →</small><b>实践课 17. FTP、TFTP 和 SFTP 协议</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>← 上一课</small><b>实践课 15. 路由表分析</b></a><a class="next" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>下一课 →</small><b>实践课 17. FTP、TFTP和SFTP协议</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>Критерий</th><th>Статическая (вручную)</th><th>Динамическая (DHCP)</th></tr></thead><tbody>
     <tr><td>Настройка</td><td>На каждом устройстве отдельно</td><td>Один раз — на сервере</td></tr>
     <tr><td>Вероятность ошибки</td><td>Высокая (конфликт IP, ошибка маски)</td><td>Низкая</td></tr>
-    <tr><td>Неизменность адреса</td><td>Постоянный</td><td>Может меняться (при резервировании — постоянный)</td></tr>
+    <tr><td>Неизменность адреса</td><td>Постоянное</td><td>Может меняться (при резервировании — постоянный)</td></tr>
     <tr><td>Где используется</td><td>Серверы, маршрутизаторы, сетевые принтеры</td><td>Устройства пользователей, гостевой Wi-Fi</td></tr>
     <tr><td>Использование адресов</td><td>Занятый адрес остаётся закреплённым, даже если простаивает</td><td>После окончания аренды адрес выдаётся другому</td></tr>
   </tbody></table></div>
@@ -717,13 +717,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>DHCP-сервер на маршрутизаторе Cisco (пример)</h3>
   <p>Для компьютерного класса кафедры следующая конфигурация раздаёт адреса сети 192.168.10.0/24; первые 10 адресов оставлены для статических устройств:</p>
-  <pre class="code"><span class="code-cap">Cisco IOS — DHCP-сервер</span>Router(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
+  <pre class="code"><span class="code-cap">Cisco IOS — DHCP server</span>Router(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
 Router(config)# ip dhcp pool KAFEDRA
 Router(dhcp-config)# network 192.168.10.0 255.255.255.0
 Router(dhcp-config)# default-router 192.168.10.1
 Router(dhcp-config)# dns-server 8.8.8.8 1.1.1.1
-Router(dhcp-config)# lease 1                 <span class="tc">! 1 день</span>
-Router# show ip dhcp binding               <span class="tc">! выданные аренды</span></pre>
+Router(dhcp-config)# lease 1                 <span class="tc">! 1 kun</span>
+Router# show ip dhcp binding               <span class="tc">! berilgan ijaralar</span></pre>
 
   <h3>Relay agent: когда сервер находится в другой сети</h3>
   <p>Клиент не знает адрес DHCP-сервера, поэтому первое сообщение он отправляет <b>широковещательно</b> (<code>255.255.255.255</code>). Маршрутизатор же не передаёт broadcast в другую сеть. Решение — <b>relay agent</b>: на интерфейсе маршрутизатора в сети клиента прописывается <code>ip helper-address 10.0.0.5</code>. Маршрутизатор перехватывает broadcast-сообщение, добавляет в него адрес своего интерфейса (поле <code>giaddr</code>) и отправляет серверу <b>unicast</b>. По <code>giaddr</code> сервер понимает, из какого пула выдавать адрес. Благодаря этому для всего университета достаточно одного центрального DHCP-сервера.</p>
@@ -897,7 +897,7 @@ C:\Users\Talaba&gt; ipconfig
   <div class="w-tf" data-title="Быстрая проверка: тема 14.2"><script type="application/json">
   [{"s":"IP-адрес источника сообщения DHCPDISCOVER — 0.0.0.0.","a":true,"e":"У клиента ещё нет IP-адреса."},
    {"s":"DHCPREQUEST отправляется unicast только одному серверу (во время DORA).","a":false,"e":"Во время DORA Request отправляется broadcast — чтобы остальные серверы могли отменить свои предложения. Unicast — при продлении на T1."},
-   {"s":"Если аренда 10 часов, то T1 = 5 часов, T2 = 8,75 часа.","a":true,"e":"T1 = 50%, T2 = 87,5% (по умолчанию)."},
+   {"s":"Если аренда 10 часов, то T1 = 5 часов, T2 = 8,75 часа.","a":true,"e":"T1 = 50%, T2 = 87,5%."},
    {"s":"Адрес 169.254.x.x означает, что DHCP-сервер успешно ответил.","a":false,"e":"Это APIPA — признак того, что сервер не найден."}]
   </script></div>
 </section>
@@ -1157,8 +1157,8 @@ for _ in range(n):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>← Предыдущее занятие</small><b>Лекция 13. Принципы работы протоколов ICMP и ARP</b></a><a class="next" href="15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><small>Следующее занятие →</small><b>Лекция 15. Система DNS и работа доменного имени. Технологии NAT и PAT</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По рабочей программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>← Предыдущее занятие</small><b>Лекция 13. Принципы работы протоколов ICMP и ARP</b></a><a class="next" href="15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><small>Следующее занятие →</small><b>Лекция 15. Система DNS и принцип работы доменного имени. Технологии NAT и PAT</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

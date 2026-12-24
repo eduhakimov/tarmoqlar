@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"HTTP (HyperText Transfer Protocol)","d":"Протокол «запрос — ответ» между веб-браузером и сервером. Прикладной уровень, по умолчанию TCP-порт 80. Сам по себе не хранит состояния (stateless)."},
    {"t":"HTTPS","d":"HTTP внутри зашифрованного канала TLS. По умолчанию TCP-порт 443. Обеспечивает конфиденциальность, целостность и подлинность сервера."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>HTTP-сообщение — обычный текст. Каждая строка заканчивается <code>\r\n</code> (CRLF), после заголовков идёт <b>пустая строка</b>, а затем (если есть) <b>тело</b> (body).</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-yuborish: Запрос (request)</h4><pre class="code">GET /katalog?q=telefon HTTP/1.1
@@ -711,7 +711,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
     <tr><td><code>405 Method Not Allowed</code></td><td>Этот адрес не принимает данный метод</td><td>Форме нужен POST вместо GET</td></tr>
     <tr><td><code>500 / 502 / 503</code></td><td>Внутренняя ошибка сервера / ошибка шлюза / сервис временно не работает</td><td>Момент публикации результатов экзаменов</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"В HTTP заголовки отделяются от тела пустой строкой.","a":true,"e":"Пустая строка (CRLF CRLF) — признак «заголовки закончились»."},
    {"s":"404 — ошибка сервера.","a":false,"e":"4xx — ошибка клиента (запрошенного ресурса нет). Ошибки сервера — 5xx."},
    {"s":"HTTPS по умолчанию работает на порту 443.","a":true,"e":"HTTP — 80, HTTPS — 443."},
@@ -870,7 +870,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   })();
   </script>
   <div class="table-wrap"><div class="cap">Таблица 16.2. Версии HTTP кратко</div>
-  <table><thead><tr><th>Версия</th><th>Транспорт</th><th>Основная особенность</th></tr></thead><tbody>
+  <table><thead><tr><th>Версия</th><th>Транспортный</th><th>Основная особенность</th></tr></thead><tbody>
     <tr><td>HTTP/1.1</td><td>TCP</td><td>Текстовый; повторное использование соединения (keep-alive); запросы по одному соединению идут по очереди</td></tr>
     <tr><td>HTTP/2</td><td>TCP (на практике с TLS)</td><td>Двоичные фреймы; много параллельных потоков в одном соединении (мультиплексирование); сжатие заголовков</td></tr>
     <tr><td>HTTP/3</td><td>QUIC (поверх UDP)</td><td>Встроенный TLS 1.3; более быстрое соединение; при потере пакета остальные потоки не останавливаются</td></tr>
@@ -1070,7 +1070,7 @@ print(host, yol)
       <li><code>GET /</code> → <code>200 OK</code>, тело «Bosh sahifa».</li>
       <li><code>GET /talaba?id=N</code> → если id равен 1 или 2 — <code>200 OK</code> и тело соответственно «Aziz» / «Malika»; другой id → <code>404 Not Found</code>, «Talaba topilmadi».</li>
       <li><code>POST /login</code> → если тело «parol=adu2026» — <code>200 OK</code>, «Xush kelibsiz»; иначе <code>401 Unauthorized</code>, «Parol noto‘g‘ri».</li>
-      <li>Другой метод для существующего пути (/, /talaba, /login) → <code>405 Method Not Allowed</code>, «Metod mumkin emas».</li>
+      <li>Другой метод на существующем пути (/, /talaba, /login) → <code>405 Method Not Allowed</code>, «Metod mumkin emas».</li>
       <li>Другой путь → <code>404 Not Found</code>, «Sahifa topilmadi».</li>
     </ul>
     <p>Вывод: строка состояния, <code>Content-Length: N</code> (байты UTF-8), пустая строка, тело. <span class="xp">+60 XP</span></p>
@@ -1202,8 +1202,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>← Предыдущий урок</small><b>Практическое занятие 15. Анализ таблицы маршрутизации</b></a><a class="next" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>Следующий урок →</small><b>Практическое занятие 17. Протоколы FTP, TFTP и SFTP</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>← Предыдущее занятие</small><b>Практическое занятие 15. Анализ таблицы маршрутизации</b></a><a class="next" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>Следующее занятие →</small><b>Практическое занятие 17. Протоколы FTP, TFTP и SFTP</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 9. The TCP/IP Model and Its Comparison with OSI — Computer Networks</title>
+<title>Lecture 9. The TCP/IP model and its comparison with OSI — Computer Networks</title>
 <meta name="description" content="OSI is the ideal map from the textbook, while TCP/IP is the real city streets. The page you are reading now, your Telegram message, your Payme payment — all of it travels through the TCP/IP stack. In this lesson you will study the layers of the TCP/IP model, compare it side by side with OSI and take apart a real packet byte by byte in a Wireshark-style “analyzer”">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP model and its comparison with OSI", "lead": "OSI is the ideal map from the textbook, while TCP/IP is the real city streets. The page you are reading now, your Telegram message, your Payme payment — all of it travels through the TCP/IP stack. In this lesson you will study the layers of the TCP/IP model, compare it side by side with OSI and take apart a real packet byte by byte in a Wireshark-style “analyzer”.", "duration": "2 academic hours (80 minutes)", "goals": ["name the 4 layers of the TCP/IP model (and the 5-layer teaching variant) with their functions", "explain how TCP/IP came into being and why the Internet runs on exactly this stack", "map the OSI and TCP/IP layers onto each other", "place the main protocols (HTTP, DNS, TCP, UDP, IP, ICMP, ARP, Ethernet) in both models", "split the bytes of a real packet by layer and read the header fields", "compare the strengths and weaknesses of the two models with sound arguments"], "plan": ["The layers of the TCP/IP model and their practical importance in Internet networks", "Comparing the layers, functions and protocols of the TCP/IP and OSI models"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "The TCP/IP model and its comparison with OSI", "lead": "OSI is the ideal map from the textbook, while TCP/IP is the real city streets. The page you are reading now, your Telegram message, your Payme payment — all of it travels through the TCP/IP stack. In this lesson you will study the layers of the TCP/IP model, compare it side by side with OSI and take apart a real packet byte by byte in a Wireshark-style “analyzer”.", "duration": "2 academic hours (80 minutes)", "goals": ["name the 4 layers of the TCP/IP model (and the 5-layer teaching variant) with their functions", "explain how TCP/IP came into being and why the Internet runs on exactly this stack", "map the OSI and TCP/IP layers onto each other", "place the main protocols (HTTP, DNS, TCP, UDP, IP, ICMP, ARP, Ethernet) in both models", "split the bytes of a real packet by layer and read the header fields", "compare the strengths and weaknesses of the two models with sound arguments"], "plan": ["The layers of the TCP/IP model and their practical importance in Internet networks", "Comparing the layers, functions and protocols of the TCP/IP and OSI models"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>TCP/IP model and its comparison with OSI</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>The TCP/IP model and its comparison with OSI</h1>
   <p class="lead">OSI is the ideal map from the textbook, while TCP/IP is the real city streets. The page you are reading now, your Telegram message, your Payme payment — all of it travels through the TCP/IP stack. In this lesson you will study the layers of the TCP/IP model, compare it side by side with OSI and take apart a real packet byte by byte in a Wireshark-style “analyzer”.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 9</b></span>
@@ -701,7 +701,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <svg viewBox="0 0 640 260" role="img" aria-label="The 4 layers of the TCP/IP model">
       <g font-family="Barlow, sans-serif" font-size="14">
         <rect x="20" y="10" width="290" height="54" rx="10" fill="#E11D48"/><text x="36" y="36" fill="#fff" font-weight="700">4 · Application</text><text x="36" y="55" fill="#fff" font-size="12">HTTP, HTTPS, DNS, SMTP, DHCP, SSH</text>
-        <rect x="20" y="72" width="290" height="54" rx="10" fill="#22C55E"/><text x="36" y="98" fill="#fff" font-weight="700">3 · Transport</text><text x="36" y="117" fill="#fff" font-size="12">TCP, UDP (QUIC — UDP ustida)</text>
+        <rect x="20" y="72" width="290" height="54" rx="10" fill="#22C55E"/><text x="36" y="98" fill="#fff" font-weight="700">3 · Transport</text><text x="36" y="117" fill="#fff" font-size="12">TCP, UDP (QUIC runs over UDP)</text>
         <rect x="20" y="134" width="290" height="54" rx="10" fill="#06B6D4"/><text x="36" y="160" fill="#fff" font-weight="700">2 · Internet</text><text x="36" y="179" fill="#fff" font-size="12">IPv4, IPv6, ICMP</text>
         <rect x="20" y="196" width="290" height="54" rx="10" fill="#3B82F6"/><text x="36" y="222" fill="#fff" font-weight="700">1 · Network access (Link)</text><text x="36" y="241" fill="#fff" font-size="12">Ethernet, Wi-Fi, PPP, ARP</text>
         <text x="330" y="36" class="svg-text">The “language” of programs: what do we ask for?</text><text x="330" y="55" class="svg-muted">identifier: URL, domain</text>
@@ -938,7 +938,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 9"><script type="application/json">
   [{"q":"How many layers does the TCP/IP model have according to RFC 1122?","o":["4","7","5","3"],"a":0,"e":"Link, Internet, Transport, Application."},
@@ -1021,7 +1021,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>← Previous lesson</small><b>Lecture 8. The 7 Layers of the OSI Model — Concepts and Functions</b></a><a class="next" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>Next lesson →</small><b>Lecture 10. Client-Server and Peer-to-Peer Architecture</b></a></nav>
+<nav class="pager"><a class="prev" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>← Previous lesson</small><b>Lecture 8. The 7 layers of the OSI model: concepts and functions</b></a><a class="next" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>Next lesson →</small><b>Lecture 10. Client-server and peer-to-peer architecture</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

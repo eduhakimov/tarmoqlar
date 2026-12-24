@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 12：TCP 与 UDP 协议之间的区别 — 计算机网络</title>
+<title>讲座 12. TCP与UDP协议之间的区别 — 计算机网络</title>
 <meta name="description" content="在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：TCP——严谨可靠，UDP——轻便快速。今天你将在模拟器中看到“三次握手”、滑动">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "TCP 与 UDP 协议之间的区别", "lead": "在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释传输层的任务（进程间传递、端口、多路复用）", "能够用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程", "能够解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口", "能够比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处", "能够解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算", "能够为给定的应用有理有据地选择 TCP 或 UDP"], "plan": ["TCP 和 UDP 传输协议的工作机制与主要特点", "按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "TCP与UDP协议之间的区别", "lead": "在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释传输层的任务（进程间传递、端口、多路复用）", "能够用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程", "能够解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口", "能够比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处", "能够解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算", "能够为给定的应用有理有据地选择 TCP 或 UDP"], "plan": ["TCP 和 UDP 传输协议的工作机制与主要特点", "按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,7 +652,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>TCP 与 UDP 协议之间的区别</h1>
+  <h1>TCP与UDP协议之间的区别</h1>
   <p class="lead">在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 12</b></span>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"传输层","d":"把数据从一台计算机上的<b>进程</b>（应用程序）传递到另一台计算机上的进程。主要协议是 TCP 和 UDP。"},
    {"t":"TCP (Transmission Control Protocol)","d":"面向连接、可靠、保持顺序的字节流协议。"},
@@ -707,9 +707,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         </g>
         <g fill="currentColor">
           <text x="105" y="47">源端口</text><text x="275" y="47">目的端口</text>
-          <text x="190" y="75">Sequence number (seq)</text><text x="190" y="103">Acknowledgment number (ack)</text>
-          <text x="50" y="131" font-size="10">长度</text><text x="135" y="131" font-size="10">SYN ACK FIN RST…</text><text x="275" y="131">Window (rwnd)</text>
-          <text x="105" y="159">校验和</text><text x="275" y="159">Urgent pointer</text>
+          <text x="190" y="75">序号（seq）</text><text x="190" y="103">确认号（ack）</text>
+          <text x="50" y="131" font-size="10">长度</text><text x="135" y="131" font-size="10">SYN ACK FIN RST…</text><text x="275" y="131">窗口（rwnd）</text>
+          <text x="105" y="159">校验和</text><text x="275" y="159">紧急指针</text>
         </g>
         <text x="555" y="18" font-weight="700" fill="#0284C7" font-size="14">UDP 首部——8 字节</text>
         <g stroke="#0F172A" stroke-opacity=".3" fill="#0284C7" fill-opacity=".12">
@@ -1073,8 +1073,8 @@ for L in uz:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 12 结业测试"><script type="application/json">
   [{"q":"传输层在什么之间传递数据？","o":["不同计算机上的进程（应用程序）之间","只在路由器之间","在同一信道内相邻的设备之间","只在服务器之间"],"a":0,"e":"IP——从计算机到计算机，传输层——从进程到进程。"},
    {"q":"TCP 握手的正确顺序是什么？","o":["SYN → SYN-ACK → ACK","SYN → ACK → FIN","ACK → SYN → SYN-ACK","SYN → FIN → ACK"],"a":0,"e":"三次握手 (3-way handshake)。"},
@@ -1159,8 +1159,8 @@ for L in uz:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>← 上一课</small><b>讲座 11：IP 协议及其功能</b></a><a class="next" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>下一课 →</small><b>讲座 13：ICMP 和 ARP 协议的工作原理</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>← 上一课</small><b>讲座 11. IP协议及其功能</b></a><a class="next" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>下一课 →</small><b>讲座 13. ICMP和ARP协议的工作原理</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

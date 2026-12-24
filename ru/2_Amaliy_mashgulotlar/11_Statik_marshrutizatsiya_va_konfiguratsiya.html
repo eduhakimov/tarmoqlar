@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 11. Статическая маршрутизация и конфигурация — Компьютерные сети</title>
+<title>Практическое занятие 11. Статическая маршрутизация и настройка — Компьютерные сети</title>
 <meta name="description" content="Это занятие 1 по статической маршрутизации (основы). Вы своими руками введёте команды ip route на трёх маршрутизаторах, соединяющих филиалы в Андижане, Намангане и Фергане, научитесь читать таблицу маршрутизации и запрограммируете на Python правило «самого длинного префикса». Сложные случаи">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "net", "title": "Статическая маршрутизация и конфигурация", "lead": "Это <b>занятие 1 по статической маршрутизации (основы)</b>. Вы своими руками введёте команды <code>ip route</code> на трёх маршрутизаторах, соединяющих филиалы в Андижане, Намангане и Фергане, научитесь читать таблицу маршрутизации и запрограммируете на Python правило «самого длинного префикса». Сложные случаи — резервные маршруты, суммирование и поиск неисправностей — в практическом занятии 12 (занятие 2).", "duration": "2 академических часа (80 минут)", "goals": ["читать записи C, L, S, S* в таблице маршрутизации и объяснять значение каждой", "определять для каждого маршрутизатора, какие сети «подключены напрямую», а для каких нужен статический маршрут", "правильно записывать команду <code>ip route</code> в Cisco IOS с next-hop и с выходным интерфейсом", "понимать проблему «обратного маршрута» и проверять двустороннюю связь с помощью ping", "сокращать конфигурацию с помощью маршрута по умолчанию (0.0.0.0/0)", "написать поиск по самому длинному префиксу (longest prefix match) на Python с модулем <code>ipaddress</code>"], "plan": ["Статическая маршрутизация и конфигурация"], "file": "11_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "net", "title": "Статическая маршрутизация и настройка", "lead": "Это <b>занятие 1 по статической маршрутизации (основы)</b>. Вы своими руками введёте команды <code>ip route</code> на трёх маршрутизаторах, соединяющих филиалы в Андижане, Намангане и Фергане, научитесь читать таблицу маршрутизации и запрограммируете на Python правило «самого длинного префикса». Сложные случаи — резервные маршруты, суммирование и поиск неисправностей — в практическом занятии 12 (занятие 2).", "duration": "2 академических часа (80 минут)", "goals": ["читать записи C, L, S, S* в таблице маршрутизации и объяснять значение каждой", "определять для каждого маршрутизатора, какие сети «подключены напрямую», а для каких нужен статический маршрут", "правильно записывать команду <code>ip route</code> в Cisco IOS с next-hop и с выходным интерфейсом", "понимать проблему «обратного маршрута» и проверять двустороннюю связь с помощью ping", "сокращать конфигурацию с помощью маршрута по умолчанию (0.0.0.0/0)", "написать поиск по самому длинному префиксу (longest prefix match) на Python с модулем <code>ipaddress</code>"], "plan": ["Статическая маршрутизация и настройка"], "file": "11_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,22 +652,22 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Статическая маршрутизация и конфигурация</h1>
+  <h1>Статическая маршрутизация и настройка</h1>
   <p class="lead">Это <b>занятие 1 по статической маршрутизации (основы)</b>. Вы своими руками введёте команды <code>ip route</code> на трёх маршрутизаторах, соединяющих филиалы в Андижане, Намангане и Фергане, научитесь читать таблицу маршрутизации и запрограммируете на Python правило «самого длинного префикса». Сложные случаи — резервные маршруты, суммирование и поиск неисправностей — в практическом занятии 12 (занятие 2).</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 11</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Каждый маршрут прописывается вручную</span>
+    <span class="chip">⚡ Каждый путь прокладывается вручную</span>
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>читать записи C, L, S, S* в таблице маршрутизации и объяснять значение каждой</li><li>определять для каждого маршрутизатора, какие сети «подключены напрямую», а для каких нужен статический маршрут</li><li>правильно записывать команду <code>ip route</code> в Cisco IOS с next-hop и с выходным интерфейсом</li><li>понимать проблему «обратного маршрута» и проверять двустороннюю связь с помощью ping</li><li>сокращать конфигурацию с помощью маршрута по умолчанию (0.0.0.0/0)</li><li>написать поиск по самому длинному префиксу (longest prefix match) на Python с модулем <code>ipaddress</code></li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Статическая маршрутизация и конфигурация</li></ol></div></div><div class="pyto"><p>Золотое правило статической маршрутизации: <b>пакету нужен путь и туда, и обратно.</b> Если ping не проходит, сначала спросите «дошёл ли пакет?», затем «есть ли путь для ответа?». Это занятие — часть 1; продолжение (резервные маршруты, неисправности) — в практическом занятии 12.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>читать записи C, L, S, S* в таблице маршрутизации и объяснять значение каждой</li><li>определять для каждого маршрутизатора, какие сети «подключены напрямую», а для каких нужен статический маршрут</li><li>правильно записывать команду <code>ip route</code> в Cisco IOS с next-hop и с выходным интерфейсом</li><li>понимать проблему «обратного маршрута» и проверять двустороннюю связь с помощью ping</li><li>сокращать конфигурацию с помощью маршрута по умолчанию (0.0.0.0/0)</li><li>написать поиск по самому длинному префиксу (longest prefix match) на Python с модулем <code>ipaddress</code></li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Статическая маршрутизация и настройка</li></ol></div></div><div class="pyto"><p>Золотое правило статической маршрутизации: <b>пакету нужен путь и туда, и обратно.</b> Если ping не проходит, сначала спросите «дошёл ли пакет?», затем «есть ли путь для ответа?». Это занятие — часть 1; продолжение (резервные маршруты, неисправности) — в практическом занятии 12.</p></div></section>
 <div class="hook"><b class="q">Что делает маршрутизатор, если не знает, куда отправить пакет?</b><p>Ответ краток и суров: <b>он отбрасывает пакет.</b> Маршрутизатор не «угадывает» и не «спрашивает» соседа (если не включён динамический протокол). Он знает только подключённые к нему сети и маршруты, которые администратор записал вручную. Сегодня вы станете этим администратором: нарисуете «карту» для маршрутизаторов трёх филиалов и отправите первый ping с компьютера в Андижане на компьютер в Фергане.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Статический маршрут (static route)","d":"Маршрут, записанный администратором вручную: «в сеть X иди через Y». Сам по себе не меняется — если сеть изменилась, исправляется вручную."},
    {"t":"Таблица маршрутизации","d":"Список в памяти маршрутизатора: сеть/префикс → следующий переход или выходной интерфейс. Просматривается командой <code>show ip route</code>."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>На практическом занятии 10 вы увидели, что такое маршрутизация: маршрутизатор по IP-адресу назначения пакета находит в таблице наиболее подходящую запись и отправляет пакет по этому пути (лекция 11). У таблицы три источника: <b>подключённые напрямую</b> сети, <b>статические</b> маршруты (сегодня) и <b>динамические</b> протоколы (практические занятия 13–14).</p>
   <div class="table-wrap"><div class="cap">Таблица 11.1. Коды в <code>show ip route</code></div>
   <table><thead><tr><th>Код</th><th>Значение</th><th>Пример</th></tr></thead><tbody>
@@ -692,11 +692,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><b>S*</b></td><td>Статический маршрут по умолчанию (candidate default)</td><td><code>S* 0.0.0.0/0 [1/0] via 10.0.12.2</code></td></tr>
   </tbody></table></div>
   <h3>Синтаксис команды</h3>
-  <pre class="code"><span class="code-cap">Cisco IOS — режим глобальной конфигурации</span>R1(config)# ip route <span class="ts">СЕТЬ</span> <span class="ts">МАСКА</span> <span class="tn">NEXT-HOP</span> [<span class="tc">AD</span>]
-R1(config)# ip route 192.168.3.0 255.255.255.0 10.0.12.2          <span class="tc"># через next-hop (рекомендуется)</span>
-R1(config)# ip route 192.168.3.0 255.255.255.0 g0/1               <span class="tc"># через выходной интерфейс</span>
-R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2                    <span class="tc"># маршрут по умолчанию</span>
-R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="tc"># удаление</span></pre>
+  <pre class="code"><span class="code-cap">Cisco IOS — режим глобальной конфигурации</span>R1(config)# ip route <span class="ts">TARMOQ</span> <span class="ts">MASKA</span> <span class="tn">NEXT-HOP</span> [<span class="tc">AD</span>]
+R1(config)# ip route 192.168.3.0 255.255.255.0 10.0.12.2          <span class="tc"># next-hop orqali (tavsiya)</span>
+R1(config)# ip route 192.168.3.0 255.255.255.0 g0/1               <span class="tc"># chiqish interfeysi orqali</span>
+R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2                    <span class="tc"># standart marshrut</span>
+R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="tc"># o‘chirish</span></pre>
   <div class="table-wrap"><div class="cap">Таблица 11.2. Команды, которые понадобятся сегодня</div>
   <table><thead><tr><th>Команда (сокращённо)</th><th>Режим</th><th>Назначение</th></tr></thead><tbody>
     <tr><td><code>enable</code> (<code>en</code>)</td><td>R1&gt;</td><td>Переход в привилегированный режим → <code>R1#</code></td></tr>
@@ -708,7 +708,7 @@ R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="t
     <tr><td><code>ping</code>, <code>traceroute</code></td><td>R1#</td><td>Проверка достижимости и пути</td></tr>
     <tr><td><code>write</code> / <code>copy run start</code></td><td>R1#</td><td>Сохранение конфигурации (чтобы не потерять при перезагрузке)</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Если вы назначите IP на интерфейс маршрутизатора и включите его, эта сеть автоматически попадёт в таблицу.","a":true,"e":"Это запись C (connected), статический маршрут для неё не нужен."},
    {"s":"В <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> адрес 10.0.12.2 — компьютер в сети назначения.","a":false,"e":"Это next-hop: адрес интерфейса соседнего маршрутизатора, <b>обращённого к нам</b>."},
    {"s":"Административная дистанция статического маршрута по умолчанию равна 1.","a":true,"e":"В таблице отображается как [1/0]."},
@@ -717,7 +717,7 @@ R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="t
 </section>
 
 <section class="sec" data-toc="Статические маршруты (часть 1)" data-sub="Практическое 11">
-  <h2>Статическая маршрутизация и конфигурация</h2>
+  <h2>Статическая маршрутизация и настройка</h2>
   <div class="callout info"><span class="ct">Занятие 1</span><p>В программе курса эта тема разделена на два занятия. <b>Сегодня (практическое занятие 11) — основы:</b> чтение таблицы, поиск недостающих сетей, <code>ip route</code> и маршрут по умолчанию, LPM. <b>Практическое занятие 12 — продолжение:</b> сеть из четырёх маршрутизаторов, плавающие (резервные) маршруты, административная дистанция, суммирование, рекурсивный поиск и поиск неисправностей.</p></div>
   <p class="lead-p">Ситуация: у учебного центра при АГУ три филиала. В каждом — своя локальная сеть (LAN) и маршрутизатор. Маршрутизаторы соединены каналами «точка–точка» (/30). Ваша задача — сделать так, чтобы все филиалы «видели» друг друга.</p>
 
@@ -753,7 +753,7 @@ R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="t
     <li><div class="st-title">Разберите R1</div><p>Подключены: 192.168.1.0/24 (g0/0), 10.0.12.0/30 (g0/1). Не хватает: 192.168.2.0/24, 192.168.3.0/24, 10.0.23.0/30 — <b>3 сети</b>. Next-hop для всех — адрес R2, обращённый к нам, <code>10.0.12.2</code>.</p></li>
     <li><div class="st-title">Разберите R2</div><p>Подключены: 192.168.2.0/24, 10.0.12.0/30, 10.0.23.0/30. Не хватает: 192.168.1.0/24 (→ 10.0.12.1) и 192.168.3.0/24 (→ 10.0.23.2) — <b>2 сети</b>.</p></li>
     <li><div class="st-title">Разберите R3</div><p>Подключены: 192.168.3.0/24, 10.0.23.0/30. Не хватает: 192.168.1.0/24, 192.168.2.0/24, 10.0.12.0/30 — все через <code>10.0.23.1</code>, <b>3 сети</b>.</p></li>
-    <li><div class="st-title">Итого</div><p>3 + 2 + 3 = <b>8</b> статических маршрутов. Для каждого направления учтены и путь туда, и путь обратно.</p></li>
+    <li><div class="st-title">Всего</div><p>3 + 2 + 3 = <b>8</b> статических маршрутов. Для каждого направления учтены и путь туда, и путь обратно.</p></li>
   </ol>
   <div class="w-match" data-title="Таблица R1: сеть → как появляется?"><script type="application/json">
   [["192.168.1.0/24","C — автоматически, так как на g0/0 назначен IP"],["192.168.1.1/32","L — собственный адрес маршрутизатора"],["10.0.12.0/30","C — канал g0/1"],["192.168.3.0/24","S — вручную: via 10.0.12.2"],["10.0.23.0/30","S — вручную: via 10.0.12.2 (канал R2–R3)"]]
@@ -1113,7 +1113,7 @@ while True:
     print(f"/{n} =", ipaddress.ip_network(f"0.0.0.0/{n}").netmask)
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="2. Составление команды ip route" data-desc="Каждая строка — «СЕТЬ/ПРЕФИКС NEXT-HOP» (до EOF). Выведите команду Cisco: «ip route 192.168.3.0 255.255.255.0 10.0.12.2». Если в адресе сети заданы биты хоста — «Xato: tarmoq manzili X bo‘lishi kerak». Подсказка: ip_network(p, strict=False).network_address и часть str(...) != p." data-stdin="192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2">
+  <div class="w-py" id="py-3" data-title="2. Составление команды ip route" data-desc="В каждой строке «СЕТЬ/ПРЕФИКС NEXT-HOP» (до EOF). Выведите команду Cisco: «ip route 192.168.3.0 255.255.255.0 10.0.12.2». Если в адресе сети есть биты хоста — «Xato: tarmoq manzili X bo‘lishi kerak». Подсказка: ip_network(p, strict=False).network_address и часть str(...) != p." data-stdin="192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1140,7 +1140,7 @@ while True:
         print(f"ip route {t.network_address} {t.netmask} {nh}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="3. Недостающие сети" data-desc="Строка 1: сети, непосредственно подключённые к маршрутизатору (через пробел). Строка 2: все сети топологии. Выведите нуждающиеся в статическом маршруте в одну строку, в порядке строки 2, в конце — «(N ta)». Если всё подключено — «Statik marshrut kerak emas»." data-stdin="192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30">
+  <div class="w-py" id="py-4" data-title="3. Недостающие сети" data-desc="1-я строка: сети, напрямую подключённые к маршрутизатору (через пробел). 2-я строка: все сети. Выведите те, которым нужен статический маршрут, в одну строку в порядке 2-й строки, в конце «(N ta)». Если все подключены — «Statik marshrut kerak emas»." data-stdin="192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30">
   <script type="text/plain" class="kod">
 ulangan = input().split()
 hammasi = input().split()
@@ -1194,7 +1194,7 @@ while True:
     print(qator)
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="5. Сколько маршрутов нужно?" data-desc="В сети-цепочке k маршрутизаторов (у каждого одна LAN, соседи соединены каналами /30). Выведите: «Faqat aniq marshrutlar: X» и «Chekkalarda standart marshrut bilan: Y». Подсказка: каждый маршрутизатор прописывает маршруты к неподключённым из (2k−1) сетей; граничным маршрутизаторам достаточно 1 маршрута по умолчанию." data-stdin="3">
+  <div class="w-py" id="py-6" data-title="5. Сколько маршрутов нужно?" data-desc="В сети-цепочке k маршрутизаторов (в каждом одна LAN, соседи соединены сетями /30). Выведите: «Faqat aniq marshrutlar: X» и «Chekkalarda standart marshrut bilan: Y». Подсказка: каждый маршрутизатор прописывает маршруты к тем из (2k−1) сетей, к которым он не подключён; крайним маршрутизаторам достаточно 1 маршрута по умолчанию." data-stdin="3">
   <script type="text/plain" class="kod">
 k = int(input())
 # jami tarmoqlar: k ta LAN + (k-1) ta kanal
@@ -1333,7 +1333,7 @@ for i in range(1, k + 1):
   <div class="qa-list">
     <details class="qa"><summary>Что такое статическая маршрутизация, каковы её преимущества и недостатки?</summary><p>Маршруты, записанные администратором вручную. Преимущества: простота, предсказуемость, не расходует ресурсы маршрутизатора, безопасность (обновления не передаются). Недостатки: не адаптируется автоматически при изменении сети, в большой сети число записей резко растёт.</p></details>
     <details class="qa"><summary>Что означают коды C, L, S и S*?</summary><p>C — непосредственно подключённая сеть, L — собственный адрес интерфейса маршрутизатора (/32), S — статический маршрут, S* — статический маршрут по умолчанию.</p></details>
-    <details class="qa"><summary>Объясните синтаксис команды <code>ip route</code>.</summary><p><code>ip route СЕТЬ МАСКА (NEXT-HOP | ИНТЕРФЕЙС) [AD]</code> — в режиме глобальной конфигурации; адрес сети записывается без битов хоста.</p></details>
+    <details class="qa"><summary>Объясните синтаксис команды <code>ip route</code>.</summary><p><code>ip route TARMOQ MASKA (NEXT-HOP | INTERFEYS) [AD]</code> — в режиме глобальной конфигурации; адрес сети записывается без битов хоста.</p></details>
     <details class="qa"><summary>В чём разница между маршрутами, записанными с next-hop и с выходным интерфейсом?</summary><p>Next-hop — IP-адрес соседнего маршрутизатора; из какого порта выходить, маршрутизатор определяет сам. Выходной интерфейс отправляет пакет прямо из этого порта; удобен в каналах «точка–точка», а в Ethernet может вызвать проблемы с ARP.</p></details>
     <details class="qa"><summary>Почему для работы ping нужен маршрут в обе стороны?</summary><p>Ping — это запрос (Echo Request) и ответ (Echo Reply). Чтобы пакет-ответ дошёл до сети источника, маршрут должен быть и на маршрутизаторах со стороны назначения.</p></details>
     <details class="qa"><summary>Когда используется маршрут по умолчанию и чем он опасен?</summary><p>На граничных маршрутизаторах — когда есть единственный выход, «в сторону Интернета». Риск: если два маршрутизатора направят маршруты по умолчанию друг на друга, для неизвестных адресов возникнет петля.</p></details>
@@ -1396,8 +1396,8 @@ for i in range(1, k + 1):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><small>← Предыдущий урок</small><b>Практическое занятие 10. Что такое маршрутизация и как она работает</b></a><a class="next" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Следующий урок →</small><b>Практическое занятие 12. Статическая маршрутизация и конфигурация</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 10. Что такое маршрутизация и как она работает</b></a><a class="next" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>Следующее занятие →</small><b>Практическое занятие 12. Статическая маршрутизация и настройка</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

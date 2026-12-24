@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>Static routing and configuration</h1>
   <p class="lead">This is <b>session 1 on static routing (basics)</b>. You will type <code>ip route</code> commands by hand on three routers linking the Andijan, Namangan and Fergana branches, learn to read the routing table and program the “longest prefix” rule in Python. Complex cases — backup routes, summarization and troubleshooting — are in practical class 12 (session 2).</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 11</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Every route is drawn by hand</span>
+    <span class="chip">⚡ Every road is drawn by hand</span>
   </div>
   <div class="num">11</div>
 </header>
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>In practical class 10 you saw what routing is: the router looks at the destination IP of the packet, finds the best-matching entry in the table and sends the packet along that path (lecture 11). The table is filled from three sources: <b>directly connected</b> networks, <b>static</b> routes (today) and <b>dynamic</b> protocols (practical classes 13–14).</p>
   <div class="table-wrap"><div class="cap">Table 11.1. Codes in <code>show ip route</code></div>
   <table><thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
@@ -692,11 +692,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><b>S*</b></td><td>Static default route (candidate default)</td><td><code>S* 0.0.0.0/0 [1/0] via 10.0.12.2</code></td></tr>
   </tbody></table></div>
   <h3>Command syntax</h3>
-  <pre class="code"><span class="code-cap">Cisco IOS — global configuration mode</span>R1(config)# ip route <span class="ts">NETWORK</span> <span class="ts">MASK</span> <span class="tn">NEXT-HOP</span> [<span class="tc">AD</span>]
-R1(config)# ip route 192.168.3.0 255.255.255.0 10.0.12.2          <span class="tc"># via next hop (recommended)</span>
-R1(config)# ip route 192.168.3.0 255.255.255.0 g0/1               <span class="tc"># via exit interface</span>
-R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2                    <span class="tc"># default route</span>
-R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="tc"># delete</span></pre>
+  <pre class="code"><span class="code-cap">Cisco IOS — global configuration mode</span>R1(config)# ip route <span class="ts">TARMOQ</span> <span class="ts">MASKA</span> <span class="tn">NEXT-HOP</span> [<span class="tc">AD</span>]
+R1(config)# ip route 192.168.3.0 255.255.255.0 10.0.12.2          <span class="tc"># next-hop orqali (tavsiya)</span>
+R1(config)# ip route 192.168.3.0 255.255.255.0 g0/1               <span class="tc"># chiqish interfeysi orqali</span>
+R1(config)# ip route 0.0.0.0 0.0.0.0 10.0.12.2                    <span class="tc"># standart marshrut</span>
+R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="tc"># o‘chirish</span></pre>
   <div class="table-wrap"><div class="cap">Table 11.2. Commands you will need today</div>
   <table><thead><tr><th>Command (short form)</th><th>Mode</th><th>Role</th></tr></thead><tbody>
     <tr><td><code>enable</code> (<code>en</code>)</td><td>R1&gt;</td><td>Enter privileged mode → <code>R1#</code></td></tr>
@@ -708,7 +708,7 @@ R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="t
     <tr><td><code>ping</code>, <code>traceroute</code></td><td>R1#</td><td>Check reachability and the path</td></tr>
     <tr><td><code>write</code> / <code>copy run start</code></td><td>R1#</td><td>Save the configuration (so that it is not lost on reboot)</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If you assign an IP to a router interface and bring it up, that network is added to the table automatically.","a":true,"e":"This is a C (connected) entry; it needs no static route."},
    {"s":"In <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code>, 10.0.12.2 is a computer in the destination network.","a":false,"e":"This is the next hop: the address of the neighbouring router’s interface <b>facing us</b>."},
    {"s":"The administrative distance of a static route is 1 by default.","a":true,"e":"In the table it appears as [1/0]."},
@@ -1113,7 +1113,7 @@ while True:
     print(f"/{n} =", ipaddress.ip_network(f"0.0.0.0/{n}").netmask)
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="2. Building the ip route command" data-desc="Each line is «NETWORK/PREFIX NEXT-HOP» (until EOF). Print the Cisco command: «ip route 192.168.3.0 255.255.255.0 10.0.12.2». If the network address has host bits set — «Xato: tarmoq manzili X bo‘lishi kerak». Hint: ip_network(p, strict=False).network_address and the str(...) != p part." data-stdin="192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2">
+  <div class="w-py" id="py-3" data-title="2. Building the ip route command" data-desc="Each line has «NETWORK/PREFIX NEXT-HOP» (until EOF). Print the Cisco command: «ip route 192.168.3.0 255.255.255.0 10.0.12.2». If the network address has host bits set — «Xato: tarmoq manzili X bo‘lishi kerak». Hint: ip_network(p, strict=False).network_address and the str(...) != p part." data-stdin="192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2">
   <script type="text/plain" class="kod">
 import ipaddress
 
@@ -1140,7 +1140,7 @@ while True:
         print(f"ip route {t.network_address} {t.netmask} {nh}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="3. Missing networks" data-desc="Line 1: networks directly connected to the router (separated by spaces). Line 2: all networks in the topology. Print those that need a static route on one line, in the order of line 2, ending with «(N ta)». If everything is connected — «Statik marshrut kerak emas»." data-stdin="192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30">
+  <div class="w-py" id="py-4" data-title="3. Missing networks" data-desc="Line 1: networks directly connected to the router (space-separated). Line 2: all networks in the topology. Print those that need a static route on one line in the order of line 2, with «(N ta)» at the end. If all are connected — «Statik marshrut kerak emas»." data-stdin="192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30">
   <script type="text/plain" class="kod">
 ulangan = input().split()
 hammasi = input().split()
@@ -1194,7 +1194,7 @@ while True:
     print(qator)
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="5. How many routes are needed?" data-desc="In a chain network there are k routers (each has one LAN, neighbours are linked by /30). Print: «Faqat aniq marshrutlar: X» and «Chekkalarda standart marshrut bilan: Y». Hint: each router writes routes for the unconnected ones out of (2k−1) networks; the edge routers need just 1 default route." data-stdin="3">
+  <div class="w-py" id="py-6" data-title="5. How many routes are needed?" data-desc="A chain network has k routers (each with one LAN, neighbours connected by /30 links). Print: «Faqat aniq marshrutlar: X» and «Chekkalarda standart marshrut bilan: Y». Hint: each router adds routes to those of the (2k−1) networks it is not connected to; for the edge routers 1 default route is enough." data-stdin="3">
   <script type="text/plain" class="kod">
 k = int(input())
 # jami tarmoqlar: k ta LAN + (k-1) ta kanal
@@ -1333,7 +1333,7 @@ for i in range(1, k + 1):
   <div class="qa-list">
     <details class="qa"><summary>What is static routing, and what are its advantages and disadvantages?</summary><p>Routes written by the administrator by hand. Advantages: simple, predictable, does not consume router resources, secure (no updates are exchanged). Disadvantages: does not adapt automatically when the network changes, and in a large network the number of entries grows sharply.</p></details>
     <details class="qa"><summary>What do the codes C, L, S and S* mean?</summary><p>C — a directly connected network, L — the router’s own interface address (/32), S — a static route, S* — a static default route.</p></details>
-    <details class="qa"><summary>Explain the syntax of the <code>ip route</code> command.</summary><p><code>ip route NETWORK MASK (NEXT-HOP | INTERFACE) [AD]</code> — in global configuration mode; the network address is written without host bits.</p></details>
+    <details class="qa"><summary>Explain the syntax of the <code>ip route</code> command.</summary><p><code>ip route TARMOQ MASKA (NEXT-HOP | INTERFEYS) [AD]</code> — in global configuration mode; the network address is written without host bits.</p></details>
     <details class="qa"><summary>What is the difference between routes written with a next hop and with an exit interface?</summary><p>The next hop is the IP address of the neighbouring router; the router works out for itself which port to leave through. An exit interface sends the packet straight out of that port; it is convenient on point-to-point links, but on Ethernet it can cause ARP problems.</p></details>
     <details class="qa"><summary>Why is a route in both directions needed for ping to work?</summary><p>Ping is a request (Echo Request) and a reply (Echo Reply). For the reply packet to get to the source network, the routers on the destination side must have a route as well.</p></details>
     <details class="qa"><summary>When is a default route used and what is the risk?</summary><p>On edge routers — when there is a single way out, “towards the Internet”. The risk: if two routers point default routes at each other, a loop appears for unknown addresses.</p></details>

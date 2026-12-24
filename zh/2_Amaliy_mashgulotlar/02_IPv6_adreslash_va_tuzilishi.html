@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 2. IPv6 编址与结构 — 计算机网络</title>
+<title>实践课 2. IPv6寻址及其结构 — 计算机网络</title>
 <meta name="description" content="IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 IPv6：128 位地址，约 3.4·10^38 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 2001:0db8:0000:0000:0000:ff00:0042:8329 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 ipaddress 模块检验一切">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6 编址与结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2 个学时（80 分钟）", "goals": ["你能够解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "你能够运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "你能够根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "你能够把地址拆分为前缀（/64）和接口标识符", "你能够用 EUI-64 方法根据 MAC 地址生成接口标识符", "你能够根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6 编址与结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6寻址及其结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2 个学时（80 分钟）", "goals": ["你能够解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "你能够运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "你能够根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "你能够把地址拆分为前缀（/64）和接口标识符", "你能够用 EUI-64 方法根据 MAC 地址生成接口标识符", "你能够根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6寻址及其结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>IPv6 编址与结构</h1>
+  <h1>IPv6寻址及其结构</h1>
   <p class="lead">IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 2</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 128 位——地址几乎用不完</span>
+    <span class="chip">⚡ 128位——无穷无尽的地址</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）</li><li>你能够运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址</li><li>你能够根据前缀区分全局单播、链路本地、ULA、组播和环回地址</li><li>你能够把地址拆分为前缀（/64）和接口标识符</li><li>你能够用 EUI-64 方法根据 MAC 地址生成接口标识符</li><li>你能够根据主要特征比较 IPv4 和 IPv6</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IPv6 编址与结构</li></ol></div></div><div class="pyto"><p>在 IPv6 中不出错的黄金法则：<b>“::”只能出现一次！</b> 如果写两次，谁也（连计算机也）无法知道到底隐藏了多少个零。第二条规则：每组是 4 个十六进制数字 = 16 位。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）</li><li>你能够运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址</li><li>你能够根据前缀区分全局单播、链路本地、ULA、组播和环回地址</li><li>你能够把地址拆分为前缀（/64）和接口标识符</li><li>你能够用 EUI-64 方法根据 MAC 地址生成接口标识符</li><li>你能够根据主要特征比较 IPv4 和 IPv6</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IPv6寻址及其结构</li></ol></div></div><div class="pyto"><p>在 IPv6 中不出错的黄金法则：<b>“::”只能出现一次！</b> 如果写两次，谁也（连计算机也）无法知道到底隐藏了多少个零。第二条规则：每组是 4 个十六进制数字 = 16 位。</p></div></section>
 <div class="hook"><b class="q">你在 ipconfig 里看到的 <code>fe80::4d2a:91c3:7b1e:2f10%12</code> 是什么？</b><p>上一节课我们读了 IPv4 地址，但它上方还有一行奇怪的、带冒号的长字符串。那就是你的计算机的 <b>IPv6 地址</b>。你从没配置过它，它是自己出现的。是怎么做到的？中间的“::”又是什么？今天我们就来揭开这些秘密。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="table-wrap"><div class="cap">表 2.2. IPv6 地址的主要类型</div>
   <table><thead><tr><th>类型</th><th>前缀</th><th>开头</th><th>IPv4 中的对应</th></tr></thead><tbody>
     <tr><td>Global unicast</td><td>2000::/3</td><td>2… 或 3…</td><td>公网（public）地址</td></tr>
-    <tr><td>Link-local</td><td>fe80::/10</td><td>fe80:…</td><td>169.254.x.x (APIPA)</td></tr>
+    <tr><td>链路本地</td><td>fe80::/10</td><td>fe80:…</td><td>169.254.x.x (APIPA)</td></tr>
     <tr><td>唯一本地（ULA）</td><td>fc00::/7</td><td>fc… 或 fd…</td><td>10.x, 172.16–31.x, 192.168.x</td></tr>
     <tr><td>Multicast</td><td>ff00::/8</td><td>ff…</td><td>224.0.0.0/4（D 类）</td></tr>
     <tr><td>环回（Loopback）</td><td>::1/128</td><td>::1</td><td>127.0.0.1</td></tr>
@@ -742,7 +742,7 @@ ipaddress.ip_interface(<span class="ts">"2001:db8:1:2::7/64"</span>).network  <s
 </section>
 
 <section class="sec" data-toc="IPv6 结构" data-sub="实践 2">
-  <h2>IPv6 编址与结构</h2>
+  <h2>IPv6寻址及其结构</h2>
   <p class="lead-p">三个示例任务：缩写、完整书写，以及根据 MAC 生成接口标识符。然后你会在模拟器中逐步观察缩写过程，并检测自己。</p>
 
   <h3>示例任务 1. 缩写</h3>
@@ -813,7 +813,7 @@ print("Link-local:", ipaddress.IPv6Address("fe80::" + iid))
     <div class="a02-res"><div>缩写形式（compressed）<b class="c1">—</b></div><div>类型<b class="c2">—</b></div></div>
     <div class="a02-game">
       <p style="margin:0 0 6px">请缩写这个地址：<b class="a02-t" style="font-family:var(--f-mono)"></b></p>
-      <div class="row"><input class="a02-in a02-ans" placeholder="你的答案" aria-label="答案"><button class="btn sm primary a02-chk" type="button">检查</button></div>
+      <div class="row"><input class="a02-in a02-ans" placeholder="你的答案" aria-label="回答"><button class="btn sm primary a02-chk" type="button">检查</button></div>
       <p class="a02-gm" style="margin:6px 0 0"></p>
     </div>
   </div>
@@ -899,8 +899,8 @@ Reply from ::1: time&lt;1ms</pre></div>
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">共 7 道题。可以使用 <code>import ipaddress</code>。输出文本要和示例一致。</p>
 
   <div class="w-py" id="py-2" data-title="1. 缩写" data-desc="输入一个有效的 IPv6 地址（任意形式）。按 RFC 5952 输出其缩写形式。" data-stdin="2001:0db8:0000:0000:0000:ff00:0042:8329">
@@ -1098,7 +1098,7 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"<code>2001:0db8:0000:0000:0000:0000:1428:57ab</code> 的正确缩写形式是什么？","o":["2001:db8::1428:57ab","2001:db8:0::1428:57ab","2001:db8::0:1428:57ab","2001:db8:1428:57ab"],"a":0,"e":"4 个零组全部变成“::”。最后一个选项中零丢失了——那是另一个地址。"},
    {"q":"在 <code>2001:db8::1</code> 中，“::”隐藏了多少个组？","o":["5","6","4","3"],"a":0,"e":"可见的组：2001、db8、1——共 3 个。8 − 3 = 5。"},
    {"q":"哪个前缀属于链路本地地址？","o":["fe80::/10","ff00::/8","fc00::/7","2000::/3"],"a":0,"e":"ff — multicast, fc/fd — ULA, 2/3 — global unicast."},
@@ -1164,8 +1164,8 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="01_IPv4_adreslash_va_manzil_sinflari.html"><small>← 上一课</small><b>实践课 1. IPv4 编址与地址分类</b></a><a class="next" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>下一课 →</small><b>实践课 3. Subnetting（子网划分）——将网络划分为更小的网段</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="01_IPv4_adreslash_va_manzil_sinflari.html"><small>← 上一课</small><b>实践课 1. IPv4寻址与地址类别</b></a><a class="next" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>下一课 →</small><b>实践课 3. 子网划分（Subnetting）——将网络划分为较小的网段</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

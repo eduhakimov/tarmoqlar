@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 20. Fundamentals of Network Security and Types of Threats — Computer Networks</title>
+<title>Practical class 20. Fundamentals of network security and types of threats — Computer Networks</title>
 <meta name="description" content="A “Payme bonus” link in Telegram, a fake gateway on the dormitory Wi-Fi, an army of bots that took down a game server — all of these are network threats. Today you will study them through the eyes of a defender: see in safe simulators how a threat works, then check firewall rules in Python, find brute-force and scanning in logs, and write a small IDS.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "Fundamentals of Network Security and Types of Threats", "lead": "A “Payme bonus” link in Telegram, a fake gateway on the dormitory Wi-Fi, an army of bots that took down a game server — all of these are network threats. Today we study them <b>through the eyes of a defender</b>: you will see in safe simulators how a threat works, then check firewall rules in Python, find brute-force and scanning in logs, and write a small IDS.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the principles of confidentiality, integrity and availability (CIA) with examples", "you can tell threat, vulnerability and risk apart and assess risk as likelihood × impact", "you can classify the main threat types (phishing, DoS/DDoS, MITM, ARP spoofing, brute-force, scanning, malware) by OSI layer", "you can read and check firewall rules using the “first match” principle", "you can write Python programs that automatically detect signs of attacks in log entries", "you can choose suitable defences for each threat (DAI, rate limiting, IDS/IPS, MFA, segmentation)"], "plan": ["Fundamentals of Network Security and Types of Threats"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "Fundamentals of network security and types of threats", "lead": "A “Payme bonus” link in Telegram, a fake gateway on the dormitory Wi-Fi, an army of bots that took down a game server — all of these are network threats. Today we study them <b>through the eyes of a defender</b>: you will see in safe simulators how a threat works, then check firewall rules in Python, find brute-force and scanning in logs, and write a small IDS.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the principles of confidentiality, integrity and availability (CIA) with examples", "you can tell threat, vulnerability and risk apart and assess risk as likelihood × impact", "you can classify the main threat types (phishing, DoS/DDoS, MITM, ARP spoofing, brute-force, scanning, malware) by OSI layer", "you can read and check firewall rules using the “first match” principle", "you can write Python programs that automatically detect signs of attacks in log entries", "you can choose suitable defences for each threat (DAI, rate limiting, IDS/IPS, MFA, segmentation)"], "plan": ["Fundamentals of network security and types of threats"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Fundamentals of Network Security and Types of Threats</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Fundamentals of network security and types of threats</h1>
   <p class="lead">A “Payme bonus” link in Telegram, a fake gateway on the dormitory Wi-Fi, an army of bots that took down a game server — all of these are network threats. Today we study them <b>through the eyes of a defender</b>: you will see in safe simulators how a threat works, then check firewall rules in Python, find brute-force and scanning in logs, and write a small IDS.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 20</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">20</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the principles of confidentiality, integrity and availability (CIA) with examples</li><li>you can tell threat, vulnerability and risk apart and assess risk as likelihood × impact</li><li>you can classify the main threat types (phishing, DoS/DDoS, MITM, ARP spoofing, brute-force, scanning, malware) by OSI layer</li><li>you can read and check firewall rules using the “first match” principle</li><li>you can write Python programs that automatically detect signs of attacks in log entries</li><li>you can choose suitable defences for each threat (DAI, rate limiting, IDS/IPS, MFA, segmentation)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Fundamentals of Network Security and Types of Threats</li></ol></div></div><div class="pyto"><p>All attack scenarios in this lesson are <b>simulations</b>. Scanning, guessing passwords or intercepting traffic on a real network without permission is against the law. A defender understands the attack, but tests it only in a lab where they have been given permission.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the principles of confidentiality, integrity and availability (CIA) with examples</li><li>you can tell threat, vulnerability and risk apart and assess risk as likelihood × impact</li><li>you can classify the main threat types (phishing, DoS/DDoS, MITM, ARP spoofing, brute-force, scanning, malware) by OSI layer</li><li>you can read and check firewall rules using the “first match” principle</li><li>you can write Python programs that automatically detect signs of attacks in log entries</li><li>you can choose suitable defences for each threat (DAI, rate limiting, IDS/IPS, MFA, segmentation)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Fundamentals of network security and types of threats</li></ol></div></div><div class="pyto"><p>All attack scenarios in this lesson are <b>simulations</b>. Scanning, guessing passwords or intercepting traffic on a real network without permission is against the law. A defender understands the attack, but tests it only in a lab where they have been given permission.</p></div></section>
 <div class="hook"><b class="q">Why did the link in the “You won an iPhone!” message turn out to be payme-uz.com?</b><p>A message arrives in the group chat: “500 000 soum bonus from Payme for university students! Link your card.” The link looks almost like the real address, and the page has exactly the same colours. Within minutes, the card details and SMS codes of dozens of students end up in a stranger’s hands. This is <b>phishing</b>, the most widespread of network threats. It breaks neither the router nor the encryption — it deceives <b>a person</b>. Today we look at both technical threats and the human factor and, most importantly, learn how to spot and stop them.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -683,8 +683,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>Security is not a single device but a <b>process</b>: knowing your assets, assessing risks, putting protection in place, monitoring, and responding to incidents. The goal of every measure is to protect one of the pillars of the CIA triad.</p>
   <figure class="fig">
     <svg viewBox="0 0 760 250" role="img" aria-label="The CIA triad" style="width:100%;height:auto">
@@ -699,7 +699,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <text x="20" y="160" fill="currentColor" font-weight="700">Integrity</text>
         <text x="20" y="178" fill="currentColor" font-size="12">hash, HMAC, digital signature</text>
         <text x="20" y="194" fill="currentColor" font-size="12" opacity=".75">threats: packet modification, DNS spoofing</text>
-        <text x="620" y="160" fill="currentColor" font-weight="700">Availability</text>
+        <text x="620" y="160" fill="currentColor" font-weight="700">Accessibility</text>
         <text x="620" y="178" fill="currentColor" font-size="12">backup, redundant link,</text>
         <text x="620" y="194" fill="currentColor" font-size="12">anti-DDoS; threat: DoS</text>
         <text x="380" y="150" text-anchor="middle" fill="#F43F5E" font-weight="700" font-size="15">CIA</text>
@@ -720,7 +720,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Types of threats" data-sub="Topic 20.1">
-  <h2>Fundamentals of Network Security and Types of Threats</h2>
+  <h2>Fundamentals of network security and types of threats</h2>
   <p class="lead-p">First a “map” of threats — what happens at which layer. Then two simulators (ARP spoofing / MITM and DDoS) and three sample tasks: assessing risk, reading firewall rules and finding brute-force in a log.</p>
 
   <h3>The threat map: by OSI layer</h3>
@@ -976,7 +976,7 @@ Status for the jail: sshd
   <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks: from assessing risk to IDS rules. All data are training logs (the addresses come from the ranges reserved for documentation: 192.0.2.x, 198.51.100.x, 203.0.113.x). Use <code>input()</code> without a prompt text.</p>
 
-  <div class="w-py" id="py-2" data-title="1. Risk level" data-desc="The likelihood and the impact are entered (integers from 1 to 5). Risk = likelihood × impact. Level: up to 4 — «Past» (low), up to 9 — «O‘rta» (medium), up to 16 — «Yuqori» (high), above that — «Kritik» (critical); print the level names exactly as written. Output: «Risk: 12 (Yuqori)». If either value is outside 1..5 — «Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak»." data-stdin="3\n4">
+  <div class="w-py" id="py-2" data-title="1. Risk level" data-desc="The likelihood and impact (integers from 1 to 5) are entered. Risk = likelihood × impact. Level: up to 4 — Past, up to 9 — O‘rta, up to 16 — Yuqori, above that — Kritik. Output: «Risk: 12 (Yuqori)». If one of the values is outside 1..5 — «Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak»." data-stdin="3\n4">
   <script type="text/plain" class="kod">
 e = int(input())
 t = int(input())
@@ -1389,7 +1389,7 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>← Previous lesson</small><b>Practical class 19. VPN — the Virtual Private Network Concept and Protocols (PPTP, L2TP, IPSec)</b></a><a class="next" href="21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><small>Next lesson →</small><b>Practical class 21. Network Authentication and Authorization</b></a></nav>
+<nav class="pager"><a class="prev" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>← Previous lesson</small><b>Practical class 19. VPN – the Virtual Private Network concept and protocols (PPTP, L2TP, IPSec)</b></a><a class="next" href="21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><small>Next lesson →</small><b>Practical class 21. Network authentication and authorization</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

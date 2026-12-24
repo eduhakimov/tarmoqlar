@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>实践课 12</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 我们来“治疗”有故障的网络</span>
+    <span class="chip">⚡ 医治故障网络</span>
   </div>
   <div class="num">12</div>
 </header>
@@ -685,7 +685,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>理论提示</h2>
   <p>在实践课 11 中我们看到，路由器从表中选择<b>最长前缀</b>。但如果通往同一前缀的路由来自两个不同的来源（或带有两个不同的下一跳）呢？这时路由器首先看<b>管理距离</b>：来自更受信任来源的路由进入路由表，其余的“待命”。</p>
   <div class="table-wrap"><div class="cap">表 12.1. 主要的管理距离（Cisco）</div>
-  <table><thead><tr><th>源</th><th>AD</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>来源</th><th>AD</th><th>说明</th></tr></thead><tbody>
     <tr><td>直连（C）</td><td>0</td><td>最可信</td></tr>
     <tr><td>静态路由（S）</td><td>1</td><td>默认值；可在命令末尾修改</td></tr>
     <tr><td>EIGRP（内部）</td><td>90</td><td rowspan="3">动态协议——实践课 13–14</td></tr>
@@ -695,7 +695,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>不可靠</td><td>255</td><td>永远不会进入路由表</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">顺序</span><p>路由器分两个阶段做出路由决策：（1）<b>写入路由表时</b>——对同一前缀选择最小的 AD；（2）<b>转发数据包时</b>——在表中匹配的表项里选最长前缀。AD 不会比较不同长度的前缀：/24 的 RIP 路由仍然比 /16 的静态路由“更具体”。</p></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果通往同一网络有 AD=1 和 AD=200 两条静态路由，路由表中显示 AD=1 的那条。","a":true,"e":"AD 越小越可信。AD=200 的那条处于待命状态。"},
    {"s":"AD=1 的 10.0.0.0/8 路由胜过 AD=120 的 10.1.1.0/24 路由，因为 AD 更小。","a":false,"e":"前缀不同——两条都会在路由表中，对于 10.1.1.x 会选择最长前缀（/24）。"},
    {"s":"静态路由的 AD 可以写在命令末尾。","a":true,"e":"<code>ip route 172.16.0.0 255.255.252.0 10.0.13.2 200</code>"},
@@ -1023,8 +1023,8 @@ R3(config)# ip route 192.168.10.0 255.255.255.0 10.0.13.1</pre></details>
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">由易到难：6 道题。它们用 Python 模拟路由器的“内部”决策——AD、汇总、递归和环路。<code>input()</code> 不要写提示语。</p>
 
   <div class="w-py" id="py-1" data-title="1. 汇总器" data-desc="第 1 行：网络（以空格分隔），第 2 行：下一跳。输出：«Umumlashgan: X»、«Ortiqcha manzillar: N»（汇总块中有但列表中没有的地址数量）以及现成的«ip route …»命令。提示：s = 前缀最短的网络；只要不是所有网络都满足 s.subnet_of，就令 s = s.supernet()。" data-stdin="172.16.0.0/24 172.16.1.0/24 172.16.2.0/24 172.16.3.0/24\n10.0.12.2">
@@ -1259,7 +1259,7 @@ if not topildi:
     print("Ortiqcha marshrut yo‘q")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. 浮动路由：中断场景" data-desc="第 1 行：主路由«NH AD»，第 2 行：备份路由«NH AD»。第 3 行：事件序列（例如«down up down»）：主链路的状态。每个事件之后输出«hodisa: NH (AD x)»。假定备份始终可用。如果备份的 AD 不大于主路由的 AD，则在第一行输出«Xato: zaxira AD asosiydan katta bo‘lishi kerak»并结束。" data-stdin="10.0.12.2 1\n10.0.13.2 200\ndown up down">
+  <div class="w-py" id="py-6" data-title="6. 浮动路由：中断场景" data-desc="第1行：主路由“NH AD”，第2行：备份路由“NH AD”。第3行：事件序列（例如“down up down”），表示主链路状态。每个事件之后输出«hodisa: NH (AD x)»。假定备份链路始终可用。如果备份路由的AD不大于主路由，则在第一行输出«Xato: zaxira AD asosiydan katta bo‘lishi kerak»并结束。" data-stdin="10.0.12.2 1\n10.0.13.2 200\ndown up down">
   <script type="text/plain" class="kod">
 asosiy_nh, asosiy_ad = input().split()
 zaxira_nh, zaxira_ad = input().split()
@@ -1383,7 +1383,7 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"同一前缀配置了 AD=1（via A）和 AD=10（via B）两条静态路由，且都可用。路由表中会是什么？","o":["只有 via A","只有 via B","两条都有，负载平分","都不会变"],"a":0,"e":"AD 小的胜出；via B 是浮动备份。"},
    {"q":"汇总 172.16.0.0/24 … 172.16.3.0/24 的路由，其掩码是什么？","o":["255.255.252.0","255.255.255.0","255.255.248.0","255.255.0.0"],"a":0,"e":"/22."},
    {"q":"traceroute 的结果中 10.0.24.2 和 10.0.34.1 轮流重复出现。这是什么？","o":["路由环路","正常工作","DNS 错误","线缆断了"],"a":0,"e":"数据包在两台路由器之间兜圈子。"},
@@ -1460,8 +1460,8 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← 上一课</small><b>实践课 11. 静态路由与配置</b></a><a class="next" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>下一课 →</small><b>实践课 13. 动态路由：RIP、OSPF、BGP 协议</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← 上一课</small><b>实践课 11. 静态路由与配置</b></a><a class="next" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>下一课 →</small><b>实践课 13. 动态路由：RIP、OSPF、BGP协议</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 18. SNMP – the Network Monitoring Protocol — Computer Networks</title>
+<title>Practical class 18. SNMP – the network monitoring protocol — Computer Networks</title>
 <meta name="description" content="A university network has hundreds of switches, routers, printers and servers. How does the administrator know which port has “gone down”, which link is 90% loaded, or that a printer has run out of paper? He does not visit every device one by one — he asks through SNMP, and the devices themselves also send a “signal”…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html">
@@ -651,7 +651,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>SNMP – the network monitoring protocol</h1>
   <p class="lead">A university network has hundreds of switches, routers, printers and servers. How does the administrator know which port has “gone down”, which link is 90% loaded, or that a printer has run out of paper? He does not visit every device one by one — he asks through <b>SNMP</b>, and the devices themselves also send a “signal”. Today you will get to know the SNMP architecture, the MIB and the OID tree, read snmpwalk results and write monitoring programs in Python that calculate link load.</p>
   <div class="meta">
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <figure class="fig">
     <svg viewBox="0 0 660 190" role="img" aria-label="SNMP manager and agents">
       <defs><marker id="a18ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0284C7"/></marker><marker id="a18tr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E11D48"/></marker></defs>
@@ -702,7 +702,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>Fig. 18.1.</b> The manager asks (161), the agents reply and report events on their own (162)</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">Table 18.1. SNMP operations (PDU types)</div>
-  <table><thead><tr><th>Operation</th><th>Direction</th><th>Role</th><th>Version</th></tr></thead><tbody>
+  <table><thead><tr><th>Operation</th><th>Field of study</th><th>Role</th><th>Version</th></tr></thead><tbody>
     <tr><td><code>GetRequest</code></td><td>Manager → agent</td><td>Request the value of a specific OID</td><td>v1+</td></tr>
     <tr><td><code>GetNextRequest</code></td><td>Manager → agent</td><td>Request the <b>next</b> OID after the given one and its value — for “walking” along the tree (walk)</td><td>v1+</td></tr>
     <tr><td><code>GetBulkRequest</code></td><td>Manager → agent</td><td>Get many following values in one request (for large tables)</td><td>v2c+</td></tr>
@@ -717,7 +717,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>SNMPv2c</td><td>Community string, in plain text</td><td>GetBulk, Inform, 64-bit counters (Counter64); still widespread today</td></tr>
     <tr><td>SNMPv3</td><td>USM: user, authentication (auth) and encryption (priv)</td><td>Modes: noAuthNoPriv, authNoPriv, authPriv. The recommended version</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"The agent receives manager requests on UDP port 161.","a":true,"e":"Traps, on the other hand, are sent to the manager’s port 162."},
    {"s":"A trap is sent in reply to a manager’s request.","a":false,"e":"A trap is a message the agent sends on its own initiative. The reply to a request is a Response."},
    {"s":"In SNMPv2c the community string is sent encrypted.","a":false,"e":"In v1 and v2c the community is in plain text. Encryption exists only in v3 (authPriv)."},
@@ -818,7 +818,7 @@ $ snmpget -v2c -c notogri 192.168.10.2 sysName.0
 Timeout: No Response from 192.168.10.2.</pre></div>
   <ol class="steps">
     <li><div class="st-title">-v2c -c public</div><p>The version and the community string. An agent does not reply at all to a wrong community — so the error appears as a “Timeout” (the last example).</p></li>
-    <li><div class="st-title">Output format</div><p><code>MIB-NAME::object.index = TYPE: value</code>. The <code>-On</code> option shows the numeric OID.</p></li>
+    <li><div class="st-title">Output format</div><p><code>MIB-NOMI::obyekt.indeks = TUR: qiymat</code>. The <code>-On</code> option shows the numeric OID.</p></li>
     <li><div class="st-title">Timeticks</div><p>93784512 hundredths of a second = 937845.12 s = 10 days 20 hours 30 minutes 45.12 seconds. A small sysUpTime means the device was restarted recently!</p></li>
     <li><div class="st-title">Interface status</div><p>ifOperStatus.2 = down(2) → the matching ifDescr.2 = Gi0/2 for index 2 — that port is not working.</p></li>
   </ol>
@@ -850,12 +850,12 @@ print(f"Delta: {delta} bayt, {bps:.0f} bit/s, yuklama {foiz:.2f}%")
     <tr><td><code>linkDown</code> / <code>linkUp</code></td><td>An interface went down / came up</td></tr>
     <tr><td><code>authenticationFailure</code></td><td>A request arrived with a wrong community — someone is “guessing the password”</td></tr>
   </tbody></table></div>
-  <pre class="code"><span class="code-cap">Cisco IOS — configuring an SNMP agent</span>Switch(config)# snmp-server community public RO 10      <span class="tc">! read-only, restricted by ACL 10</span>
+  <pre class="code"><span class="code-cap">Cisco IOS — configuring the SNMP agent</span>Switch(config)# snmp-server community public RO 10      <span class="tc">! faqat o‘qish, ACL 10 bilan cheklangan</span>
 Switch(config)# snmp-server location 3-bino, 214-xona
 Switch(config)# snmp-server contact admin@adu.uz
-Switch(config)# snmp-server host 192.168.10.50 version 2c public   <span class="tc">! trap receiver</span>
+Switch(config)# snmp-server host 192.168.10.50 version 2c public   <span class="tc">! trap qabul qiluvchi</span>
 Switch(config)# snmp-server enable traps snmp linkdown linkup
-<span class="tc">! SNMPv3 (recommended):</span>
+<span class="tc">! SNMPv3 (tavsiya etiladi):</span>
 Switch(config)# snmp-server group MONITOR v3 priv
 Switch(config)# snmp-server user nms MONITOR v3 auth sha AuthParol2026 priv aes 128 PrivParol2026</pre>
 
@@ -1145,7 +1145,7 @@ print("So‘rovlar:", sorov)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>← Previous lesson</small><b>Practical class 17. The FTP, TFTP and SFTP Protocols</b></a><a class="next" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>Next lesson →</small><b>Practical class 19. VPN – the Virtual Private Network Concept and Protocols (PPTP, L2TP, IPSec)</b></a></nav>
+<nav class="pager"><a class="prev" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>← Previous lesson</small><b>Practical class 17. The FTP, TFTP and SFTP protocols</b></a><a class="next" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>Next lesson →</small><b>Practical class 19. VPN – the Virtual Private Network concept and protocols (PPTP, L2TP, IPSec)</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 12. Differences Between the TCP and UDP Protocols — Computer Networks</title>
+<title>Lecture 12. Differences between the TCP and UDP protocols — Computer Networks</title>
 <meta name="description" content="When you transfer money in Payme, not a single byte may be lost, while in PUBG a message about a bullet delayed by 50 milliseconds is useless. For these two kinds of demands the transport layer has two protocols: TCP — careful and reliable, UDP — light and fast. Today you will see the “three-way handshake”, the sliding">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "Differences Between the TCP and UDP Protocols", "lead": "When you transfer money in Payme, not a single byte may be lost, while in PUBG a message about a bullet delayed by 50 milliseconds is useless. For these two kinds of demands the transport layer has two protocols: <b>TCP</b> — careful and reliable, <b>UDP</b> — light and fast. Today you will see the “three-way handshake”, the sliding window and the fate of lost packets in simulators.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the task of the transport layer (delivery between processes, ports, multiplexing)", "describe the stages of establishing (three-way handshake) and closing a TCP connection with seq/ack numbers", "explain the mechanisms that make TCP reliable — acknowledgment, retransmission, ordering, the sliding window", "compare the TCP and UDP headers and explain what the simplicity of UDP is good for", "explain the idea of flow and congestion control (rwnd, cwnd, slow start) and do simple calculations", "choose TCP or UDP for a given application and justify the choice"], "plan": ["Operating mechanisms and main features of the TCP and UDP transport protocols", "Comparing the TCP and UDP protocols by reliability, connection management, speed, control and area of use"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "Differences between the TCP and UDP protocols", "lead": "When you transfer money in Payme, not a single byte may be lost, while in PUBG a message about a bullet delayed by 50 milliseconds is useless. For these two kinds of demands the transport layer has two protocols: <b>TCP</b> — careful and reliable, <b>UDP</b> — light and fast. Today you will see the “three-way handshake”, the sliding window and the fate of lost packets in simulators.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the task of the transport layer (delivery between processes, ports, multiplexing)", "describe the stages of establishing (three-way handshake) and closing a TCP connection with seq/ack numbers", "explain the mechanisms that make TCP reliable — acknowledgment, retransmission, ordering, the sliding window", "compare the TCP and UDP headers and explain what the simplicity of UDP is good for", "explain the idea of flow and congestion control (rwnd, cwnd, slow start) and do simple calculations", "choose TCP or UDP for a given application and justify the choice"], "plan": ["Operating mechanisms and main features of the TCP and UDP transport protocols", "Comparing the TCP and UDP protocols by reliability, connection management, speed, control and area of use"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>Differences Between the TCP and UDP Protocols</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>Differences between the TCP and UDP protocols</h1>
   <p class="lead">When you transfer money in Payme, not a single byte may be lost, while in PUBG a message about a bullet delayed by 50 milliseconds is useless. For these two kinds of demands the transport layer has two protocols: <b>TCP</b> — careful and reliable, <b>UDP</b> — light and fast. Today you will see the “three-way handshake”, the sliding window and the fate of lost packets in simulators.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 12</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Reliable or fast?</span>
+    <span class="chip">⚡ Reliability or speed?</span>
   </div>
   <div class="num">12</div>
 </header>
@@ -1073,7 +1073,7 @@ for L in uz:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 12"><script type="application/json">
   [{"q":"Between what does the transport layer deliver data?","o":["Between processes (applications) on different computers","Only between routers","Between neighbouring devices within one channel","Only between servers"],"a":0,"e":"IP — from computer to computer, transport — from process to process."},
@@ -1159,7 +1159,7 @@ for L in uz:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>← Previous lesson</small><b>Lecture 11. The IP Protocol and Its Function</b></a><a class="next" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>Next lesson →</small><b>Lecture 13. Operating Principles of the ICMP and ARP Protocols</b></a></nav>
+<nav class="pager"><a class="prev" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>← Previous lesson</small><b>Lecture 11. The IP protocol and its function</b></a><a class="next" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>Next lesson →</small><b>Lecture 13. Operating principles of the ICMP and ARP protocols</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

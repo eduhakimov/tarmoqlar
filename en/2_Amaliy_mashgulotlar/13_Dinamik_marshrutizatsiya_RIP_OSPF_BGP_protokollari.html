@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 13. Dynamic routing: RIP, OSPF, BGP protocols — Computer Networks</title>
+<title>Practical class 13. Dynamic routing: the RIP, OSPF and BGP protocols — Computer Networks</title>
 <meta name="description" content="This is session 1 on dynamic routing (basics). In practical classes 11–12 you wrote every path by hand; now the routers “talk” to each other and build the map themselves. Today you will see the idea of three protocols in simulators: RIP — the “rumour” method that trusts what it hears from a neighbour (">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "net", "title": "Dynamic Routing: RIP, OSPF and BGP Protocols", "lead": "This is <b>session 1 on dynamic routing (basics)</b>. In practical classes 11–12 you wrote every path by hand; now the routers “talk” to each other and build the map themselves. Today you will see the idea of three protocols in simulators: <b>RIP</b> — the “rumour” method that trusts what it hears from a neighbour (Bellman–Ford), <b>OSPF</b> — the method that knows the whole map and computes the cheapest path (Dijkstra), <b>BGP</b> — the “diplomacy” between autonomous systems. You will write both algorithms in Python yourself. Complex cases are in practical class 14.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between static and dynamic routing and the types of dynamic protocols (distance vector, link-state, path vector)", "carry out by hand the operating principle of RIP (hop metric, 30-second updates, 15-hop limit) and the Bellman–Ford update", "explain step by step the link-state idea of OSPF, the cost metric and Dijkstra’s algorithm", "explain the role of BGP between autonomous systems (AS) and the loop protection via AS_PATH", "calculate and show why RIP and OSPF choose different paths in the same network", "write the Bellman–Ford and Dijkstra algorithms in Python and pass the tests"], "plan": ["Dynamic Routing: RIP, OSPF and BGP Protocols"], "file": "13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "net", "title": "Dynamic routing: the RIP, OSPF and BGP protocols", "lead": "This is <b>session 1 on dynamic routing (basics)</b>. In practical classes 11–12 you wrote every path by hand; now the routers “talk” to each other and build the map themselves. Today you will see the idea of three protocols in simulators: <b>RIP</b> — the “rumour” method that trusts what it hears from a neighbour (Bellman–Ford), <b>OSPF</b> — the method that knows the whole map and computes the cheapest path (Dijkstra), <b>BGP</b> — the “diplomacy” between autonomous systems. You will write both algorithms in Python yourself. Complex cases are in practical class 14.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between static and dynamic routing and the types of dynamic protocols (distance vector, link-state, path vector)", "carry out by hand the operating principle of RIP (hop metric, 30-second updates, 15-hop limit) and the Bellman–Ford update", "explain step by step the link-state idea of OSPF, the cost metric and Dijkstra’s algorithm", "explain the role of BGP between autonomous systems (AS) and the loop protection via AS_PATH", "calculate and show why RIP and OSPF choose different paths in the same network", "write the Bellman–Ford and Dijkstra algorithms in Python and pass the tests"], "plan": ["Dynamic routing: the RIP, OSPF and BGP protocols"], "file": "13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,18 +651,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Dynamic Routing: RIP, OSPF and BGP Protocols</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Dynamic routing: the RIP, OSPF and BGP protocols</h1>
   <p class="lead">This is <b>session 1 on dynamic routing (basics)</b>. In practical classes 11–12 you wrote every path by hand; now the routers “talk” to each other and build the map themselves. Today you will see the idea of three protocols in simulators: <b>RIP</b> — the “rumour” method that trusts what it hears from a neighbour (Bellman–Ford), <b>OSPF</b> — the method that knows the whole map and computes the cheapest path (Dijkstra), <b>BGP</b> — the “diplomacy” between autonomous systems. You will write both algorithms in Python yourself. Complex cases are in practical class 14.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 13</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ The routers talk to each other</span>
+    <span class="chip">⚡ Routers talk to each other</span>
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the difference between static and dynamic routing and the types of dynamic protocols (distance vector, link-state, path vector)</li><li>carry out by hand the operating principle of RIP (hop metric, 30-second updates, 15-hop limit) and the Bellman–Ford update</li><li>explain step by step the link-state idea of OSPF, the cost metric and Dijkstra’s algorithm</li><li>explain the role of BGP between autonomous systems (AS) and the loop protection via AS_PATH</li><li>calculate and show why RIP and OSPF choose different paths in the same network</li><li>write the Bellman–Ford and Dijkstra algorithms in Python and pass the tests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Dynamic Routing: RIP, OSPF and BGP Protocols</li></ol></div></div><div class="pyto"><p>Picture the two methods with a metro. RIP — the duty officer at each station hears only from neighbouring stations: “3 stations to Tashkent”. OSPF — every duty officer holds the whole metro map. BGP — the agreement between the metros of different cities. This is session 1; the continuation is in practical class 14.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the difference between static and dynamic routing and the types of dynamic protocols (distance vector, link-state, path vector)</li><li>carry out by hand the operating principle of RIP (hop metric, 30-second updates, 15-hop limit) and the Bellman–Ford update</li><li>explain step by step the link-state idea of OSPF, the cost metric and Dijkstra’s algorithm</li><li>explain the role of BGP between autonomous systems (AS) and the loop protection via AS_PATH</li><li>calculate and show why RIP and OSPF choose different paths in the same network</li><li>write the Bellman–Ford and Dijkstra algorithms in Python and pass the tests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Dynamic routing: the RIP, OSPF and BGP protocols</li></ol></div></div><div class="pyto"><p>Picture the two methods with a metro. RIP — the duty officer at each station hears only from neighbouring stations: “3 stations to Tashkent”. OSPF — every duty officer holds the whole metro map. BGP — the agreement between the metros of different cities. This is session 1; the continuation is in practical class 14.</p></div></section>
 <div class="hook"><b class="q">There are hundreds of thousands of routers on the Internet — who writes their tables?</b><p>Nobody. If every path had to be written by hand as in practical classes 11–12, the Internet would not work for a single day: whenever a cable broke, thousands of administrators around the world would have to rewrite tables. Instead, routers send each other messages through <b>routing protocols</b> — “these are the networks I know and this is how far they are” — and update their tables themselves. Today we listen in on this “conversation”.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>In practical class 12 we saw two painful points of static routing: the number of entries grows quickly with the network, and the router does not notice a remote outage. Dynamic protocols solve both — in return the router spends part of its CPU, memory and link bandwidth.</p>
   <div class="table-wrap"><div class="cap">Table 13.1. The three protocols at a glance</div>
   <table><thead><tr><th></th><th>RIP (v2)</th><th>OSPF (v2)</th><th>BGP (v4)</th></tr></thead><tbody>
@@ -695,7 +695,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>AD (Cisco)</td><td>120</td><td>110</td><td>eBGP 20, iBGP 200</td></tr>
     <tr><td>Convergence</td><td>Slow (minutes)</td><td>Fast (seconds)</td><td>Depends on policy, relatively slow</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In RIP, 16 hops means “unreachable”.","a":true,"e":"The maximum is 15 hops; 16 is the sign of infinity. That is why RIP suits only small networks."},
    {"s":"In OSPF every router knows the whole network map (topology) — within its own area.","a":true,"e":"The link-state database (LSDB) is the same on all routers inside an area."},
    {"s":"BGP is the most widely used protocol between routers inside a company.","a":false,"e":"BGP is mainly between ASes; inside an AS, OSPF or another IGP is normally used."},
@@ -704,7 +704,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Dynamic routing (part 1)" data-sub="Practical 13">
-  <h2>Dynamic Routing: RIP, OSPF and BGP Protocols</h2>
+  <h2>Dynamic routing: the RIP, OSPF and BGP protocols</h2>
   <div class="callout info"><span class="ct">Session 1</span><p>The course syllabus allots two sessions to this topic. <b>Today (practical class 13) — the basics:</b> the idea of the three protocols, RIP and Bellman–Ford, OSPF and Dijkstra, BGP and AS_PATH. <b>Practical class 14 — the continuation:</b> “counting to infinity” and split horizon, OSPF cost and area problems, reconvergence after a link failure, BGP policy between ASes and neighbour-relationship faults.</p></div>
   <p class="lead-p">All the experiments take place on one “valley–republic backbone”: six city routers, links of different speeds. Pay special attention to the direct <b>Andijan–Tashkent</b> link: it is the shortest but the slowest (10 Mbit/s).</p>
 
@@ -791,7 +791,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <li><div class="st-title">For Z</div><p>Via B: 1 + 2 = 3; via C: 4 + 5 = 9 → <b>D<sub>X</sub>(Z) = 3, via B</b>.</p></li>
     <li><div class="st-title">The neighbours themselves</div><p>B: min(1, 4 + C’s distance to B) — if B is not in C’s vector, 1, via B. Send the result to the neighbours — they do the same calculation.</p></li>
   </ol>
-  <pre class="code"><span class="code-cap">Cisco IOS: enabling RIPv2 (for information)</span>R1(config)# router rip
+  <pre class="code"><span class="code-cap">Cisco IOS: enabling RIPv2 (for reference)</span>R1(config)# router rip
 R1(config-router)# version 2
 R1(config-router)# network 192.168.1.0       <span class="tc"># on which interfaces RIP runs</span>
 R1(config-router)# network 10.0.0.0
@@ -802,7 +802,7 @@ R1# show ip route rip                         <span class="tc"># R 192.168.3.0/2
   <h3>2. OSPF: “I hold the whole map” — link-state</h3>
   <p>OSPF routers first find their neighbours with <b>Hello</b> packets, then each one spreads a message about its own links (<b>LSA</b> — Link State Advertisement). These messages spread through the area like a flood (flooding), and in the end every router’s <b>LSDB</b> (link-state database) is the same. After that each router runs the <b>Dijkstra</b> algorithm with itself as the root and builds the tree of cheapest paths (the SPF tree).</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Cost — the price of a link</h4><p><code>cost = reference bandwidth / interface bandwidth</code> (integer part, at least 1). On Cisco the default reference is 100 Mbit/s: 10 Mbit/s → 10, 100 Mbit/s → 1, 1 Gbit/s → also 1 (!). That is why in modern networks the reference is made larger (<code>auto-cost reference-bandwidth</code>) — the topic of practical class 14. On our backbone it is 1000 Mbit/s.</p></div>
+    <div class="card"><h4 style="margin-top:0">Cost — the price of a link</h4><p><code>cost = mos yozuv o‘tkazuvchanligi / interfeys o‘tkazuvchanligi</code> (integer part, at least 1). On Cisco the default reference is 100 Mbit/s: 10 Mbit/s → 10, 100 Mbit/s → 1, 1 Gbit/s → also 1 (!). That is why in modern networks the reference is made larger (<code>auto-cost reference-bandwidth</code>) — the topic of practical class 14. On our backbone it is 1000 Mbit/s.</p></div>
     <div class="card"><h4 style="margin-top:0">Areas</h4><p>A large OSPF network is divided into areas; the central <b>area 0</b> (backbone) connects all the others. LSAs spread mainly inside an area — this reduces the size of the LSDB and the SPF calculation.</p></div>
   </div>
   <h4>Simulator: Dijkstra step by step</h4>
@@ -857,7 +857,7 @@ R1# show ip route rip                         <span class="tc"># R 192.168.3.0/2
   })();
   </script>
   <p>Result: for A → T OSPF chooses the <b>A → F → T</b> path (cost 1 + 1 = 2), while RIP chooses the direct slow link (1 hop, but cost 100). The same network — two different “minds”. That is why RIP is hardly used in modern corporate networks.</p>
-  <pre class="code"><span class="code-cap">Cisco IOS: enabling OSPF (for information)</span>R1(config)# router ospf 1
+  <pre class="code"><span class="code-cap">Cisco IOS: enabling OSPF (for reference)</span>R1(config)# router ospf 1
 R1(config-router)# router-id 1.1.1.1
 R1(config-router)# network 192.168.1.0 0.0.0.255 area 0     <span class="tc"># wildcard mask!</span>
 R1(config-router)# network 10.0.12.0 0.0.0.3 area 0
@@ -1309,7 +1309,7 @@ for d in sorted(g):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← Previous lesson</small><b>Practical class 12. Static routing and configuration</b></a><a class="next" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>Next lesson →</small><b>Practical class 14. Dynamic routing: RIP, OSPF, BGP protocols</b></a></nav>
+<nav class="pager"><a class="prev" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← Previous lesson</small><b>Practical class 12. Static routing and configuration</b></a><a class="next" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>Next lesson →</small><b>Practical class 14. Dynamic routing: the RIP, OSPF and BGP protocols</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

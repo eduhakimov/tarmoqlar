@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем нажмите на карточку, чтобы проверить.</p>
-  <div class="w-flip" data-title="10 основных понятий"><script type="application/json">
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"DNS (Domain Name System)","d":"Распределённая иерархическая система, которая сопоставляет доменные имена с IP-адресами (и наоборот). В основном UDP-порт 53; для больших ответов — TCP-порт 53."},
    {"t":"FQDN","d":"Полное доменное имя (Fully Qualified Domain Name): <code>www.adu.uz.</code> — точка в конце обозначает корень."},
@@ -843,7 +843,7 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
 
   <h3>Частные и глобальные адреса</h3>
   <div class="table-wrap"><div class="cap">Таблица 15.4. Диапазоны частных адресов RFC 1918</div>
-  <table><thead><tr><th>Диапазон</th><th>Префикс</th><th>Где встречается чаще всего</th></tr></thead><tbody>
+  <table><thead><tr><th>Посредничество</th><th>Префикс</th><th>Где встречается чаще всего</th></tr></thead><tbody>
     <tr><td>10.0.0.0 – 10.255.255.255</td><td><code>10.0.0.0/8</code></td><td>Крупные предприятия, внутренние сети провайдеров</td></tr>
     <tr><td>172.16.0.0 – 172.31.255.255</td><td><code>172.16.0.0/12</code></td><td>Средние организации, сети Docker</td></tr>
     <tr><td>192.168.0.0 – 192.168.255.255</td><td><code>192.168.0.0/16</code></td><td>Домашние и офисные маршрутизаторы малых сетей</td></tr>
@@ -926,9 +926,9 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
     </ul></div>
   </div>
   <pre class="code"><span class="code-cap">Cisco IOS — конфигурация PAT (overload)</span>Router(config)# interface g0/0
-Router(config-if)# ip nat inside                 <span class="tc">! сторона LAN</span>
+Router(config-if)# ip nat inside                 <span class="tc">! LAN tomoni</span>
 Router(config)# interface g0/1
-Router(config-if)# ip nat outside                <span class="tc">! сторона Интернета</span>
+Router(config-if)# ip nat outside                <span class="tc">! Internet tomoni</span>
 Router(config)# access-list 1 permit 192.168.1.0 0.0.0.255
 Router(config)# ip nat inside source list 1 interface g0/1 overload
 Router(config)# ip nat inside source static tcp 192.168.1.20 80 interface g0/1 8080  <span class="tc">! port forwarding</span>
@@ -1173,7 +1173,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="14_DHCP_protokoli_va_dinamik_adreslash.html"><small>← Предыдущее занятие</small><b>Лекция 14. Протокол DHCP и динамическая адресация</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

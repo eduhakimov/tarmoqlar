@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Практическое занятие 15</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Прочитай таблицу — найди путь</span>
+    <span class="chip">⚡ Читай таблицу — находи путь</span>
   </div>
   <div class="num">15</div>
 </header>
@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Таблица маршрутизации (routing table)","d":"Таблица, в которой маршрутизатор (или компьютер) хранит, «каким путём идти в какую сеть». Каждая строка — один маршрут."},
    {"t":"Prefiks","d":"Адрес и маска: <code>10.1.1.0/24</code>. Длина префикса — число единиц в маске."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>Получив пакет, маршрутизатор сравнивает IP-адрес назначения с <b>каждым</b> маршрутом таблицы и принимает решение в следующем порядке:</p>
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Самый длинный префикс</h4><p>Из маршрутов, содержащих IP назначения, выбирается маршрут с самым длинным префиксом. /32 &gt; /24 &gt; /16 &gt; /0.</p></div>
@@ -690,7 +690,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="feature"><div class="ic">3</div><h4>Метрика</h4><p>Если один протокол нашёл несколько путей к префиксу, выбирается путь с меньшей метрикой; при равенстве — распределение нагрузки (ECMP).</p></div>
   </div>
   <div class="table-wrap"><div class="cap">Таблица 15.1. Коды Cisco show ip route и AD по умолчанию</div>
-  <table><thead><tr><th>Код</th><th>Отправитель</th><th>AD</th><th>Пояснение</th></tr></thead><tbody>
+  <table><thead><tr><th>Код</th><th>Источник</th><th>AD</th><th>Пояснение</th></tr></thead><tbody>
     <tr><td><code>C</code></td><td>Connected — напрямую подключённая сеть</td><td>0</td><td>Появляется, когда интерфейсу назначен IP и он «up»</td></tr>
     <tr><td><code>L</code></td><td>Local — собственный адрес интерфейса (/32)</td><td>0</td><td>Для пакетов, адресованных самому маршрутизатору</td></tr>
     <tr><td><code>S</code></td><td>Static — статический маршрут</td><td>1</td><td>Командой <code>ip route …</code></td></tr>
@@ -700,7 +700,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><code>R</code></td><td>RIP</td><td>120</td><td>Метрика — число хопов (макс. 15)</td></tr>
     <tr><td><code>B</code></td><td>BGP</td><td>20 (eBGP) / 200 (iBGP)</td><td>Между провайдерами</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Для 10.1.1.5 есть маршруты 10.1.0.0/16 (AD 1) и 10.1.1.0/24 (AD 120). Маршрутизатор выберет /16, потому что у него меньше AD.","a":false,"e":"Сначала самый длинный префикс: выбирается /24. AD сравнивается только между одинаковыми префиксами."},
    {"s":"Если OSPF и RIP знают одну и ту же сеть 172.16.0.0/16, в таблицу попадает маршрут OSPF.","a":true,"e":"AD OSPF = 110 &lt; AD RIP = 120."},
    {"s":"Маршрут 0.0.0.0/0 подходит для любого IP-адреса.","a":true,"e":"Длина префикса 0 — не проверяется ни один бит. Поэтому он — «крайняя мера»."},
@@ -834,7 +834,7 @@ print("G‘olib:", eng[1], "→", eng[2])
   <div class="w-trials" data-title="Какой маршрут выберет маршрутизатор?"><script type="application/json">
   [{"t":"Статика против OSPF","task":"<p>Маршрутизатор получил один и тот же маршрут из двух источников: <code>ip route 172.16.0.0 255.255.0.0 10.0.0.9</code> (статический) и от OSPF <code>172.16.0.0/16 [110/5] via 10.0.0.2</code>.</p>","predict":{"q":"Какой из них виден в таблице?","o":["OSPF, потому что метрика 5 меньше","Статический, потому что AD = 1","Оба, ECMP","Никакая"],"a":1},"result":"<code>S 172.16.0.0/16 [1/0] via 10.0.0.9</code>","why":"Префикс одинаковый, поэтому сравнивается AD: статический (1) &lt; OSPF (110). Метрики разных протоколов не сравниваются.","more":"Если статическому маршруту задать AD 115 (<code>ip route … 10.0.0.9 115</code>), он станет «запасным» (floating static) для OSPF."},
    {"t":"/16 и /24","task":"<p>В таблице: <code>O 10.1.0.0/16 [110/20] via A</code> и <code>R 10.1.5.0/24 [120/9] via B</code>. Пакет идёт на 10.1.5.200.</p>","predict":{"q":"Какой next-hop?","o":["A — OSPF надёжнее","B — /24 точнее","Оба по очереди","Пакет отбрасывается"],"a":1},"result":"<b>B</b> (маршрут RIP)","why":"Префиксы разные — AD не сравнивается, побеждает самый длинный префикс.","more":"Для 10.1.6.1 подходит только /16 → A."},
-   {"t":"Нет маршрута по умолчанию","task":"<p>«Gateway of last resort is not set». В таблице только маршруты C и O: 10.0.0.0/30, 192.168.1.0/24, 10.1.0.0/16. Пакет на 8.8.8.8.</p>","predict":{"q":"Что произойдёт?","o":["Пакет отправляется на ближайший маршрутизатор","Пакет отбрасывается, отправителю уходит ICMP Destination Unreachable","Пакет рассылается широковещательно","Маршрутизатор запрашивает DNS"],"a":1},"result":"Пакет отбрасывается, ICMP type 3 (network unreachable)","why":"Подходящего маршрута нет, а маршрут по умолчанию не настроен.","more":"Решение: <code>ip route 0.0.0.0 0.0.0.0 &lt;провайдер&gt;</code>."},
+   {"t":"Нет маршрута по умолчанию","task":"<p>«Gateway of last resort is not set». В таблице только маршруты C и O: 10.0.0.0/30, 192.168.1.0/24, 10.1.0.0/16. Пакет на 8.8.8.8.</p>","predict":{"q":"Что произойдёт?","o":["Пакет отправляется на ближайший маршрутизатор","Пакет отбрасывается, отправителю уходит ICMP Destination Unreachable","Пакет рассылается широковещательно","Маршрутизатор запрашивает DNS"],"a":1},"result":"Пакет отбрасывается, ICMP type 3 (network unreachable)","why":"Подходящего маршрута нет, а маршрут по умолчанию не настроен.","more":"Решение: <code>ip route 0.0.0.0 0.0.0.0 &lt;provayder&gt;</code>."},
    {"t":"Windows: два маршрута по умолчанию","task":"<p><code>route print</code> показывает две строки: <code>0.0.0.0 0.0.0.0 192.168.1.1 … 35</code> (Wi-Fi) и <code>0.0.0.0 0.0.0.0 192.168.0.1 … 25</code> (Ethernet).</p>","predict":{"q":"Через какой шлюз пойдёт интернет-трафик?","o":["192.168.1.1 (Wi-Fi)","192.168.0.1 (Ethernet)","Поровну через оба","Никакая"],"a":1},"result":"<code>192.168.0.1</code>","why":"Префикс одинаковый (/0), Windows выбирает меньшую метрику: 25 &lt; 35. Кабелю обычно отдают приоритет над Wi-Fi.","more":"Метрику можно изменить вручную (в настройках адаптера отключить «Автоматическое назначение метрики»)."}]
   </script></div>
 </section>
@@ -1019,11 +1019,11 @@ print(eng[0], "→", eng[1])
     <p>В первой строке — число строк таблицы n, затем n строк вывода <b>show ip route</b> (могут встретиться и строки-заголовки — «is variably subnetted» или «Gateway of last resort» — их игнорируйте). Затем число запросов k и k IP назначения. Для каждого IP найдите маршрут с самым длинным префиксом и выведите:</p>
     <ul>
       <li>маршрут с «via»: <code>IP → next-hop (kod prefiks)</code>, например <code>10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)</code>;</li>
-      <li>«directly connected»: <code>IP → bevosita, interfeys (kod prefiks)</code>;</li>
+      <li>«directly connected»: <code>IP → напрямую, интерфейс (код префикс)</code>;</li>
       <li>подходящего маршрута нет: <code>IP → tashlanadi</code>.</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="«Переводчик» show ip route" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
+    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
     <script type="text/plain" class="kod">
 import ipaddress
 n = int(input())
@@ -1121,8 +1121,8 @@ for _ in range(k):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Предыдущий урок</small><b>Практическое занятие 14. Динамическая маршрутизация: протоколы RIP, OSPF, BGP</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>Следующий урок →</small><b>Практическое занятие 16. HTTP, HTTPS и механизм их работы</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 14. Динамическая маршрутизация: протоколы RIP, OSPF, BGP</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>Следующее занятие →</small><b>Практическое занятие 16. HTTP, HTTPS и механизм их работы</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

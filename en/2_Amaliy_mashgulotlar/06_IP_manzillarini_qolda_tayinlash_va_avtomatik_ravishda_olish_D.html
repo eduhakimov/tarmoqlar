@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 6. Manual IP Address Assignment and Automatic IP Configuration (DHCP) — Computer Networks</title>
+<title>Practical class 6. Assigning IP addresses manually and obtaining them automatically (DHCP) — Computer Networks</title>
 <meta name="description" content="This is the second class of a two-class block. In Practical class 5 you wrote an address by hand and got one with ipconfig /renew. Today we “lift the lid”: the four-message conversation between a DHCP client and server (DORA), lease timers, a relay to a server on another network, setting up a DHCP server on a Cisco router and, most importantly, real faults…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "Manual IP Address Assignment and Automatic IP Configuration (DHCP)", "lead": "This is the <b>second class</b> of a two-class block. In Practical class 5 you wrote an address by hand and got one with <code>ipconfig /renew</code>. Today we “lift the lid”: the four-message conversation between a DHCP client and server (<b>DORA</b>), lease timers, a <b>relay</b> to a server on another network, setting up a DHCP server on a Cisco router and, most importantly, real faults: 169.254.x.x, an exhausted pool, a rogue DHCP server.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the source/destination IP, MAC and UDP ports (67/68) at each stage of DORA", "calculate the lease time and the T1 (50%) and T2 (87.5%) timers", "set up a DHCP server on a Cisco IOS router with the excluded-address, pool, network, default-router, dns-server and lease commands", "explain why ip helper-address (DHCP relay) is needed and what role the giaddr field plays", "recognize 169.254.x.x, an exhausted pool, a rogue DHCP server and an IP conflict by their signs", "model the logic of a DHCP server (allocation, reservation, release) in Python"], "plan": ["Manual IP Address Assignment and Automatic IP Configuration (DHCP)"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "Assigning IP addresses manually and obtaining them automatically (DHCP)", "lead": "This is the <b>second class</b> of a two-class block. In Practical class 5 you wrote an address by hand and got one with <code>ipconfig /renew</code>. Today we “lift the lid”: the four-message conversation between a DHCP client and server (<b>DORA</b>), lease timers, a <b>relay</b> to a server on another network, setting up a DHCP server on a Cisco router and, most importantly, real faults: 169.254.x.x, an exhausted pool, a rogue DHCP server.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the source/destination IP, MAC and UDP ports (67/68) at each stage of DORA", "calculate the lease time and the T1 (50%) and T2 (87.5%) timers", "set up a DHCP server on a Cisco IOS router with the excluded-address, pool, network, default-router, dns-server and lease commands", "explain why ip helper-address (DHCP relay) is needed and what role the giaddr field plays", "recognize 169.254.x.x, an exhausted pool, a rogue DHCP server and an IP conflict by their signs", "model the logic of a DHCP server (allocation, reservation, release) in Python"], "plan": ["Assigning IP addresses manually and obtaining them automatically (DHCP)"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,18 +651,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Manual IP Address Assignment and Automatic IP Configuration (DHCP)</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Assigning IP addresses manually and obtaining them automatically (DHCP)</h1>
   <p class="lead">This is the <b>second class</b> of a two-class block. In Practical class 5 you wrote an address by hand and got one with <code>ipconfig /renew</code>. Today we “lift the lid”: the four-message conversation between a DHCP client and server (<b>DORA</b>), lease timers, a <b>relay</b> to a server on another network, setting up a DHCP server on a Cisco router and, most importantly, real faults: 169.254.x.x, an exhausted pool, a rogue DHCP server.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 6</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Under the DHCP lid</span>
+    <span class="chip">⚡ Under the lid of DHCP</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the source/destination IP, MAC and UDP ports (67/68) at each stage of DORA</li><li>calculate the lease time and the T1 (50%) and T2 (87.5%) timers</li><li>set up a DHCP server on a Cisco IOS router with the excluded-address, pool, network, default-router, dns-server and lease commands</li><li>explain why ip helper-address (DHCP relay) is needed and what role the giaddr field plays</li><li>recognize 169.254.x.x, an exhausted pool, a rogue DHCP server and an IP conflict by their signs</li><li>model the logic of a DHCP server (allocation, reservation, release) in Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Manual IP Address Assignment and Automatic IP Configuration (DHCP)</li></ol></div></div><div class="pyto"><p><b>Class 2</b> of the block: we covered the basics in Practical class 5 and will not repeat them here. Today’s rule: for every fault, first find the <b>sign</b> (what does ipconfig say?), then the <b>stage</b> (which DORA message did not get through?). In the simulator, go through each scenario step by step.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the source/destination IP, MAC and UDP ports (67/68) at each stage of DORA</li><li>calculate the lease time and the T1 (50%) and T2 (87.5%) timers</li><li>set up a DHCP server on a Cisco IOS router with the excluded-address, pool, network, default-router, dns-server and lease commands</li><li>explain why ip helper-address (DHCP relay) is needed and what role the giaddr field plays</li><li>recognize 169.254.x.x, an exhausted pool, a rogue DHCP server and an IP conflict by their signs</li><li>model the logic of a DHCP server (allocation, reservation, release) in Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Assigning IP addresses manually and obtaining them automatically (DHCP)</li></ol></div></div><div class="pyto"><p><b>Class 2</b> of the block: we covered the basics in Practical class 5 and will not repeat them here. Today’s rule: for every fault, first find the <b>sign</b> (what does ipconfig say?), then the <b>stage</b> (which DORA message did not get through?). In the simulator, go through each scenario step by step.</p></div></section>
 <div class="hook"><b class="q">Wi-Fi is connected, but “no Internet”. ipconfig: 169.254.37.12. What happened?</b><p>In the dormitory in the evening, when everyone logs in at once, your phone connects to Wi-Fi but nothing opens. On the laptop <code>ipconfig</code> shows a strange address: <code>169.254.37.12</code>. Nobody gave this address — the computer <b>made it up itself</b>, because no reply came from the DHCP server. Why did none come: is the server off, have the addresses run out, or is there another “server” on the network? Today you will learn to diagnose such cases.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -682,11 +682,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">A reminder from Practical class 5: client devices get an address from DHCP, while static devices stay outside the pool. Now we will see in a table the conversation hidden behind that <code>ipconfig /renew</code>. The full theory is in Lecture 14 (the DHCP protocol).</p>
   <div class="table-wrap"><div class="cap">Table 6.1. DORA: who, to whom, from which address</div>
-  <table><thead><tr><th>Message</th><th>Direction</th><th>Source IP:port</th><th>Destination IP:port</th><th>Why is it so?</th></tr></thead><tbody>
+  <table><thead><tr><th>Message</th><th>Field of study</th><th>Source IP:port</th><th>Destination IP:port</th><th>Why is it so?</th></tr></thead><tbody>
     <tr><td><b>DISCOVER</b></td><td>client → everyone</td><td><code>0.0.0.0:68</code></td><td><code>255.255.255.255:67</code></td><td>The client has no IP yet and does not know the server’s address either</td></tr>
     <tr><td><b>OFFER</b></td><td>server → client</td><td><code>192.168.10.1:67</code></td><td>to the client (broadcast or unicast)</td><td>The offer: <code>yiaddr</code> = the offered IP + mask, gateway, DNS, term</td></tr>
     <tr><td><b>REQUEST</b></td><td>client → everyone</td><td><code>0.0.0.0:68</code></td><td><code>255.255.255.255:67</code></td><td>Broadcast — so that the other servers also know “your offer was rejected”</td></tr>
@@ -703,7 +703,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="DHCP: deeper" data-sub="Practical class 6">
-  <h2>Manual IP Address Assignment and Automatic IP Configuration (DHCP)</h2>
+  <h2>Assigning IP addresses manually and obtaining them automatically (DHCP)</h2>
   <p class="lead-p">Three parts: 6 scenarios in the DORA simulator, setting up a DHCP server on a Cisco router, and diagnosing faults. In each one: first the sign, then the cause, and finally the fix.</p>
 
   <h3>Lab 1: the DORA simulator</h3>
@@ -1185,7 +1185,7 @@ if not topildi:
     print("Soxta server topilmadi")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. Relay: choosing a pool by giaddr" data-desc="The number k of pools is entered, then k lines of “NAME network/prefix”, and at the end giaddr. Whichever pool’s network the giaddr belongs to — “Hovuz: NOM”. If giaddr is 0.0.0.0 — “Relay yo‘q: mijoz server bilan bitta tarmoqda”. If no matching pool is found — “Mos hovuz yo‘q: mijoz APIPA oladi”." data-stdin="3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1">
+  <div class="w-py" id="py-6" data-title="6. Relay: choosing a pool by giaddr" data-desc="The number of pools k, then k lines «NAME network/prefix», and finally giaddr. Whichever pool network giaddr belongs to — «Hovuz: NOM». If giaddr is 0.0.0.0 — «Relay yo‘q: mijoz server bilan bitta tarmoqda». If no suitable pool is found — «Mos hovuz yo‘q: mijoz APIPA oladi»." data-stdin="3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1">
   <script type="text/plain" class="kod">
 import ipaddress
 k = int(input())
@@ -1339,7 +1339,7 @@ for _ in range(e):
     <details class="qa"><summary>Why is the xid field needed?</summary><p>To match replies to the right client when many clients send requests at the same time: the server returns the client’s xid in the reply.</p></details>
     <details class="qa"><summary>How does a client behave at the T1 and T2 timers?</summary><p>T1 (50%) — a unicast REQUEST to its own server; T2 (87.5%) — a broadcast REQUEST to any server; when the term ends — it gives up the address and starts from DISCOVER.</p></details>
     <details class="qa"><summary>What does a 169.254.x.x address mean and how is it diagnosed?</summary><p>APIPA: DHCP did not answer. If on everyone — a server/path problem; only on new ones — the pool is exhausted; in one segment — there is no relay.</p></details>
-    <details class="qa"><summary>Name the main commands for setting up a DHCP server on a Cisco router.</summary><p><code>ip dhcp excluded-address</code>, <code>ip dhcp pool NAME</code>, <code>network</code>, <code>default-router</code>, <code>dns-server</code>, <code>lease</code>; to check: <code>show ip dhcp binding</code>, <code>show ip dhcp pool</code>.</p></details>
+    <details class="qa"><summary>Name the main commands for setting up a DHCP server on a Cisco router.</summary><p><code>ip dhcp excluded-address</code>, <code>ip dhcp pool NOM</code>, <code>network</code>, <code>default-router</code>, <code>dns-server</code>, <code>lease</code>; to check: <code>show ip dhcp binding</code>, <code>show ip dhcp pool</code>.</p></details>
     <details class="qa"><summary>How does a DHCP relay work? What is giaddr?</summary><p>The router receives the client’s broadcast message and passes it to the server as a unicast, writing the client-side interface address into giaddr; by that address the server picks a pool and returns the reply to the relay.</p></details>
     <details class="qa"><summary>In what way is a reservation more convenient than a static IP?</summary><p>The address is still permanent, but it is managed centrally: nothing has to be configured on the device, a change is made in one place, and there is no risk of a conflict.</p></details>
     <details class="qa"><summary>What danger does a rogue DHCP server cause and how is it protected against?</summary><p>It gives a wrong gateway/DNS: communication drops or traffic passes through the attacker (MITM). Protection — DHCP snooping on the switch and a ban on connecting unauthorized devices.</p></details>
@@ -1394,7 +1394,7 @@ for _ in range(e):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Previous lesson</small><b>Practical class 5. Manual IP Address Assignment and Automatic IP Configuration (DHCP)</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>Next lesson →</small><b>Practical class 7. The Concept of the Default Gateway</b></a></nav>
+<nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Previous lesson</small><b>Practical class 5. Assigning IP addresses manually and obtaining them automatically (DHCP)</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>Next lesson →</small><b>Practical class 7. The default gateway concept</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

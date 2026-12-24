@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 3：网络拓扑：星型、环型、总线型、全连接及其他 — 计算机网络</title>
+<title>讲座 3. 网络拓扑：星型、环型、总线型、全连接型等 — 计算机网络</title>
 <meta name="description" content="看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫拓扑。本课你将在模拟器中亲手搭建星型、环型、总线型、网状 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "网络拓扑：星型、环型、总线型、全连接及其他", "lead": "看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫<b>拓扑</b>。本课你将在模拟器中亲手搭建星型、环型、总线型、网状和混合型拓扑，“剪断”网线，并通过计算证明哪种拓扑适合什么场合。", "duration": "2 个学时（80 分钟）", "goals": ["能够给出网络拓扑的定义，并区分物理拓扑和逻辑拓扑", "能够以集线器、交换机、Token Ring 和 Wi-Fi 为例，说明物理拓扑与逻辑拓扑可能不一致", "能够画出并演示星型、环型、总线型、网状和混合型拓扑的工作原理", "能够计算每种拓扑所需的线缆数和端口数", "能够预测发生故障时各种拓扑的“表现”", "能够为给定情境选择合适的拓扑，并用其优缺点说明理由"], "plan": ["网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别", "星型、环型、总线型、网状和混合型拓扑的工作特点、优点与缺点"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "网络拓扑：星型、环型、总线型、全连接型等", "lead": "看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫<b>拓扑</b>。本课你将在模拟器中亲手搭建星型、环型、总线型、网状和混合型拓扑，“剪断”网线，并通过计算证明哪种拓扑适合什么场合。", "duration": "2 个学时（80 分钟）", "goals": ["能够给出网络拓扑的定义，并区分物理拓扑和逻辑拓扑", "能够以集线器、交换机、Token Ring 和 Wi-Fi 为例，说明物理拓扑与逻辑拓扑可能不一致", "能够画出并演示星型、环型、总线型、网状和混合型拓扑的工作原理", "能够计算每种拓扑所需的线缆数和端口数", "能够预测发生故障时各种拓扑的“表现”", "能够为给定情境选择合适的拓扑，并用其优缺点说明理由"], "plan": ["网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别", "星型、环型、总线型、网状和混合型拓扑的工作特点、优点与缺点"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,13 +652,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>网络拓扑：星型、环型、总线型、全连接及其他</h1>
+  <h1>网络拓扑：星型、环型、总线型、全连接型等</h1>
   <p class="lead">看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫<b>拓扑</b>。本课你将在模拟器中亲手搭建星型、环型、总线型、网状和混合型拓扑，“剪断”网线，并通过计算证明哪种拓扑适合什么场合。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 3</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 形状即命运</span>
+    <span class="chip">⚡ 形状决定命运</span>
   </div>
   <div class="num">03</div>
 </header>
@@ -671,7 +671,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"拓扑（topology）","d":"网络节点及其之间通信链路的相互布局与连接方案——网络的“形状”。"},
    {"t":"物理拓扑","d":"线缆和设备<b>实际上</b>是如何连接的：哪根线缆从哪里拉到哪里。"},
@@ -973,9 +973,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="table-wrap"><div class="cap">表 3.2　n 台计算机所需的资源（n ≥ 3）</div>
   <table><thead><tr><th>拓扑</th><th>线缆数</th><th>每台计算机的端口数</th><th>中心设备</th><th>n = 10 时的线缆数</th></tr></thead><tbody>
     <tr><td>星型</td><td><code>n</code></td><td>1</td><td>交换机，n 个端口</td><td>10</td></tr>
-    <tr><td>环型</td><td><code>n</code></td><td>2</td><td>无</td><td>10</td></tr>
+    <tr><td>环形</td><td><code>n</code></td><td>2</td><td>否</td><td>10</td></tr>
     <tr><td>总线型</td><td><code>1</code> 条总线 + <code>n</code> 个连接</td><td>1</td><td>无（2 个终结器）</td><td>1 + 10</td></tr>
-    <tr><td>全网状</td><td><code>n·(n−1)/2</code></td><td><code>n−1</code></td><td>无</td><td>45</td></tr>
+    <tr><td>全网状</td><td><code>n·(n−1)/2</code></td><td><code>n−1</code></td><td>否</td><td>45</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-1" data-title="拓扑计数器" data-desc="输入：拓扑名称（yulduz、halqa、shina 或 mesh，即星型、环型、总线型或网状，按此处所写用乌兹别克语输入）和计算机数量 n（n ≥ 3）。输出：“Kabellar: X”，并在下一行输出“Port/kompyuter: Y”。对于总线型，也把总线算作 1 根线缆（共 n+1）。未知名称——“Noma’lum topologiya”。" data-stdin="mesh\n6">
   <script type="text/plain" class="kod">
@@ -1006,12 +1006,12 @@ else:
 
   <h3>总体比较</h3>
   <div class="table-wrap"><div class="cap">表 3.3　各种拓扑的比较特征</div>
-  <table><thead><tr><th>标准</th><th>星型</th><th>环型</th><th>总线型</th><th>网状</th><th>混合型</th></tr></thead><tbody>
-    <tr><td>成本（线缆、端口）</td><td>中等</td><td>低</td><td>最低</td><td>最高</td><td>中等偏高</td></tr>
-    <tr><td>一根线缆被剪断时</td><td>1 台设备掉线</td><td>环停止工作（双环则不会）</td><td>总线型——全部瘫痪</td><td>察觉不到</td><td>可能有一部分掉线</td></tr>
-    <tr><td>单点故障</td><td>中心</td><td>每个节点</td><td>总线线缆</td><td>无</td><td>上层交换机</td></tr>
+  <table><thead><tr><th>标准</th><th>星型</th><th>环形</th><th>总线型</th><th>网状</th><th>混合型</th></tr></thead><tbody>
+    <tr><td>成本（线缆、端口）</td><td>中</td><td>低</td><td>最低</td><td>最高</td><td>中等偏高</td></tr>
+    <tr><td>一根线缆被剪断时</td><td>1 台设备掉线</td><td>环停止工作（双环则不会）</td><td>总线型——全部瘫痪</td><td>不可察觉</td><td>可能有一部分掉线</td></tr>
+    <tr><td>单点故障</td><td>中心</td><td>每个节点</td><td>总线线缆</td><td>否</td><td>上层交换机</td></tr>
     <tr><td>扩展</td><td>容易</td><td>困难</td><td>容易，但速度下降</td><td>困难且昂贵</td><td>容易</td></tr>
-    <tr><td>故障查找</td><td>容易</td><td>中等</td><td>困难</td><td>复杂</td><td>中等</td></tr>
+    <tr><td>故障查找</td><td>容易</td><td>中</td><td>困难</td><td>复杂</td><td>中</td></tr>
     <tr><td>当今应用</td><td>几乎所有 LAN</td><td>MAN 光纤环网</td><td>工业和汽车总线</td><td>互联网骨干、Wi-Fi mesh</td><td>校园、企业</td></tr>
   </tbody></table></div>
 
@@ -1057,8 +1057,8 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="复习">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 3 结业测试"><script type="application/json">
   [{"q":"什么是网络拓扑？","o":["节点与通信链路的连接方案","网络中计算机的数量","线缆的类型","网络速度"],"a":0,"e":"拓扑是网络的“形状”。"},
    {"q":"基于集线器的以太网的逻辑拓扑是什么？","o":["Shina","Yulduz","Halqa","Mesh"],"a":0,"e":"集线器把信号转发到所有端口——共享介质。"},
@@ -1131,8 +1131,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>← 上一课</small><b>讲座 2：计算机网络的分类：LAN、MAN、WAN、WLAN</b></a><a class="next" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>下一课 →</small><b>讲座 4：网络的物理与逻辑架构</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>← 上一课</small><b>讲座 2. 计算机网络的分类：LAN、MAN、WAN、WLAN</b></a><a class="next" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>下一课 →</small><b>讲座 4. 网络的物理与逻辑架构</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

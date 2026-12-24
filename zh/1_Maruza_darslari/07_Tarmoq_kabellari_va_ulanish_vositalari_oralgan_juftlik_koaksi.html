@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 7：网络电缆与连接介质：双绞线、同轴电缆、光纤等 — 计算机网络</title>
+<title>讲座 7. 网络电缆与连接介质：双绞线、同轴电缆、光纤等 — 计算机网络</title>
 <meta name="description" content="无论 Wi-Fi 多么方便，互联网的“脊梁”仍然是线缆：接入你家路由器的光纤、办公室里的蓝色跳线、电视机后面的同轴电缆。本课你将“剖开”线缆看看里面有什么，虚拟压接一个 RJ-45 连接器，凭外观认出各种连接器">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html">
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回想这个术语，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"传输介质 (transmission medium)","d":"信号从一台设备传到另一台设备所经过的物理路径：铜线、光纤或空气（无线电波）。"},
    {"t":"双绞线（twisted pair）","d":"两根相互缠绕的带绝缘层的铜线。以太网线缆里有 4 对这样的线。"},
@@ -724,9 +724,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p>在车间、电梯井或电力电缆附近，干扰很强。那里要使用<b>屏蔽</b>线缆。国际标准 ISO/IEC 11801 用<code>X/YTP</code>的形式来标记：<b>X</b>表示包在整根线缆外的总屏蔽，<b>Y</b>表示每一对线外的屏蔽。</p>
   <div class="table-wrap"><div class="cap">表 7.1 双绞线的屏蔽类型</div>
   <table><thead><tr><th>特征</th><th>总屏蔽</th><th>线对屏蔽</th><th>使用场合</th></tr></thead><tbody>
-    <tr><td><code>U/UTP</code>（普通 UTP）</td><td>无</td><td>无</td><td>家庭、办公室——最便宜、最普及</td></tr>
-    <tr><td><code>F/UTP</code>（FTP）</td><td>金属箔（F）</td><td>无</td><td>干扰中等的场所</td></tr>
-    <tr><td><code>S/UTP</code></td><td>编织网（S——braid）</td><td>无</td><td>工业建筑</td></tr>
+    <tr><td><code>U/UTP</code>（普通 UTP）</td><td>否</td><td>否</td><td>家庭、办公室——最便宜、最普及</td></tr>
+    <tr><td><code>F/UTP</code>（FTP）</td><td>金属箔（F）</td><td>否</td><td>干扰中等的场所</td></tr>
+    <tr><td><code>S/UTP</code></td><td>编织网（S——braid）</td><td>否</td><td>工业建筑</td></tr>
     <tr><td><code>S/FTP</code></td><td>编织网</td><td>每对线都有金属箔</td><td>Cat7/Cat8、数据中心、强 EMI 环境</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">注意</span><p>屏蔽层只有在<b>正确接地（grounding）</b>时才有用。给屏蔽线缆配普通塑料 RJ-45 且不接地，纯属浪费钱；有时屏蔽层还会变成“天线”，反而放大干扰。</p></div>
@@ -783,7 +783,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>信号跑得有多快？</h3>
   <p>很多人说“光纤更快，因为它是光”。其实信号的<b>传播速度</b>在铜线和玻璃光纤中大致相同——约为真空中光速的 2/3，即约<b>200 000 km/s</b>。光纤的优势在别处：它能承载很高的频率（<b>带宽</b>大），衰减极小（几十公里无需放大器），而且不受 EMI 影响。请区分两种时间：</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-vaqt: 传输时延（transmission）</h4><p style="margin:0">把所有比特“送上”导线所需的时间 = <code>数据量 / 速率</code>。100 MB 的文件在 100 Mbit/s 下：800 Mbit / 100 Mbit/s = <b>8 s</b>。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-vaqt: 传输时延（transmission）</h4><p style="margin:0">把所有比特“送上”导线所需的时间 = <code>hajm / tezlik</code>。100 MB 的文件在 100 Mbit/s 下：800 Mbit / 100 Mbit/s = <b>8 s</b>。</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-raketa: 传播时延（propagation）</h4><p style="margin:0">一个比特从导线一端到达另一端所需的时间 = <code>距离 / 2·10⁸ m/s</code>。安集延—塔什干（约 350 km 线缆）≈ <b>1.75 ms</b>。</p></div>
   </div>
   <div class="w-py" id="py-1" data-title="来计算这两种时间" data-desc="修改文件大小、信道速率和距离后运行。哪种时间在总时延中占的比例更大？">
@@ -1038,10 +1038,10 @@ for t in (10, 100, 1000, 10000):
 
   <div class="table-wrap"><div class="cap">表 7.6 三种介质的总体对比</div>
   <table><thead><tr><th>标准</th><th>双绞线</th><th>同轴电缆</th><th>光纤</th></tr></thead><tbody>
-    <tr><td>信号</td><td>电信号（差分）</td><td>电信号（芯线 + 屏蔽层）</td><td>光</td></tr>
+    <tr><td>信号</td><td>电信号（差分）</td><td>电信号（芯线 + 屏蔽层）</td><td>光照</td></tr>
     <tr><td>典型距离</td><td>100 m（以太网）</td><td>几百米（在带放大器的电视网络中更远）</td><td>几百米（MMF）– 几十公里（SMF）</td></tr>
     <tr><td>速率</td><td>1–10 Gbit/s（Cat8——40）</td><td>DOCSIS 3.1——最高可达数 Gbit/s</td><td>10–400 Gbit/s 及以上</td></tr>
-    <tr><td>对 EMI 的敏感度</td><td>有（屏蔽层可减小）</td><td>低</td><td>无</td></tr>
+    <tr><td>对 EMI 的敏感度</td><td>有（屏蔽层可减小）</td><td>低</td><td>否</td></tr>
     <tr><td>成本、安装</td><td>便宜，容易</td><td>中等</td><td>线缆已变便宜，设备和熔接更贵</td></tr>
     <tr><td>典型场合</td><td>LAN、办公室、家庭</td><td>电视、CCTV、有线宽带</td><td>骨干网、FTTH、数据中心</td></tr>
   </tbody></table></div>
@@ -1093,8 +1093,8 @@ print(f"Vaqt: {vaqt:.2f} s")
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
   [{"q":"双绞线中的导线为什么要绞合？","o":["为了减小电磁干扰和串扰的影响","为了让线缆更柔软","为了增大电流","为了便于区分颜色"],"a":0,"e":"由于差分传输加绞合，外部噪声对两根导线的影响相同，在接收端被抵消。"},
    {"q":"Gigabit Ethernet 使用双绞线的几对线？","o":["4 对","2 对","1 对","3 对"],"a":0,"e":"1000BASE-T 使用全部 4 对线；100BASE-TX 只用 2 对线（1、2、3、6 号引脚）。"},
@@ -1178,8 +1178,8 @@ print(f"Vaqt: {vaqt:.2f} s")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>← 上一课</small><b>讲座 6：网络设备：交换机、路由器、集线器、调制解调器</b></a><a class="next" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>下一课 →</small><b>讲座 8：OSI 模型的 7 层：概念与功能</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>← 上一课</small><b>讲座 6. 网络设备：交换机、路由器、集线器、调制解调器</b></a><a class="next" href="08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><small>下一课 →</small><b>讲座 8. OSI模型的7个层次——概念与功能</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

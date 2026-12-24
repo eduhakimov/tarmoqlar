@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 17. The FTP, TFTP and SFTP Protocols — Computer Networks</title>
+<title>Practical class 17. The FTP, TFTP and SFTP protocols — Computer Networks</title>
 <meta name="description" content="Uploading a lab report to the department server, backing up a router’s configuration file, moving a website to a hosting provider — all of this is the work of file transfer protocols. Today you will meet three “brothers”: classic FTP (two channels, active and passive modes), the very simple TFTP (over UDP, for…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
@@ -651,7 +651,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
+  <span class="kicker">Practical class · Computer networks</span>
   <h1>The FTP, TFTP and SFTP protocols</h1>
   <p class="lead">Uploading a lab report to the department server, backing up a router’s configuration file, moving a website to a hosting provider — all of this is the work of <b>file transfer protocols</b>. Today you will meet three “brothers”: classic <b>FTP</b> (two channels, active and passive modes), the very simple <b>TFTP</b> (over UDP, for network devices) and the secure <b>SFTP</b> (inside SSH). You will play through an FTP session in a simulator and analyze protocol commands in Python.</p>
   <div class="meta">
@@ -681,13 +681,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 17.1. The three protocols at a glance</div>
   <table><thead><tr><th>Feature</th><th>FTP</th><th>TFTP</th><th>SFTP</th></tr></thead><tbody>
     <tr><td>Transport / port</td><td>TCP 21 (+ data channel)</td><td>UDP 69 (then a dynamic port)</td><td>TCP 22 (SSH)</td></tr>
-    <tr><td>Authentication</td><td>Login and password (in plain text)</td><td>None</td><td>SSH password or key</td></tr>
-    <tr><td>Encryption</td><td>None (in FTPS — TLS)</td><td>None</td><td>Yes, everything</td></tr>
+    <tr><td>Authentication</td><td>Login and password (in plain text)</td><td>No</td><td>SSH password or key</td></tr>
+    <tr><td>Encryption</td><td>None (in FTPS — TLS)</td><td>No</td><td>Yes, everything</td></tr>
     <tr><td>Folder listing, delete, rename</td><td>Present</td><td>No — only read/write</td><td>Present</td></tr>
     <tr><td>Typical use</td><td>Old hosting services, public archives</td><td>Router/switch configuration, IP phones and network boot (PXE)</td><td>Server administration, secure file exchange</td></tr>
   </tbody></table></div>
@@ -696,15 +696,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>(connect)</td><td>Connect to TCP 21</td><td><code>220</code></td><td>Server is ready (greeting on connect)</td></tr>
     <tr><td><code>USER aziz</code></td><td>Login</td><td><code>331</code></td><td>Login accepted, password needed</td></tr>
     <tr><td><code>PASS ****</code></td><td>Password</td><td><code>230</code> / <code>530</code></td><td>Login successful / wrong login or password</td></tr>
-    <tr><td><code>PWD</code>, <code>CWD folder</code></td><td>Current folder, change folder</td><td><code>257</code> / <code>250</code></td><td>Current folder shown / folder changed</td></tr>
+    <tr><td><code>PWD</code>, <code>CWD papka</code></td><td>Current folder, change folder</td><td><code>257</code> / <code>250</code></td><td>Current folder shown / folder changed</td></tr>
     <tr><td><code>PASV</code> / <code>PORT h1,h2,h3,h4,p1,p2</code></td><td>Data channel mode</td><td><code>227</code> / <code>200</code></td><td>Switched to passive mode (with an address) / command completed</td></tr>
     <tr><td><code>LIST</code></td><td>Folder listing</td><td><code>150</code></td><td>Data channel is being opened</td></tr>
-    <tr><td><code>RETR file</code> / <code>STOR file</code></td><td>Download / upload</td><td><code>226</code> / <code>550</code></td><td>Transfer finished, data channel closed / file not found or no permission</td></tr>
+    <tr><td><code>RETR fayl</code> / <code>STOR fayl</code></td><td>Download / upload</td><td><code>226</code> / <code>550</code></td><td>Transfer finished, data channel closed / file not found or no permission</td></tr>
     <tr><td><code>TYPE I</code> / <code>TYPE A</code></td><td>Binary / text mode</td><td><code>200</code></td><td>Command completed</td></tr>
     <tr><td><code>QUIT</code></td><td>Quit</td><td><code>221</code></td><td>Goodbye</td></tr>
   </tbody></table></div>
   <p>The first digit of the reply code is the most important: <b>1</b> — the process has started, wait; <b>2</b> — completed successfully; <b>3</b> — more information is needed; <b>4</b> — a temporary error (try again); <b>5</b> — a permanent error.</p>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"FTP transfers files over the control channel (port 21).","a":false,"e":"Port 21 carries only commands and replies; files go over a separate data channel."},
    {"s":"TFTP asks for a username and password.","a":false,"e":"TFTP has no authentication at all — that is why it is used only on a trusted local network."},
    {"s":"SFTP is the TLS-encrypted variant of FTP.","a":false,"e":"That is FTPS. SFTP is a completely different protocol inside SSH."},
@@ -860,7 +860,7 @@ sftp&gt; bye</pre></div>
   <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks: calculating, building and analyzing protocol messages. Use <code>input()</code> without a prompt.</p>
 
-  <div class="w-py" id="py-1" data-title="1. FTP reply code" data-desc="A three-digit FTP reply code is entered. By the first digit: 1 → «Kuting: jarayon boshlandi» (wait: the process has started), 2 → «Muvaffaqiyat» (success), 3 → «Qo‘shimcha ma’lumot kerak» (more information is needed), 4 → «Vaqtinchalik xato» (temporary error), 5 → «Doimiy xato» (permanent error), anything else → «Noto‘g‘ri kod» (invalid code). Print the Uzbek texts exactly as written." data-stdin="331">
+  <div class="w-py" id="py-1" data-title="1. FTP reply code" data-desc="A three-digit FTP reply code is entered. By the first digit: 1 → «Kuting: jarayon boshlandi», 2 → «Muvaffaqiyat», 3 → «Qo‘shimcha ma’lumot kerak», 4 → «Vaqtinchalik xato», 5 → «Doimiy xato», anything else → «Noto‘g‘ri kod»." data-stdin="331">
   <script type="text/plain" class="kod">
 kod = input().strip()
   </script>
@@ -993,11 +993,11 @@ print("Xatolar:", xato)
     <p>A virtual FTP server. User: <code>aziz</code>, password: <code>adu2026</code>. File system: inside <code>/</code> there is a <code>lab</code> folder and a <code>readme.txt</code> file; inside <code>/lab</code> there are <code>topologiya.pkt</code> and <code>hisobot.docx</code>. Input: the number of commands n and n commands. For each command print one line of reply:</p>
     <ul>
       <li>At the start of the session (before the first command) — <code>220 Xush kelibsiz</code>.</li>
-      <li><code>USER name</code> → <code>331 Parol kerak</code>. <code>PASS p</code> → if the previous USER was aziz and the password is correct <code>230 Kirildi</code>, otherwise <code>530 Login xato</code>.</li>
+      <li><code>USER nom</code> → <code>331 Parol kerak</code>. <code>PASS p</code> → if the previous command was USER aziz and the password is correct, <code>230 Kirildi</code>, otherwise <code>530 Login xato</code>.</li>
       <li>If not logged in, any command other than USER, PASS, QUIT → <code>530 Avval kiring</code>.</li>
-      <li><code>PWD</code> → <code>257 "/current"</code>. <code>CWD folder</code> (only <code>lab</code>, <code>..</code> or <code>/</code>) → <code>250 OK</code>; if it does not exist <code>550 Papka yo‘q</code>.</li>
+      <li><code>PWD</code> → <code>257 "/joriy"</code>. <code>CWD papka</code> (only <code>lab</code>, <code>..</code> or <code>/</code>) → <code>250 OK</code>; if it does not exist <code>550 Papka yo‘q</code>.</li>
       <li><code>LIST</code> → <code>226 </code> + the names in the current folder in alphabetical order, separated by a comma and a space.</li>
-      <li><code>RETR file</code> → if the file is in the current folder <code>226 fayl yuborildi</code>, otherwise <code>550 Fayl yo‘q</code>.</li>
+      <li><code>RETR fayl</code> → if the file is in the current folder <code>226 fayl yuborildi</code>, otherwise <code>550 Fayl yo‘q</code>.</li>
       <li><code>QUIT</code> → <code>221 Xayr</code> and the remaining commands are not executed. Unknown command → <code>502 Buyruq qo‘llanmaydi</code>.</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
@@ -1122,7 +1122,7 @@ for _ in range(n):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>← Previous lesson</small><b>Practical class 16. HTTP, HTTPS and How They Work</b></a><a class="next" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>Next lesson →</small><b>Practical class 18. SNMP – the Network Monitoring Protocol</b></a></nav>
+<nav class="pager"><a class="prev" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>← Previous lesson</small><b>Practical class 16. HTTP, HTTPS and how they work</b></a><a class="next" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>Next lesson →</small><b>Practical class 18. SNMP – the network monitoring protocol</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

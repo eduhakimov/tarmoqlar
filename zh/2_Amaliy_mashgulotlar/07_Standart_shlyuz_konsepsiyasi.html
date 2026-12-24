@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 7：默认网关的概念 — 计算机网络</title>
+<title>实践课 7. 默认网关的概念 — 计算机网络</title>
 <meta name="description" content="在实践课 5–6 中，你填写过“Default Gateway”一行，并通过 DHCP 获取过它。今天我们来看这一行背后的内部机制：计算机如何决定是把数据包直接发给邻居，还是交给网关；为什么沿途 MAC 地址会变而 IP 不变；以及网关出错时 Windows 会怎样“说话”……">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
@@ -671,7 +671,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"默认网关（default gateway）","d":"本地网络中路由器接口的 IP 地址。任何发往其他网络的数据包都会交给这个地址。"},
    {"t":"本地 / 远程地址","d":"把该地址和你自己的 IP 分别与掩码做 AND，如果网络部分相同 —— 就是本地地址，否则是远程（remote）地址。"},
-   {"t":"按位与","d":"两个位都是 1 时结果为 1，否则为 0。<code>IP AND 掩码</code> = 网络地址。"},
+   {"t":"按位与","d":"两个位都是 1 时结果为 1，否则为 0。<code>IP AND niqob</code> = 网络地址。"},
    {"t":"ARP","d":"Address Resolution Protocol：“谁拥有 IP X？请告诉我你的 MAC 地址。”本地投递需要 MAC（详见讲座 13）。"},
    {"t":"默认路由（0.0.0.0/0）","d":"“其他所有地方”的路由。在计算机上它指向网关，在路由器上指向运营商。在 Cisco 中：Gateway of last resort。"},
    {"t":"TTL (Time To Live)","d":"IP 头部中的计数器：每经过一台路由器减 1，减到 0 时数据包被丢弃。tracert 就利用了这一点。"},
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 8.8.8.8      AND 255.255.255.0 = <span class="tn">8.8.8.0</span></pre><p style="margin:0">→ ARP：“谁拥有 192.168.1.1（网关）？”→ 帧发往<b>路由器的 MAC</b> 地址，而 IP 地址仍然是 8.8.8.8。</p></div>
   </div>
   <div class="callout def"><span class="ct">定义</span><p><strong>默认网关</strong>是主机路由表中 <code>0.0.0.0/0</code> 条目的下一跳（next hop）地址：即本地路由器的接口，所有发往本网络之外的地址的数据包都交给它。网关<b>必须与主机处于同一网络</b> —— 否则主机无法通过 ARP 找到它。</p></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"数据包经过网关时，IP 头部中的地址（dst IP）会被替换成路由器的地址。","a":false,"e":"dst IP 仍然是最终地址（8.8.8.8）。变化的是以太网帧中的 dst MAC：它变成路由器的 MAC。"},
    {"s":"网关必须与计算机处于同一子网。","a":true,"e":"计算机通过 ARP 找到网关的 MAC，而 ARP 只在本地网络中工作。"},
    {"s":"同一网络中的两台计算机通过网关相互通信。","a":false,"e":"发往本地地址的数据包直接发送，路由器不参与。"},
@@ -983,8 +983,8 @@ Trace complete.</pre></div><p>第 1 跳是网关（R1）。第 3 行的 <code>*<
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">6 个程序：用 Python 重现计算机和路由器所做的决策。<code>input()</code> 不要写提示文字。</p>
 
   <div class="w-py" id="py-1" data-title="1. 本地还是经过网关？" data-desc="三行：IP/前缀、网关、地址。若为本地：«Lokal -> ARP: manzil»；若为远程：«Shlyuz orqali -> ARP: shlyuz»。" data-stdin="192.168.1.10/24\n192.168.1.1\n8.8.8.8">
@@ -1168,7 +1168,7 @@ else:
     <p>你是帮助台工程师。程序根据计算机的设置和本地网络中的设备列表，给出 <code>ping</code> 的结果及其原因。输入：IP/前缀；网关（<code>-</code> 表示没有）；网络中的设备，写在一行并用空格分隔（路由器用 <code>:R</code> 标记，例如 <code>192.168.1.1:R</code>）；一个地址。输出为两行：<code>Qaror: lokal</code> 或 <code>Qaror: shlyuz orqali</code>，然后是 <code>Natija: …</code> <span class="xp">+60 XP</span></p>
     <ul>
       <li>本地：如果该地址在设备列表中 —— <code>Natija: Reply from MANZIL</code>，否则 <code>Natija: Destination host unreachable (ARP javobsiz)</code>。</li>
-      <li>经过网关：没有网关 → <code>Natija: General failure (shlyuz yo‘q)</code>；网关在另一个网络中 → <code>Natija: General failure (shlyuz boshqa tarmoqda)</code>；网关不在设备列表中 → <code>Natija: Destination host unreachable (shlyuz javob bermadi)</code>；网关存在但不是路由器 → <code>Natija: Request timed out (shlyuz router emas)</code>；其他情况 → <code>Natija: paket shlyuzga topshirildi</code>。</li>
+      <li>经由网关：没有网关 → <code>Natija: General failure (shlyuz yo‘q)</code>；网关在其他网络 → <code>Natija: General failure (shlyuz boshqa tarmoqda)</code>；设备中没有该网关 → <code>Natija: Destination host unreachable (shlyuz javob bermadi)</code>；网关存在但不是路由器 → <code>Natija: Request timed out (shlyuz router emas)</code>；否则 <code>Natija: paket shlyuzga topshirildi</code>。</li>
     </ul>
     <div class="w-py" id="py-8" data-title="ping 预测器" data-stdin="192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n8.8.8.8" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1214,7 +1214,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"PC-A（192.168.1.10/24）向 8.8.8.8 发送数据包。以太网帧中的 dst MAC 是谁的？","o":["网关的（R1 G0/0）","8.8.8.8 serveriniki","广播 FF:FF:…","PC-A 自己的"],"a":0,"e":"帧只存在于本地网段中 —— 它被发往下一跳，也就是网关。"},
    {"q":"数据包经过 R1 时，IP 头部中什么会改变？","o":["TTL 减 1（并重新计算校验和）","dst IP 变成路由器","src IP 变成路由器（总是如此）","什么都不变"],"a":0,"e":"地址不变（没有 NAT 时），而 TTL 在每台路由器处都会减小。"},
    {"q":"在 <code>route print</code> 中，网关在哪一行？","o":["在 0.0.0.0 / 0.0.0.0 这一行的 Gateway 列","在 127.0.0.0 这一行","在 On-link 的行中","在 192.168.1.255 这一行"],"a":0,"e":"默认路由是 0.0.0.0/0。"},
@@ -1285,8 +1285,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← 上一课</small><b>实践课 6：手动分配 IP 地址与自动获取 IP 地址（DHCP）</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>下一课 →</small><b>实践课 8：CIDR（Classless Inter-Domain Routing）的概念</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← 上一课</small><b>实践课 6. 手动分配IP地址与自动获取IP地址（DHCP）</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>下一课 →</small><b>实践课 8. CIDR（Classless Inter-Domain Routing）概念</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

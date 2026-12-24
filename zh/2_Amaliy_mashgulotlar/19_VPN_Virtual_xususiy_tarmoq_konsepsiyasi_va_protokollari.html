@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）— 计算机网络</title>
+<title>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec） — 计算机网络</title>
 <meta name="description" content="在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被封装进隧道（封装）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
@@ -751,7 +751,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="tab" data-label="PPTP">
       <p><b>Point-to-Point Tunneling Protocol</b>——由微软牵头，于 1990 年代末开发。它把 PPP 帧封装进 <b>GRE</b>，并使用 <b>TCP 1723</b> 进行控制。加密为 MPPE（RC4 流密码），身份验证通常是 MS-CHAPv2。</p>
       <p><b>问题：</b>2012 年公开演示了：截获 MS-CHAPv2 交换后，不到一天就能恢复出密钥。从那以后 PPTP 就不再被认为是安全的，在现代系统中它默认被禁用，或者干脆被移除。</p>
-      <pre class="code"><span class="code-cap">PPTP 数据包结构</span>[ IP 20 ][ GRE ~16 ][ PPP ~4 ][ 内层 IP 数据包（用 MPPE 加密）]</pre>
+      <pre class="code"><span class="code-cap">PPTP 数据包结构</span>[ IP 20 ][ GRE ~16 ][ PPP ~4 ][ ichki IP paket (MPPE bilan shifrlangan) ]</pre>
     </div>
     <div class="tab" data-label="L2TP">
       <p><b>Layer 2 Tunneling Protocol</b>——融合了 Cisco L2F 和 PPTP 的思想。L2TP 通过 <b>UDP 1701</b> 承载 PPP 帧，但<b>自身不加密</b>。因此实际中使用 <b>L2TP/IPSec</b>：L2TP 建立隧道，IPSec ESP 以传输模式对其加密。</p>
@@ -774,15 +774,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="tab" data-label="OpenVPN / WireGuard">
       <p><b>OpenVPN</b>——基于 TLS 的开源 VPN；使用证书，可运行在 UDP 或 TCP 之上（通过 TCP 443 很容易穿过防火墙）。灵活，但配置较庞大。</p>
       <p><b>WireGuard</b>——代码非常精简的现代协议；自 2020 年起被纳入 Linux 内核。它的密码学算法是固定选定的（ChaCha20-Poly1305、Curve25519），没有“算法协商”，因此配置出错的可能性很小。在 IPv4 之上的开销约为 60 字节。</p>
-      <pre class="code"><span class="code-cap">wg0.conf（示例，用占位符代替密钥）</span>[Interface]
-PrivateKey = &lt;客户端私钥&gt;
+      <pre class="code"><span class="code-cap">wg0.conf（示例，密钥处用占位符）</span>[Interface]
+PrivateKey = &lt;mijoz-maxfiy-kaliti&gt;
 Address    = 10.8.0.5/32
 DNS        = 10.2.0.53
 
 [Peer]
-PublicKey  = &lt;服务器公钥&gt;
+PublicKey  = &lt;server-ochiq-kaliti&gt;
 Endpoint   = vpn.misol.uz:51820
-AllowedIPs = 10.2.0.0/16, 10.8.0.0/24   # 只有这些网络走隧道（split tunneling）
+AllowedIPs = 10.2.0.0/16, 10.8.0.0/24   # faqat shu tarmoqlar tunnelga (split tunneling)
 PersistentKeepalive = 25</pre>
     </div>
   </div>
@@ -916,7 +916,7 @@ if jami > 1500:
 
   <h3>示范任务 2. 阅读 Cisco 路由器上的站点到站点 IPSec 配置</h3>
   <p><b>条件：</b>安集延分部的网关（外部地址 198.51.100.7）有如下配置。总部网关是 203.0.113.2。请判断每一块的作用。</p>
-  <pre class="code"><span class="code-cap">网关 A（Cisco IOS，经典 crypto map）</span><span class="tc">! 第 1 阶段：IKE 策略（ISAKMP SA）</span>
+  <pre class="code"><span class="code-cap">网关 A（Cisco IOS，经典 crypto map）</span><span class="tc">! 1-faza: IKE siyosati (ISAKMP SA)</span>
 crypto isakmp policy 10
  encryption aes 256
  hash sha256
@@ -924,10 +924,10 @@ crypto isakmp policy 10
  group 14
  lifetime 86400
 crypto isakmp key <span class="ts">Andijon2026!</span> address 203.0.113.2
-<span class="tc">! 第 2 阶段：如何保护数据（IPSec SA）</span>
+<span class="tc">! 2-faza: ma’lumotni qanday himoyalash (IPSec SA)</span>
 crypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac
  mode tunnel
-<span class="tc">! 哪些流量进入隧道（proxy-ID / “感兴趣流量”）</span>
+<span class="tc">! Qaysi trafik tunnelga kiradi (proxy-ID / «qiziqarli trafik»)</span>
 access-list 110 permit ip 10.1.0.0 0.0.255.255 10.2.0.0 0.0.255.255
 crypto map CMAP 10 ipsec-isakmp
  set peer 203.0.113.2
@@ -970,8 +970,8 @@ PPP adapter Ofis-VPN:
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 个任务，由易到难。使用 <code>input()</code> 时不要带提示文字。每个任务中，:ik-tekshir: 检查按钮会用若干测试检验你的解答。</p>
 
   <div class="w-py" id="py-2" data-title="1. 协议档案" data-desc="输入一个协议名称（不区分大小写，忽略两端空格）：pptp、l2tp、ipsec、openvpn 或 wireguard。像表格里那样输出一行，例如：“PPTP: TCP 1723 + GRE 47 | zaif”（zaif = 薄弱）。如果不在列表中——输出“Noma’lum protokol”（未知协议）。" data-stdin="PPTP">
@@ -1161,9 +1161,9 @@ print("Jami:", jami)
     <h3>Boss level：“隧道为什么建立不起来？”——配置审计器</h3>
     <p>你是教研室的网络工程师。两个网关的简化配置各占一行：<code>enc=aes256;hash=sha256;dh=14;psk=Kalit;local=10.1.0.0/16;remote=10.2.0.0/16</code>（键的顺序可能不同）。程序要<b>按以下顺序</b>检查 <span class="xp">+60 XP</span>：</p>
     <ol>
-      <li>如果 <code>enc</code>、<code>hash</code>、<code>dh</code> 不同——对每一项输出 <code>IKE xato: enc mos emas (aes256 / aes128)</code>（A 的值 / B 的值）；</li>
-      <li>如果 <code>psk</code> 不同——<code>IKE xato: psk mos emas</code>（不要把密钥输出到屏幕上！）；</li>
-      <li>如果 A.local ≠ B.remote 或 A.remote ≠ B.local——<code>Proxy-ID mos emas</code>；</li>
+      <li>如果<code>enc</code>、<code>hash</code>、<code>dh</code>不一致——对每一项输出<code>IKE xato: enc mos emas (aes256 / aes128)</code>（A的值 / B的值）；</li>
+      <li>如果<code>psk</code>不一致——输出<code>IKE xato: psk mos emas</code>（不要把密钥显示在屏幕上！）；</li>
+      <li>如果A.local ≠ B.remote或A.remote ≠ B.local——输出<code>Proxy-ID mos emas</code>；</li>
       <li>如果 A.local 和 A.remote 这两个网络重叠——<code>Subnetlar ustma-ust</code>；</li>
       <li>如果没有错误——<code>Tunnel UP</code>，否则在最后输出 <code>Tunnel DOWN</code>；</li>
       <li>无论有没有错误，<b>在最后</b>：如果 A 的 dh 为 1、2 或 5——<code>Ogohlantirish: DH guruhi zaif</code>；如果 enc 为 des 或 3des——<code>Ogohlantirish: shifr eskirgan</code>。</li>
@@ -1220,7 +1220,7 @@ if A["enc"] in ("des", "3des"):
   <div class="w-match" data-title="协议——它的“特征”"><script type="application/json">
   [["PPTP","TCP 1723 + GRE (IP 47)"],["L2TP","UDP 1701，本身没有加密"],["IKE","UDP 500，在 NAT 之后为 UDP 4500"],["ESP","IP 协议 50：加密 + 完整性"],["AH","IP 协议 51：只提供完整性，无法与 NAT 一起工作"],["WireGuard","UDP 51820, ChaCha20-Poly1305"]]
   </script></div>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"要永久连接两个办公室，哪种方案最合适？","o":["站点到站点 IPSec（隧道模式）","给每位员工配 PPTP","L2TP shifrlashsiz","只用传输模式的 AH"],"a":0,"e":"站点到站点隧道由网关建立，内部计算机上无需安装任何东西。"},
    {"q":"在 ESP 隧道模式下，内层数据包为 200 字节。模型：20+8+16+ceil16(P+2)+12。外层数据包是多少字节？","o":["264","256","248","272"],"a":0,"e":"P+2 = 202 → 208；20+8+16+208+12 = 264。"},
    {"q":"为什么 L2TP 几乎总是和 IPSec 一起使用？","o":["L2TP 自己不加密","L2TP 只能在 IPv6 上工作","IPSec 能给 L2TP 加速","L2TP 自己无法打开端口"],"a":0,"e":"L2TP 只是隧道协议。机密性由 IPSec ESP 提供。"},
@@ -1294,7 +1294,7 @@ if A["enc"] in ("des", "3des"):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>← 上一课</small><b>实践课 18. SNMP——网络监控协议</b></a><a class="next" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>下一课 →</small><b>实践课 20. 网络安全基础与威胁类型</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

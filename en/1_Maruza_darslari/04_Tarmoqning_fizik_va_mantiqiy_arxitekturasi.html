@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 4. Physical and Logical Architecture of the Network — Computer Networks</title>
+<title>Lecture 4. Physical and logical architecture of a network — Computer Networks</title>
 <meta name="description" content="You can look at one network with two kinds of eyes. The physical eye sees cables, ports, cabinets and rooms: “which wire is plugged in where?”. The logical eye sees addresses, segments and data flow: “who can talk to whom, and by which path?”. In this lesson you will study both and, most importantly, see in the simulator how the">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "Physical and Logical Architecture of the Network", "lead": "You can look at one network with two kinds of eyes. The <b>physical eye</b> sees cables, ports, cabinets and rooms: “which wire is plugged in where?”. The <b>logical eye</b> sees addresses, segments and data flow: “who can talk to whom, and by which path?”. In this lesson you will study both and, most importantly, see in the simulator how they are linked to each other.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the composition of the physical architecture of a network (end and intermediary devices, transmission medium, interfaces)", "name the elements of a structured cabling system (work area, horizontal cable, backbone, wiring cabinet) and the 90 + 10 meter rule", "assess whether a device port matches the transmission medium (RJ-45, SFP, radio)", "describe the elements of the logical architecture (addressing, subnet, VLAN, broadcast domain, route)", "show with an example that different logical structures can exist on the same physical structure", "tell the physical path and the logical path of a packet apart and analyze how they affect each other"], "plan": ["The physical architecture of a network and the links between devices and the transmission medium", "The logical architecture, how data moves across the network, and how it interacts with the physical structure"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "Physical and logical architecture of a network", "lead": "You can look at one network with two kinds of eyes. The <b>physical eye</b> sees cables, ports, cabinets and rooms: “which wire is plugged in where?”. The <b>logical eye</b> sees addresses, segments and data flow: “who can talk to whom, and by which path?”. In this lesson you will study both and, most importantly, see in the simulator how they are linked to each other.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the composition of the physical architecture of a network (end and intermediary devices, transmission medium, interfaces)", "name the elements of a structured cabling system (work area, horizontal cable, backbone, wiring cabinet) and the 90 + 10 meter rule", "assess whether a device port matches the transmission medium (RJ-45, SFP, radio)", "describe the elements of the logical architecture (addressing, subnet, VLAN, broadcast domain, route)", "show with an example that different logical structures can exist on the same physical structure", "tell the physical path and the logical path of a packet apart and analyze how they affect each other"], "plan": ["The physical architecture of a network and the links between devices and the transmission medium", "The logical architecture, how data moves across the network, and how it interacts with the physical structure"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,14 +651,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>Physical and Logical Architecture of the Network</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>Physical and logical architecture of a network</h1>
   <p class="lead">You can look at one network with two kinds of eyes. The <b>physical eye</b> sees cables, ports, cabinets and rooms: “which wire is plugged in where?”. The <b>logical eye</b> sees addresses, segments and data flow: “who can talk to whom, and by which path?”. In this lesson you will study both and, most importantly, see in the simulator how they are linked to each other.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Looking with two eyes</span>
+    <span class="chip">⚡ Seeing with two eyes</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -898,7 +898,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout note"><span class="ct">Engineer’s rule</span><p>When looking for a fault, go <b>from the bottom up</b>: first physical (does the light come on, is the cable connected), then logical (address, VLAN, route). If there is no physical connection, checking the logical settings is pointless. This approach is systematized in the OSI model (Lecture 8).</p></div>
 
   <h3>A small program: counting broadcast domains</h3>
-  <p>An administrator must quickly learn from the device table how many devices there are in each VLAN — that is, the size of each broadcast domain. The program below <code>reads device VLAN</code> pairs and prints the result sorted by VLAN number.</p>
+  <p>An administrator must quickly learn from the device table how many devices there are in each VLAN — that is, the size of each broadcast domain. The program below <code>qurilma VLAN</code> pairs and prints the result sorted by VLAN number.</p>
   <div class="w-py" id="py-1" data-title="Broadcast domains" data-desc="On the first line N, then N lines of “device VLAN”. For each VLAN (in ascending order) print “VLAN X: N ta qurilma”, and at the end “Broadcast domenlari: K”." data-stdin="6\nbuxgalter1 10\nkassir 10\nsinf1 20\nsinf3 20\nmehmon 30\nserver 99">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -962,7 +962,7 @@ print("Broadcast domenlari:", len(sanoq))
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
   [{"q":"Which of the following belongs to the physical architecture?","o":["A Cat6 cable connected to a switch port","The IP addressing scheme","VLAN 20","An access rule"],"a":0,"e":"Cable and port are material elements. The rest are logical."},
@@ -1041,7 +1041,7 @@ print("Broadcast domenlari:", len(sanoq))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><small>← Previous lesson</small><b>Lecture 3. Network Topologies: Star, Ring, Bus, Full Mesh and Others</b></a><a class="next" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>Next lesson →</small><b>Lecture 5. Principles of Network Operation: Packet and Stream Transmission</b></a></nav>
+<nav class="pager"><a class="prev" href="03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><small>← Previous lesson</small><b>Lecture 3. Network topologies: star, ring, bus, fully connected and others</b></a><a class="next" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>Next lesson →</small><b>Lecture 5. Principles of network operation: packet and stream transmission</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

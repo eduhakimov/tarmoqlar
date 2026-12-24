@@ -651,7 +651,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
+  <span class="kicker">Lecture · Computer networks</span>
   <h1>The DNS system and how a domain name works. NAT and PAT technologies</h1>
   <p class="lead">You type <code>my.gov.uz</code> in the browser — but the network understands not letters, only numbers (IP addresses). Who turns the name into an address? <b>DNS</b> — the “phone book” of the Internet. Then there is another secret: the 10 devices in your home reach the Internet with a single external IP address. <b>NAT</b> and <b>PAT</b> make this happen. Today we will explore both mechanisms with simulators and Python code.</p>
   <div class="meta">
@@ -843,7 +843,7 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
 
   <h3>Private and global addresses</h3>
   <div class="table-wrap"><div class="cap">Table 15.4. RFC 1918 private address ranges</div>
-  <table><thead><tr><th>Range</th><th>Prefix</th><th>Where it is common</th></tr></thead><tbody>
+  <table><thead><tr><th>Betweenness</th><th>Prefix</th><th>Where it is common</th></tr></thead><tbody>
     <tr><td>10.0.0.0 – 10.255.255.255</td><td><code>10.0.0.0/8</code></td><td>Large enterprises, ISP internal networks</td></tr>
     <tr><td>172.16.0.0 – 172.31.255.255</td><td><code>172.16.0.0/12</code></td><td>Medium-sized organizations, Docker networks</td></tr>
     <tr><td>192.168.0.0 – 192.168.255.255</td><td><code>192.168.0.0/16</code></td><td>Home and small-office routers</td></tr>
@@ -918,7 +918,7 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
       <li>Makes the internal addressing plan independent of the ISP (if the ISP changes, nothing changes inside).</li>
       <li>Unsolicited connections from outside do not get inside.</li>
     </ul></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--bad)">:ik-xato: Drawbacks</h4><ul>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">:ik-xato: Its drawbacks</h4><ul>
       <li>“End-to-end” connectivity is broken: P2P, VoIP and online games need extra techniques.</li>
       <li>To expose a service inside, you must configure port forwarding.</li>
       <li>Extra load and delay on the router; logging becomes more complicated.</li>
@@ -926,9 +926,9 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
     </ul></div>
   </div>
   <pre class="code"><span class="code-cap">Cisco IOS — PAT (overload) configuration</span>Router(config)# interface g0/0
-Router(config-if)# ip nat inside                 <span class="tc">! LAN side</span>
+Router(config-if)# ip nat inside                 <span class="tc">! LAN tomoni</span>
 Router(config)# interface g0/1
-Router(config-if)# ip nat outside                <span class="tc">! Internet side</span>
+Router(config-if)# ip nat outside                <span class="tc">! Internet tomoni</span>
 Router(config)# access-list 1 permit 192.168.1.0 0.0.0.255
 Router(config)# ip nat inside source list 1 interface g0/1 overload
 Router(config)# ip nat inside source static tcp 192.168.1.20 80 interface g0/1 8080  <span class="tc">! port forwarding</span>

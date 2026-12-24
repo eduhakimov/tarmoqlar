@@ -667,7 +667,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"SNMP","d":"Simple Network Management Protocol — протокол наблюдения и управления сетевыми устройствами. Прикладной уровень, UDP: агент — порт 161, менеджер, принимающий trap, — порт 162."},
    {"t":"Менеджер (NMS)","d":"Система мониторинга: запрашивает данные у устройств, принимает trap, выводит графики и оповещения."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <figure class="fig">
     <svg viewBox="0 0 660 190" role="img" aria-label="Менеджер и агенты SNMP">
       <defs><marker id="a18ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0284C7"/></marker><marker id="a18tr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E11D48"/></marker></defs>
@@ -717,7 +717,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>SNMPv2c</td><td>Community string, открытым текстом</td><td>GetBulk, Inform, 64-битные счётчики (Counter64); широко распространён до сих пор</td></tr>
     <tr><td>SNMPv3</td><td>USM: пользователь, аутентификация (auth) и шифрование (priv)</td><td>Режимы: noAuthNoPriv, authNoPriv, authPriv. Рекомендуемая версия</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Агент принимает запросы менеджера на UDP-порт 161.","a":true,"e":"А trap отправляются на порт 162 менеджера."},
    {"s":"Trap отправляется в ответ на запрос менеджера.","a":false,"e":"Trap — сообщение, которое агент отправляет по собственной инициативе. Ответ на запрос — это Response."},
    {"s":"В SNMPv2c community string передаётся в зашифрованном виде.","a":false,"e":"В v1 и v2c community передаётся открытым текстом. Шифрование есть только в v3 (authPriv)."},
@@ -757,7 +757,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <h4 style="margin-top:0">:ik-xarita: Дерево OID и симулятор GetNext — коммутатор кафедры</h4>
     <div class="a18-tree"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-next" type="button">▶ GetNext (от выбранного OID)</button> <button class="btn sm a18-walk" type="button">:ik-qadam: Walk: system (1.3.6.1.2.1.1)</button> <button class="btn sm a18-walk2" type="button">:ik-qadam: Walk: ifOperStatus</button></div>
-    <div class="a18-out">Щёлкните по узлу.</div>
+    <div class="a18-out">Нажмите на узел.</div>
   </div>
   <script>
   (function(){
@@ -818,7 +818,7 @@ $ snmpget -v2c -c notogri 192.168.10.2 sysName.0
 Timeout: No Response from 192.168.10.2.</pre></div>
   <ol class="steps">
     <li><div class="st-title">-v2c -c public</div><p>Версия и community string. На неверный community агент вообще не отвечает — поэтому ошибка выглядит как «Timeout» (последний пример).</p></li>
-    <li><div class="st-title">Формат вывода</div><p><code>ИМЯ-MIB::объект.индекс = ТИП: значение</code>. Ключ <code>-On</code> показывает числовой OID.</p></li>
+    <li><div class="st-title">Формат вывода</div><p><code>MIB-NOMI::obyekt.indeks = TUR: qiymat</code>. Ключ <code>-On</code> показывает числовой OID.</p></li>
     <li><div class="st-title">Timeticks</div><p>93784512 сотых долей секунды = 937845,12 с = 10 суток 20 часов 30 минут 45,12 секунды. Маленький sysUpTime — устройство недавно перезагружали!</p></li>
     <li><div class="st-title">Состояние интерфейса</div><p>ifOperStatus.2 = down(2) → соответствующий индексу 2 ifDescr.2 = Gi0/2 — этот порт не работает.</p></li>
   </ol>
@@ -850,12 +850,12 @@ print(f"Delta: {delta} bayt, {bps:.0f} bit/s, yuklama {foiz:.2f}%")
     <tr><td><code>linkDown</code> / <code>linkUp</code></td><td>Интерфейс отключился / включился</td></tr>
     <tr><td><code>authenticationFailure</code></td><td>Пришёл запрос с неверным community — кто-то «подбирает пароль»</td></tr>
   </tbody></table></div>
-  <pre class="code"><span class="code-cap">Cisco IOS — настройка агента SNMP</span>Switch(config)# snmp-server community public RO 10      <span class="tc">! только чтение, ограничено ACL 10</span>
+  <pre class="code"><span class="code-cap">Cisco IOS — настройка агента SNMP</span>Switch(config)# snmp-server community public RO 10      <span class="tc">! faqat o‘qish, ACL 10 bilan cheklangan</span>
 Switch(config)# snmp-server location 3-bino, 214-xona
 Switch(config)# snmp-server contact admin@adu.uz
-Switch(config)# snmp-server host 192.168.10.50 version 2c public   <span class="tc">! получатель trap</span>
+Switch(config)# snmp-server host 192.168.10.50 version 2c public   <span class="tc">! trap qabul qiluvchi</span>
 Switch(config)# snmp-server enable traps snmp linkdown linkup
-<span class="tc">! SNMPv3 (рекомендуется):</span>
+<span class="tc">! SNMPv3 (tavsiya etiladi):</span>
 Switch(config)# snmp-server group MONITOR v3 priv
 Switch(config)# snmp-server user nms MONITOR v3 auth sha AuthParol2026 priv aes 128 PrivParol2026</pre>
 
@@ -1145,8 +1145,8 @@ print("So‘rovlar:", sorov)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>← Предыдущий урок</small><b>Практическое занятие 17. Протоколы FTP, TFTP и SFTP</b></a><a class="next" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>Следующий урок →</small><b>Практическое занятие 19. VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="17_FTP_TFTP_va_SFTP_protokollari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 17. Протоколы FTP, TFTP и SFTP</b></a><a class="next" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>Следующее занятие →</small><b>Практическое занятие 19. VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

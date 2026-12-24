@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 6：网络设备：交换机、路由器、集线器、调制解调器 — 计算机网络</title>
+<title>讲座 6. 网络设备：交换机、路由器、集线器、调制解调器 — 计算机网络</title>
 <meta name="description" content="家里被称为“路由器”的小盒子里其实藏着四种设备：调制解调器、路由器、交换机和 Wi-Fi 接入点。而在大学机房里，它们是各自独立的，各干各的活。本课你将在实验模拟器中亲自试验集线器、交换机、路由器和调制解调器是如何工作的">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回想这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"集线器（hub）","d":"第 1 层设备：把从一个端口收到的信号重复发送到其他所有端口。它不理解地址。"},
    {"t":"交换机 (switch)","d":"第 2 层设备：根据 MAC 地址表，只把帧转发到需要的那个端口。"},
@@ -726,7 +726,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <span class="m06-md"><button class="btn sm on" type="button" data-m="hub">集线器</button> <button class="btn sm" type="button" data-m="sw">交换机</button> <button class="btn sm" type="button" data-m="rt">路由器 + 2 台交换机</button></span>
     </div>
     <div class="m06-bar" style="margin-top:8px">
-      <span>帧：</span><select class="m06-s" aria-label="源"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+      <span>帧：</span><select class="m06-s" aria-label="来源"><option>A</option><option>B</option><option>C</option><option>D</option></select>
       <span>→</span><select class="m06-d" aria-label="目的"><option>A</option><option selected>B</option><option>C</option><option>D</option><option value="BC">广播（发给所有设备）</option></select>
       <button class="btn sm primary m06-go" type="button">发送 ▶</button>
       <button class="btn sm m06-two" type="button">同时发送：A→B 和 C→D</button>
@@ -944,7 +944,7 @@ C        203.0.113.0/30 is directly connected, GigabitEthernet0/2</pre></div>
   <div class="table-wrap"><div class="cap">表 6.2 设备对比</div>
   <table><thead><tr><th>标准</th><th>集线器</th><th>交换机</th><th>路由器</th><th>调制解调器（modem）</th></tr></thead><tbody>
     <tr><td>OSI 层</td><td>1</td><td>2（三层交换机为 3）</td><td>3</td><td>1（带有部分第 2 层功能）</td></tr>
-    <tr><td>决策依据</td><td>无</td><td>MAC 地址</td><td>IP 地址</td><td>无（信号转换）</td></tr>
+    <tr><td>决策依据</td><td>否</td><td>MAC 地址</td><td>IP 地址</td><td>无（信号转换）</td></tr>
     <tr><td>数据单位</td><td>比特</td><td>帧</td><td>数据包</td><td>比特 / 信号</td></tr>
     <tr><td>冲突域</td><td>1 个共享</td><td>每个端口独立</td><td>每个接口独立</td><td>—</td></tr>
     <tr><td>广播域</td><td>1</td><td>1 个（不使用 VLAN 时）</td><td>每个接口独立</td><td>—</td></tr>
@@ -1043,8 +1043,8 @@ print("Broadcast domenlari:", bc)
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
   [{"q":"交换机根据什么信息填充 MAC 地址表？","o":["收到帧的源 MAC 地址和接收端口","帧的目的 MAC 地址","IP manzildan","DHCP serverdan"],"a":0,"e":"源 MAC + 入端口 → 一条表项。"},
    {"q":"集线器工作在 OSI 的哪一层？","o":["1 — 物理层","2 — 数据链路层","3 — 网络层","7 — 应用层"],"a":0,"e":"集线器只是重复比特。"},
@@ -1122,8 +1122,8 @@ print("Broadcast domenlari:", bc)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>← 上一课</small><b>讲座 5：网络工作原理：分组传输与流式传输</b></a><a class="next" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>下一课 →</small><b>讲座 7：网络电缆与连接介质：双绞线、同轴电缆、光纤等</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>← 上一课</small><b>讲座 5. 网络工作原理：分组传输与流式传输</b></a><a class="next" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>下一课 →</small><b>讲座 7. 网络电缆与连接介质：双绞线、同轴电缆、光纤等</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 13. 动态路由：RIP、OSPF、BGP 协议 — 计算机网络</title>
+<title>实践课 13. 动态路由：RIP、OSPF、BGP协议 — 计算机网络</title>
 <meta name="description" content="这是动态路由的第 1 次课（基础）。在实践课 11–12 中你手工写下每一条路径；现在路由器之间“对话”，自己绘制地图。今天你将在模拟器中看到三种协议的思想：RIP——相信从邻居那里听来的消息的“传闻”式方法（">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "net", "title": "动态路由：RIP、OSPF、BGP 协议", "lead": "这是动态路由的<b>第 1 次课（基础）</b>。在实践课 11–12 中你手工写下每一条路径；现在路由器之间“对话”，自己绘制地图。今天你将在模拟器中看到三种协议的思想：<b>RIP</b>——相信从邻居那里听来的消息的“传闻”式方法（Bellman–Ford），<b>OSPF</b>——掌握整张地图并计算最便宜路径的方法（Dijkstra），<b>BGP</b>——自治系统之间的“外交”。这两种算法你将自己用 Python 编写。复杂情形在实践课 14 中。", "duration": "2 个学时（80 分钟）", "goals": ["解释静态路由与动态路由的区别，以及动态协议的类型（distance vector、link-state、path vector）", "手工演算 RIP 的工作原理（跳数度量、30 秒更新、15 跳上限）以及 Bellman–Ford 更新", "逐步解释 OSPF 的链路状态思想、cost 度量和 Dijkstra 算法", "解释 BGP 在自治系统（AS）之间的作用，以及通过 AS_PATH 防止环路的机制", "通过计算说明为什么在同一网络中 RIP 和 OSPF 会选择不同的路径", "用 Python 编写 Bellman–Ford 和 Dijkstra 算法并通过测试"], "plan": ["动态路由：RIP、OSPF、BGP 协议"], "file": "13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 1 次课（基础）</b>。在实践课 11–12 中你手工写下每一条路径；现在路由器之间“对话”，自己绘制地图。今天你将在模拟器中看到三种协议的思想：<b>RIP</b>——相信从邻居那里听来的消息的“传闻”式方法（Bellman–Ford），<b>OSPF</b>——掌握整张地图并计算最便宜路径的方法（Dijkstra），<b>BGP</b>——自治系统之间的“外交”。这两种算法你将自己用 Python 编写。复杂情形在实践课 14 中。", "duration": "2 个学时（80 分钟）", "goals": ["解释静态路由与动态路由的区别，以及动态协议的类型（distance vector、link-state、path vector）", "手工演算 RIP 的工作原理（跳数度量、30 秒更新、15 跳上限）以及 Bellman–Ford 更新", "逐步解释 OSPF 的链路状态思想、cost 度量和 Dijkstra 算法", "解释 BGP 在自治系统（AS）之间的作用，以及通过 AS_PATH 防止环路的机制", "通过计算说明为什么在同一网络中 RIP 和 OSPF 会选择不同的路径", "用 Python 编写 Bellman–Ford 和 Dijkstra 算法并通过测试"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,17 +652,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
-  <h1>动态路由：RIP、OSPF、BGP 协议</h1>
+  <h1>动态路由：RIP、OSPF、BGP协议</h1>
   <p class="lead">这是动态路由的<b>第 1 次课（基础）</b>。在实践课 11–12 中你手工写下每一条路径；现在路由器之间“对话”，自己绘制地图。今天你将在模拟器中看到三种协议的思想：<b>RIP</b>——相信从邻居那里听来的消息的“传闻”式方法（Bellman–Ford），<b>OSPF</b>——掌握整张地图并计算最便宜路径的方法（Dijkstra），<b>BGP</b>——自治系统之间的“外交”。这两种算法你将自己用 Python 编写。复杂情形在实践课 14 中。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 13</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 路由器之间互相对话</span>
+    <span class="chip">⚡ 路由器互相对话</span>
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释静态路由与动态路由的区别，以及动态协议的类型（distance vector、link-state、path vector）</li><li>手工演算 RIP 的工作原理（跳数度量、30 秒更新、15 跳上限）以及 Bellman–Ford 更新</li><li>逐步解释 OSPF 的链路状态思想、cost 度量和 Dijkstra 算法</li><li>解释 BGP 在自治系统（AS）之间的作用，以及通过 AS_PATH 防止环路的机制</li><li>通过计算说明为什么在同一网络中 RIP 和 OSPF 会选择不同的路径</li><li>用 Python 编写 Bellman–Ford 和 Dijkstra 算法并通过测试</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>动态路由：RIP、OSPF、BGP 协议</li></ol></div></div><div class="pyto"><p>用地铁来想象这两种方法。RIP——每个车站的值班员只听相邻车站的消息：“到塔什干还有 3 站”。OSPF——每位值班员手里都有整张地铁地图。BGP——不同城市地铁之间的协议。这是第 1 次课；后续内容在实践课 14 中。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释静态路由与动态路由的区别，以及动态协议的类型（distance vector、link-state、path vector）</li><li>手工演算 RIP 的工作原理（跳数度量、30 秒更新、15 跳上限）以及 Bellman–Ford 更新</li><li>逐步解释 OSPF 的链路状态思想、cost 度量和 Dijkstra 算法</li><li>解释 BGP 在自治系统（AS）之间的作用，以及通过 AS_PATH 防止环路的机制</li><li>通过计算说明为什么在同一网络中 RIP 和 OSPF 会选择不同的路径</li><li>用 Python 编写 Bellman–Ford 和 Dijkstra 算法并通过测试</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>动态路由：RIP、OSPF、BGP协议</li></ol></div></div><div class="pyto"><p>用地铁来想象这两种方法。RIP——每个车站的值班员只听相邻车站的消息：“到塔什干还有 3 站”。OSPF——每位值班员手里都有整张地铁地图。BGP——不同城市地铁之间的协议。这是第 1 次课；后续内容在实践课 14 中。</p></div></section>
 <div class="hook"><b class="q">互联网上有数十万台路由器——谁来写它们的路由表？</b><p>没有人。如果每条路径都要像实践课 11–12 那样手工书写，互联网一天也运行不了：只要有一根线缆断了，全世界成千上万的管理员就得重写路由表。取而代之的是，路由器通过<b>路由协议</b>互相发送消息——“这些是我知道的网络，它们离我这么远”——并自己更新路由表。今天我们就来旁听这场“对话”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -686,16 +686,16 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p>在实践课 12 中我们看到了静态路由的两个痛点：表项数量随网络迅速增长，以及路由器发现不了远端中断。动态协议两者都能解决——代价是路由器要消耗一部分 CPU、内存和链路带宽。</p>
   <div class="table-wrap"><div class="cap">表 13.1. 三种协议一览</div>
   <table><thead><tr><th></th><th>RIP (v2)</th><th>OSPF (v2)</th><th>BGP (v4)</th></tr></thead><tbody>
-    <tr><td>类型</td><td>Distance vector</td><td>Link-state</td><td>Path vector</td></tr>
+    <tr><td>类型</td><td>Distance vector</td><td>链路状态</td><td>Path vector</td></tr>
     <tr><td>使用场合</td><td>小型 AS 内部（IGP）</td><td>大型企业网和运营商网络内部（IGP）</td><td>AS 之间——互联网的“骨干”（EGP）</td></tr>
     <tr><td>度量值</td><td>跳数（1–15；16 = 不可达）</td><td>Cost = 参考带宽 / 链路带宽</td><td>属性与策略（LOCAL_PREF、AS_PATH 长度……）</td></tr>
     <tr><td>算法</td><td>Bellman–Ford</td><td>Dijkstra (SPF)</td><td>路径矢量 + 策略规则</td></tr>
     <tr><td>更新</td><td>每 30 秒把整张路由表发给邻居</td><td>Hello 报文（通常 10 秒）；变化时——只发送发生变化的 LSA</td><td>TCP 会话（179 端口）；变化时——只发送更新</td></tr>
-    <tr><td>传输层协议</td><td>UDP 520, multicast 224.0.0.9</td><td>IP 协议 89，组播 224.0.0.5 / 224.0.0.6</td><td>TCP 179</td></tr>
+    <tr><td>传输层</td><td>UDP 520, multicast 224.0.0.9</td><td>IP 协议 89，组播 224.0.0.5 / 224.0.0.6</td><td>TCP 179</td></tr>
     <tr><td>AD (Cisco)</td><td>120</td><td>110</td><td>eBGP 20, iBGP 200</td></tr>
     <tr><td>收敛</td><td>慢（分钟级）</td><td>快（秒级）</td><td>取决于策略，相对较慢</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在 RIP 中，16 跳表示“不可达”。","a":true,"e":"最多 15 跳；16 是“无穷大”的标志。因此 RIP 只适合小型网络。"},
    {"s":"在 OSPF 中，每台路由器都知道整张网络地图（拓扑）——在自己所在的区域内。","a":true,"e":"区域内所有路由器上的链路状态数据库（LSDB）是相同的。"},
    {"s":"BGP 是公司内部路由器之间使用最广泛的协议。","a":false,"e":"BGP 主要用于 AS 之间；AS 内部通常用 OSPF 或其他 IGP。"},
@@ -704,7 +704,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="动态路由（第 1 部分）" data-sub="实践课 13">
-  <h2>动态路由：RIP、OSPF、BGP 协议</h2>
+  <h2>动态路由：RIP、OSPF、BGP协议</h2>
   <div class="callout info"><span class="ct">第 1 次课</span><p>课程大纲为本主题安排了两次课。<b>今天（实践课 13）——基础：</b>三种协议的思想、RIP 与 Bellman–Ford、OSPF 与 Dijkstra、BGP 与 AS_PATH。<b>实践课 14——后续：</b>“数到无穷”与水平分割（split horizon）、OSPF 的 cost 与区域问题、链路故障后的重新收敛、AS 之间的 BGP 策略以及邻居关系故障。</p></div>
   <p class="lead-p">所有实验都在同一条“山谷—共和国主干网”上进行：六台城市路由器，链路速率各不相同。请特别留意<b>安集延—塔什干</b>的直连链路：它最短，但也最慢（10 Mbit/s）。</p>
 
@@ -733,7 +733,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </figure>
 
   <h3>1. RIP：“我的邻居说……”——distance vector</h3>
-  <p>RIP 路由器只知道<b>自己的邻居</b>。它每 30 秒把自己的路由表（“哪个网络有几跳”）发给所有邻居。从邻居那里收到<code>T：1 跳</code>的路由器会推断：“那么对我来说 T 就是 1 + 1 = 2 跳，经由这个邻居”，并在这比当前表项更好时更新路由表。这就是<b>Bellman–Ford</b>方程：</p>
+  <p>RIP 路由器只知道<b>自己的邻居</b>。它每 30 秒把自己的路由表（“哪个网络有几跳”）发给所有邻居。从邻居那里收到<code>T: 1 hop</code>的路由器会推断：“那么对我来说 T 就是 1 + 1 = 2 跳，经由这个邻居”，并在这比当前表项更好时更新路由表。这就是<b>Bellman–Ford</b>方程：</p>
   <div class="callout def"><span class="ct">Bellman–Ford</span><p style="font-family:var(--f-mono)">D<sub>X</sub>(y) = min<sub>v ∈ 邻居</sub> { c(X, v) + D<sub>v</sub>(y) }</p><p>X 到 y 的最佳距离，是对所有邻居取“到邻居的代价 + 邻居通告的到 y 的距离”的最小值。在 RIP 中，每条链路的代价 c = 1（跳）。</p></div>
   <h4>模拟器：传闻如何传播</h4>
   <p>起初每台路由器只知道自己。点击“回合”按钮——所有路由器同时把自己的路由表发给邻居（在真实的 RIP 中这相当于 30 秒）。黄色——本回合发生变化的表项。网络需要几个回合才能收敛？A 到 T 的路径经由哪个邻居？</p>
@@ -793,7 +793,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </ol>
   <pre class="code"><span class="code-cap">Cisco IOS：启用 RIPv2（仅供参考）</span>R1(config)# router rip
 R1(config-router)# version 2
-R1(config-router)# network 192.168.1.0       <span class="tc"># 在哪些接口上运行 RIP</span>
+R1(config-router)# network 192.168.1.0       <span class="tc"># qaysi interfeyslarda RIP ishlaydi</span>
 R1(config-router)# network 10.0.0.0
 R1(config-router)# no auto-summary
 R1# show ip route rip                         <span class="tc"># R 192.168.3.0/24 [120/2] via 10.0.12.2</span></pre>
@@ -802,7 +802,7 @@ R1# show ip route rip                         <span class="tc"># R 192.168.3.0/2
   <h3>2. OSPF：“整张地图都在我手里”——link-state</h3>
   <p>OSPF 路由器先通过 <b>Hello</b> 报文发现邻居，然后每台路由器散发有关自己链路的消息（<b>LSA</b>——Link State Advertisement）。这些消息像洪水一样（flooding）在区域内扩散，最终每台路由器的 <b>LSDB</b>（链路状态数据库）都相同。此后每台路由器以自己为根运行 <b>Dijkstra</b> 算法，构建最便宜路径树（SPF 树）。</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Cost——链路的代价</h4><p><code>cost = 参考带宽 / 接口带宽</code>（取整数部分，至少为 1）。在 Cisco 上默认参考值为 100 Mbit/s：10 Mbit/s → 10，100 Mbit/s → 1，1 Gbit/s → 同样是 1（！）。因此在现代网络中会调大参考值（<code>auto-cost reference-bandwidth</code>）——这是实践课 14 的主题。在我们的主干网上它是 1000 Mbit/s。</p></div>
+    <div class="card"><h4 style="margin-top:0">Cost——链路的代价</h4><p><code>cost = mos yozuv o‘tkazuvchanligi / interfeys o‘tkazuvchanligi</code>（取整数部分，至少为 1）。在 Cisco 上默认参考值为 100 Mbit/s：10 Mbit/s → 10，100 Mbit/s → 1，1 Gbit/s → 同样是 1（！）。因此在现代网络中会调大参考值（<code>auto-cost reference-bandwidth</code>）——这是实践课 14 的主题。在我们的主干网上它是 1000 Mbit/s。</p></div>
     <div class="card"><h4 style="margin-top:0">区域（areas）</h4><p>大型 OSPF 网络被划分为多个区域；中心的<b>区域 0</b>（backbone）连接所有其他区域。LSA 主要在区域内扩散——这减小了 LSDB 的规模和 SPF 的计算量。</p></div>
   </div>
   <h4>模拟器：Dijkstra 逐步演示</h4>
@@ -859,9 +859,9 @@ R1# show ip route rip                         <span class="tc"># R 192.168.3.0/2
   <p>结果：对于 A → T，OSPF 选择<b>A → F → T</b>（cost 1 + 1 = 2），而 RIP 选择直连的慢速链路（1 跳，但 cost 为 100）。同一个网络——两种不同的“头脑”。这就是现代企业网络里几乎不再使用 RIP 的原因。</p>
   <pre class="code"><span class="code-cap">Cisco IOS：启用 OSPF（仅供参考）</span>R1(config)# router ospf 1
 R1(config-router)# router-id 1.1.1.1
-R1(config-router)# network 192.168.1.0 0.0.0.255 area 0     <span class="tc"># 反掩码（wildcard）！</span>
+R1(config-router)# network 192.168.1.0 0.0.0.255 area 0     <span class="tc"># wildcard maska!</span>
 R1(config-router)# network 10.0.12.0 0.0.0.3 area 0
-R1# show ip ospf neighbor                                  <span class="tc"># 邻居及其状态（FULL）</span>
+R1# show ip ospf neighbor                                  <span class="tc"># qo‘shnilar va holat (FULL)</span>
 R1# show ip route ospf                                     <span class="tc"># O 192.168.3.0/24 [110/2] via 10.0.12.2</span></pre>
 
   <h3>3. BGP：自治系统的外交——path vector</h3>
@@ -889,8 +889,8 @@ R1# show ip route ospf                                     <span class="tc"># O 
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习任务" data-sub="练习">
-  <h2>自主练习任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">由易到难：6 道题。最后两道是协议的“心脏”：Bellman–Ford 和 Dijkstra。<code>input()</code> 不要写提示语。</p>
 
   <div class="w-py" id="py-1" data-title="1. OSPF cost 计算器" data-desc="第 1 行：参考带宽（Mbit/s）。第 2 行：各接口速率（Mbit/s，以空格分隔）。对每个速率输出«X Mbit/s -> cost C»：C = 参考带宽 // 速率，但至少为 1。" data-stdin="100\n10 100 1000">
@@ -1233,7 +1233,7 @@ for d in sorted(g):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"哪种协议使用 Dijkstra 算法？","o":["OSPF","RIP","BGP","静态路由"],"a":0,"e":"链路状态协议在每台路由器上计算 SPF（Dijkstra）。"},
    {"q":"邻居：B（代价 2），C（代价 1）。B：“Y = 3”，C：“Y = 5”。按 Bellman–Ford，D(Y) 是多少？","o":["5, via B","6, via C","3, via B","8"],"a":0,"e":"B: 2 + 3 = 5; C: 1 + 5 = 6 → 5, via B."},
    {"q":"在 Cisco 默认设置下（参考值 100 Mbit/s），1 Gbit/s 和 10 Gbit/s 接口的 cost 分别是多少？","o":["两者都是 1","10 和 1","100 和 10","0.1 和 0.01"],"a":0,"e":"即使结果小于 1，cost 也至少为 1——因此需要调大参考值（实践课 14）。"},
@@ -1309,8 +1309,8 @@ for d in sorted(g):
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← 上一课</small><b>实践课 12. 静态路由与配置</b></a><a class="next" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>下一课 →</small><b>实践课 14. 动态路由：RIP、OSPF、BGP 协议</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← 上一课</small><b>实践课 12. 静态路由与配置</b></a><a class="next" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>下一课 →</small><b>实践课 14. 动态路由：RIP、OSPF、BGP协议</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

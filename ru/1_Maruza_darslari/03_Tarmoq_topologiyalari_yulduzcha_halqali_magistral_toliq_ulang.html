@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лекция 3. Топологии сетей: звезда, кольцо, шина, полносвязная и другие — Компьютерные сети</title>
+<title>Лекция 3. Топологии сети: звезда, кольцо, шина, полносвязная и другие — Компьютерные сети</title>
 <meta name="description" content="Посмотрите на карту метро: одни линии расходятся от центра, как лучи, другая кольцом обходит город, а некоторые станции соединяют сразу несколько линий. Сетевые устройства тоже соединяются в разные «формы» — это называется топологией. На этом занятии вы построите звезду, кольцо, шину, mesh ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "Топологии сетей: звезда, кольцо, шина, полносвязная и другие", "lead": "Посмотрите на карту метро: одни линии расходятся от центра, как лучи, другая кольцом обходит город, а некоторые станции соединяют сразу несколько линий. Сетевые устройства тоже соединяются в разные «формы» — это называется <b>топологией</b>. На этом занятии вы сами построите в симуляторе топологии «звезда», «кольцо», «шина», mesh и гибридную, «перережете» кабели и расчётами докажете, какая из них где лучше.", "duration": "2 академических часа (80 минут)", "goals": ["дать определение топологии сети и различать физическую и логическую топологию", "объяснить на примере хаба, коммутатора, Token Ring и Wi-Fi, что физическая и логическая топология могут не совпадать", "нарисовать и показать принцип работы топологий «звезда», «кольцо», «шина», mesh и гибридной", "рассчитать количество кабелей и портов для каждой топологии", "предсказать, как поведёт себя каждая топология при возникновении неисправности", "выбрать подходящую топологию для заданной ситуации и обосновать выбор её преимуществами и недостатками"], "plan": ["Понятие топологии сети и различия между физической и логической топологиями", "Особенности работы, преимущества и недостатки топологий «звезда», «кольцо», «шина», mesh и гибридной"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "Топологии сети: звезда, кольцо, шина, полносвязная и другие", "lead": "Посмотрите на карту метро: одни линии расходятся от центра, как лучи, другая кольцом обходит город, а некоторые станции соединяют сразу несколько линий. Сетевые устройства тоже соединяются в разные «формы» — это называется <b>топологией</b>. На этом занятии вы сами построите в симуляторе топологии «звезда», «кольцо», «шина», mesh и гибридную, «перережете» кабели и расчётами докажете, какая из них где лучше.", "duration": "2 академических часа (80 минут)", "goals": ["дать определение топологии сети и различать физическую и логическую топологию", "объяснить на примере хаба, коммутатора, Token Ring и Wi-Fi, что физическая и логическая топология могут не совпадать", "нарисовать и показать принцип работы топологий «звезда», «кольцо», «шина», mesh и гибридной", "рассчитать количество кабелей и портов для каждой топологии", "предсказать, как поведёт себя каждая топология при возникновении неисправности", "выбрать подходящую топологию для заданной ситуации и обосновать выбор её преимуществами и недостатками"], "plan": ["Понятие топологии сети и различия между физической и логической топологиями", "Особенности работы, преимущества и недостатки топологий «звезда», «кольцо», «шина», mesh и гибридной"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,7 +652,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Лекция · Компьютерные сети</span>
-  <h1>Топологии сетей: звезда, кольцо, шина, полносвязная и другие</h1>
+  <h1>Топологии сети: звезда, кольцо, шина, полносвязная и другие</h1>
   <p class="lead">Посмотрите на карту метро: одни линии расходятся от центра, как лучи, другая кольцом обходит город, а некоторые станции соединяют сразу несколько линий. Сетевые устройства тоже соединяются в разные «формы» — это называется <b>топологией</b>. На этом занятии вы сами построите в симуляторе топологии «звезда», «кольцо», «шина», mesh и гибридную, «перережете» кабели и расчётами докажете, какая из них где лучше.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 3</b></span>
@@ -671,7 +671,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="10 ключевых понятий"><script type="application/json">
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Топология (topology)","d":"Схема взаимного расположения и соединения узлов сети и каналов связи между ними — «форма» сети."},
    {"t":"Физическая топология","d":"Как кабели и устройства <b>на самом деле</b> соединены: какой кабель откуда и куда проложен."},
@@ -1007,11 +1007,11 @@ else:
   <h3>Общее сравнение</h3>
   <div class="table-wrap"><div class="cap">Таблица 3.3. Сравнительная характеристика топологий</div>
   <table><thead><tr><th>Критерий</th><th>Звезда</th><th>Кольцо</th><th>Шина</th><th>Mesh</th><th>Гибридная</th></tr></thead><tbody>
-    <tr><td>Стоимость (кабели, порты)</td><td>средняя</td><td>низкая</td><td>самая низкая</td><td>самая высокая</td><td>средняя–высокая</td></tr>
+    <tr><td>Стоимость (кабели, порты)</td><td>средний</td><td>низкий</td><td>самая низкая</td><td>самая высокая</td><td>средняя–высокая</td></tr>
     <tr><td>Если оборвётся один кабель</td><td>отключается 1 устройство</td><td>кольцо останавливается (при двойном — нет)</td><td>у шины — всё</td><td>незаметно</td><td>часть может отключиться</td></tr>
     <tr><td>Единая точка отказа</td><td>центр</td><td>каждый узел</td><td>кабель шины</td><td>нет</td><td>коммутатор верхнего уровня</td></tr>
-    <tr><td>Расширение</td><td>легко</td><td>трудно</td><td>легко, но скорость падает</td><td>трудно и дорого</td><td>легко</td></tr>
-    <tr><td>Поиск неисправности</td><td>легко</td><td>средняя</td><td>трудно</td><td>сложно</td><td>средняя</td></tr>
+    <tr><td>Расширить</td><td>легко</td><td>сложно</td><td>легко, но скорость падает</td><td>трудно и дорого</td><td>легко</td></tr>
+    <tr><td>Поиск неисправности</td><td>легко</td><td>средний</td><td>сложно</td><td>сложно</td><td>средний</td></tr>
     <tr><td>Применение сегодня</td><td>почти все LAN</td><td>оптические кольца MAN</td><td>промышленные и автомобильные шины</td><td>магистраль Интернета, Wi-Fi mesh</td><td>кампус, предприятие</td></tr>
   </tbody></table></div>
 
@@ -1132,7 +1132,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>← Предыдущее занятие</small><b>Лекция 2. Классификация компьютерных сетей: LAN, MAN, WAN, WLAN</b></a><a class="next" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>Следующее занятие →</small><b>Лекция 4. Физическая и логическая архитектура сети</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По рабочей программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

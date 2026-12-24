@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 12. Статическая маршрутизация и конфигурация — Компьютерные сети</title>
+<title>Практическое занятие 12. Статическая маршрутизация и настройка — Компьютерные сети</title>
 <meta name="description" content="Это занятие 2 по статической маршрутизации (сложные случаи). На практическом занятии 11 вы настраивали цепочку из трёх маршрутизаторов; сегодня вы работаете с сетью из четырёх маршрутизаторов и резервным каналом: административная дистанция и плавающие маршруты, суммирование, рекурсивный поиск — и, что важнее всего, чужая неправильно настроенная">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/12_Statik_marshrutizatsiya_va_konfiguratsiya.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/12_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/12_Statik_marshrutizatsiya_va_konfiguratsiya.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "net", "title": "Статическая маршрутизация и конфигурация", "lead": "Это <b>занятие 2 по статической маршрутизации (сложные случаи)</b>. На практическом занятии 11 вы настраивали цепочку из трёх маршрутизаторов; сегодня вы работаете с сетью из четырёх маршрутизаторов с <b>резервным каналом</b>: административная дистанция и плавающие маршруты, суммирование, рекурсивный поиск — и, что важнее всего, с помощью ping и traceroute «лечите» <b>неисправную сеть</b>, настроенную кем-то другим.", "duration": "2 академических часа (80 минут)", "goals": ["с помощью административной дистанции (AD) определять, какой из нескольких маршрутов к одной сети попадёт в таблицу", "настраивать резервный канал с помощью плавающего (floating) статического маршрута и объяснять его ограничение", "объединять несколько сетей в один суммарный (summary) маршрут и оценивать его риск", "пошагово выполнять рекурсивный поиск (next-hop через next-hop)", "находить и устранять неисправности «нет маршрута», «нет обратного маршрута», «неверная маска» и «петля» с помощью ping, traceroute и show ip route", "моделировать петлю маршрутизации и двустороннюю доставку на Python"], "plan": ["Статическая маршрутизация и конфигурация"], "file": "12_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "net", "title": "Статическая маршрутизация и настройка", "lead": "Это <b>занятие 2 по статической маршрутизации (сложные случаи)</b>. На практическом занятии 11 вы настраивали цепочку из трёх маршрутизаторов; сегодня вы работаете с сетью из четырёх маршрутизаторов с <b>резервным каналом</b>: административная дистанция и плавающие маршруты, суммирование, рекурсивный поиск — и, что важнее всего, с помощью ping и traceroute «лечите» <b>неисправную сеть</b>, настроенную кем-то другим.", "duration": "2 академических часа (80 минут)", "goals": ["с помощью административной дистанции (AD) определять, какой из нескольких маршрутов к одной сети попадёт в таблицу", "настраивать резервный канал с помощью плавающего (floating) статического маршрута и объяснять его ограничение", "объединять несколько сетей в один суммарный (summary) маршрут и оценивать его риск", "пошагово выполнять рекурсивный поиск (next-hop через next-hop)", "находить и устранять неисправности «нет маршрута», «нет обратного маршрута», «неверная маска» и «петля» с помощью ping, traceroute и show ip route", "моделировать петлю маршрутизации и двустороннюю доставку на Python"], "plan": ["Статическая маршрутизация и настройка"], "file": "12_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,22 +652,22 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Статическая маршрутизация и конфигурация</h1>
+  <h1>Статическая маршрутизация и настройка</h1>
   <p class="lead">Это <b>занятие 2 по статической маршрутизации (сложные случаи)</b>. На практическом занятии 11 вы настраивали цепочку из трёх маршрутизаторов; сегодня вы работаете с сетью из четырёх маршрутизаторов с <b>резервным каналом</b>: административная дистанция и плавающие маршруты, суммирование, рекурсивный поиск — и, что важнее всего, с помощью ping и traceroute «лечите» <b>неисправную сеть</b>, настроенную кем-то другим.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 12</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Лечим неисправную сеть</span>
+    <span class="chip">⚡ Лечим сломанную сеть</span>
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>с помощью административной дистанции (AD) определять, какой из нескольких маршрутов к одной сети попадёт в таблицу</li><li>настраивать резервный канал с помощью плавающего (floating) статического маршрута и объяснять его ограничение</li><li>объединять несколько сетей в один суммарный (summary) маршрут и оценивать его риск</li><li>пошагово выполнять рекурсивный поиск (next-hop через next-hop)</li><li>находить и устранять неисправности «нет маршрута», «нет обратного маршрута», «неверная маска» и «петля» с помощью ping, traceroute и show ip route</li><li>моделировать петлю маршрутизации и двустороннюю доставку на Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Статическая маршрутизация и конфигурация</li></ol></div></div><div class="pyto"><p>Вспомните практическое занятие 11: <b>и путь туда, и путь обратно.</b> Сегодня добавляется правило: <b>«Где остановился пакет?»</b> — это покажет traceroute. Зайдите на этот маршрутизатор и выполните <code>show ip route</code> — ответ обычно именно там. Это занятие 2; основы — в практическом занятии 11.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>с помощью административной дистанции (AD) определять, какой из нескольких маршрутов к одной сети попадёт в таблицу</li><li>настраивать резервный канал с помощью плавающего (floating) статического маршрута и объяснять его ограничение</li><li>объединять несколько сетей в один суммарный (summary) маршрут и оценивать его риск</li><li>пошагово выполнять рекурсивный поиск (next-hop через next-hop)</li><li>находить и устранять неисправности «нет маршрута», «нет обратного маршрута», «неверная маска» и «петля» с помощью ping, traceroute и show ip route</li><li>моделировать петлю маршрутизации и двустороннюю доставку на Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Статическая маршрутизация и настройка</li></ol></div></div><div class="pyto"><p>Вспомните практическое занятие 11: <b>и путь туда, и путь обратно.</b> Сегодня добавляется правило: <b>«Где остановился пакет?»</b> — это покажет traceroute. Зайдите на этот маршрутизатор и выполните <code>show ip route</code> — ответ обычно именно там. Это занятие 2; основы — в практическом занятии 11.</p></div></section>
 <div class="hook"><b class="q">В Ташкенте отключился один маршрутизатор — почему весь филиал в Андижане оказался отрезан от дата-центра?</b><p>Потому что на маршрутизаторе Андижана был записан только один путь. Резервный канал через Наманган физически есть, кабель проложен, но маршрутизатор не «знает», что им можно пользоваться. Статический маршрут — это жёсткая инструкция: «иди только так». Сегодня вы научитесь говорить маршрутизатору <b>«если основной путь закрыт, иди по резервному»</b> — и увидите, где этот метод бессилен.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Административная дистанция (AD)","d":"Степень доверия к источнику маршрута (0–255). Меньше — предпочтительнее: connected — 0, static — 1, OSPF — 110, RIP — 120. 255 — «не доверять», маршрут не попадает в таблицу."},
    {"t":"Плавающий статический маршрут (floating static)","d":"Резервный маршрут, намеренно записанный с большой AD: пока основной маршрут в таблице, он «под водой», а когда тот исчезает, он «всплывает»."},
@@ -681,11 +681,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>На практическом занятии 11 мы видели, что маршрутизатор выбирает из таблицы <b>самый длинный префикс</b>. А что, если маршруты к одному и тому же префиксу приходят из двух разных источников (или с двумя разными next-hop)? Тогда маршрутизатор сначала смотрит на <b>административную дистанцию</b>: в таблицу попадает маршрут от источника, которому он доверяет больше; остальные ждут «в запасе».</p>
   <div class="table-wrap"><div class="cap">Таблица 12.1. Основные административные дистанции (Cisco)</div>
-  <table><thead><tr><th>Отправитель</th><th>AD</th><th>Пояснение</th></tr></thead><tbody>
+  <table><thead><tr><th>Источник</th><th>AD</th><th>Пояснение</th></tr></thead><tbody>
     <tr><td>Непосредственно подключённая (C)</td><td>0</td><td>Наибольшее доверие</td></tr>
     <tr><td>Статический маршрут (S)</td><td>1</td><td>По умолчанию; можно изменить в конце команды</td></tr>
     <tr><td>EIGRP (внутренний)</td><td>90</td><td rowspan="3">Динамические протоколы — практические занятия 13–14</td></tr>
@@ -695,7 +695,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Ненадёжный</td><td>255</td><td>Никогда не попадает в таблицу</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">Порядок</span><p>Маршрутизатор принимает решение в два этапа: (1) <b>при занесении в таблицу</b> — наименьшая AD для одного и того же префикса; (2) <b>при отправке пакета</b> — самый длинный префикс среди подходящих записей таблицы. AD не сравнивает префиксы разной длины: RIP-маршрут /24 всё равно «точнее» статического маршрута /16.</p></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Если к одной сети есть два статических маршрута с AD=1 и AD=200, в таблице виден маршрут с AD=1.","a":true,"e":"Меньшая AD — больше доверия. Маршрут с AD=200 ждёт в запасе."},
    {"s":"Маршрут 10.0.0.0/8 с AD=1 побеждает маршрут 10.1.1.0/24 с AD=120, потому что AD меньше.","a":false,"e":"Префиксы разные — оба будут в таблице, и для 10.1.1.x выбирается самый длинный префикс (/24)."},
    {"s":"AD статического маршрута можно указать в конце команды.","a":true,"e":"<code>ip route 172.16.0.0 255.255.252.0 10.0.13.2 200</code>"},
@@ -704,7 +704,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Статические маршруты (часть 2)" data-sub="Практическое 12">
-  <h2>Статическая маршрутизация и конфигурация</h2>
+  <h2>Статическая маршрутизация и настройка</h2>
   <div class="callout info"><span class="ct">Занятие 2</span><p>Это <b>второе</b> из двух одноимённых занятий программы курса. На практическом занятии 11 (занятие 1) мы изучали <code>ip route</code>, маршрут по умолчанию и LPM на цепочечной топологии. Сегодня — сеть из нескольких маршрутизаторов с резервным каналом: AD, плавающие маршруты, суммирование, рекурсия и поиск неисправностей. Если синтаксис <code>ip route</code> ещё вызывает трудности, сначала потренируйтесь в консоли практического занятия 11.</p></div>
   <p class="lead-p">Ситуация: филиал в Андижане (R1) связан с сервером в дата-центре (за R4, 172.16.0.0/22) через <b>Ташкент</b> (R2) основным оптическим каналом, а через <b>Наманган</b> (R3) — резервным каналом. Сеть настраивал прежний администратор — и оставил ошибки.</p>
 
@@ -1259,7 +1259,7 @@ if not topildi:
     print("Ortiqcha marshrut yo‘q")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. Плавающий маршрут: сценарий обрыва" data-desc="Строка 1: основной маршрут «NH AD», строка 2: резервный «NH AD». Строка 3: последовательность событий (например, «down up down»): состояние основного канала. После каждого события выведите «hodisa: NH (AD x)». Считайте, что резерв работает всегда. Если AD резерва не больше AD основного, выведите в первой строке «Xato: zaxira AD asosiydan katta bo‘lishi kerak» и завершите." data-stdin="10.0.12.2 1\n10.0.13.2 200\ndown up down">
+  <div class="w-py" id="py-6" data-title="6. Плавающий маршрут: сценарий обрыва" data-desc="1-я строка: основной маршрут «NH AD», 2-я строка: резервный «NH AD». 3-я строка: последовательность событий (например, «down up down»): состояние основного канала. После каждого события выведите «hodisa: NH (AD x)». Считайте, что резерв всегда работает. Если AD резерва не больше, чем у основного, выведите в первой строке «Xato: zaxira AD asosiydan katta bo‘lishi kerak» и завершите." data-stdin="10.0.12.2 1\n10.0.13.2 200\ndown up down">
   <script type="text/plain" class="kod">
 asosiy_nh, asosiy_ad = input().split()
 zaxira_nh, zaxira_ad = input().split()
@@ -1460,8 +1460,8 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← Предыдущий урок</small><b>Практическое занятие 11. Статическая маршрутизация и конфигурация</b></a><a class="next" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>Следующий урок →</small><b>Практическое занятие 13. Динамическая маршрутизация: протоколы RIP, OSPF, BGP</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>← Предыдущее занятие</small><b>Практическое занятие 11. Статическая маршрутизация и настройка</b></a><a class="next" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>Следующее занятие →</small><b>Практическое занятие 13. Динамическая маршрутизация: протоколы RIP, OSPF, BGP</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

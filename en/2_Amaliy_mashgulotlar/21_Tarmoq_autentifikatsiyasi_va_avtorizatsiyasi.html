@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 21. Network Authentication and Authorization — Computer Networks</title>
+<title>Practical class 21. Network authentication and authorization — Computer Networks</title>
 <meta name="description" content="Why does the university Wi-Fi ask for a login while the guest network does not? Why does a banking app wait for an SMS code even though it knows your password? In the last practical class of the course we put together the AAA system that controls who is getting into the network (authentication), what they may do (authorization) and what they have done (accounting).">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "Network Authentication and Authorization", "lead": "Why does the university Wi-Fi ask for a login while the guest network does not? Why does a banking app wait for an SMS code even though it knows your password? In the last practical class of the course we put together the AAA system that controls <b>who is getting into</b> the network (authentication), <b>what they may do</b> (authorization) and <b>what they have done</b> (accounting): RADIUS and TACACS+, 802.1X, salted hashes and one-time codes — and at the end a capstone audit that ties the whole course together.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell the stages of identification, authentication, authorization and accounting (AAA) apart", "you can explain authentication factors and MFA and compute an HOTP/TOTP code in Python", "you can prove why passwords must be stored not in plain text but with a salt and a slow hash", "you can compare RADIUS and TACACS+ by port, encryption and functions", "you can explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X", "you can model role-based access control (RBAC), a lockout policy and accounting records in a program", "you can combine everything learned during the course and automatically audit a campus network"], "plan": ["Network Authentication and Authorization"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "Network authentication and authorization", "lead": "Why does the university Wi-Fi ask for a login while the guest network does not? Why does a banking app wait for an SMS code even though it knows your password? In the last practical class of the course we put together the AAA system that controls <b>who is getting into</b> the network (authentication), <b>what they may do</b> (authorization) and <b>what they have done</b> (accounting): RADIUS and TACACS+, 802.1X, salted hashes and one-time codes — and at the end a capstone audit that ties the whole course together.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell the stages of identification, authentication, authorization and accounting (AAA) apart", "you can explain authentication factors and MFA and compute an HOTP/TOTP code in Python", "you can prove why passwords must be stored not in plain text but with a salt and a slow hash", "you can compare RADIUS and TACACS+ by port, encryption and functions", "you can explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X", "you can model role-based access control (RBAC), a lockout policy and accounting records in a program", "you can combine everything learned during the course and automatically audit a campus network"], "plan": ["Network authentication and authorization"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Computer Networks</span>
-  <h1>Network Authentication and Authorization</h1>
+  <span class="kicker">Practical class · Computer networks</span>
+  <h1>Network authentication and authorization</h1>
   <p class="lead">Why does the university Wi-Fi ask for a login while the guest network does not? Why does a banking app wait for an SMS code even though it knows your password? In the last practical class of the course we put together the AAA system that controls <b>who is getting into</b> the network (authentication), <b>what they may do</b> (authorization) and <b>what they have done</b> (accounting): RADIUS and TACACS+, 802.1X, salted hashes and one-time codes — and at the end a capstone audit that ties the whole course together.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 21</b></span>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">21</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can tell the stages of identification, authentication, authorization and accounting (AAA) apart</li><li>you can explain authentication factors and MFA and compute an HOTP/TOTP code in Python</li><li>you can prove why passwords must be stored not in plain text but with a salt and a slow hash</li><li>you can compare RADIUS and TACACS+ by port, encryption and functions</li><li>you can explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X</li><li>you can model role-based access control (RBAC), a lockout policy and accounting records in a program</li><li>you can combine everything learned during the course and automatically audit a campus network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Network Authentication and Authorization</li></ol></div></div><div class="pyto"><p>Compare AAA with an airport: passport control is <b>authentication</b>, which flights the boarding pass lets you board is <b>authorization</b>, the cameras and the logbook are <b>accounting</b>. If one is missing, the others work only by halves.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can tell the stages of identification, authentication, authorization and accounting (AAA) apart</li><li>you can explain authentication factors and MFA and compute an HOTP/TOTP code in Python</li><li>you can prove why passwords must be stored not in plain text but with a salt and a slow hash</li><li>you can compare RADIUS and TACACS+ by port, encryption and functions</li><li>you can explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X</li><li>you can model role-based access control (RBAC), a lockout policy and accounting records in a program</li><li>you can combine everything learned during the course and automatically audit a campus network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Network authentication and authorization</li></ol></div></div><div class="pyto"><p>Compare AAA with an airport: passport control is <b>authentication</b>, which flights the boarding pass lets you board is <b>authorization</b>, the cameras and the logbook are <b>accounting</b>. If one is missing, the others work only by halves.</p></div></section>
 <div class="hook"><b class="q">They found out your password. Can your account still stay safe?</b><p>The student Malika used her LMS password on several sites. One of them was hacked, and the password database leaked onto the Internet. The next day someone tried to log in to the university system in Malika’s name — the password was right, but the system asked for the <b>6-digit code</b> on her phone. The attacker had no phone. The login was denied, Malika received a warning, and the administrator saw in the log which IP the attempt came from. In this small story all three “A”s of AAA worked. Today we learn to build them at the network level — on Wi-Fi, a switch port and a router console.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -683,8 +683,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <figure class="fig">
     <svg viewBox="0 0 760 200" role="img" aria-label="AAA stages" style="width:100%;height:auto">
       <defs><marker id="a21-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F43F5E"/></marker></defs>
@@ -728,7 +728,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="AAA, RADIUS, 802.1X" data-sub="Topic 21.1">
-  <h2>Network Authentication and Authorization</h2>
+  <h2>Network authentication and authorization</h2>
   <p class="lead-p">Three sample tasks: storing a password correctly, configuring AAA through RADIUS on a router, and 802.1X on a switch port. Two simulators: the 802.1X/RADIUS exchange and a password-strength meter. Then you compute one-time codes (HOTP) yourself.</p>
 
   <h3>Sample task 1. How should a password be stored?</h3>
@@ -739,7 +739,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>A salt + a slow hash (bcrypt, scrypt, Argon2, PBKDF2)</td><td><code>aziz | $argon2id$…tuz…xesh</code></td><td>Each password has to be guessed separately and very slowly — strong passwords are practically never found</td></tr>
   </tbody></table></div>
   <ol class="steps">
-    <li><div class="st-title">At registration</div><p>Generate a random salt for each user (for example, 16 bytes), compute <code>hash = H(salt + password)</code> and write <b>the salt and the hash</b> to the database. The password itself is stored nowhere.</p></li>
+    <li><div class="st-title">At registration</div><p>Generate a random salt for each user (for example, 16 bytes), compute <code>xesh = H(tuz + parol)</code> and write <b>the salt and the hash</b> to the database. The password itself is stored nowhere.</p></li>
     <li><div class="st-title">At login</div><p>Take the user’s salt from the database, recompute the hash with the entered password and compare it with the stored one (<code>hmac.compare_digest</code> — a timing-safe comparison).</p></li>
     <li><div class="st-title">Why “slow”?</div><p>0.1 seconds is unnoticeable for a user, but if every guess takes the attacker 0.1 seconds, billions of attempts take years. For simplicity the tasks in this lesson use SHA-256, but a real system uses Argon2id or bcrypt.</p></li>
   </ol>
@@ -938,7 +938,7 @@ interface GigabitEthernet1/0/5
   </script></div>
 
   <h3>One-time codes: how do HOTP and TOTP work?</h3>
-  <p>The authenticator app on the phone and the server know the same <b>secret key</b> (shared once through a QR code). Computing a code: <code>HMAC-SHA1(key, counter)</code> → “dynamic truncation” (the low 4 bits of the last byte give an offset, 4 bytes are taken from that place, and the highest bit is dropped) → <code>mod 10<sup>6</sup></code>. In TOTP the counter = <code>Unix time // 30</code>, so the code changes every 30 seconds and works even without the Internet.</p>
+  <p>The authenticator app on the phone and the server know the same <b>secret key</b> (shared once through a QR code). Computing a code: <code>HMAC-SHA1(kalit, hisoblagich)</code> → “dynamic truncation” (the low 4 bits of the last byte give an offset, 4 bytes are taken from that place, and the highest bit is dropped) → <code>mod 10<sup>6</sup></code>. In TOTP the counter = <code>Unix vaqti // 30</code>, so the code changes every 30 seconds and works even without the Internet.</p>
   <div class="w-py" id="py-2" data-title="Sample: RFC 4226 test vectors" data-desc="The first 5 codes with the official key from the RFC 4226 appendix. The result must be 755224, 287082, 359152, 969429, 338314.">
   <script type="text/plain" class="kod">
 import hmac, hashlib, struct
@@ -972,7 +972,7 @@ for n in range(5):
   <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks — from a password policy to accounting. Use <code>input()</code> without a prompt text. All logins and passwords are training samples.</p>
 
-  <div class="w-py" id="py-3" data-title="1. A password policy checker" data-desc="A password is entered. The rules, in this order: at least 12 characters; an upper-case letter; a lower-case letter; a digit; a special character (neither a letter nor a digit); not in the LUGAT list when converted to lower case. Print the unmet ones in the form «Yetishmaydi: kamida 12 belgi, raqam» (the names: kamida 12 belgi — at least 12 characters, katta harf — upper-case letter, kichik harf — lower-case letter, raqam — digit, maxsus belgi — special character, mashhur parol emas — not a popular password). If all are met — «Parol siyosatga mos»." data-stdin="Andijon2026">
+  <div class="w-py" id="py-3" data-title="1. A password policy checker" data-desc="A password is entered. The rules, in this order: at least 12 characters; an uppercase letter; a lowercase letter; a digit; a special character (neither a letter nor a digit); not in the LUGAT list when converted to lowercase. Print the unmet ones in the form «Yetishmaydi: kamida 12 belgi, raqam» (names: kamida 12 belgi, katta harf, kichik harf, raqam, maxsus belgi, mashhur parol emas). If all are met — «Parol siyosatga mos»." data-stdin="Andijon2026">
   <script type="text/plain" class="kod">
 LUGAT = ["qwerty123456", "password1234", "123456789012", "admin1234567", "andijon2026!"]
 p = input()
@@ -1166,7 +1166,7 @@ print(f"Ochiq portlar: {ochiq}/{n}")
     <tr><td>No lockout policy</td><td>Unlimited brute-force</td><td>Limiting attempts, delays, MFA</td></tr>
     <tr><td>The error message tells apart “No such login” / “Wrong password”</td><td>The attacker finds out which logins exist</td><td>A general “Wrong login or password” for the outside user</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-10" data-bug data-title="Bug hunt: 3 errors in a login check" data-desc="The program must read a login and a password, check them with a salted SHA-256 and print «OK» or «Login yoki parol noto‘g‘ri» (“Wrong login or password”; exactly this message also for an unknown login). Find three errors." data-stdin="aziz\nAndijon#2026">
+  <div class="w-py" id="py-10" data-bug data-title="Bug hunt: 3 errors in a login check" data-desc="The program must read a login and password, verify them with salted SHA-256 and print «OK» or «Login yoki parol noto‘g‘ri» (exactly the same message for an unknown login too). Find three bugs." data-stdin="aziz\nAndijon#2026">
   <script type="text/plain" class="kod">
 import hashlib
 BAZA = {"aziz": ("x7Qp", "df729a6e260314a0e9b926dfc602b7194cf886386f04cfb3770abc4efa0c1d71")}
@@ -1202,7 +1202,7 @@ else:
   <div class="boss">
     <h3>Boss level: a mini-RADIUS server with MFA</h3>
     <p>Write a simplified AAA server for the department Wi-Fi <span class="xp">+70 XP</span>. The user database is in the code: a salt, a hash, a role, an HOTP key (or <code>None</code> — no MFA) and a counter.</p>
-    <p><b>Input:</b> n, then n lines <code>login password otp</code> (for a user without MFA put <code>-</code> in place of otp).<br>
+    <p><b>Input:</b> n, then n lines <code>login parol otp</code> (for a user without MFA put <code>-</code> in place of otp).<br>
     <b>Rules</b> (in this order): no such login → <code>Access-Reject: login (foydalanuvchi yo‘q)</code>; the hash does not match → <code>(parol xato)</code>; if there is a key, otp must equal one of the HOTP codes from the counter’s current value c to c+2, otherwise <code>(OTP xato)</code>; on a match, counter = the found value + 1 (so a code cannot be reused!).<br>
     Success: <code>Access-Accept: login (rol=talaba, VLAN=20)</code>. At the end <code>Accept: a, Reject: b</code>.</p>
     <div class="w-py" id="py-11" data-title="Mini-RADIUS + MFA" data-stdin="7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508" data-rows="18">
@@ -1303,13 +1303,13 @@ print(f"Accept: {qabul}, Reject: {rad}")
     </svg>
     <figcaption>Fig. 21.2. The course “metro map”: the stops of the practical classes and the two lines that connect them.</figcaption>
   </figure>
-  <p><b>Task:</b> an audit program that checks the inventory of devices on a campus network. Each device line: <code>name ip/prefix gateway services</code> (services separated by commas, for example <code>ssh,https</code>). The checks and messages (in this order) <span class="xp">+100 XP</span>:</p>
+  <p><b>Task:</b> an audit program that checks the inventory of devices on a campus network. Each device line: <code>nom ip/prefiks shlyuz xizmatlar</code> (services separated by commas, for example <code>ssh,https</code>). The checks and messages (in this order) <span class="xp">+100 XP</span>:</p>
   <ol>
     <li>the IP is the network or broadcast address of its own subnet (if the prefix is 30 or smaller) → <code>IP tarmoq/broadcast manzili</code> <i>(subnetting)</i>;</li>
     <li>the gateway does not belong to the device’s subnet → <code>Shlyuz boshqa subnetda</code> <i>(default gateway, CIDR)</i>;</li>
     <li>the services contain <code>telnet</code> → <code>Telnet (SSH ishlating)</code>; <code>ftp</code> → <code>FTP (SFTP ishlating)</code>; <code>http</code> is there and <code>https</code> is not → <code>HTTP (HTTPS qo‘shing)</code>; <code>snmp-public</code> → <code>SNMP community public</code>; <code>pptp</code> → <code>PPTP (IKEv2/WireGuard)</code> <i>(services, SNMP, VPN, security)</i>.</li>
   </ol>
-  <p>For each device print <code>name: OK</code> or <code>name: message1; message2</code>, and at the end <code>Moslik: k/n</code> (the number of devices without problems).</p>
+  <p>For each device print <code>nom: OK</code> or <code>nom: xabar1; xabar2</code>, and at the end <code>Moslik: k/n</code> (the number of devices without problems).</p>
   <div class="w-py" id="py-12" data-title="Capstone: an audit of the campus network" data-stdin="5\nR1 10.10.0.1/24 10.10.0.1 ssh\nSW1 10.10.20.5/24 10.10.20.1 ssh,snmp-public\nSRV 10.10.30.10/24 10.10.31.1 https,ssh\nCAM 10.10.40.255/24 10.10.40.1 http,telnet\nVPN 203.0.113.2/30 203.0.113.1 pptp,https" data-rows="18">
   <script type="text/plain" class="kod">
 import ipaddress
@@ -1441,7 +1441,7 @@ print(f"Moslik: {ok}/{n}")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>← Previous lesson</small><b>Practical class 20. Fundamentals of Network Security and Types of Threats</b></a><span class="ph"></span></nav>
+<nav class="pager"><a class="prev" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>← Previous lesson</small><b>Practical class 20. Fundamentals of network security and types of threats</b></a><span class="ph"></span></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>

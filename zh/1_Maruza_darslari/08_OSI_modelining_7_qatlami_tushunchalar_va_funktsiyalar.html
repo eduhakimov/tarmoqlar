@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 8：OSI 模型的 7 层：概念与功能 — 计算机网络</title>
+<title>讲座 8. OSI模型的7个层次——概念与功能 — 计算机网络</title>
 <meta name="description" content="你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是 OSI 模型的 7 层。本课你将了解每一层各做什么">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "net", "title": "OSI 模型的 7 层：概念与功能", "lead": "你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是<b>OSI 模型的 7 层</b>。本课你将了解每一层各做什么，通过动画一步步观察消息如何变成“套娃”（封装），并练习按层查找网络故障。", "duration": "2 个学时（80 分钟）", "goals": ["按顺序说出 OSI 模型的 7 层，并解释每一层的作用", "了解每一层数据单元（PDU）的名称——比特、帧、数据包、段、数据", "把协议和设备（Ethernet、IP、TCP、HTTP、集线器、交换机、路由器）对应到相应的层", "区分层与层之间的纵向（服务）通信和横向（协议）通信", "在头部层面描述封装与解封装的过程", "按层“自下而上”分析网络故障"], "plan": ["OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能", "层与层之间的相互作用，以及封装与解封装的过程"], "file": "08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "net", "title": "OSI模型的7个层次——概念与功能", "lead": "你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是<b>OSI 模型的 7 层</b>。本课你将了解每一层各做什么，通过动画一步步观察消息如何变成“套娃”（封装），并练习按层查找网络故障。", "duration": "2 个学时（80 分钟）", "goals": ["按顺序说出 OSI 模型的 7 层，并解释每一层的作用", "了解每一层数据单元（PDU）的名称——比特、帧、数据包、段、数据", "把协议和设备（Ethernet、IP、TCP、HTTP、集线器、交换机、路由器）对应到相应的层", "区分层与层之间的纵向（服务）通信和横向（协议）通信", "在头部层面描述封装与解封装的过程", "按层“自下而上”分析网络故障"], "plan": ["OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能", "层与层之间的相互作用，以及封装与解封装的过程"], "file": "08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -652,7 +652,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
-  <h1>OSI 模型的 7 层：概念与功能</h1>
+  <h1>OSI模型的7个层次——概念与功能</h1>
   <p class="lead">你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是<b>OSI 模型的 7 层</b>。本课你将了解每一层各做什么，通过动画一步步观察消息如何变成“套娃”（封装），并练习按层查找网络故障。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 8</b></span>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回想这个术语，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"OSI 模型","d":"ISO 于 1984 年采纳的 7 层参考模型（ISO 7498）。它把网络任务划分为若干逻辑部分。"},
    {"t":"层（layer）","d":"一组特定的任务。每一层使用下一层提供的服务，并向上一层提供服务。"},
@@ -757,8 +757,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>7</td><td>应用层</td><td>需要哪种服务？</td><td>URL、域名</td><td>数据</td><td>—</td></tr>
     <tr><td>6</td><td>表示层</td><td>采用什么形式？</td><td>—</td><td>数据</td><td>—</td></tr>
     <tr><td>5</td><td>会话层</td><td>如何管理对话？</td><td>会话标识符</td><td>数据</td><td>—</td></tr>
-    <tr><td>4</td><td>传输层协议</td><td>交给哪个程序？是否可靠送达？</td><td>端口</td><td>段 / 数据报</td><td>（防火墙）</td></tr>
-    <tr><td>3</td><td>网络层</td><td>去哪个网络？走哪条路径？</td><td>IP 地址</td><td>数据包</td><td>路由器</td></tr>
+    <tr><td>4</td><td>传输层</td><td>交给哪个程序？是否可靠送达？</td><td>端口</td><td>段 / 数据报</td><td>（防火墙）</td></tr>
+    <tr><td>3</td><td>网络</td><td>去哪个网络？走哪条路径？</td><td>IP 地址</td><td>数据包</td><td>路由器</td></tr>
     <tr><td>2</td><td>链路层</td><td>在这个网段里发给谁？</td><td>MAC 地址</td><td>帧</td><td>交换机、网卡</td></tr>
     <tr><td>1</td><td>物理层</td><td>比特如何变成信号？</td><td>—</td><td>比特</td><td>集线器、线缆、中继器</td></tr>
   </tbody></table></div>
@@ -787,7 +787,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="m08-q"></div>
     <div class="m08-b"></div>
     <div class="m08-fb">请选择答案。</div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary m08-next" type="button">下一个情形 →</button><button class="btn sm m08-re" type="button">↺ 重来</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m08-next" type="button">下一个场景 →</button><button class="btn sm m08-re" type="button">↺ 重来</button></div>
   </div>
   <script>
   (function(){
@@ -1051,8 +1051,8 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="检测">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 8 结业测试"><script type="application/json">
   [{"q":"OSI 模型的第 4 层是哪一层？","o":["Transport","Tarmoq","Seans","Kanal"],"a":0,"e":"1 物理层，2 数据链路层，3 网络层，4 传输层。"},
    {"q":"数据链路层的 PDU 叫什么？","o":["帧（frame）","数据包","Segment","位数"],"a":0,"e":"帧是第 2 层的数据单元。"},
@@ -1136,8 +1136,8 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>← 上一课</small><b>讲座 7：网络电缆与连接介质：双绞线、同轴电缆、光纤等</b></a><a class="next" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>下一课 →</small><b>讲座 9：TCP/IP 模型及其与 OSI 的比较</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲（KOT1306）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>← 上一课</small><b>讲座 7. 网络电缆与连接介质：双绞线、同轴电缆、光纤等</b></a><a class="next" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>下一课 →</small><b>讲座 9. TCP/IP模型及其与OSI的比较</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 4. Subnetting – разделение сетей на более мелкие сегменты — Компьютерные сети</title>
+<title>Практическое занятие 4. Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты — Компьютерные сети</title>
 <meta name="description" content="На практическом занятии 3 мы делили сеть на равные части. Но в жизни подразделения неравны: Wi-Fi библиотеки нужно 300 адресов, а каналу между маршрутизаторами — всего 2. Это 2-е занятие по subnetting: подсети разных размеров (VLSM), реальный план адресов для здания университета, каналы «точка–точка»">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "net", "title": "Subnetting – разделение сетей на более мелкие сегменты", "lead": "На практическом занятии 3 мы делили сеть на <b>равные</b> части. Но в жизни подразделения неравны: Wi-Fi библиотеки нужно 300 адресов, а каналу между маршрутизаторами — всего 2. Это <b>2-е занятие по subnetting</b>: подсети разных размеров (<b>VLSM</b>), реальный план адресов для здания университета, каналы «точка–точка» (/30, /31), настройка интерфейсов в консоли маршрутизатора в стиле Cisco и поиск неисправностей: неверная маска, неверный шлюз, пересекающиеся подсети.", "duration": "2 академических часа (80 минут)", "goals": ["вы можете объяснить разницу между FLSM и VLSM и расчётом показать, как VLSM экономит адреса", "вы можете составить план VLSM по списку требований по правилу «начинать с самого большого»", "вы можете применять подсети /30 и /31 для каналов «точка–точка»", "вы можете назначать адреса интерфейсам маршрутизатора по плану VLSM и читать вывод show ip interface brief и show ip route", "вы можете выявлять ошибки: неверную маску, шлюз в другой подсети, выдачу хосту адреса сети/broadcast и пересекающиеся подсети", "вы можете автоматизировать планирование и проверку VLSM с помощью программы на Python"], "plan": ["Subnetting – разделение сетей на более мелкие сегменты"], "file": "04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "net", "title": "Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты", "lead": "На практическом занятии 3 мы делили сеть на <b>равные</b> части. Но в жизни подразделения неравны: Wi-Fi библиотеки нужно 300 адресов, а каналу между маршрутизаторами — всего 2. Это <b>2-е занятие по subnetting</b>: подсети разных размеров (<b>VLSM</b>), реальный план адресов для здания университета, каналы «точка–точка» (/30, /31), настройка интерфейсов в консоли маршрутизатора в стиле Cisco и поиск неисправностей: неверная маска, неверный шлюз, пересекающиеся подсети.", "duration": "2 академических часа (80 минут)", "goals": ["вы можете объяснить разницу между FLSM и VLSM и расчётом показать, как VLSM экономит адреса", "вы можете составить план VLSM по списку требований по правилу «начинать с самого большого»", "вы можете применять подсети /30 и /31 для каналов «точка–точка»", "вы можете назначать адреса интерфейсам маршрутизатора по плану VLSM и читать вывод show ip interface brief и show ip route", "вы можете выявлять ошибки: неверную маску, шлюз в другой подсети, выдачу хосту адреса сети/broadcast и пересекающиеся подсети", "вы можете автоматизировать планирование и проверку VLSM с помощью программы на Python"], "plan": ["Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты"], "file": "04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,22 +652,22 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Subnetting – разделение сетей на более мелкие сегменты</h1>
+  <h1>Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</h1>
   <p class="lead">На практическом занятии 3 мы делили сеть на <b>равные</b> части. Но в жизни подразделения неравны: Wi-Fi библиотеки нужно 300 адресов, а каналу между маршрутизаторами — всего 2. Это <b>2-е занятие по subnetting</b>: подсети разных размеров (<b>VLSM</b>), реальный план адресов для здания университета, каналы «точка–точка» (/30, /31), настройка интерфейсов в консоли маршрутизатора в стиле Cisco и поиск неисправностей: неверная маска, неверный шлюз, пересекающиеся подсети.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 4</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🚇 <b>Симуляторы пакетов</b></span>
-    <span class="chip">⚡ Каждому подразделению — свой размер</span>
+    <span class="chip">⚡ Каждому отделу — свой размер</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы можете объяснить разницу между FLSM и VLSM и расчётом показать, как VLSM экономит адреса</li><li>вы можете составить план VLSM по списку требований по правилу «начинать с самого большого»</li><li>вы можете применять подсети /30 и /31 для каналов «точка–точка»</li><li>вы можете назначать адреса интерфейсам маршрутизатора по плану VLSM и читать вывод show ip interface brief и show ip route</li><li>вы можете выявлять ошибки: неверную маску, шлюз в другой подсети, выдачу хосту адреса сети/broadcast и пересекающиеся подсети</li><li>вы можете автоматизировать планирование и проверку VLSM с помощью программы на Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Subnetting – разделение сетей на более мелкие сегменты</li></ol></div></div><div class="pyto"><p>Единственное золотое правило VLSM: <b>начинайте с самого большого требования</b>. Если сначала разместить мелкие подсети, для большого блока может не остаться «ровного» места — как если сначала разбросать в чемодане мелочи, а потом не суметь втиснуть куртку. Магическое число и навык AND с практического занятия 3 сегодня нужны на каждом шагу.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы можете объяснить разницу между FLSM и VLSM и расчётом показать, как VLSM экономит адреса</li><li>вы можете составить план VLSM по списку требований по правилу «начинать с самого большого»</li><li>вы можете применять подсети /30 и /31 для каналов «точка–точка»</li><li>вы можете назначать адреса интерфейсам маршрутизатора по плану VLSM и читать вывод show ip interface brief и show ip route</li><li>вы можете выявлять ошибки: неверную маску, шлюз в другой подсети, выдачу хосту адреса сети/broadcast и пересекающиеся подсети</li><li>вы можете автоматизировать планирование и проверку VLSM с помощью программы на Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</li></ol></div></div><div class="pyto"><p>Единственное золотое правило VLSM: <b>начинайте с самого большого требования</b>. Если сначала разместить мелкие подсети, для большого блока может не остаться «ровного» места — как если сначала разбросать в чемодане мелочи, а потом не суметь втиснуть куртку. Магическое число и навык AND с практического занятия 3 сегодня нужны на каждом шагу.</p></div></section>
 <div class="hook"><b class="q">Выдавать 62 адреса там, где нужно 2, — это расточительство?</b><p>Если все подсети /26, как на практическом занятии 3, то даже канал между двумя маршрутизаторами получит 62 адреса, а используются только 2. 60 адресов уходят «в воздух». А 300 устройств библиотеки вообще не поместятся! Поэтому в реальных проектах каждому подразделению выдают подсеть <b>своего размера</b>. Сегодня мы составим такой план для здания университета и «оживим» его в консоли маршрутизатора.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"VLSM","d":"Variable Length Subnet Mask — использование масок разной длины внутри одной сети: каждая подсеть имеет размер, соответствующий требованию."},
    {"t":"План адресов (IP plan)","d":"Таблица подсетей, шлюзов и резервных блоков, выделенных каждому подразделению, каналу и серверу."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p><b>Напоминание с практического занятия 3:</b> блок = 256 − октет маски; сеть = (октет // блок) × блок; хосты = 2<sup>h</sup> − 2; h по требованию: 2<sup>h</sup> − 2 ≥ H. Сегодня к ним добавятся три новые идеи.</p>
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Начинайте с самого большого</h4><p>Отсортируйте требования по убыванию числа хостов и размещайте их друг за другом. Тогда каждый блок начинается с адреса, «выровненного» по его размеру.</p></div>
@@ -702,7 +702,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </section>
 
 <section class="sec" data-toc="Subnetting: занятие 2" data-sub="Практика 4">
-  <h2>Subnetting – разделение сетей на более мелкие сегменты</h2>
+  <h2>Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</h2>
   <div class="callout info"><span class="ct">Занятие 2 · сложные случаи</span><p>Это <b>второе</b> из двух занятий по subnetting. Маска, AND, магическое число и равные подсети изучены на <b>практическом занятии 3</b> — они не повторяются, а используются как инструменты. Новое сегодня: VLSM, план реального проекта, каналы /30–/31, консоль маршрутизатора и поиск неисправностей.</p></div>
 
   <h3>Образец задания 1. План VLSM для здания университета</h3>
@@ -1018,7 +1018,7 @@ b = ipaddress.ip_network(input().strip(), strict=False)
 print("Ustma-ust: ha" if a.overlaps(b) else "Ustma-ust: yo‘q")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4. Диагностика настроек хоста" data-desc="Две строки: «IP/префикс» хоста и IP шлюза. Выведите первую найденную проблему: «Xato: tarmoq manzili», «Xato: broadcast manzili», «Xato: shlyuz boshqa subnetda», «Xato: shlyuz va xost bir xil». Если проблем нет — «Sozlama to‘g‘ri»." data-stdin="10.20.2.170/27\n10.20.2.129">
+  <div class="w-py" id="py-4" data-title="4. Диагностика настроек хоста" data-desc="Две строки: «IP/префикс» хоста и IP шлюза. Выведите первую найденную проблему: «Xato: tarmoq manzili», «Xato: broadcast manzili», «Xato: shlyuz boshqa subnetda», «Xato: shlyuz va xost bir xil». Если проблемы нет — «Sozlama to‘g‘ri»." data-stdin="10.20.2.170/27\n10.20.2.129">
   <script type="text/plain" class="kod">
 import ipaddress
 xost = ipaddress.ip_interface(input().strip())
@@ -1287,8 +1287,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Предыдущее занятие</small><b>Практическое занятие 3. Subnetting – разделение сетей на более мелкие сегменты</b></a><a class="next" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Следующее занятие →</small><b>Практическое занятие 5. Ручное назначение IP-адресов и их автоматическое получение (DHCP)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← Предыдущее занятие</small><b>Практическое занятие 3. Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</b></a><a class="next" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>Следующее занятие →</small><b>Практическое занятие 5. Назначение IP-адресов вручную и их автоматическое получение (DHCP)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

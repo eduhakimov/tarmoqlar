@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 3. Subnetting – разделение сетей на более мелкие сегменты — Компьютерные сети</title>
+<title>Практическое занятие 3. Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты — Компьютерные сети</title>
 <meta name="description" content="Университет получил от провайдера одну сеть 192.168.10.0/24, но деканат, компьютерный класс, библиотека и гостевой Wi-Fi не должны в ней смешиваться. Решение — subnetting: разделение одной большой сети на несколько небольших сегментов. Это 1-е занятие по subnetting: маска, префикс, операция AND">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "Subnetting – разделение сетей на более мелкие сегменты", "lead": "Университет получил от провайдера одну сеть 192.168.10.0/24, но деканат, компьютерный класс, библиотека и гостевой Wi-Fi не должны в ней смешиваться. Решение — <b>subnetting</b>: разделение одной большой сети на несколько небольших сегментов. Это <b>1-е занятие по subnetting</b>: вы научитесь <b>вручную</b>считать маску, префикс, операцию AND, «магическое число» и подсети равного размера, а затем проверять результат в Python. На 2-м занятии (практическое занятие 4) эти знания пригодятся для VLSM, реального проекта и поиска неисправностей.", "duration": "2 академических часа (80 минут)", "goals": ["вы можете переводить маску сети и запись префикса (/n) друг в друга", "вы можете вручную найти адрес сети, применив операцию AND к IP-адресу и маске", "вы можете быстро вычислять сеть, broadcast и диапазон хостов методом «магического числа» (размера блока)", "вы можете определять нужный префикс по требованию к числу хостов, а число занимаемых бит — по требованию к числу подсетей", "вы можете разделить сеть на подсети равного размера и составить полную таблицу подсетей", "вы можете расчётом обосновать, находятся ли два адреса в одной подсети"], "plan": ["Subnetting – разделение сетей на более мелкие сегменты"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты", "lead": "Университет получил от провайдера одну сеть 192.168.10.0/24, но деканат, компьютерный класс, библиотека и гостевой Wi-Fi не должны в ней смешиваться. Решение — <b>subnetting</b>: разделение одной большой сети на несколько небольших сегментов. Это <b>1-е занятие по subnetting</b>: вы научитесь <b>вручную</b>считать маску, префикс, операцию AND, «магическое число» и подсети равного размера, а затем проверять результат в Python. На 2-м занятии (практическое занятие 4) эти знания пригодятся для VLSM, реального проекта и поиска неисправностей.", "duration": "2 академических часа (80 минут)", "goals": ["вы можете переводить маску сети и запись префикса (/n) друг в друга", "вы можете вручную найти адрес сети, применив операцию AND к IP-адресу и маске", "вы можете быстро вычислять сеть, broadcast и диапазон хостов методом «магического числа» (размера блока)", "вы можете определять нужный префикс по требованию к числу хостов, а число занимаемых бит — по требованию к числу подсетей", "вы можете разделить сеть на подсети равного размера и составить полную таблицу подсетей", "вы можете расчётом обосновать, находятся ли два адреса в одной подсети"], "plan": ["Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -652,7 +652,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <main>
 <header class="hero">
   <span class="kicker">Практическое занятие · Компьютерные сети</span>
-  <h1>Subnetting – разделение сетей на более мелкие сегменты</h1>
+  <h1>Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</h1>
   <p class="lead">Университет получил от провайдера одну сеть 192.168.10.0/24, но деканат, компьютерный класс, библиотека и гостевой Wi-Fi не должны в ней смешиваться. Решение — <b>subnetting</b>: разделение одной большой сети на несколько небольших сегментов. Это <b>1-е занятие по subnetting</b>: вы научитесь <b>вручную</b>считать маску, префикс, операцию AND, «магическое число» и подсети равного размера, а затем проверять результат в Python. На 2-м занятии (практическое занятие 4) эти знания пригодятся для VLSM, реального проекта и поиска неисправностей.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 3</b></span>
@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы можете переводить маску сети и запись префикса (/n) друг в друга</li><li>вы можете вручную найти адрес сети, применив операцию AND к IP-адресу и маске</li><li>вы можете быстро вычислять сеть, broadcast и диапазон хостов методом «магического числа» (размера блока)</li><li>вы можете определять нужный префикс по требованию к числу хостов, а число занимаемых бит — по требованию к числу подсетей</li><li>вы можете разделить сеть на подсети равного размера и составить полную таблицу подсетей</li><li>вы можете расчётом обосновать, находятся ли два адреса в одной подсети</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Subnetting – разделение сетей на более мелкие сегменты</li></ol></div></div><div class="pyto"><p>Отложите калькулятор на этом занятии! Сначала считайте вручную, потом проверяйте заданием в Python или виджетом. Больше всего на экзамене и в реальной работе вам поможет <b>магическое число</b>: 256 − «интересный» октет маски. На практическом занятии 4 мы построим VLSM именно на этом навыке.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы можете переводить маску сети и запись префикса (/n) друг в друга</li><li>вы можете вручную найти адрес сети, применив операцию AND к IP-адресу и маске</li><li>вы можете быстро вычислять сеть, broadcast и диапазон хостов методом «магического числа» (размера блока)</li><li>вы можете определять нужный префикс по требованию к числу хостов, а число занимаемых бит — по требованию к числу подсетей</li><li>вы можете разделить сеть на подсети равного размера и составить полную таблицу подсетей</li><li>вы можете расчётом обосновать, находятся ли два адреса в одной подсети</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</li></ol></div></div><div class="pyto"><p>Отложите калькулятор на этом занятии! Сначала считайте вручную, потом проверяйте заданием в Python или виджетом. Больше всего на экзамене и в реальной работе вам поможет <b>магическое число</b>: 256 − «интересный» октет маски. На практическом занятии 4 мы построим VLSM именно на этом навыке.</p></div></section>
 <div class="hook"><b class="q">Почему одна большая сеть — это плохо?</b><p>Представьте, что 500 телефонов в общежитии, бухгалтерские компьютеры деканата и принтеры библиотеки находятся в одной сети: каждое broadcast-сообщение слышат все (сеть «шумит»), вирус одного студента легко доберётся до бухгалтерии, а поиск неисправности превращается в поиск иголки в стоге сена. Метро — тоже не одна гигантская линия, а несколько линий. Сегодня мы научимся так же делить сеть на «линии».</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Subnetting (разбиение на подсети)","d":"Разделение одной IP-сети на несколько более мелких сетей (подсетей) путём «заимствования» части битов хоста."},
    {"t":"Маска подсети (subnet mask)","d":"32-битное число: слева подряд идущие 1 (сетевая часть), справа 0 (часть хоста). Например, 255.255.255.192."},
@@ -681,8 +681,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Напоминание из теории" data-sub="Повторение">
-  <h2>Напоминание из теории</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <p>На практическом занятии 1 мы рассмотрели классовые адреса: класс C — это /24, то есть 254 хоста. Subnetting «сдвигает» жёсткую границу класса: мы берём несколько бит из части хоста и добавляем их к сетевой части. Чем больше бит мы берём, тем больше подсетей получаем, но тем они меньше.</p>
   <div class="table-wrap"><div class="cap">Таблица 3.1. Маски для последнего октета (главная шпаргалка)</div>
   <table><thead><tr><th>Префикс</th><th>Маска</th><th>Последний октет (двоичный)</th><th>Магическое число</th><th>Подсетей в /24</th><th>Хостов/подсеть</th></tr></thead><tbody>
@@ -697,7 +697,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>Число подсетей</h4><p><code>2<sup>s</sup></code>, где s — число заимствованных бит.</p></div>
     <div class="feature"><div class="ic">2</div><h4>Число хостов</h4><p><code>2<sup>h</sup> − 2</code>, где h — число оставшихся бит хоста (h = 32 − префикс).</p></div>
-    <div class="feature"><div class="ic">3</div><h4>Размер блока</h4><p><code>256 − октет маски</code> — подсети начинаются с этого шага.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Размер блока</h4><p><code>256 − niqob okteti</code> — подсети начинаются с этого шага.</p></div>
   </div>
   <pre class="code"><span class="code-cap">Python: побитовые операции и ipaddress</span>ip   = <span class="tn">0xC0A80A4D</span>                     <span class="tc"># 192.168.10.77 как одно число</span>
 mask = (<span class="tn">0xFFFFFFFF</span> &lt;&lt; (<span class="tn">32</span> - <span class="tn">26</span>)) &amp; <span class="tn">0xFFFFFFFF</span>   <span class="tc"># маска /26</span>
@@ -709,7 +709,7 @@ n = ipaddress.ip_network(<span class="ts">"192.168.10.77/26"</span>, strict=<spa
 </section>
 
 <section class="sec" data-toc="Subnetting: занятие 1" data-sub="Практика 3">
-  <h2>Subnetting – разделение сетей на более мелкие сегменты</h2>
+  <h2>Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</h2>
   <div class="callout info"><span class="ct">Занятие 1 · основы</span><p>Это <b>первое</b> из двух занятий по subnetting: маска, AND, магическое число и разбиение на подсети равного размера (FLSM) — всё вручную. На <b>занятии 2 (практическое занятие 4)</b> рассматриваются подсети разных размеров (VLSM), проект для университета, каналы «точка–точка», консоль маршрутизатора и поиск неисправностей.</p></div>
 
   <h3>Образец задания 1. В какой подсети находится 192.168.10.77/26? (метод AND)</h3>
@@ -739,7 +739,7 @@ n = ipaddress.ip_network(<span class="ts">"192.168.10.77/26"</span>, strict=<spa
     <li><div class="st-title">Таблица с использованием размера блока</div><p>Записываем с шагом 256 − 192 = 64:</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">Таблица 3.2. 192.168.10.0/24 → 4 × /26</div>
-  <table><thead><tr><th>№</th><th>Сетевой</th><th>Первый хост</th><th>Последний хост</th><th>Широковещание (broadcast)</th><th>Для кого</th></tr></thead><tbody>
+  <table><thead><tr><th>№</th><th>Сеть</th><th>Первый хост</th><th>Последний хост</th><th>Широковещание (broadcast)</th><th>Для кого</th></tr></thead><tbody>
     <tr><td>1</td><td>192.168.10.0/26</td><td>.1</td><td>.62</td><td>.63</td><td>Деканат</td></tr>
     <tr><td>2</td><td>192.168.10.64/26</td><td>.65</td><td>.126</td><td>.127</td><td>Компьютерный класс</td></tr>
     <tr><td>3</td><td>192.168.10.128/26</td><td>.129</td><td>.190</td><td>.191</td><td>Библиотека</td></tr>
@@ -1110,8 +1110,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_IPv6_adreslash_va_tuzilishi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 2. Адресация IPv6 и её структура</b></a><a class="next" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>Следующее занятие →</small><b>Практическое занятие 4. Subnetting – разделение сетей на более мелкие сегменты</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_IPv6_adreslash_va_tuzilishi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 2. Адресация IPv6 и её структура</b></a><a class="next" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>Следующее занятие →</small><b>Практическое занятие 4. Разбиение на подсети (subnetting) — деление сетей на небольшие сегменты</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

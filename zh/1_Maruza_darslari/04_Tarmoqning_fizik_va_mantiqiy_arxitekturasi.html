@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 4：网络的物理与逻辑架构 — 计算机网络</title>
+<title>讲座 4. 网络的物理与逻辑架构 — 计算机网络</title>
 <meta name="description" content="同一个网络可以用两种“眼睛”来看。物理的眼睛看到线缆、端口、机柜和房间：“哪根线插在哪里？”。逻辑的眼睛看到地址、网段和数据流：“谁能和谁通信，走哪条路径？”。本课你将学习这两种视角，更重要的是，在模拟器中看到它们是如何">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html">
@@ -658,7 +658,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>讲座 4</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 用两双眼睛看</span>
+    <span class="chip">⚡ 用两只眼睛看</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -668,7 +668,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"物理架构","d":"网络的实体部分：设备放在哪里，用什么线缆或无线电连接，连到哪个端口。"},
    {"t":"逻辑架构","d":"数据如何组织和传输：地址、子网、VLAN、路由、服务。"},
@@ -678,7 +678,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"结构化布线系统","d":"建筑物内线缆网络的标准结构（TIA-568、ISO/IEC 11801）：工作区、水平线缆、主干、配线柜。"},
    {"t":"Patch-panel","d":"机柜中的配线面板：墙上插座引来的线缆在这里“端接”，再用一根短跳线连到交换机。"},
    {"t":"VLAN","d":"Virtual LAN——在一台物理交换机内部划分出多个独立逻辑网络的技术（IEEE 802.1Q）。"},
-   {"t":"广播域（broadcast domain）","d":"一条广播消息能到达的设备集合。每个 VLAN/子网都是独立的广播域；路由器把它们隔开。"},
+   {"t":"广播域","d":"一条广播消息能到达的设备集合。每个 VLAN/子网都是独立的广播域；路由器把它们隔开。"},
    {"t":"物理 / 逻辑拓扑","d":"物理——线缆的形状（例如星型）。逻辑——信号或数据如何流转（例如集线器上的共享总线）。"}
   ]
   </script></div>
@@ -701,8 +701,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="table-wrap"><div class="cap">表 4.1　传输介质、接口及典型用途</div>
   <table><thead><tr><th>介质</th><th>信号</th><th>接口 / 连接器</th><th>典型距离</th><th>使用场合</th></tr></thead><tbody>
     <tr><td>双绞线（Cat5e/Cat6）</td><td>电信号</td><td>RJ-45 端口</td><td>最长 100 m</td><td>从工作区到机柜</td></tr>
-    <tr><td>光纤（多模）</td><td>光</td><td>SFP/SFP+ 模块，LC 连接器</td><td>数百米</td><td>楼层之间和楼宇之间（主干）</td></tr>
-    <tr><td>光纤（单模）</td><td>光</td><td>SFP 模块，LC/SC</td><td>数公里</td><td>楼宇之间、城市之间，运营商线路</td></tr>
+    <tr><td>光纤（多模）</td><td>光照</td><td>SFP/SFP+ 模块，LC 连接器</td><td>数百米</td><td>楼层之间和楼宇之间（主干）</td></tr>
+    <tr><td>光纤（单模）</td><td>光照</td><td>SFP 模块，LC/SC</td><td>数公里</td><td>楼宇之间、城市之间，运营商线路</td></tr>
     <tr><td>无线电（Wi-Fi）</td><td>电磁波</td><td>天线，Wi-Fi 模块</td><td>房间/楼层</td><td>笔记本电脑、手机；移动用户</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">你知道吗？</span><p>许多现代接入点和 IP 摄像头还<b>通过网线</b>获取电力——这就是 PoE（Power over Ethernet，IEEE 802.3af/at）技术。因此规划物理架构时，不仅要考虑交换机的端口数，还要考虑功率预算。</p></div>
@@ -761,7 +761,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>要素</th><th>示例</th><th>回答什么问题</th></tr></thead><tbody>
     <tr><td>编址方案</td><td>财务 <code>10.10.10.0/24</code>，学生 <code>10.10.20.0/24</code></td><td>谁的“家”在哪个网络？</td></tr>
     <tr><td>VLAN</td><td>VLAN 10 — 财务，VLAN 20 — 学生，VLAN 30 — 访客 Wi-Fi</td><td>在同一台交换机上，谁和谁在同一组？</td></tr>
-    <tr><td>广播域（broadcast domain）</td><td>每个 VLAN 是独立的域</td><td>广播（ARP、DHCP Discover）能传多远？</td></tr>
+    <tr><td>广播域</td><td>每个 VLAN 是独立的域</td><td>广播（ARP、DHCP Discover）能传多远？</td></tr>
     <tr><td>路由</td><td>R1：VLAN 之间的路由，通往 Internet 的默认路由</td><td>通过哪条路径到达另一个组？</td></tr>
     <tr><td>服务和规则</td><td>DHCP、DNS；“学生 → 财务：禁止”</td><td>什么被允许，什么不被允许？</td></tr>
   </tbody></table></div>
@@ -803,7 +803,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="m04-bar">
       <span class="m04-tg"><button class="btn sm on" type="button" data-v="p">物理视图</button> <button class="btn sm" type="button" data-v="l">逻辑视图</button></span>
       <span style="margin-left:8px">数据包：</span>
-      <select class="m04-s" aria-label="源"></select><span>→</span><select class="m04-d" aria-label="目的"></select>
+      <select class="m04-s" aria-label="来源"></select><span>→</span><select class="m04-d" aria-label="目的"></select>
       <button class="btn sm primary m04-go" type="button">发送 ▶</button>
     </div>
     <svg viewBox="0 0 720 300" role="img" aria-label="楼宇网络的物理视图和逻辑视图">
@@ -898,7 +898,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout note"><span class="ct">工程师守则</span><p>查找故障时要<b>自下而上</b>：先查物理（指示灯亮不亮、线缆是否连接），再查逻辑（地址、VLAN、路由）。如果没有物理连接，检查逻辑配置毫无意义。这一方法在 OSI 模型中被系统化（讲座 8）。</p></div>
 
   <h3>小程序：统计广播域</h3>
-  <p>管理员需要根据设备表快速了解每个 VLAN 中有多少台设备——也就是每个广播域的大小。下面的程序<code>读取“设备 VLAN”</code>数据对，并按 VLAN 编号排序输出结果。</p>
+  <p>管理员需要根据设备表快速了解每个 VLAN 中有多少台设备——也就是每个广播域的大小。下面的程序<code>qurilma VLAN</code>数据对，并按 VLAN 编号排序输出结果。</p>
   <div class="w-py" id="py-1" data-title="广播域" data-desc="第一行是 N，接着 N 行“设备 VLAN”。对每个 VLAN（按升序）输出“VLAN X: N ta qurilma”，最后输出“Broadcast domenlari: K”。" data-stdin="6\nbuxgalter1 10\nkassir 10\nsinf1 20\nsinf3 20\nmehmon 30\nserver 99">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -962,14 +962,14 @@ print("Broadcast domenlari:", len(sanoq))
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="复习">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
   [{"q":"下列哪一项属于物理架构？","o":["接在交换机端口上的 Cat6 线缆","IP 编址方案","VLAN 20","访问规则"],"a":0,"e":"线缆和端口是实体要素。其余都是逻辑的。"},
    {"q":"结构化布线系统中水平线缆的最大长度是多少？","o":["90 m","100 m","50 m","300 m"],"a":0,"e":"水平（永久链路）部分为 90 m，加上跳线整条信道为 100 m。"},
    {"q":"连接楼层机柜与主机柜的线缆叫什么？","o":["主干（backbone）","Patch-kord","水平线缆","Krossover"],"a":0,"e":"主干是网络的“主干道”。"},
    {"q":"把光纤接入交换机通常使用什么？","o":["SFP 模块","RJ-45 端口","RJ-11 连接器","USB 适配器"],"a":0,"e":"SFP——可更换的光（或铜）模块。"},
-   {"q":"哪一项是逻辑架构的要素？","o":["广播域（broadcast domain）","Patch-panel","19 英寸机架","线槽"],"a":0,"e":"广播域是由配置决定的逻辑概念。"},
+   {"q":"哪一项是逻辑架构的要素？","o":["广播域","Patch-panel","19 英寸机架","线槽"],"a":0,"e":"广播域是由配置决定的逻辑概念。"},
    {"q":"同一台交换机上、但属于不同 VLAN 的两台计算机之间，数据包如何传输？","o":["通过 L3 设备（路由器）","直接在交换机内部","根本不通，也不可能通","只能通过 Wi-Fi"],"a":0,"e":"不同 VLAN——不同网络；它们在路由器上连接。"},
    {"q":"对于使用集线器构建的网络，哪一组是正确的？","o":["物理——星型，逻辑——共享总线","物理——总线型，逻辑——星型","两者都是环型","两者都是网状"],"a":0,"e":"线缆汇聚到中心，但信号扩散给所有设备。"},
    {"q":"哪种更改通常最便宜、最快？","o":["把端口划到另一个 VLAN","给新楼层拉线缆","把铜缆主干换成光纤","安装新机柜"],"a":0,"e":"逻辑更改只是配置。"},
@@ -1041,8 +1041,8 @@ print("Broadcast domenlari:", len(sanoq))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><small>← 上一课</small><b>讲座 3：网络拓扑：星型、环型、总线型、全连接及其他</b></a><a class="next" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>下一课 →</small><b>讲座 5：网络工作原理：分组传输与流式传输</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机网络”课程大纲 (KOT1306) · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><small>← 上一课</small><b>讲座 3. 网络拓扑：星型、环型、总线型、全连接型等</b></a><a class="next" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>下一课 →</small><b>讲座 5. 网络工作原理：分组传输与流式传输</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

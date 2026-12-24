@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 3. Network Topologies: Star, Ring, Bus, Full Mesh and Others — Computer Networks</title>
+<title>Lecture 3. Network topologies: star, ring, bus, fully connected and others — Computer Networks</title>
 <meta name="description" content="Look at a metro map: some lines spread from the center like rays, one circles the city as a ring, and some stations link several lines. Network devices are connected in different “shapes” too — we call this topology. In this lesson you will build star, ring, bus, mesh ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "Network Topologies: Star, Ring, Bus, Full Mesh and Others", "lead": "Look at a metro map: some lines spread from the center like rays, one circles the city as a ring, and some stations link several lines. Network devices are connected in different “shapes” too — we call this <b>topology</b>. In this lesson you will build star, ring, bus, mesh and hybrid topologies yourself in a simulator, “cut” the cables, and prove with calculations which one is best where.", "duration": "2 academic hours (80 minutes)", "goals": ["define network topology and distinguish physical from logical topology", "explain, using a hub, a switch, Token Ring and Wi-Fi as examples, that physical and logical topology may not match", "draw and show how star, ring, bus, mesh and hybrid topologies work", "calculate the number of cables and ports for each topology", "predict how each topology “behaves” when a failure occurs", "choose a suitable topology for a given situation and justify it with its advantages and disadvantages"], "plan": ["The concept of network topology and the differences between physical and logical topologies", "How star, ring, bus, mesh and hybrid topologies work, and their advantages and disadvantages"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "Network topologies: star, ring, bus, fully connected and others", "lead": "Look at a metro map: some lines spread from the center like rays, one circles the city as a ring, and some stations link several lines. Network devices are connected in different “shapes” too — we call this <b>topology</b>. In this lesson you will build star, ring, bus, mesh and hybrid topologies yourself in a simulator, “cut” the cables, and prove with calculations which one is best where.", "duration": "2 academic hours (80 minutes)", "goals": ["define network topology and distinguish physical from logical topology", "explain, using a hub, a switch, Token Ring and Wi-Fi as examples, that physical and logical topology may not match", "draw and show how star, ring, bus, mesh and hybrid topologies work", "calculate the number of cables and ports for each topology", "predict how each topology “behaves” when a failure occurs", "choose a suitable topology for a given situation and justify it with its advantages and disadvantages"], "plan": ["The concept of network topology and the differences between physical and logical topologies", "How star, ring, bus, mesh and hybrid topologies work, and their advantages and disadvantages"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -651,8 +651,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Computer Networks</span>
-  <h1>Network Topologies: Star, Ring, Bus, Full Mesh and Others</h1>
+  <span class="kicker">Lecture · Computer networks</span>
+  <h1>Network topologies: star, ring, bus, fully connected and others</h1>
   <p class="lead">Look at a metro map: some lines spread from the center like rays, one circles the city as a ring, and some stations link several lines. Network devices are connected in different “shapes” too — we call this <b>topology</b>. In this lesson you will build star, ring, bus, mesh and hybrid topologies yourself in a simulator, “cut” the cables, and prove with calculations which one is best where.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 3</b></span>
@@ -973,9 +973,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="table-wrap"><div class="cap">Table 3.2. Resources for n computers (n ≥ 3)</div>
   <table><thead><tr><th>Topology</th><th>Number of cables</th><th>Ports on one computer</th><th>Central device</th><th>Cables at n = 10</th></tr></thead><tbody>
     <tr><td>Star</td><td><code>n</code></td><td>1</td><td>switch, n ports</td><td>10</td></tr>
-    <tr><td>Ring</td><td><code>n</code></td><td>2</td><td>none</td><td>10</td></tr>
+    <tr><td>Ring</td><td><code>n</code></td><td>2</td><td>no</td><td>10</td></tr>
     <tr><td>Bus</td><td><code>1</code> bus + <code>n</code> connections</td><td>1</td><td>none (2 terminators)</td><td>1 + 10</td></tr>
-    <tr><td>Full mesh</td><td><code>n·(n−1)/2</code></td><td><code>n−1</code></td><td>none</td><td>45</td></tr>
+    <tr><td>Full mesh</td><td><code>n·(n−1)/2</code></td><td><code>n−1</code></td><td>no</td><td>45</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-1" data-title="Topology counter" data-desc="Input: the topology name (yulduz, halqa, shina or mesh — star, ring, bus or mesh, entered in Uzbek exactly as written here) and the number of computers n (n ≥ 3). Output: “Kabellar: X” and on the next line “Port/kompyuter: Y”. For the bus, count the bus as 1 cable too (n+1 in total). An unknown name — “Noma’lum topologiya”." data-stdin="mesh\n6">
   <script type="text/plain" class="kod">
@@ -1008,10 +1008,10 @@ else:
   <div class="table-wrap"><div class="cap">Table 3.3. Comparative characteristics of topologies</div>
   <table><thead><tr><th>Criterion</th><th>Star</th><th>Ring</th><th>Bus</th><th>Mesh</th><th>Hybrid</th></tr></thead><tbody>
     <tr><td>Cost (cables, ports)</td><td>medium</td><td>low</td><td>lowest</td><td>highest</td><td>medium–high</td></tr>
-    <tr><td>If one cable is cut</td><td>1 device is cut off</td><td>the ring stops (with a dual ring — no)</td><td>on a bus — everything</td><td>not noticeable</td><td>a part may be cut off</td></tr>
-    <tr><td>Single point of failure</td><td>the center</td><td>every node</td><td>the bus cable</td><td>none</td><td>the upper-level switch</td></tr>
-    <tr><td>Expansion</td><td>easy</td><td>hard</td><td>easy, but speed drops</td><td>hard and expensive</td><td>easy</td></tr>
-    <tr><td>Finding faults</td><td>easy</td><td>medium</td><td>hard</td><td>complex</td><td>medium</td></tr>
+    <tr><td>If one cable is cut</td><td>1 device is cut off</td><td>the ring stops (with a dual ring — no)</td><td>on a bus — everything</td><td>imperceptible</td><td>a part may be cut off</td></tr>
+    <tr><td>Single point of failure</td><td>the center</td><td>every node</td><td>the bus cable</td><td>no</td><td>the upper-level switch</td></tr>
+    <tr><td>Extend</td><td>easy</td><td>difficult</td><td>easy, but speed drops</td><td>hard and expensive</td><td>easy</td></tr>
+    <tr><td>Finding faults</td><td>easy</td><td>medium</td><td>difficult</td><td>complex</td><td>medium</td></tr>
     <tr><td>Use today</td><td>almost all LANs</td><td>MAN optical rings</td><td>industrial and automotive buses</td><td>Internet backbone, Wi-Fi mesh</td><td>campus, enterprise</td></tr>
   </tbody></table></div>
 
@@ -1057,7 +1057,7 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
   [{"q":"What is network topology?","o":["The scheme of connecting nodes and communication channels","The number of computers in the network","The type of cable","The network speed"],"a":0,"e":"Topology is the “shape” of the network."},
@@ -1131,7 +1131,7 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>← Previous lesson</small><b>Lecture 2. Classification of Computer Networks: LAN, MAN, WAN, WLAN</b></a><a class="next" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>Next lesson →</small><b>Lecture 4. Physical and Logical Architecture of the Network</b></a></nav>
+<nav class="pager"><a class="prev" href="02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><small>← Previous lesson</small><b>Lecture 2. Classification of computer networks: LAN, MAN, WAN, WLAN</b></a><a class="next" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>Next lesson →</small><b>Lecture 4. Physical and logical architecture of a network</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Networks” course syllabus (KOT1306) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
