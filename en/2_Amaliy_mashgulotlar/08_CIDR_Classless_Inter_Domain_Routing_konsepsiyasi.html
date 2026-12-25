@@ -854,7 +854,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   </script>
 
   <h3>Test runs: first predict, then check</h3>
-  <div class="w-trials" data-title="Predict the result in advance"><script type="application/json">
+  <div class="w-trials" data-title="Predict the result"><script type="application/json">
   [{"t":"Strict network notation","task":"<pre class=\"code\">import ipaddress\nprint(ipaddress.ip_network(\"192.168.10.77/26\"))</pre>","predict":{"q":"What happens?","o":["192.168.10.64/26","192.168.10.77/26","a ValueError","192.168.10.0/26"],"a":2},"result":"<b>ValueError</b>: 192.168.10.77/26 has host bits set","why":"<code>ip_network</code> is strict by default (strict=True): the host bits must be zero.","more":"Fix: <code>ip_network(\"192.168.10.77/26\", strict=False)</code> or <code>ip_interface(...)</code>.network."},
    {"t":"Hosts in 255.255.254.0","task":"<p>The mask is 255.255.254.0.</p>","predict":{"q":"How many host addresses are there?","o":["254","510","512","1022"],"a":1},"result":"<b>510</b>","why":"254 = 7 ones → /23. 2<sup>9</sup> − 2 = 510."},
    {"t":"Hosts in /31","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"What is the output?","o":["[] — empty","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Error"],"a":1},"result":"Both addresses are hosts.","why":"According to RFC 3021, on a /31 point-to-point link the network and broadcast addresses are not used — both addresses are given to the routers. Python 3.8+ counts it this way."},

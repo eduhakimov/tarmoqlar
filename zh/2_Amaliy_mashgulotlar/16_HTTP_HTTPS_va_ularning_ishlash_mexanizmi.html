@@ -877,7 +877,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   </tbody></table></div>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"片段会发给服务器吗？","task":"<p>在浏览器中打开了 <code>https://uzum.uz/katalog?sahifa=2#filtr</code>。</p>","predict":{"q":"请求行中的路径是什么样的？","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"# 之后的部分（片段）只在浏览器中使用，不会发送给服务器。主机名在 Host 头中。","more":"片段用于跳转到同一页面内的某个部分。"},
    {"t":"Content-Length 与乌兹别克语字母","task":"<p>服务器正文：<code>Salom, o‘quvchi!</code>（UTF-8）。其中有 16 个字符，“‘”在 UTF-8 中占 3 个字节。</p>","predict":{"q":"Content-Length 等于多少？","o":["16","17","18","32"],"a":2},"result":"<code>Content-Length: 18</code>","why":"Content-Length 表示的是<b>字节</b>数而不是字符数：15 个 ASCII 字符 × 1 + “‘” × 3 = 18。","more":"在 Python 中：<code>len(matn.encode(\"utf-8\"))</code>。"},
    {"t":"HTTP → HTTPS","task":"<p>学生输入了 <code>http://hemis.adu.uz</code>，服务器返回了 <code>301 Moved Permanently</code> 以及 <code>Location: https://hemis.adu.uz/</code>。</p>","predict":{"q":"第一个请求是加密的吗？","o":["是，因为服务器返回了 301","不是——它是以普通 HTTP 发出的","只有 cookie 被加密","只有 Host 被加密"],"a":1},"result":"不是，第一个请求是明文发出的","why":"重定向只保护<b>后续</b>的请求。因此网站会发送 HSTS 头部（<code>Strict-Transport-Security</code>）——下次浏览器会直接使用 HTTPS。","more":"在地址栏中始终以 https:// 开头输入，是个好习惯。"},

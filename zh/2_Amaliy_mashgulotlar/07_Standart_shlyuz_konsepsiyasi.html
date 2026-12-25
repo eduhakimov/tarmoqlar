@@ -775,7 +775,7 @@ Trace complete.</pre></div><p>第 1 跳是网关（R1）。第 3 行的 <code>*<
         <option value="192.168.1.11">PC-B 192.168.1.11</option>
         <option value="192.168.2.20" selected>PC-C 192.168.2.20</option>
         <option value="192.168.2.30">服务器 192.168.2.30</option>
-        <option value="8.8.8.8">互联网 8.8.8.8</option>
+        <option value="8.8.8.8">Internet 8.8.8.8</option>
         <option value="192.168.1.99">192.168.1.99（不存在）</option>
       </select></label>
       <button class="btn sm primary a07-go" type="button">发送 ▶</button>
@@ -975,7 +975,7 @@ Trace complete.</pre></div><p>第 1 跳是网关（R1）。第 3 行的 <code>*<
   </script>
 
   <h3>测试用例：先预测，再在模拟器中验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"掩码变成了 /16","task":"<p>在实验 1 中选择“掩码错误：255.255.0.0”的情形，修复 R1 G0/1 之后，向 PC-C（192.168.2.20）发送。</p>","predict":{"q":"会发生什么？","o":["Yetkaziladi","Destination host unreachable —— 计算机认为 PC-C 是本地的","General failure","Request timed out"],"a":1},"result":"<i>Reply from 192.168.1.10: Destination host unreachable.</i>","why":"使用 /16 时，192.168.1.10 和 192.168.2.20 都落在 192.168.0.0 网络中。计算机绕过网关，直接向 PC-C 发送 ARP——没有回应，因为 PC-C 位于另一个网段。","more":"与此同时，8.8.8.8 却能通！掩码错误会带来奇怪的表现，比如“有些网站能打开，有些不能”。"},
    {"t":"网关是邻近的计算机","task":"<p>在“网关 = PC-B”的情形下向 8.8.8.8 发送。</p>","predict":{"q":"Windows 会怎么说？","o":["Request timed out","General failure","Destination host unreachable","Reply from 8.8.8.8"],"a":0},"result":"<i>Request timed out.</i>","why":"PC-B 应答了 ARP（它是活着的），帧发往了它，但 PC-B 不是路由器，会把数据包丢弃。没有任何应答。","more":"这三条错误信息分别代表不同的原因：General failure —— 根本无法发送；unreachable —— ARP 无应答，或路由器说“没有路由”；timed out —— 数据包已发出，但没有收到应答。"},
    {"t":"从路由器发出的第一个 ping","task":"<p>在 R1 控制台中配置完 G0/1 后，执行两次 <code>ping 192.168.2.20</code>。</p>","predict":{"q":"第一次的结果是什么？","o":["!!!!!","..!!!","!!!!.",".!!!!"],"a":3},"result":"<code>.!!!!</code> —— 80 percent，第二次是 <code>!!!!!</code>","why":"第一个数据包在 R1 用 ARP 询问 PC-C 的 MAC 时等待并被丢弃。之后 MAC 会保存在 ARP 表中。","more":"<code>show arp</code> —— 看看是否出现了新条目。"},

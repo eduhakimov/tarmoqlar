@@ -962,7 +962,7 @@ PPP adapter Ofis-VPN:
   2    43 ms    41 ms    42 ms  10.2.0.10</div>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"PPTP 与防火墙","task":"<p>防火墙中只开放了 <code>TCP 1723</code>。用户尝试用 PPTP 连接。</p>","predict":{"q":"会发生什么？","o":["一切正常","控制通道能建立，但数据无法通过（通常是“Error 619/806”）","连接根本无法开始","只有 DNS 可用"],"a":1},"result":"连接会“卡住”，或因出错而断开。","why":"数据包不是通过 TCP，而是通过 <b>GRE（IP 协议 47）</b>传输的。如果防火墙不放行 GRE，隧道内就不会有任何数据流动。","more":"因此，PPTP 需要同时开放“TCP 1723 + GRE”。L2TP/IPSec 则需要 UDP 500、UDP 4500 和 ESP。"},
    {"t":"AH 与 NAT","task":"<p>分部网关位于运营商的 NAT 之后。管理员只用 <b>AH</b> 配置了 IPSec。</p>","predict":{"q":"隧道能工作吗？","o":["能，AH 不受 NAT 影响","不能——NAT 会改变 IP 地址，使 AH 的完整性校验失败","能，但很慢","只在 IPv6 中"],"a":1},"result":"数据包在接收端被<b>丢弃</b>。","why":"AH 还会对外层 IP 报头签名。NAT 替换了源地址之后，签名就对不上了。","more":"解决办法：ESP + NAT-T（UDP 4500）。现代 IPSec 几乎总是使用 ESP。"},
    {"t":"MTU 问题","task":"<p>隧道已建立，<code>ping 10.2.0.10</code> 正常，但内部 Web 门户的页面会“卡住”，打不开。</p>","predict":{"q":"最可能的原因是什么？","o":["DNS 错误","大数据包加上隧道开销后超过 1500，被丢弃了（MTU/MSS）","服务器关机了","线缆断了"],"a":1},"result":"小数据包（ping）能通过，大的 TCP 段不能。","why":"ESP 会给 1500 字节的内层数据包增加约 60–70 字节。如果设置了 DF 标志，而 ICMP “Fragmentation needed” 消息又被阻止，数据包就会悄无声息地消失。","more":"常见的解决办法：减小隧道接口的 MTU，并使用 TCP MSS clamping（例如 <code>ip tcp adjust-mss 1360</code>）。"},

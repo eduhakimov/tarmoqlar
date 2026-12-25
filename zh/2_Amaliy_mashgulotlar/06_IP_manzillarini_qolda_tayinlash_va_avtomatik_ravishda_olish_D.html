@@ -1057,7 +1057,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"没有排除项的地址池","task":"<p>在 TTJ-R1 控制台中，<b>不写 excluded-address</b>，只写 <code>ip dhcp pool TTJ</code>、<code>network 192.168.10.0 255.255.255.0</code>、<code>default-router 192.168.10.1</code>、<code>dns-server 8.8.8.8</code>，然后连接 PC1。</p>","predict":{"q":"PC1 会得到哪个地址？","o":["192.168.10.2","192.168.10.21","192.168.10.1","169.254.x.x"],"a":0},"result":"<code>192.168.10.2</code>（+ 冲突警告）","why":"路由器不会分配自己的接口（.1），而是选第一个空闲地址。而 .2 正好在留给静态设备的范围内。","more":"真实的路由器在分配地址前会先用 ping 检查（conflict detection），但不要依赖这一点 —— 要写上排除项。"},
    {"t":"错误的 network","task":"<p>在地址池中写 <code>network 192.168.11.0 255.255.255.0</code>（而接口是 192.168.10.1/24），然后连接 PC2。</p>","predict":{"q":"结果如何？","o":["得到地址 192.168.11.x","169.254.x.x —— 没有应答","得到 192.168.10.x","路由器报错"],"a":1},"result":"<i>unable to contact your DHCP server</i> → 169.254.x.x","why":"路由器查找与收到请求的接口所在网络（192.168.10.0/24）匹配的地址池。192.168.11.0 是另一个网络，没有匹配的地址池。","more":"对于经由中继到达的请求，地址池按 giaddr 选择。"},
    {"t":"租约续期","task":"<p>租期为 8 小时。计算机在 09:00 获得地址，服务器在 12:00 关闭。</p>","predict":{"q":"计算机什么时候会断网？","o":["17:00 —— 租约结束时","12:00 —— 立刻","13:00 —— 在 T1 时","永远不会"],"a":0},"result":"在 T1（13:00）和 T2（16:00）时的续租尝试都失败；17:00 时地址丢失。","why":"租约有效期间不需要服务器。客户端只有在租期结束时才放弃地址。","more":"8 小时 × 50% = 4 小时 → 13:00；× 87.5% = 7 小时 → 16:00。"},

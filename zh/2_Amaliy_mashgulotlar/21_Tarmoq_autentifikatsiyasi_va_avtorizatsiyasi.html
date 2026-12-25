@@ -953,7 +953,7 @@ for n in range(5):
   </script></div>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"RADIUS 宕机了","task":"<p>路由器上配置了：<code>aaa authentication login default group RAD-GRP local</code>。RADIUS 服务器宕机了。管理员想用本地的 <code>zaxira</code> 账号登录。</p>","predict":{"q":"能登录吗？","o":["能——因为服务器没有应答，所以转向本地数据库","不能——只能用 RADIUS","能，但不需要密码","路由器会重启"],"a":0},"result":"可以登录（超时之后）。","why":"只有当前一个方式<b>没有应答</b>（出错/超时）时，才会尝试列表中的下一个方式。","more":"如果服务器在线并返回“Access-Reject”，就不会转向本地数据库——否则备用账号就会变成后门。"},
    {"t":"密码相同，哈希就相同吗？","task":"<p>Aziz 和 Malika 选了同一个密码。数据库保存的是加盐的 SHA-256，两人的盐不同。</p>","predict":{"q":"数据库中的哈希……","o":["相同","不同","其中一个为空","会报错"],"a":1},"result":"不同。","why":"H(盐1 + 密码) ≠ H(盐2 + 密码)。攻击者看数据库，无法知道谁选了相同的密码。","more":"盐不是秘密——它和哈希一起公开保存。它的作用是迫使攻击者对每个密码单独猜解。"},
    {"t":"TOTP 与时钟","task":"<p>学生手机上的时钟慢了 3 分钟。服务器接受偏差在 ±1 步（30 秒）以内的 TOTP 验证码。</p>","predict":{"q":"验证码会被接受吗？","o":["Ha","不会——验证码属于另一个时间窗口","只在偶数分钟时","会收到短信"],"a":1},"result":"会被拒绝。","why":"3 分钟 = 6 步。手机生成的验证码对应的是落后 6 步的计数器。","more":"因此手机上必须开启自动时间同步。"},

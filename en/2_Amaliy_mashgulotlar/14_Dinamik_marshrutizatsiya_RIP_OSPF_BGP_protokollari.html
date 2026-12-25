@@ -784,7 +784,7 @@ R1# show ip ospf interface brief                          <span class="tc"># che
 
   <h4>If an OSPF adjacency does not form: checklist</h4>
   <div class="table-wrap"><div class="cap">Table 14.2. What must match for two OSPF routers to become neighbors</div>
-  <table><thead><tr><th>Parameter</th><th>If it does not match</th><th>Command to check</th></tr></thead><tbody>
+  <table><thead><tr><th>Parameter</th><th>If it does not match</th><th>Check command</th></tr></thead><tbody>
     <tr><td>Area number (area ID)</td><td>Hellos are not accepted</td><td><code>show ip ospf interface</code></td></tr>
     <tr><td>Hello and Dead intervals</td><td>The neighbor is not visible at all</td><td><code>show ip ospf interface</code></td></tr>
     <tr><td>Subnet and mask</td><td>Hellos are not accepted</td><td><code>show ip interface brief</code></td></tr>

@@ -775,7 +775,7 @@ Trace complete.</pre></div><p>Переход 1 — шлюз (R1). <code>*</code>
         <option value="192.168.1.11">PC-B 192.168.1.11</option>
         <option value="192.168.2.20" selected>PC-C 192.168.2.20</option>
         <option value="192.168.2.30">Сервер 192.168.2.30</option>
-        <option value="8.8.8.8">Интернет 8.8.8.8</option>
+        <option value="8.8.8.8">Internet 8.8.8.8</option>
         <option value="192.168.1.99">192.168.1.99 (нет)</option>
       </select></label>
       <button class="btn sm primary a07-go" type="button">Отправить ▶</button>
@@ -975,7 +975,7 @@ Trace complete.</pre></div><p>Переход 1 — шлюз (R1). <code>*</code>
   </script>
 
   <h3>Проверочные случаи: сначала предскажите, затем проверьте в симуляторе</h3>
-  <div class="w-trials" data-title="Назовите результат заранее"><script type="application/json">
+  <div class="w-trials" data-title="Предскажите результат"><script type="application/json">
   [{"t":"Маска стала /16","task":"<p>В лаборатории 1 выберите случай «Неверная маска: 255.255.0.0» и после исправления R1 G0/1 отправьте на PC-C (192.168.2.20).</p>","predict":{"q":"Что произойдёт?","o":["Yetkaziladi","Destination host unreachable — компьютер считает PC-C локальным","General failure","Request timed out"],"a":1},"result":"<i>Reply from 192.168.1.10: Destination host unreachable.</i>","why":"При /16 и 192.168.1.10, и 192.168.2.20 оказываются в сети 192.168.0.0. Компьютер обходит шлюз и отправляет ARP прямо на PC-C — ответа нет, потому что PC-C находится в другом сегменте.","more":"При этом 8.8.8.8 работает! Ошибка маски даёт странные признаки вроде «одни сайты открываются, другие — нет»."},
    {"t":"Шлюз — соседний компьютер","task":"<p>Отправьте на 8.8.8.8 в случае «Шлюз = PC-B».</p>","predict":{"q":"Что скажет Windows?","o":["Request timed out","General failure","Destination host unreachable","Reply from 8.8.8.8"],"a":0},"result":"<i>Request timed out.</i>","why":"PC-B отвечает на ARP (он жив), кадр уходит к нему, но PC-B — не маршрутизатор и отбрасывает пакет. Никто не отвечает.","more":"Все три сообщения об ошибках означают разные причины: General failure — отправить невозможно; unreachable — нет ответа на ARP или маршрутизатор сказал «нет маршрута»; timed out — пакет ушёл, ответ не вернулся."},
    {"t":"Первый ping с маршрутизатора","task":"<p>После настройки G0/1 в консоли R1 выполните <code>ping 192.168.2.20</code> дважды.</p>","predict":{"q":"Каков первый результат?","o":["!!!!!","..!!!","!!!!.",".!!!!"],"a":3},"result":"<code>.!!!!</code> — 80 percent, во второй раз <code>!!!!!</code>","why":"Первый пакет ждёт и отбрасывается, пока R1 запрашивает MAC PC-C по ARP. После этого MAC сохраняется в таблице ARP.","more":"<code>show arp</code> — посмотрите, что появилась новая запись."},

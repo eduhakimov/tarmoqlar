@@ -854,7 +854,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   </script>
 
   <h3>Пробные запуски: сначала прогноз, потом проверка</h3>
-  <div class="w-trials" data-title="Назовите результат заранее"><script type="application/json">
+  <div class="w-trials" data-title="Предскажите результат"><script type="application/json">
   [{"t":"Строгая запись сети","task":"<pre class=\"code\">import ipaddress\nprint(ipaddress.ip_network(\"192.168.10.77/26\"))</pre>","predict":{"q":"Что произойдёт?","o":["192.168.10.64/26","192.168.10.77/26","ошибка ValueError","192.168.10.0/26"],"a":2},"result":"<b>ValueError</b>: 192.168.10.77/26 has host bits set","why":"<code>ip_network</code> по умолчанию строгая (strict=True): биты хоста должны быть нулевыми.","more":"Решение: <code>ip_network(\"192.168.10.77/26\", strict=False)</code> или <code>ip_interface(...)</code>.network."},
    {"t":"Хосты в 255.255.254.0","task":"<p>Маска — 255.255.254.0.</p>","predict":{"q":"Сколько адресов хостов?","o":["254","510","512","1022"],"a":1},"result":"<b>510</b>","why":"254 = 7 единиц → /23. 2<sup>9</sup> − 2 = 510."},
    {"t":"Хосты в /31","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"Что будет выведено?","o":["[] — пусто","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Ошибка"],"a":1},"result":"Оба адреса — хосты.","why":"Согласно RFC 3021, в соединении «точка — точка» /31 адреса сети и широковещания не используются — оба адреса отдаются маршрутизаторам. Python 3.8+ считает именно так."},

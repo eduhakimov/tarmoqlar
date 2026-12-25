@@ -715,7 +715,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <li><div class="st-title">记录空闲空间</div><p>10.20.2.248/29 和 10.20.3.0/24 是留给未来部门的备用空间。</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">表 4.2. 最终的 VLSM 规划（将在接下来的路由器控制台中使用）</div>
-  <table><thead><tr><th>部分</th><th>子网</th><th>掩码</th><th>网关（第 1 个主机）</th><th>最后一个主机</th><th>广播（broadcast）</th><th>路由器接口</th></tr></thead><tbody>
+  <table><thead><tr><th>部分</th><th>子网</th><th>掩码</th><th>网关（第 1 个主机）</th><th>末个主机地址</th><th>广播（broadcast）</th><th>路由器接口</th></tr></thead><tbody>
     <tr><td>图书馆 Wi-Fi</td><td>10.20.0.0/23</td><td>255.255.254.0</td><td>10.20.0.1</td><td>10.20.1.254</td><td>10.20.1.255</td><td>R2（另一台路由器）</td></tr>
     <tr><td>机房</td><td>10.20.2.0/25</td><td>255.255.255.128</td><td>10.20.2.1</td><td>10.20.2.126</td><td>10.20.2.127</td><td>R1 G0/0</td></tr>
     <tr><td>教研室</td><td>10.20.2.128/26</td><td>255.255.255.192</td><td>10.20.2.129</td><td>10.20.2.190</td><td>10.20.2.191</td><td>R1 G0/1</td></tr>

@@ -799,7 +799,7 @@ i.netmask                    # 255.255.255.192</pre></div>
       var h='';for(var o=0;o<4;o++){h+='<div class="a08-oc">';for(var b=0;b<8;b++){var k=o*8+b,bit=(ip>>>(31-k))&1;h+='<span class="a08-b '+(k<p?'n':'h')+'">'+bit+'</span>';}h+='</div>';}
       w.querySelector('.a08-bits').innerHTML=h;
       var qi=Math.floor(p/8),blk=p%8===0?'—':(256-((m>>>(24-8*qi))&255))+' ('+(qi+1)+'个八位组）';
-      var R=[['Maska',S(m)],['Wildcard（反掩码）',S((~m)>>>0)],['Tarmoq',S(net)+'/'+p],['Broadcast',p>=31?'无（/'+p+')':S(bc)],['第一个主机',p>=31?S(net):S(net+1)],['最后一个主机',p>=31?S(bc):S(bc-1)],['Manzillar',tot.toLocaleString('ru-RU')],['Xostlar',hs.toLocaleString('ru-RU')],['块大小',blk]];
+      var R=[['Maska',S(m)],['Wildcard（反掩码）',S((~m)>>>0)],['Tarmoq',S(net)+'/'+p],['Broadcast',p>=31?'无（/'+p+')':S(bc)],['首个主机地址',p>=31?S(net):S(net+1)],['末个主机地址',p>=31?S(bc):S(bc-1)],['Manzillar',tot.toLocaleString('ru-RU')],['Xostlar',hs.toLocaleString('ru-RU')],['块大小',blk]];
       w.querySelector('.a08-res').innerHTML=R.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>';}).join('');
       var b1=ip>>>24,cls=b1<128?['A',8]:b1<192?['B',16]:b1<224?['C',24]:null;
       if(!cls){w.querySelector('.a08-cl').textContent='第一个八位组 '+b1+' —— D 类（组播）或 E 类（保留）：不用于普通主机。';return;}
@@ -854,7 +854,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   </script>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"严格的网络写法","task":"<pre class=\"code\">import ipaddress\nprint(ipaddress.ip_network(\"192.168.10.77/26\"))</pre>","predict":{"q":"会发生什么？","o":["192.168.10.64/26","192.168.10.77/26","ValueError 错误","192.168.10.0/26"],"a":2},"result":"<b>ValueError</b>: 192.168.10.77/26 has host bits set","why":"<code>ip_network</code> 默认是严格模式（strict=True）：主机位必须为 0。","more":"解决办法：<code>ip_network(\"192.168.10.77/26\", strict=False)</code> 或 <code>ip_interface(...)</code>.network。"},
    {"t":"255.255.254.0 中的主机","task":"<p>掩码是 255.255.254.0。</p>","predict":{"q":"有多少个主机地址？","o":["254","510","512","1022"],"a":1},"result":"<b>510</b>","why":"254 = 7 个 1 → /23。2<sup>9</sup> − 2 = 510。"},
    {"t":"/31 中的主机","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"会输出什么？","o":["[] — 空","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","错误"],"a":1},"result":"两个地址都是主机。","why":"按 RFC 3021，/31 点对点链路不使用网络地址和广播地址——两个地址都分配给路由器。Python 3.8+ 就是这样计算的。"},

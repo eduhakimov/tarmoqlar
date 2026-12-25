@@ -860,7 +860,7 @@ Switch(config)# snmp-server group MONITOR v3 priv
 Switch(config)# snmp-server user nms MONITOR v3 auth sha AuthParol2026 priv aes 128 PrivParol2026</pre>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"GetNext 的顺序","task":"<p>代理上的 OID：<code>…2.2.1.10.1</code>、<code>…2.2.1.10.2</code>、<code>…2.2.1.10.10</code>、<code>…2.2.1.16.1</code>。管理者发送 <code>GetNext(…2.2.1.10.2)</code>。</p>","predict":{"q":"响应中的 OID 是哪个？","o":["…2.2.1.10.10","…2.2.1.16.1","…2.2.1.10.3","endOfMibView"],"a":0},"result":"<code>…2.2.1.10.10</code>","why":"OID 是按数字比较的：2 &lt; 10。如果按文本比较，就会得到“10” &lt; “2”——这是典型的错误。","more":"在 Python 中：用 <code>tuple(map(int, oid.split(\".\")))</code> 进行比较。"},
    {"t":"错误的 community","task":"<p><code>snmpget -v2c -c Public 192.168.10.2 sysName.0</code>（正确的是 <code>public</code>）。</p>","predict":{"q":"会输出什么？","o":["“Authentication failure”消息","Timeout: No Response","sysName 的值","noSuchObject"],"a":1},"result":"<code>Timeout: No Response from 192.168.10.2.</code>","why":"community 区分大小写。代理不会响应错误的 community（如果已配置，则会向管理者发送 authenticationFailure trap）。","more":"超时的原因可能是网络、防火墙（UDP 161）或 community——请依次检查。"},
    {"t":"sysUpTime 变小了","task":"<p>晚上 sysUpTime = 5 天，早上 = 2 小时。</p>","predict":{"q":"这说明了什么？","o":["计数器回绕了","设备在夜里重启了","时区变了","SNMP 版本变了"],"a":1},"result":"设备被重启了（并且很可能发出了 coldStart trap）","why":"sysUpTime 从代理启动的那一刻开始计时；由于 2³² 个百分之一秒 ≈ 497 天，所以 5 天内不会回绕。","more":"监控系统正是以这种方式检测“重启”事件的。"},

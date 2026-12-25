@@ -1017,7 +1017,7 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
   <div class="callout info"><span class="ct">你知道吗？</span><p>在“Destination host unreachable”应答中，Windows 会写 <b>Received = 4, Lost = 0</b> —— 好像一切正常！实际上，这个应答不是目标主机发的，而是你自己的计算机（或路径上的路由器）发的：“我找不到通往这个地址的路径”。所以读 ping 结果时，要看应答是<b>谁</b>发来的，而不能只看百分比。</p></div>
 
   <h3>测试用例：先预测，再在模拟器中验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"分配网络地址","task":"<p>在模拟器中填写 IP <code>192.168.10.0</code>，掩码 <code>255.255.255.0</code>，然后按 OK。</p>","predict":{"q":"会发生什么？","o":["会保存并正常工作","Windows 会拒绝：主机部分的所有位都是 0","会保存，但只有互联网能用","自动变成 .1"],"a":1},"result":"<i>The combination of IP address and subnet mask is invalid…</i>","why":"<code>.0</code> 是网络本身的名称（地址）。计算机只能分配 1…254 范围内的主机地址。","more":"也试试 <code>.255</code> —— 它是广播地址。"},
    {"t":"没有 DNS 的互联网","task":"<p>静态：<code>192.168.10.25 / 255.255.255.0 / 192.168.10.1</code>，DNS 字段<b>留空</b>。然后执行 <code>ping 8.8.8.8</code> 和 <code>ping google.com</code>。</p>","predict":{"q":"哪个能成功？","o":["两条都显示","只有 ping 8.8.8.8","只有 ping google.com","都不会变"],"a":1},"result":"8.8.8.8 —— 有应答；google.com —— <i>could not find host</i>","why":"按 IP 的路由已就绪（有网关），但没有 DNS 把名称转换成 IP。","more":"用户会把这说成“没有网络”，其实只是缺少 DNS。在浏览器里直接用 IP 访问，是一种快速诊断方法。"},
    {"t":"在静态适配器上执行 /renew","task":"<p>在保存着静态设置的情况下，输入 <code>ipconfig /renew</code>。</p>","predict":{"q":"结果如何？","o":["分配新的 IP","报错：适配器状态不符合要求","计算机重启","IP 变成 .1"],"a":1},"result":"<i>The operation failed as no adapter is in the state permissible for this operation.</i>","why":"/release 和 /renew 只适用于 DHCP 网卡。静态地址没有租约。","more":"请先在 IPv4 窗口中选择“Obtain automatically”。"},

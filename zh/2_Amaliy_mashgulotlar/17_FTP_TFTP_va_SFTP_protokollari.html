@@ -848,7 +848,7 @@ sftp&gt; bye</pre></div>
   <div class="callout warn"><span class="ct">安全</span><p>首次连接时询问“key fingerprint”，是你验证服务器真实性的机会。如果之后对同一台服务器出现“REMOTE HOST IDENTIFICATION HAS CHANGED”警告，那可能是中间人（MITM）攻击——请立即告知管理员。</p></div>
 
   <h3>试运行：先预测，再验证</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"PASV 响应中的端口","task":"<p>服务器响应：<code>227 Entering Passive Mode (10,0,0,7,39,16)</code>。</p>","predict":{"q":"客户端会连接到哪个地址？","o":["10.0.0.7:3916","10.0.0.7:10000","10.0.0.7:55","39.16.0.0:21"],"a":1},"result":"<code>10.0.0.7:10000</code>","why":"端口 = p1 × 256 + p2 = 39 × 256 + 16 = 9984 + 16 = 10000。","more":"前四个数是 IP，后两个数是端口的高字节和低字节。"},
    {"t":"TFTP bloklari","task":"<p>通过 TFTP 发送一个恰好 1024 字节的文件。</p>","predict":{"q":"会发送多少个 DATA 数据包？","o":["2","3","1","1024"],"a":1},"result":"3 个 DATA 数据包（512 + 512 + 0 字节）","why":"接收方在收到小于 512 字节的数据块时才认为文件结束。前两个数据块都是满的（512），所以需要第三个 0 字节的数据块。","more":"对于 1000 字节的文件，则是 2 个数据包：512 + 488。"},
    {"t":"Wireshark 中的密码","task":"<p>一名学生用同一个密码，分别通过 FTP（21）和 SFTP（22）连接到同一台服务器。Wireshark 已开启。</p>","predict":{"q":"在哪种情况下能看到明文密码？","o":["两种都能","只在 FTP 中","只在 SFTP 中","两种都不能"],"a":1},"result":"只有 FTP：<code>PASS adu2026</code>","why":"FTP 命令是明文的。SFTP 中的一切都在 SSH 内部加密。","more":"请使用 SFTP 或 FTPS 来代替 FTP。"},
