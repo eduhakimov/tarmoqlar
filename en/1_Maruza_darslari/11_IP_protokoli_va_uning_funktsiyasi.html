@@ -1128,7 +1128,7 @@ else:
    {"q":"What does a “best effort” service mean?","o":["Delivery is attempted, but there is no guarantee","Packets go by the fastest route","Each packet is sent twice","Delivery is guaranteed 100%"],"a":0,"e":"Loss, delay and reordering are possible."},
    {"q":"If a computer determines that the destination IP is not on its own network, whom does it send the packet to?","o":["To the default gateway","DNS serverga","To all devices (broadcast)","To nobody — it gives an error"],"a":0,"e":"Indirect delivery goes through the gateway."},
    {"q":"What is the main purpose of TTL?","o":["To prevent a packet from circling in the network forever","To store the time the packet was sent","To show the packet length","To store an encryption key"],"a":0,"e":"Every router decreases it by 1; at 0 the packet is discarded."},
-   {"q":"What is the minimum length of an IPv4 header?","o":["20 bytes","40 bytes","32 bits","60 bytes"],"a":0,"e":"Without options — 5 words of 32 bits."},
+   {"q":"What is the minimum length of an IPv4 header?","o":["20 bytes","40 bytes","32 bit","60 bytes"],"a":0,"e":"Without options — 5 words of 32 bits."},
    {"q":"What does the value 6 in the Protocol field mean?","o":["TCP","UDP","ICMP","IPv6"],"a":0,"e":"6 — TCP, 17 — UDP, 1 — ICMP."},
    {"q":"Why is the IPv4 checksum recalculated at every router?","o":["Because the TTL has changed","Because the destination IP has changed","Because the data has been encrypted","It is not mandatory"],"a":0,"e":"The header changed — so the checksum is updated too."},
    {"q":"What is the Fragment Offset value of the fragment that follows a piece with 1480 bytes of data?","o":["185","1480","1500","370"],"a":0,"e":"The offset is in 8-byte units: 1480/8 = 185."},
