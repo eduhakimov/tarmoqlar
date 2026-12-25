@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">无论 Wi-Fi 多么方便，互联网的“脊梁”仍然是线缆：接入你家路由器的光纤、办公室里的蓝色跳线、电视机后面的同轴电缆。本课你将“剖开”线缆看看里面有什么，虚拟压接一个 RJ-45 连接器，凭外观认出各种连接器，并学会为每种情况选择合适的传输介质。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 7</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 线缆里的世界</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明双绞线、同轴电缆和光纤的分层结构及工作原理</li><li>看懂 UTP、F/UTP、S/FTP 标记，并解释为什么需要屏蔽</li><li>按速率、频率和距离比较 Cat5e、Cat6、Cat6a 和 Cat8 各类别</li><li>识别 RJ-45、BNC、F、LC、SC、ST 连接器并说出各自的用途</li><li>根据 T568A/T568B 接线方案区分直通线（straight）和交叉线（crossover）</li><li>依据距离、速率、干扰和成本等标准，有理有据地选择传输介质</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>双绞线、同轴电缆和光纤的结构及其数据传输特性</li><li>线缆类别、连接器、传输距离与速率，以及介质的选择标准</li></ol></div></div><div class="pyto"><p>我是一个数据包 :ik-quti:。今天你将认识我赖以奔跑的“轨道”。在铜线里，我是电压；在光纤里，我是一道闪光。请记住：在哪种“轨道”上我能跑多远、跑多快！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明双绞线、同轴电缆和光纤的分层结构及工作原理</li><li>看懂 UTP、F/UTP、S/FTP 标记，并解释为什么需要屏蔽</li><li>按速率、频率和距离比较 Cat5e、Cat6、Cat6a 和 Cat8 各类别</li><li>识别 RJ-45、BNC、F、LC、SC、ST 连接器并说出各自的用途</li><li>根据 T568A/T568B 接线方案区分直通线（straight）和交叉线（crossover）</li><li>依据距离、速率、干扰和成本等标准，有理有据地选择传输介质</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>双绞线、同轴电缆和光纤的结构及其数据传输特性</li><li>线缆类别、连接器、传输距离与速率，以及介质的选择标准</li></ol></div></div><div class="pyto"><p>我是一个数据包 :ik-quti:。今天你将认识我赖以奔跑的“轨道”。在铜线里，我是电压；在光纤里，我是一道闪光。请记住：在哪种“轨道”上我能跑多远、跑多快！</p></div></section>
 <div class="hook"><b class="q">为什么运营商的师傅给你家拉的是“玻璃”，而不是“电线”？</b><p>几年前，家庭宽带大多通过电话线（ADSL）接入，10–20 Mbit/s 就算很快了。如今（截至 2026 年），Uztelecom 和其他运营商已把<b>光纤</b>（FTTH）铺到许多住户家中，提供大约 100 Mbit/s – 1 Gbit/s 的套餐。线换了，速度提高了几十倍。所以“用哪种线缆？”其实是在问网络的速度、覆盖距离和可靠性。今天我们就学着像工程师一样回答这个问题。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回想这个术语，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"传输介质 (transmission medium)","d":"信号从一台设备传到另一台设备所经过的物理路径：铜线、光纤或空气（无线电波）。"},
    {"t":"双绞线（twisted pair）","d":"两根相互缠绕的带绝缘层的铜线。以太网线缆里有 4 对这样的线。"},
@@ -723,7 +723,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>屏蔽：UTP、F/UTP、S/FTP——读懂这些字母</h3>
   <p>在车间、电梯井或电力电缆附近，干扰很强。那里要使用<b>屏蔽</b>线缆。国际标准 ISO/IEC 11801 用<code>X/YTP</code>的形式来标记：<b>X</b>表示包在整根线缆外的总屏蔽，<b>Y</b>表示每一对线外的屏蔽。</p>
   <div class="table-wrap"><div class="cap">表 7.1 双绞线的屏蔽类型</div>
-  <table><thead><tr><th>特征</th><th>总屏蔽</th><th>线对屏蔽</th><th>使用场合</th></tr></thead><tbody>
+  <table><thead><tr><th>特征</th><th>总屏蔽</th><th>线对屏蔽</th><th>应用场合</th></tr></thead><tbody>
     <tr><td><code>U/UTP</code>（普通 UTP）</td><td>否</td><td>否</td><td>家庭、办公室——最便宜、最普及</td></tr>
     <tr><td><code>F/UTP</code>（FTP）</td><td>金属箔（F）</td><td>否</td><td>干扰中等的场所</td></tr>
     <tr><td><code>S/UTP</code></td><td>编织网（S——braid）</td><td>否</td><td>工业建筑</td></tr>
@@ -763,7 +763,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <polyline points="20,90 80,72 150,108 220,72 290,108 360,72 430,108 500,72 570,108 620,92" fill="none" stroke="#F43F5E" stroke-width="3"/>
         <circle r="6" fill="#F43F5E"><animateMotion dur="3s" repeatCount="indefinite" path="M20,90 L80,72 L150,108 L220,72 L290,108 L360,72 L430,108 L500,72 L570,108 L620,92"/></circle>
         <text x="30" y="60" class="svg-muted">包层（cladding）——125 µm</text>
-        <text x="30" y="130" class="svg-muted">包层</text>
+        <text x="30" y="130" class="svg-muted">护套</text>
         <text x="250" y="95" class="svg-text" font-weight="600">纤芯（core）</text>
         <text x="20" y="170" class="svg-text">单模（SMF）：纤芯 ≈ 9 µm，激光 1310/1550 nm，几十公里 · 多模（MMF）：纤芯 50 或 62.5 µm，850 nm，几百米</text>
       </g>
@@ -776,7 +776,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>光源</td><td>激光，1310 和 1550 nm</td><td>LED 或 VCSEL 激光，主要为 850 nm</td></tr>
     <tr><td>距离</td><td>几十公里（10GBASE-LR——10 km，ER——40 km）</td><td>几百米（10 Gbit/s：OM3——300 m，OM4——400 m）</td></tr>
     <tr><td>外护套颜色（通常）</td><td>黄色（OS1/OS2）</td><td>橙色（OM1/OM2）、湖蓝色（OM3/OM4）、浅绿色（OM5）</td></tr>
-    <tr><td>使用场合</td><td>运营商骨干网、城际、FTTH</td><td>楼宇内部、数据中心、校园</td></tr>
+    <tr><td>应用场合</td><td>运营商骨干网、城际、FTTH</td><td>楼宇内部、数据中心、校园</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">你知道吗？</span><p>在多模光纤中，光线以不同的角度（“模式”）传播，到达终点的时间略有差异——脉冲会“展宽”（模式色散）。因此多模光纤的传输距离有限。在单模光纤中，纤芯细到光几乎只沿一条路径传播——海底电缆用的也是单模光纤。</p></div>
 
@@ -784,7 +784,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p>很多人说“光纤更快，因为它是光”。其实信号的<b>传播速度</b>在铜线和玻璃光纤中大致相同——约为真空中光速的 2/3，即约<b>200 000 km/s</b>。光纤的优势在别处：它能承载很高的频率（<b>带宽</b>大），衰减极小（几十公里无需放大器），而且不受 EMI 影响。请区分两种时间：</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-vaqt: 传输时延（transmission）</h4><p style="margin:0">把所有比特“送上”导线所需的时间 = <code>hajm / tezlik</code>。100 MB 的文件在 100 Mbit/s 下：800 Mbit / 100 Mbit/s = <b>8 s</b>。</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-raketa: 传播时延（propagation）</h4><p style="margin:0">一个比特从导线一端到达另一端所需的时间 = <code>距离 / 2·10⁸ m/s</code>。安集延—塔什干（约 350 km 线缆）≈ <b>1.75 ms</b>。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-raketa: 传播时延（propagation）</h4><p style="margin:0">一个比特从导线一端到达另一端所需的时间 = <code>masofa / 2·10⁸ m/s</code>。安集延—塔什干（约 350 km 线缆）≈ <b>1.75 ms</b>。</p></div>
   </div>
   <div class="w-py" id="py-1" data-title="来计算这两种时间" data-desc="修改文件大小、信道速率和距离后运行。哪种时间在总时延中占的比例更大？">
   <script type="text/plain" class="kod">
@@ -818,7 +818,7 @@ for t in (10, 100, 1000, 10000):
   <h3>双绞线的类别</h3>
   <p>类别表示线缆能在多高的<b>频率</b>（MHz）下不失真地传输信号。频率越高，能容纳的数据越多。以太网的标准距离为<b>100 m</b>（90 m 固定布线 + 10 m 跳线）。</p>
   <div class="table-wrap"><div class="cap">表 7.3 各类别的频率、速率与距离</div>
-  <table><thead><tr><th>类别</th><th>频率</th><th>典型以太网速率</th><th>距离</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>类别</th><th>词频</th><th>典型以太网速率</th><th>距离</th><th>说明</th></tr></thead><tbody>
     <tr><td>Cat3</td><td>16 MHz</td><td>10 Mbit/s</td><td>100 米</td><td>历史遗留，电话线路</td></tr>
     <tr><td>Cat5</td><td>100 MHz</td><td>100 Mbit/s</td><td>100 米</td><td>已过时</td></tr>
     <tr><td><b>Cat5e</b></td><td>100 MHz</td><td>1 Gbit/s</td><td>100 米</td><td>家庭和普通办公室够用</td></tr>
@@ -978,9 +978,9 @@ for t in (10, 100, 1000, 10000):
   <p>工程师在选择线缆时总要回答几个问题。下面是便于记忆的简短清单：</p>
   <div class="grid c3">
     <div class="feature"><div class="ic">:ik-olcham:</div><h4>距离</h4><p>100 m 以内——铜缆足够。更远——用光纤（或增加中间交换机）。</p></div>
-    <div class="feature"><div class="ic">:ik-raketa:</div><h4>速率</h4><p>1 Gbit/s——Cat5e/Cat6，10 Gbit/s——Cat6a 或光纤，25G 以上——Cat8（≤30 m）或光纤。</p></div>
+    <div class="feature"><div class="ic">:ik-raketa:</div><h4>速度</h4><p>1 Gbit/s——Cat5e/Cat6，10 Gbit/s——Cat6a 或光纤，25G 以上——Cat8（≤30 m）或光纤。</p></div>
     <div class="feature"><div class="ic">:ik-tez:</div><h4>干扰（EMI）</h4><p>靠近车间、电梯、电力电缆时——用屏蔽线缆或光纤。</p></div>
-    <div class="feature"><div class="ic">:ik-qulf:</div><h4>安全性</h4><p>铜缆上的信号更容易被“窃听”；要在光纤上不被察觉地接入则很难。</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>安全</h4><p>铜缆上的信号更容易被“窃听”；要在光纤上不被察觉地接入则很难。</p></div>
     <div class="feature"><div class="ic">:ik-pul:</div><h4>成本与安装</h4><p>UTP 便宜，也容易压接。光纤设备和熔接（splicing）更贵。</p></div>
     <div class="feature"><div class="ic">:ik-vilka:</div><h4>供电（PoE）</h4><p>IP 摄像头或 Wi-Fi 接入点也可以通过线缆取电：802.3af——15.4 W，802.3at——30 W，802.3bt——最高 60–90 W。光纤不能传输电力。</p></div>
   </div>
@@ -1037,10 +1037,10 @@ for t in (10, 100, 1000, 10000):
   </script>
 
   <div class="table-wrap"><div class="cap">表 7.6 三种介质的总体对比</div>
-  <table><thead><tr><th>标准</th><th>双绞线</th><th>同轴电缆</th><th>光纤</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>双绞线</th><th>同轴电缆</th><th>光纤</th></tr></thead><tbody>
     <tr><td>信号</td><td>电信号（差分）</td><td>电信号（芯线 + 屏蔽层）</td><td>光照</td></tr>
     <tr><td>典型距离</td><td>100 m（以太网）</td><td>几百米（在带放大器的电视网络中更远）</td><td>几百米（MMF）– 几十公里（SMF）</td></tr>
-    <tr><td>速率</td><td>1–10 Gbit/s（Cat8——40）</td><td>DOCSIS 3.1——最高可达数 Gbit/s</td><td>10–400 Gbit/s 及以上</td></tr>
+    <tr><td>速度</td><td>1–10 Gbit/s（Cat8——40）</td><td>DOCSIS 3.1——最高可达数 Gbit/s</td><td>10–400 Gbit/s 及以上</td></tr>
     <tr><td>对 EMI 的敏感度</td><td>有（屏蔽层可减小）</td><td>低</td><td>否</td></tr>
     <tr><td>成本、安装</td><td>便宜，容易</td><td>中等</td><td>线缆已变便宜，设备和熔接更贵</td></tr>
     <tr><td>典型场合</td><td>LAN、办公室、家庭</td><td>电视、CCTV、有线宽带</td><td>骨干网、FTTH、数据中心</td></tr>
@@ -1148,7 +1148,7 @@ print(f"Vaqt: {vaqt:.2f} s")
    "一个电视演播室：摄像机、剪辑工作站、有线电视和互联网设备都在同一个房间里。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>每条链路的介质、类别和连接器都选择正确</td><td>2</td></tr>
     <tr><td>选择有依据，并用各项标准（距离、速率、EMI、PoE、成本）加以论证</td><td>1</td></tr>
     <tr><td>示意图清晰易读，并标注了长度</td><td>1</td></tr>
@@ -1162,9 +1162,9 @@ print(f"Vaqt: {vaqt:.2f} s")
     <div><b>三种介质</b>双绞线和同轴电缆——电；光纤——光。</div>
     <div><b>为什么要绞合</b>差分传输 + 绞合 = 更少的 EMI 和串扰。</div>
     <div><b>屏蔽标记</b>X/YTP：U/UTP、F/UTP、S/FTP；屏蔽层必须接地。</div>
-    <div><b>类别</b>Cat5e——1G，Cat6a——10G 100 m，Cat8——40G 30 m；链路的表现取决于最薄弱的部分。</div>
+    <div><b>类别</b>Cat5e——1G，Cat6a——10G/100米，Cat8——40G/30米；链路性能取决于最薄弱的部分。</div>
     <div><b>光纤</b>SMF——公里级，MMF——几百米；无 EMI；它的优势不在速度，而在容量。</div>
-    <div><b>连接器</b>RJ-45、RJ-11、BNC、F、LC、SC、ST、MPO——各有各的用武之地。</div>
+    <div><b>连接器</b>RJ-45、RJ-11、BNC、F、LC、SC、ST、MPO——各有各的用处。</div>
     <div><b>T568A/B</b>B–B——直通线，A–B——交叉线；Auto-MDI/X 能解决大多数情况。</div>
     <div><b>选择</b>距离 → 速率 → EMI → PoE → 成本：按这个顺序思考。</div>
   </div>

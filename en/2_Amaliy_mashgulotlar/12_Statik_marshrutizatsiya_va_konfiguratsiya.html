@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>use administrative distance (AD) to determine which of several routes to the same network enters the table</li><li>configure a backup link with a floating static route and explain its limitation</li><li>combine several networks into one summary route and assess its risk</li><li>carry out a recursive lookup (a next hop via another next hop) step by step</li><li>find and fix “no route”, “no return route”, “wrong mask” and “loop” faults with ping, traceroute and show ip route</li><li>simulate a routing loop and two-way delivery in Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Static routing and configuration</li></ol></div></div><div class="pyto"><p>Recall practical class 11: <b>the way there and the way back.</b> Today’s rule is added: <b>“Where did the packet stop?”</b> — traceroute tells you. Log in to that router and run <code>show ip route</code> — the answer is usually right there. This is session 2; the basics are in practical class 11.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>use administrative distance (AD) to determine which of several routes to the same network enters the table</li><li>configure a backup link with a floating static route and explain its limitation</li><li>combine several networks into one summary route and assess its risk</li><li>carry out a recursive lookup (a next hop via another next hop) step by step</li><li>find and fix “no route”, “no return route”, “wrong mask” and “loop” faults with ping, traceroute and show ip route</li><li>simulate a routing loop and two-way delivery in Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Static routing and configuration</li></ol></div></div><div class="pyto"><p>Recall practical class 11: <b>the way there and the way back.</b> Today’s rule is added: <b>“Where did the packet stop?”</b> — traceroute tells you. Log in to that router and run <code>show ip route</code> — the answer is usually right there. This is session 2; the basics are in practical class 11.</p></div></section>
 <div class="hook"><b class="q">One router in Tashkent went down — why was the whole Andijan branch cut off from the data centre?</b><p>Because only one path was written on the Andijan router. A backup link through Namangan physically exists, the cable is laid, but the router does not “know” to use it. A static route is a strict instruction: “go only this way”. Today you will learn to tell the router <b>“if the main path is closed, go the backup way”</b> — and also see where this method is weak.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -694,7 +694,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Floating static (typical choice)</td><td>5, 10, 200, 254…</td><td>Must be greater than the AD of the main route</td></tr>
     <tr><td>Unreliable</td><td>255</td><td>Never enters the table</td></tr>
   </tbody></table></div>
-  <div class="callout def"><span class="ct">Order</span><p>The router makes the route decision in two stages: (1) <b>when installing into the table</b> — the smallest AD for the same prefix; (2) <b>when forwarding a packet</b> — the longest prefix among the matching entries in the table. AD does not compare prefixes of different lengths: a /24 RIP route is still “more specific” than a /16 static route.</p></div>
+  <div class="callout def"><span class="ct">Procedure</span><p>The router makes the route decision in two stages: (1) <b>when installing into the table</b> — the smallest AD for the same prefix; (2) <b>when forwarding a packet</b> — the longest prefix among the matching entries in the table. AD does not compare prefixes of different lengths: a /24 RIP route is still “more specific” than a /16 static route.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If there are two static routes to the same network with AD=1 and AD=200, the one with AD=1 is shown in the table.","a":true,"e":"A smaller AD is more trusted. The AD=200 one waits in reserve."},
    {"s":"A 10.0.0.0/8 route with AD=1 beats a 10.1.1.0/24 route with AD=120, because the AD is smaller.","a":false,"e":"The prefixes differ — both will be in the table, and for 10.1.1.x the longest prefix (/24) is chosen."},
@@ -735,7 +735,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </figure>
 
   <h3>Worked task 1. Backup with a floating route</h3>
-  <p><b>Condition:</b> traffic from R1 to the data centre normally goes through R2; if the link on the R2 side fails — automatically through R3.</p>
+  <p><b>Task:</b> traffic from R1 to the data centre should normally go via R2, and if the link on the R2 side fails, automatically via R3.</p>
   <ol class="steps">
     <li><div class="st-title">Main route (AD = 1)</div><pre class="code">R1(config)# ip route 172.16.0.0 255.255.252.0 10.0.12.2</pre></li>
     <li><div class="st-title">Backup route (AD = 200)</div><pre class="code">R1(config)# ip route 172.16.0.0 255.255.252.0 10.0.13.2 200</pre><p>Now in <code>show ip route</code> only the first is visible: <code>S 172.16.0.0/22 [1/0] via 10.0.12.2</code>. The second is “under water”.</p></li>
@@ -745,11 +745,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </ol>
 
   <h3>Worked task 2. Summarization</h3>
-  <p><b>Condition:</b> behind R4 there are 4 server networks: 172.16.0.0/24, 172.16.1.0/24, 172.16.2.0/24, 172.16.3.0/24. Express them with one route on R1.</p>
+  <p><b>Task:</b> behind R4 there are 4 server networks: 172.16.0.0/24, 172.16.1.0/24, 172.16.2.0/24, 172.16.3.0/24. Represent them on R1 with a single route.</p>
   <ol class="steps">
     <li><div class="st-title">Write the third octet in binary</div><p>0 = <code>000000<b>00</b></code>, 1 = <code>000000<b>01</b></code>, 2 = <code>000000<b>10</b></code>, 3 = <code>000000<b>11</b></code>.</p></li>
     <li><div class="st-title">Count the common leading bits</div><p>The first two octets (16 bits) are identical, and in the third octet the first 6 bits are identical → 16 + 6 = <b>22</b>.</p></li>
-    <li><div class="st-title">Result</div><p><code>172.16.0.0/22</code>, mask <code>255.255.252.0</code>: <code>ip route 172.16.0.0 255.255.252.0 10.0.12.2</code> — one route instead of 4.</p></li>
+    <li><div class="st-title">Result</div><p><code>172.16.0.0/22</code>, mask <code>255.255.252.0</code>: <code>ip route 172.16.0.0 255.255.252.0 10.0.12.2</code>, one route instead of 4.</p></li>
     <li><div class="st-title">Assess the risk</div><p>If there were only 172.16.1.0 and 172.16.2.0, the smallest common block would still be /22, and it would also “swallow” the <b>non-existent</b> 172.16.0.0 and 172.16.3.0. Packets sent to such “extra” addresses take a useless path or create a loop; the protection is <code>ip route 172.16.0.0 255.255.252.0 Null0</code> on R4.</p></li>
   </ol>
 
@@ -1443,12 +1443,12 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
   <div class="takeaways">
     <div><b>AD</b>For the same prefix — the smallest AD enters the table; different prefixes — LPM decides.</div>
     <div><b>Floating route</b>Backup = a large AD; it is configured on both sides.</div>
-    <div><b>Limitation</b>A static route does not notice a remote outage — the need for dynamic protocols.</div>
+    <div><b>Limitation</b>A static route does not notice a distant failure, hence the need for dynamic protocols.</div>
     <div><b>Summarization</b>Common bits → a short prefix; beware of redundant blocks (Null0).</div>
-    <div><b>Recursion</b>The next hop needs a path too — in the end it must reach a connected interface.</div>
+    <div><b>Recursion</b>The next hop needs a route too; in the end it must lead to a connected interface.</div>
     <div><b>Loop</b>Repeating hops and TTL expiry; the cause is routes pointing at each other.</div>
     <div><b>Method</b>traceroute → show ip route → return path → fix one thing at a time.</div>
-    <div><b>Next step</b>Practical classes 13–14: the routers “talk” to each other — RIP, OSPF, BGP.</div>
+    <div><b>Next step</b>Practical classes 13–14: routers “talk” to each other with RIP, OSPF, BGP.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -658,11 +658,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Lecture 7</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ The world inside the wire</span>
+    <span class="chip">⚡ The world inside a wire</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the layers and operating principle of twisted-pair, coaxial and optical fiber cables</li><li>“read” the markings UTP, F/UTP, S/FTP and explain why shielding is needed</li><li>compare the categories Cat5e, Cat6, Cat6a and Cat8 by speed, frequency and distance</li><li>recognise the RJ-45, BNC, F, LC, SC and ST connectors and say where each is used</li><li>tell a straight-through cable from a crossover cable using the T568A/T568B schemes</li><li>choose a transmission medium on sound grounds using the criteria of distance, speed, interference and cost</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The structure of twisted-pair, coaxial and optical fiber cables and their data transmission characteristics</li><li>Cable categories, connectors, transmission distance and speed, and criteria for choosing a medium</li></ol></div></div><div class="pyto"><p>I am a packet :ik-quti:. Today you will meet the “rails” I travel on. In a copper wire I fly as an electric voltage, in an optical fiber as a flash of light. Remember which rail takes me how far and how fast!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the layers and operating principle of twisted-pair, coaxial and optical fiber cables</li><li>“read” the markings UTP, F/UTP, S/FTP and explain why shielding is needed</li><li>compare the categories Cat5e, Cat6, Cat6a and Cat8 by speed, frequency and distance</li><li>recognise the RJ-45, BNC, F, LC, SC and ST connectors and say where each is used</li><li>tell a straight-through cable from a crossover cable using the T568A/T568B schemes</li><li>choose a transmission medium on sound grounds using the criteria of distance, speed, interference and cost</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The structure of twisted-pair, coaxial and optical fiber cables and their data transmission characteristics</li><li>Cable categories, connectors, transmission distance and speed, and criteria for choosing a medium</li></ol></div></div><div class="pyto"><p>I am a packet :ik-quti:. Today you will meet the “rails” I travel on. In a copper wire I fly as an electric voltage, in an optical fiber as a flash of light. Remember which rail takes me how far and how fast!</p></div></section>
 <div class="hook"><b class="q">Why does the provider’s technician bring “glass”, not a “wire”, to your home?</b><p>A few years ago most home Internet arrived over the telephone wire (ADSL), and even 10–20 Mbit/s was great speed. Today (as of 2026) Uztelecom and other providers run <b>optical fiber</b> (FTTH) to many apartments and offer plans of roughly 100 Mbit/s – 1 Gbit/s. The wire changed — and the speed grew tens of times. So the question “which cable?” is really a question about the speed, reach and reliability of the network. Today we learn to answer it like an engineer.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -723,7 +723,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>Shielding: UTP, F/UTP, S/FTP — reading the letters</h3>
   <p>Near a factory floor, an elevator shaft or power cables, interference is strong. There <b>shielded</b> cable is used. The international standard ISO/IEC 11801 gives the designation in the form <code>X/YTP</code>: <b>X</b> — the overall shield around the whole cable, <b>Y</b> — the shield around each pair.</p>
   <div class="table-wrap"><div class="cap">Table 7.1. Types of twisted-pair shielding</div>
-  <table><thead><tr><th>Feature</th><th>Overall shield</th><th>Pair shield</th><th>Where used</th></tr></thead><tbody>
+  <table><thead><tr><th>Feature</th><th>Overall shield</th><th>Pair shield</th><th>Where</th></tr></thead><tbody>
     <tr><td><code>U/UTP</code> (ordinary UTP)</td><td>no</td><td>no</td><td>home, office — the cheapest and most common</td></tr>
     <tr><td><code>F/UTP</code> (FTP)</td><td>foil (F)</td><td>no</td><td>places with moderate interference</td></tr>
     <tr><td><code>S/UTP</code></td><td>braid (S — braid)</td><td>no</td><td>industrial buildings</td></tr>
@@ -763,7 +763,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <polyline points="20,90 80,72 150,108 220,72 290,108 360,72 430,108 500,72 570,108 620,92" fill="none" stroke="#F43F5E" stroke-width="3"/>
         <circle r="6" fill="#F43F5E"><animateMotion dur="3s" repeatCount="indefinite" path="M20,90 L80,72 L150,108 L220,72 L290,108 L360,72 L430,108 L500,72 L570,108 L620,92"/></circle>
         <text x="30" y="60" class="svg-muted">cladding — 125 µm</text>
-        <text x="30" y="130" class="svg-muted">cladding</text>
+        <text x="30" y="130" class="svg-muted">jacket</text>
         <text x="250" y="95" class="svg-text" font-weight="600">core</text>
         <text x="20" y="170" class="svg-text">Single-mode (SMF): core ≈ 9 µm, laser 1310/1550 nm, tens of km · Multimode (MMF): core 50 or 62.5 µm, 850 nm, hundreds of metres</text>
       </g>
@@ -771,12 +771,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>Fig. 7.3.</b> Total internal reflection: light “bounces” along inside the core</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">Table 7.2. Single-mode and multimode fiber</div>
-  <table><thead><tr><th>Indicator</th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead><tbody>
+  <table><thead><tr><th>Characteristic</th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead><tbody>
     <tr><td>Core diameter</td><td>≈ 9 µm (marked 9/125)</td><td>50 or 62.5 µm (50/125, 62.5/125)</td></tr>
     <tr><td>Light source</td><td>laser, 1310 and 1550 nm</td><td>LED or VCSEL laser, mainly 850 nm</td></tr>
     <tr><td>Distance</td><td>tens of km (10GBASE-LR — 10 km, ER — 40 km)</td><td>hundreds of metres (10 Gbit/s: OM3 — 300 m, OM4 — 400 m)</td></tr>
     <tr><td>Jacket colour (usually)</td><td>yellow (OS1/OS2)</td><td>orange (OM1/OM2), aqua (OM3/OM4), lime green (OM5)</td></tr>
-    <tr><td>Where used</td><td>provider backbone, between cities, FTTH</td><td>inside buildings, data center, campus</td></tr>
+    <tr><td>Where</td><td>provider backbone, between cities, FTTH</td><td>inside buildings, data center, campus</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Did you know?</span><p>In multimode fiber the rays travel at different angles (“modes”) and reach the destination at slightly different times — the pulse “spreads out” (modal dispersion). That is why the range of MMF is limited. In single-mode fiber the core is so thin that light travels along practically one path — which is why cables on the ocean floor are SMF too.</p></div>
 
@@ -818,7 +818,7 @@ for t in (10, 100, 1000, 10000):
   <h3>Twisted-pair categories</h3>
   <p>The category shows how high a <b>frequency</b> (MHz) the cable can carry without distorting the signal. The higher the frequency, the more data fits. The standard distance for Ethernet is <b>100 m</b> (90 m of permanent cable + 10 m of patch cords).</p>
   <div class="table-wrap"><div class="cap">Table 7.3. Categories: frequency, speed and distance</div>
-  <table><thead><tr><th>Category</th><th>Frequency</th><th>Typical Ethernet speed</th><th>Distance</th><th>Notes</th></tr></thead><tbody>
+  <table><thead><tr><th>Category</th><th>Frequency</th><th>Typical Ethernet speed</th><th>Distance</th><th>Note</th></tr></thead><tbody>
     <tr><td>Cat3</td><td>16 MHz</td><td>10 Mbit/s</td><td>100 m</td><td>historical, telephone lines</td></tr>
     <tr><td>Cat5</td><td>100 MHz</td><td>100 Mbit/s</td><td>100 m</td><td>obsolete</td></tr>
     <tr><td><b>Cat5e</b></td><td>100 MHz</td><td>1 Gbit/s</td><td>100 m</td><td>enough for home and a simple office</td></tr>
@@ -1042,7 +1042,7 @@ for t in (10, 100, 1000, 10000):
     <tr><td>Typical distance</td><td>100 m (Ethernet)</td><td>hundreds of metres (farther in a TV network with amplifiers)</td><td>hundreds of metres (MMF) – tens of km (SMF)</td></tr>
     <tr><td>Speed</td><td>1–10 Gbit/s (Cat8 — 40)</td><td>DOCSIS 3.1 — up to several Gbit/s</td><td>10–400 Gbit/s and higher</td></tr>
     <tr><td>Sensitivity to EMI</td><td>yes (a shield reduces it)</td><td>low</td><td>no</td></tr>
-    <tr><td>Cost, installation</td><td>cheap, easy</td><td>average</td><td>the cable has become cheaper; the equipment and splicing cost more</td></tr>
+    <tr><td>Cost, installation</td><td>cheap, easy</td><td>medium</td><td>the cable has become cheaper; the equipment and splicing cost more</td></tr>
     <tr><td>Typical place</td><td>LAN, office, home</td><td>TV, CCTV, cable Internet</td><td>backbone, FTTH, DC</td></tr>
   </tbody></table></div>
 
@@ -1162,9 +1162,9 @@ print(f"Vaqt: {vaqt:.2f} s")
     <div><b>Three media</b>Twisted pair and coaxial — electric; optical fiber — light.</div>
     <div><b>Why twist</b>Differential signalling + twisting = less EMI and crosstalk.</div>
     <div><b>Shield marking</b>X/YTP: U/UTP, F/UTP, S/FTP; the shield must be grounded.</div>
-    <div><b>Categories</b>Cat5e — 1G, Cat6a — 10G 100 m, Cat8 — 40G 30 m; a link works like its weakest part.</div>
+    <div><b>Categories</b>Cat5e: 1G, Cat6a: 10G over 100 m, Cat8: 40G over 30 m; a line performs like its weakest part.</div>
     <div><b>Optics</b>SMF — km, MMF — hundreds of m; no EMI; capacity, not speed, is its advantage.</div>
-    <div><b>Connectors</b>RJ-45, RJ-11, BNC, F, LC, SC, ST, MPO — each has its own place.</div>
+    <div><b>Connectors</b>RJ-45, RJ-11, BNC, F, LC, SC, ST, MPO: each has its own place.</div>
     <div><b>T568A/B</b>B–B — straight-through, A–B — crossover; Auto-MDI/X solves most cases.</div>
     <div><b>Choosing</b>Distance → speed → EMI → PoE → cost: think in this order.</div>
   </div>

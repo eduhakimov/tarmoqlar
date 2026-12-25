@@ -658,11 +658,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Lecture 14</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ An IP address on lease</span>
+    <span class="chip">⚡ An IP address for rent</span>
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the task of DHCP, the client-server model and its use of UDP ports 67/68</li><li>name the main settings of a DHCP server (address pool, exclusions, reservation, options, lease time)</li><li>describe each message of the DORA process (source/destination IP and MAC, broadcast/unicast)</li><li>calculate the lease time and the T1 (renewal) and T2 (rebinding) timers</li><li>read the results of ipconfig /all, /release, /renew and identify DHCP problems (APIPA, NAK, pool exhaustion)</li><li>explain why a DHCP relay agent is needed</li><li>model DHCP logic (pool allocation, lease state) in Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The role of the DHCP protocol in automatic IP address distribution and its client-server operating principle</li><li>The Discover, Offer, Request and Acknowledge stages of DHCP and the process of managing an IP address lease</li></ol></div></div><div class="pyto"><p>Think of DHCP as a rented apartment: the server is the landlord, the IP address is the apartment, the lease time is the contract. If you do not extend the contract in time, the apartment is given to someone else :ik-uy:</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the task of DHCP, the client-server model and its use of UDP ports 67/68</li><li>name the main settings of a DHCP server (address pool, exclusions, reservation, options, lease time)</li><li>describe each message of the DORA process (source/destination IP and MAC, broadcast/unicast)</li><li>calculate the lease time and the T1 (renewal) and T2 (rebinding) timers</li><li>read the results of ipconfig /all, /release, /renew and identify DHCP problems (APIPA, NAK, pool exhaustion)</li><li>explain why a DHCP relay agent is needed</li><li>model DHCP logic (pool allocation, lease state) in Python</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The role of the DHCP protocol in automatic IP address distribution and its client-server operating principle</li><li>The Discover, Offer, Request and Acknowledge stages of DHCP and the process of managing an IP address lease</li></ol></div></div><div class="pyto"><p>Think of DHCP as a rented apartment: the server is the landlord, the IP address is the apartment, the lease time is the contract. If you do not extend the contract in time, the apartment is given to someone else :ik-uy:</p></div></section>
 <div class="hook"><b class="q">Why, even when 200 students connect to the Wi-Fi at the same time, does nobody’s IP address clash?</b><p>If every student typed in an IP address by hand, someone would certainly pick the neighbour’s address and both of them would lose their Internet. In a university network, however, one server (often the router itself) keeps all the addresses in a “ledger”: which address has been given to whom, and until when. The protocol that keeps this ledger is <b>DHCP</b>. It works so well that most people do not even know it exists.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -686,7 +686,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="The task of DHCP" data-sub="Topic 14.1">
   <h2>The role of the DHCP protocol in automatic IP address distribution and its client-server operating principle</h2>
-  <p class="lead-p">For a computer to work in a network it needs at least four settings: <b>an IP address</b>, <b>a network mask</b>, <b>a default gateway</b> and <b>a DNS server</b>. They can be entered by hand on every device (static), but in a network with hundreds of laptops and phones this is impossible. DHCP automates this work.</p>
+  <p class="lead-p">For a computer to work on a network it needs at least four settings: an <b>IP address</b>, a <b>subnet mask</b>, a <b>default gateway</b> and a <b>DNS server</b>. They can be entered by hand on every device (static), but in a network with hundreds of laptops and phones this is impossible. DHCP automates the job.</p>
 
   <div class="callout def"><span class="ct">Definition</span><p><strong>DHCP (Dynamic Host Configuration Protocol)</strong> is an application-layer protocol working in the client-server model that automatically assigns IP addresses and network settings to devices connected to the network <b>temporarily (on a lease basis)</b>. <b>UDP</b> is used as the transport: the server listens on port <b>67</b>, the client on port <b>68</b>. DHCP is an extension of the old BOOTP protocol.</p></div>
 
@@ -763,7 +763,7 @@ Router# show ip dhcp binding               <span class="tc">! leases granted</sp
   <p class="lead-p">DHCP is just like looking for a rented apartment: you place an ad (“I need an apartment”), the landlords make offers, you choose one, and its owner confirms “agreed”. These four steps are called <b>DORA</b> for short.</p>
 
   <div class="table-wrap"><div class="cap">Table 14.2. DORA messages (without a relay, in one network)</div>
-  <table><thead><tr><th>Step</th><th>From → to</th><th>Source IP → destination IP</th><th>Content</th></tr></thead><tbody>
+  <table><thead><tr><th>Step</th><th>From → to</th><th>Source IP → destination IP</th><th>Contents</th></tr></thead><tbody>
     <tr><td><b>D</b>iscover</td><td>Client → everyone</td><td><code>0.0.0.0:68 → 255.255.255.255:67</code></td><td>“I need an IP!” It contains the client’s MAC address (chaddr) and the transaction number (xid)</td></tr>
     <tr><td><b>O</b>ffer</td><td>Server → client</td><td><code>192.168.1.1:67 → the offered IP or broadcast</code></td><td>“I offer you 192.168.1.105” + the mask, gateway, DNS, lease time</td></tr>
     <tr><td><b>R</b>equest</td><td>Client → everyone</td><td><code>0.0.0.0:68 → 255.255.255.255:67</code></td><td>“I accept this server’s offer” (the Server Identifier option). Broadcast — so that the other servers also know their offers were rejected</td></tr>
@@ -855,7 +855,7 @@ Router# show ip dhcp binding               <span class="tc">! leases granted</sp
     <li><div class="st-title">L — the lease expired</div><p>If nobody answers, the client gives up the address and starts DORA from the beginning.</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">Table 14.3. Additional DHCP messages</div>
-  <table><thead><tr><th>Message</th><th>Who sends it</th><th>When</th></tr></thead><tbody>
+  <table><thead><tr><th>Message</th><th>Who sends it</th><th>When to use</th></tr></thead><tbody>
     <tr><td><code>DHCPNAK</code></td><td>Server</td><td>The address the client asked for cannot be given (for example, the laptop has moved to another network and is asking for the old address)</td></tr>
     <tr><td><code>DHCPDECLINE</code></td><td>Client</td><td>The address that was given turned out to be taken in the ARP check</td></tr>
     <tr><td><code>DHCPRELEASE</code></td><td>Client</td><td>The client voluntarily gives up the address (<code>ipconfig /release</code>)</td></tr>
@@ -1075,7 +1075,7 @@ for _ in range(n):
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>Wi-Fi at home</b>There is a small DHCP server inside the router: phones, TVs and laptops get addresses automatically.</div>
-    <div><span class="e">:ik-bino:</span><b>The university</b>A central DHCP server and a relay agent on every building’s router — one “ledger” for thousands of devices.</div>
+    <div><span class="e">:ik-bino:</span><b>University</b>A central DHCP server and a relay agent on each building’s router: a single “register” for thousands of devices.</div>
     <div><span class="e">:ik-avtobus:</span><b>Airport / bus station Wi-Fi</b>The lease is short (a few hours): passengers change quickly, and addresses must be freed quickly.</div>
   </div>
   <div class="w-match" data-title="DHCP message and task"><script type="application/json">
@@ -1119,8 +1119,8 @@ for _ in range(n):
   <h2>Independent work</h2>
   <p>The independent study topic in the course syllabus: <b>“The Role of DHCP, ICMP, NAT and IPv6 Technologies in the Network.”</b> (6 hours; in this lesson — the DHCP part).</p>
   <ol class="num-list">
-    <li>From the result of <code>ipconfig /all</code> calculate the lease time and write down the T1 and T2 times as exact clock times.</li>
-    <li>Run <code>ipconfig /release</code> and <code>ipconfig /renew</code>, capture the DORA messages in Wireshark (filter: <code>dhcp</code>); write the source/destination IP and MAC addresses of every message in a table.</li>
+    <li>Using the output of <code>ipconfig /all</code>, calculate the lease duration and write down the exact clock times of T1 and T2.</li>
+    <li>Run <code>ipconfig /release</code> and <code>ipconfig /renew</code> and capture the DORA messages in Wireshark (filter: <code>dhcp</code>); put the source/destination IP and MAC addresses of each message into a table.</li>
     <li>Design a DHCP scheme for your variant: justify the pool, exclusions, reservations, options and lease time.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
@@ -1142,7 +1142,7 @@ for _ in range(n):
     <div><b>Dynamic addressing</b>The address is temporary, on a lease basis; few conflicts, centralized management.</div>
     <div><b>Server settings</b>Pool, exclusions, reservation, options, lease time.</div>
     <div><b>DORA</b>Discover (bc) → Offer → Request (bc) → ACK; rejection — NAK.</div>
-    <div><b>The lease</b>T1 = 50% (unicast), T2 = 87.5% (broadcast), L — the address is returned.</div>
+    <div><b>Lease</b>T1 = 50% (unicast), T2 = 87.5% (broadcast), L: the address is returned.</div>
     <div><b>Relay</b>ip helper-address — one server serves many networks.</div>
     <div><b>Diagnostics</b>ipconfig /all, /release, /renew; 169.254.x.x — no server.</div>
     <div><b>Security</b>Against a rogue DHCP — DHCP Snooping.</div>

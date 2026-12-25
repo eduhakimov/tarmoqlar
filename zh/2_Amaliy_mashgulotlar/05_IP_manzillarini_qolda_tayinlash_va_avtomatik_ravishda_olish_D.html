@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是一组两节课中的<b>第 1 节</b>：你将亲手<b>手动</b>填写 IP 地址（静态），并<b>自动</b>获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 <code>ipconfig</code> 终端模拟器中完成配置，用 <code>ping</code> 检查，并用 Python 的 <code>ipaddress</code> 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。", "duration": "2 个学时（80 分钟）", "goals": ["说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器", "在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP", "把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址", "读懂 ipconfig /all 的输出，判断适配器是静态还是动态", "根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）", "用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是两次连续课中的<b>第1次</b>：你将亲手<b>手动</b>（静态）填写IP地址，并<b>自动</b>（DHCP）获取地址。在Windows适配器窗口和<code>ipconfig</code>终端的模拟器中进行配置，用<code>ping</code>检验，并用Python的<code>ipaddress</code>模块制定地址规划。DHCP内部的“对话”（DORA）、故障排查以及在Cisco上配置DHCP服务器，见实践课6。", "duration": "2 个学时（80 分钟）", "goals": ["说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器", "在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP", "把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址", "读懂 ipconfig /all 的输出，判断适配器是静态还是动态", "根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）", "用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -653,16 +653,16 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
   <h1>手动分配IP地址与自动获取IP地址（DHCP）</h1>
-  <p class="lead">这是一组两节课中的<b>第 1 节</b>：你将亲手<b>手动</b>填写 IP 地址（静态），并<b>自动</b>获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 <code>ipconfig</code> 终端模拟器中完成配置，用 <code>ping</code> 检查，并用 Python 的 <code>ipaddress</code> 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。</p>
+  <p class="lead">这是两次连续课中的<b>第1次</b>：你将亲手<b>手动</b>（静态）填写IP地址，并<b>自动</b>（DHCP）获取地址。在Windows适配器窗口和<code>ipconfig</code>终端的模拟器中进行配置，用<code>ping</code>检验，并用Python的<code>ipaddress</code>模块制定地址规划。DHCP内部的“对话”（DORA）、故障排查以及在Cisco上配置DHCP服务器，见实践课6。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 5</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 地址由我来分配</span>
+    <span class="chip">⚡ 地址我自己来配</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器</li><li>在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP</li><li>把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址</li><li>读懂 ipconfig /all 的输出，判断适配器是静态还是动态</li><li>根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）</li><li>用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>手动分配IP地址与自动获取IP地址（DHCP）</li></ol></div></div><div class="pyto"><p>这是这一组课程的<b>第 1 节</b>。今天是“动手实践”：每个数字都由你亲手填写，并弄清它为什么是这个数字。在实践课 6 中，我们将深入 DHCP 内部，排查真实的故障。请在模拟器中依次完成任务，每完成一个都会标上 :ik-ok:。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器</li><li>在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP</li><li>把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址</li><li>读懂 ipconfig /all 的输出，判断适配器是静态还是动态</li><li>根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）</li><li>用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>手动分配IP地址与自动获取IP地址（DHCP）</li></ol></div></div><div class="pyto"><p>这是这一组课程的<b>第 1 节</b>。今天是“动手实践”：每个数字都由你亲手填写，并弄清它为什么是这个数字。在实践课 6 中，我们将深入 DHCP 内部，排查真实的故障。请在模拟器中依次完成任务，每完成一个都会标上 :ik-ok:。</p></div></section>
 <div class="hook"><b class="q">谁来给机房里的 30 台电脑分配地址？</b><p>大学 214 室新到了 30 台电脑。要把它们接入网络，每台都需要唯一的 IP 地址、掩码、网关和 DNS。有两种办法：逐台走到电脑前<b>手动输入数字</b>，或者让路由器上的 <b>DHCP 服务器</b>“自己去分发”。可打印机和服务器为什么总是手动设置？今天这两条路你都会亲自走一遍。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -694,7 +694,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </tbody></table></div>
 
   <div class="table-wrap"><div class="cap">表 5.2　静态与动态地址分配</div>
-  <table><thead><tr><th>标准</th><th>手动（静态）</th><th>自动（DHCP）</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>手动（静态）</th><th>自动（DHCP）</th></tr></thead><tbody>
     <tr><td>由谁设置？</td><td>管理员，在每台设备上设置</td><td>DHCP 服务器（通常是路由器）</td></tr>
     <tr><td>地址会变化吗？</td><td>不会，始终相同</td><td>可能变化（租约到期时）</td></tr>
     <tr><td>出错概率</td><td>高：冲突，掩码/网关写错</td><td>低：服务器集中、正确地分配</td></tr>
@@ -736,9 +736,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">我们先一步步完成两个示例任务，然后你在模拟器中自己尝试。如果你在真实计算机上操作，请先记下当前设置，以后恢复就很容易。</p>
 
   <h3>示例任务 1：在 Windows 中设置静态 IP</h3>
-  <p><b>条件：</b>在计算机 PC-07 上手动填写 <code>192.168.10.25/24</code>，网关 <code>192.168.10.1</code>，DNS <code>8.8.8.8</code> 和 <code>8.8.4.4</code>，并检查是否正常工作。</p>
+  <p><b>题目：</b>在PC-07上手动填写<code>192.168.10.25/24</code>、网关<code>192.168.10.1</code>、DNS <code>8.8.8.8</code>和<code>8.8.4.4</code>，并检验能否正常工作。</p>
   <ol class="steps">
-    <li><div class="st-title">打开网络适配器窗口</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>ncpa.cpl</code> → Enter。右键单击“Ethernet”（无线网络则是“Wi-Fi”）→ <b>Properties</b>（属性）。需要管理员权限。</p></li>
+    <li><div class="st-title">打开网络适配器窗口</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>ncpa.cpl</code> → Enter。右键单击“Ethernet”（无线则为“Wi-Fi”）→ <b>Properties</b>（属性）。需要管理员权限。</p></li>
     <li><div class="st-title">进入 IPv4 属性</div><p>在列表中选择 <b>Internet Protocol Version 4 (TCP/IPv4)</b>，然后单击 <b>Properties</b> 按钮。</p></li>
     <li><div class="st-title">选择“Use the following IP address”</div><p>IP address：<code>192.168.10.25</code>。按下 Tab 后，Windows 会自动给出掩码（C 类为 <code>255.255.255.0</code>）—— 实践课 1 中的地址分类在这里同样适用。Default gateway：<code>192.168.10.1</code>。</p></li>
     <li><div class="st-title">填写 DNS</div><p>选择静态 IP 后，DNS 也要手动填写：Preferred <code>8.8.8.8</code>，Alternate <code>8.8.4.4</code>。OK → OK。</p></li>
@@ -765,10 +765,10 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
   </div>
 
   <h3>示例任务 2：自动获取地址并读懂 ipconfig /all</h3>
-  <p><b>条件：</b>把 PC-07 切回 DHCP 模式，释放旧租约，获取新租约，并在 <code>ipconfig /all</code> 的输出中找到所需信息。</p>
+  <p><b>题目：</b>把PC-07改回DHCP模式，释放旧租约，获取新租约，并从<code>ipconfig /all</code>中找出所需信息。</p>
   <ol class="steps">
     <li><div class="st-title">开启自动模式</div><p>在 IPv4 属性中选择：<b>Obtain an IP address automatically</b> 和 <b>Obtain DNS server address automatically</b>。</p></li>
-    <li><div class="st-title">释放并更新租约</div><p><code>ipconfig /release</code> —— 计算机把地址归还给服务器（此时网络会中断）。<code>ipconfig /renew</code> —— 申请新地址。在静态适配器上，这两条命令会<b>报错</b>：根本没有租约！</p></li>
+    <li><div class="st-title">释放并更新租约</div><p><code>ipconfig /release</code>——计算机把地址还给服务器（此时网络断开）。<code>ipconfig /renew</code>——请求新地址。在静态配置的适配器上，这两条命令会<b>报错</b>：根本没有租约嘛！</p></li>
     <li><div class="st-title">读取完整信息</div><p>在 <code>ipconfig /all</code> 的输出中看这 4 行：<b>DHCP Enabled</b>（Yes/No）、<b>IPv4 Address</b>、<b>Lease Obtained / Expires</b> 和 <b>DHCP Server</b>。</p></li>
   </ol>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>ipconfig /all —— DHCP 模式下的 PC-07（节选）</span></div><pre>Ethernet adapter Ethernet:
@@ -787,8 +787,8 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
   <div class="w-quiz" data-title="读取 ipconfig /all"><script type="application/json">
   [{"q":"根据上面的输出，适配器是如何获得地址的？","o":["通过 DHCP（DHCP Enabled: Yes，有 Lease 行）","手动设置","通过 APIPA","通过 IPv6"],"a":0,"e":"“DHCP Enabled: Yes”和租约时间是动态地址的标志。静态适配器没有 Lease 行。"},
    {"q":"租约期限是多长？","o":["1 天（24 小时）","8 小时","7 天","Cheksiz"],"a":0,"e":"Obtained 为 11 月 28 日 9:15，Expires 为 11 月 29 日 9:15 —— 正好 24 小时。"},
-   {"q":"这个网络中由哪台设备充当 DHCP 服务器？","o":["网关本身 —— 路由器 192.168.10.1","单独的服务器 192.168.10.10","运营商","计算机本身"],"a":0,"e":"DHCP Server 与 Default Gateway 相同 —— 在小型网络中，路由器通常同时也是 DHCP 服务器。"},
-   {"q":"“Physical Address”是什么？","o":["网卡的 MAC 地址","IP manzil","计算机名称","路由器地址"],"a":0,"e":"MAC 是出厂时写入网卡的 48 位地址。DHCP 服务器正是通过 MAC 识别客户端的（我们会在实践课 6 的地址保留中用到它）。"}]
+   {"q":"这个网络中由哪台设备充当 DHCP 服务器？","o":["网关本身 —— 路由器 192.168.10.1","单独的服务器 192.168.10.10","服务商","计算机本身"],"a":0,"e":"DHCP Server 与 Default Gateway 相同 —— 在小型网络中，路由器通常同时也是 DHCP 服务器。"},
+   {"q":"“Physical Address”是什么？","o":["网卡的 MAC 地址","IP manzil","计算机名","路由器地址"],"a":0,"e":"MAC 是出厂时写入网卡的 48 位地址。DHCP 服务器正是通过 MAC 识别客户端的（我们会在实践课 6 的地址保留中用到它）。"}]
   </script></div>
 
   <h3>实验：适配器窗口 + 终端模拟器</h3>
@@ -861,11 +861,11 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
     </div>
     <div class="a05-ms"><b>任务</b> <span class="a05-sc" style="float:right;font-family:var(--f-mono)">0 / 5</span>
       <ol>
-        <li data-k="all">在 DHCP 模式下运行 <code>ipconfig /all</code>，找到“DHCP Enabled”这一行。</li>
+        <li data-k="all">在DHCP模式下执行<code>ipconfig /all</code>，找到“DHCP Enabled”这一行。</li>
         <li data-k="gw">填入示例任务 1 中的静态设置，使 <code>ping 192.168.10.1</code> 成功。</li>
         <li data-k="name">在静态模式下，使 <code>ping google.com</code> 有应答（DNS 也正常）。</li>
         <li data-k="conf">故意把打印机的地址（<code>192.168.10.20</code>）填成静态 IP，并在 <code>ipconfig</code> 中查看冲突。</li>
-        <li data-k="renew">切回 DHCP 模式，并用 <code>ipconfig /renew</code> 获取地址。</li>
+        <li data-k="renew">切回DHCP模式，用<code>ipconfig /renew</code>获取地址。</li>
       </ol>
     </div>
   </div>
@@ -1190,7 +1190,7 @@ else:
     <tr><td>把掩码写成 <code>255.255.0.0</code>（实际是 /24）</td><td>一些地址被误认为“本地”，数据包不会发往网关</td><td>从网络管理员处获取掩码，或查看另一台计算机的 <code>ipconfig</code></td></tr>
     <tr><td>填写另一个网络中的网关</td><td>本地正常，互联网 —— General failure</td><td>网关必须与 IP 处于同一网络</td></tr>
     <tr><td>把 DNS 留空</td><td><code>ping 8.8.8.8</code> ✓，<code>ping google.com</code> ✕</td><td>路由器地址或公共 DNS（8.8.8.8、1.1.1.1）</td></tr>
-    <tr><td>在静态适配器上执行 <code>ipconfig /renew</code></td><td>“no adapter is in the state permissible…”</td><td>先开启“Obtain automatically”</td></tr>
+    <tr><td>在静态适配器上执行<code>ipconfig /renew</code></td><td>“no adapter is in the state permissible…”</td><td>先开启“Obtain automatically”</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-7" data-bug data-title="找 Bug：网关检查器" data-desc="程序接收 IP/前缀和网关，应回答“Shlyuz to‘g‘ri”或“Shlyuz boshqa tarmoqda”。其中有 3 个错误：运行它，读懂错误信息并修正。" data-stdin="192.168.10.25/24\n192.168.10.1">
   <script type="text/plain" class="kod">
@@ -1256,7 +1256,7 @@ if not xato:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"计算机对 <code>ping 192.168.10.20</code>（同一房间的打印机）有应答，但 <code>ping 8.8.8.8</code> 显示 General failure。最可能的原因是什么？","o":["网关没有填写或在另一个网络中","DNS yozilmagan","IP ziddiyati","线缆断了"],"a":0,"e":"本地通信正常 → IP 和掩码没问题。无法访问外部是网关的问题。"},
    {"q":"在 <code>192.168.10.0/24</code> 网络中，DHCP 地址池是 <code>.100–.199</code>。新打印机最合适的静态地址是哪个？","o":["192.168.10.21","192.168.10.150","192.168.10.255","192.168.10.0"],"a":0,"e":".150 — hovuz ichida (kelajakda ziddiyat), .0 va .255 — tarmoq va broadcast."},
    {"q":"在 <code>ipconfig /all</code> 中，哪一行<b>最明确</b>地表明适配器从 DHCP 获得了地址？","o":["DHCP Enabled: Yes 以及 Lease Obtained/Expires 行","Physical Address","Link-local IPv6 Address","Subnet Mask"],"a":0,"e":"只有通过 DHCP 获得的地址才会有 Lease 行。"},
@@ -1271,8 +1271,8 @@ if not xato:
     <details class="qa"><summary>计算机要在 IPv4 网络中工作需要哪 4 个参数？</summary><p>IP 地址（它是谁）、掩码（哪些地址是邻居）、默认网关（通往外部的门）和 DNS 服务器（把名称转换成 IP）。</p></details>
     <details class="qa"><summary>哪些设备使用静态 IP，为什么？</summary><p>路由器、服务器、打印机、IP 摄像头、接入点 —— 其他设备通过固定地址访问它们。地址一变，服务就会“消失”。</p></details>
     <details class="qa"><summary>DHCP 相比手动配置有哪些优势？</summary><p>集中管理、速度快、不易出错；冲突少；地址可重复使用（租约）；可扩展到数百台设备；只需在一处修改设置即可。</p></details>
-    <details class="qa"><summary><code>ipconfig /release</code> 和 <code>/renew</code> 分别做什么？在静态适配器上会怎样？</summary><p>/release 把 DHCP 地址归还给服务器，/renew 申请新地址。在静态适配器上，两者都会报“no adapter is in the state permissible”错误。</p></details>
-    <details class="qa"><summary>为什么在 /24 网络中不能把 <code>192.168.10.0</code> 和 <code>192.168.10.255</code> 分配给计算机？</summary><p>前者是网络地址（主机位全为 0），后者是广播地址（主机位全为 1）。它们代表整个网络，而不是某一台设备。</p></details>
+    <details class="qa"><summary><code>ipconfig /release</code>和<code>/renew</code>分别做什么？在静态适配器上会怎样？</summary><p>/release 把 DHCP 地址归还给服务器，/renew 申请新地址。在静态适配器上，两者都会报“no adapter is in the state permissible”错误。</p></details>
+    <details class="qa"><summary>在/24网络中，为什么不能把<code>192.168.10.0</code>和<code>192.168.10.255</code>分配给计算机？</summary><p>前者是网络地址（主机位全为 0），后者是广播地址（主机位全为 1）。它们代表整个网络，而不是某一台设备。</p></details>
     <details class="qa"><summary>“(Duplicate)”和 169.254.x.x 地址意味着什么？</summary><p>所选的静态 IP 在网络中已被占用（冲突）。Windows 不会使用它，而是改用备用的链路本地（APIPA）地址 —— 无法通信。</p></details>
     <details class="qa"><summary>通过哪两个 ping 可以判断没有填写 DNS？</summary><p><code>ping 8.8.8.8</code> 正常，<code>ping google.com</code> 显示“could not find host” —— 说明路由是通的，只是名称没有被解析。</p></details>
     <details class="qa"><summary>静态地址如何与 DHCP 地址池一起规划？</summary><p>把网络范围划分开：网关（.1）、静态设备（例如 .2–.99）和 DHCP 地址池（.100–.199）。静态地址不能落入地址池，否则会产生冲突。</p></details>
@@ -1297,7 +1297,7 @@ if not xato:
    "农场物联网：10.50.1.0/25；1 台网关服务器、10 个传感器（静态）、2 个摄像头、15 部员工手机。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>规划正确：所有设备都有地址，静态地址不在地址池内，没有使用网络/广播地址</td><td>2</td></tr>
     <tr><td>已在一台设备上实际完成静态设置（截图：IPv4 窗口、ipconfig /all、ping）</td><td>1</td></tr>
     <tr><td>规划已用 Python 程序检查，并附上结果</td><td>1</td></tr>
@@ -1315,7 +1315,7 @@ if not xato:
     <div><b>ipconfig</b>/all —— 完整信息，/release —— 归还，/renew —— 重新获取（仅限 DHCP）。</div>
     <div><b>诊断阶梯</b>ipconfig → ping 网关 → ping 8.8.8.8 → ping 域名：每一步检查一个参数。</div>
     <div><b>规划</b>网关、静态地址范围和 DHCP 地址池不能相互重叠。</div>
-    <div><b>下一步</b>实践课 6：DHCP 内部发生了什么（DORA）、故障排查，以及 Cisco 上的 DHCP 服务器。</div>
+    <div><b>下一步</b>实践课6：DHCP内部发生了什么（DORA）、故障排查以及Cisco上的DHCP服务器。</div>
   </div>
 </section>
 <section class="final" id="natija">

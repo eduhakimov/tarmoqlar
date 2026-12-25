@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户端-服务器与对等架构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "能够举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "能够解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "能够从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "能够用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "能够为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户端-服务器与对等架构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2 个学时（80 分钟）", "goals": ["解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 10</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 一台服务器，还是上千个对等节点</span>
+    <span class="chip">⚡ 一台服务器还是上千个对等节点</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环</li><li>能够举例说明套接字（IP:端口）、服务器程序和服务端口的概念</li><li>能够解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）</li><li>能够从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构</li><li>能够用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果</li><li>能够为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理</li><li>从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较</li></ol></div></div><div class="pyto"><p>本课有两条“地铁线”：一条把所有乘客送往同一个中央车站（服务器），另一条上每个车站自己也运送乘客（P2P）。在模拟器中改变数字，亲自找出每条线路在什么时候会拥堵。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环</li><li>举例说明套接字（IP:端口）、服务器程序和服务端口的概念</li><li>解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）</li><li>从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构</li><li>用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果</li><li>为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理</li><li>从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较</li></ol></div></div><div class="pyto"><p>本课有两条“地铁线”：一条把所有乘客送往同一个中央车站（服务器），另一条上每个车站自己也运送乘客（P2P）。在模拟器中改变数字，亲自找出每条线路在什么时候会拥堵。</p></div></section>
 <div class="hook"><b class="q">为什么新游戏发布当天官方网站会“卡死”，而 torrent 反而会变快？</b><p>在官方网站上，由一台服务器（或一组服务器）把文件发给<b>所有人</b>：下载的人越多，每个人分到的速度就越低。而在 torrent 中，每个下载者<b>也会把自己已收到的分块转发给其他人</b>：人越多，分发者也越多。同一个文件，同一个 Internet——但体系结构不同，结果却完全相反。今天我们将用公式和模拟器来证明其中的原因。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"客户机（client）","d":"<b>请求</b>服务的程序或设备：浏览器、Telegram 应用、银行应用。通信总是由客户机发起。"},
    {"t":"Server","d":"<b>等待请求并作出响应</b>的程序（以及运行它的计算机）。始终开机，地址（IP/域名）固定不变。"},
@@ -724,7 +724,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </figure>
 
   <h3>客户机/服务器体系结构</h3>
-  <div class="callout def"><span class="ct">定义</span><p><strong>客户机/服务器（client–server）体系结构</strong>是一种网络应用的角色被严格分开的模型：<b>服务器</b>始终开机，在已知的地址和端口上等待请求，而<b>客户机</b>在需要时向它发送请求并接收响应。客户机之间通常不直接通信。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>客户端-服务器（client–server）架构</strong>是一种网络应用角色严格分工的模型：<b>服务器</b>始终开机，在已知的地址和端口上等待请求；<b>客户端</b>在需要时向它发送请求并得到响应。客户端之间通常不直接通信。</p></div>
   <p>生活中的例子：你登录 HEMIS 系统查看自己的成绩。你的浏览器（客户机）向大学服务器发送“请把这位学生的成绩给我”的请求；服务器从数据库中取出成绩，以 HTML 页面的形式返回。你同组同学的浏览器与你的浏览器根本互不“相识”——你们两人都只与服务器通信。</p>
 
   <h4>客户机/服务器的主要特点</h4>
@@ -734,7 +734,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
 
   <h4>一个请求的生命历程</h4>
-  <p>从你在浏览器中输入 <code>hemis.adu.uz</code> 并按下 Enter，到页面打开，要经历下面几个阶段。其中每一个都会在后续的课程中单独学习——现在先看一下整体情况。</p>
+  <p>从你在浏览器里输入<code>hemis.adu.uz</code>并按下Enter，到页面打开，要经历以下几个阶段。每个阶段会在后面的课程中分别学习——现在先看整体图景。</p>
   <ol class="steps">
     <li><div class="st-title">把名称转换为地址（DNS）</div><p>客户机向 DNS 服务器询问该域名对应的 IP 地址。这本身也是一次小型的客户机/服务器通信（讲座 15）。</p></li>
     <li><div class="st-title">建立连接（TCP）</div><p>客户机请求连接服务器的<b>443 端口</b>。在客户机一侧，操作系统会选择一个临时端口，例如 51834（讲座 12）。</p></li>
@@ -818,14 +818,14 @@ while True:
     </style>
     <h4 style="margin-top:0">:ik-pazl: 分块的扩散：服务器独自承担，还是大家一起？</h4>
     <div class="m10-top">
-      <label>用户：<b class="m10-nv">8</b> <input type="range" class="m10-n" min="2" max="16" value="8" aria-label="用户数量"></label>
+      <label>用户数：<b class="m10-nv">8</b> <input type="range" class="m10-n" min="2" max="16" value="8" aria-label="用户数量"></label>
       <span class="seg"><button class="btn sm m10-cs primary" type="button">客户机/服务器</button><button class="btn sm m10-p2p" type="button">P2P</button></span>
       <button class="btn sm m10-run" type="button">▶ 运行</button>
       <button class="btn sm m10-step" type="button">1 个周期</button>
       <button class="btn sm m10-reset" type="button">重置</button>
     </div>
     <div class="m10-grid"></div>
-    <div class="m10-stat">周期：<span class="m10-big m10-t">0</span>   模式：<b class="m10-rej">客户机/服务器</b>
+    <div class="m10-stat">节拍：<span class="m10-big m10-t">0</span>   模式：<b class="m10-rej">客户端-服务器</b>
 <span class="m10-log">结果将汇总在这里。</span></div>
   </div>
   <script>
@@ -901,7 +901,7 @@ while True:
   <p class="lead-p">“哪一种更好？”这个问题的正确答案是“要看任务”。我们按四个标准来比较它们，甚至用公式来衡量可扩展性。</p>
 
   <div class="table-wrap"><div class="cap">表 10.3 客户机/服务器与 P2P：按四个标准比较</div>
-  <table><thead><tr><th>标准</th><th>客户机/服务器</th><th>Peer-to-Peer</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>客户机/服务器</th><th>Peer-to-Peer</th></tr></thead><tbody>
     <tr><td><b>资源管理</b></td><td>数据和计算集中在中心；备份、更新和控制都在一处，很容易</td><td>资源分散在各个对等节点上；每个人管理自己的计算机，没有统一的控制</td></tr>
     <tr><td><b>可扩展性</b></td><td>用户增多时服务器负载随之增长 → 需要新的服务器、带宽和数据中心（昂贵）</td><td>每个新的对等节点也把自己的带宽带进系统 → “自行扩展”</td></tr>
     <tr><td><b>可靠性</b></td><td>服务器一旦出故障，服务就会中断（单点故障，single point of failure）；可通过备用服务器来降低风险</td><td>即使有几个对等节点离开，网络仍能工作；但如果稀有文件的持有者离开，该文件就可能丢失</td></tr>
@@ -937,9 +937,9 @@ while True:
     <h4 style="margin-top:0">:ik-grafik: 分发时间：D<sub>cs</sub> 和 D<sub>P2P</sub></h4>
     <div class="m10-sl">
       <label>文件大小 F：<b class="m10-Fv"></b> MB<input type="range" class="m10-F" min="100" max="4000" step="100" value="1000"></label>
-      <label>服务器上传 u<sub>s</sub>：<b class="m10-usv"></b> Mbit/s<input type="range" class="m10-us" min="10" max="1000" step="10" value="100"></label>
-      <label>学生上传 u：<b class="m10-uv"></b> Mbit/s<input type="range" class="m10-u" min="0" max="50" step="0.5" value="10"></label>
-      <label>学生下载 d<sub>min</sub>：<b class="m10-dv"></b> Mbit/s<input type="range" class="m10-d" min="10" max="500" step="10" value="100"></label>
+      <label>服务器上传速率 u<sub>s</sub>：<b class="m10-usv"></b> Mbit/s<input type="range" class="m10-us" min="10" max="1000" step="10" value="100"></label>
+      <label>学生上传速率 u：<b class="m10-uv"></b> Mbit/s<input type="range" class="m10-u" min="0" max="50" step="0.5" value="10"></label>
+      <label>学生下载速率 d<sub>min</sub>：<b class="m10-dv"></b> Mbit/s<input type="range" class="m10-d" min="10" max="500" step="10" value="100"></label>
       <label>所选 N：<b class="m10-Nv"></b> 名学生<input type="range" class="m10-N" min="1" max="100" value="30"></label>
     </div>
     <svg viewBox="0 0 640 260" class="m10-svg" role="img" aria-label="分发时间图"></svg>
@@ -1171,7 +1171,7 @@ for i in range(n):
    "Windows 更新（Delivery Optimization）。计算：F = 3000 MB，u_s = 200，u = 10，d_min = 100，N = 45。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>体系结构判断正确，并有资料依据</td><td>1</td></tr>
     <tr><td>结构图清晰，标明了数据流</td><td>1</td></tr>
     <tr><td>D<sub>cs</sub> 和 D<sub>P2P</sub> 计算正确（单位 MB → Mbit）并作了解释</td><td>2</td></tr>

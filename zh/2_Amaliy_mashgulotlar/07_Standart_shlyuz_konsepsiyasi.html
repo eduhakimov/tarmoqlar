@@ -656,18 +656,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">在实践课 5–6 中，你填写过“Default Gateway”一行，并通过 DHCP 获取过它。今天我们来看这一行的<b>内部机制</b>：计算机如何决定是把数据包直接发给邻居，还是交给网关；为什么<b>沿途 MAC 地址会变而 IP 不变</b>；以及网关出错时 Windows 会怎样“说话”。你将在 Cisco 控制台中亲自修复路由器。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 7</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 门在哪里？</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明默认网关的概念及其在局域网中的作用</li><li>通过对 IP 和掩码按位 AND，判断地址是本地还是远程</li><li>说明数据包经过网关时，以太网帧（MAC）和 IP 头部如何变化</li><li>在 route print、arp -a、tracert 以及 Cisco show ip route 的输出中找到网关</li><li>根据表现诊断网关缺失、网关位于另一个网络，或路由器接口关闭的情况</li><li>用 Python 的 ipaddress 模拟“本地/远程”判断以及按最长前缀选择路由</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>默认网关的概念</li></ol></div></div><div class="pyto"><p>今天只有一个核心问题：<b>“这个地址和我在同一个网络里吗？”</b>是 —— 数据包直接发给邻居；不是 —— 发给网关。其余一切都是这个问题的结果。在模拟器中先看到错误，再到控制台中修复。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明默认网关的概念及其在局域网中的作用</li><li>通过对 IP 和掩码按位 AND，判断地址是本地还是远程</li><li>说明数据包经过网关时，以太网帧（MAC）和 IP 头部如何变化</li><li>在 route print、arp -a、tracert 以及 Cisco show ip route 的输出中找到网关</li><li>根据表现诊断网关缺失、网关位于另一个网络，或路由器接口关闭的情况</li><li>用 Python 的 ipaddress 模拟“本地/远程”判断以及按最长前缀选择路由</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>默认网关的概念</li></ol></div></div><div class="pyto"><p>今天只有一个核心问题：<b>“这个地址和我在同一个网络里吗？”</b>是 —— 数据包直接发给邻居；不是 —— 发给网关。其余一切都是这个问题的结果。在模拟器中先看到错误，再到控制台中修复。</p></div></section>
 <div class="hook"><b class="q">打印机能打印，YouTube 却打不开。为什么？</b><p>教研室里手动配置了一台新计算机。文档能发到房间里的打印机，邻近计算机上的共享文件夹也能打开 —— 说明网线和 IP 都没问题。可是浏览器里任何网站都打不开。<code>ipconfig</code> 里什么都有，只有一行是空的：<b>Default Gateway</b>。本地网络就是房间里的走廊，而网关是通往楼外的唯一一扇门。如果没有标明这扇门，你就出不了这栋楼。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"默认网关（default gateway）","d":"本地网络中路由器接口的 IP 地址。任何发往其他网络的数据包都会交给这个地址。"},
    {"t":"本地 / 远程地址","d":"把该地址和你自己的 IP 分别与掩码做 AND，如果网络部分相同 —— 就是本地地址，否则是远程（remote）地址。"},
@@ -802,7 +802,7 @@ Trace complete.</pre></div><p>第 1 跳是网关（R1）。第 3 行的 <code>*<
   </div>
 
   <h3>示例任务 2：把路由器接口配置为网关</h3>
-  <p><b>条件：</b>房间 2 的计算机把 <code>192.168.2.1</code> 用作网关，但 R1 上根本没有这个地址，而且 G0/1 接口是关闭的。请配置 R1。</p>
+  <p><b>题目：</b>2号房间的计算机把<code>192.168.2.1</code>用作网关，但R1上任何地方都没有这个地址，而且G0/1接口处于关闭状态。请配置R1。</p>
   <ol class="steps">
     <li><div class="st-title">查看当前状态</div><p><code>show ip interface brief</code> —— G0/1：<code>unassigned</code>，<code>administratively down</code>。<code>show ip route</code> —— 没有 192.168.2.0/24。</p></li>
     <li><div class="st-title">进入接口</div><p><code>configure terminal</code> → <code>interface g0/1</code> → 提示符为 <code>(config-if)#</code>。</p></li>
@@ -1132,7 +1132,7 @@ print("Javobsiz:", ", ".join(javobsiz) if javobsiz else "yo‘q")
     <tr><td>没有填写网关</td><td>本地正常；外部地址 —— General failure</td><td>Default gateway = 路由器接口</td></tr>
     <tr><td>网关来自另一个子网</td><td>Windows 给出警告并保存；外部地址 —— General failure</td><td>网关 IP AND 掩码 = 计算机所在网络</td></tr>
     <tr><td>把邻近的计算机或打印机当作网关</td><td>Request timed out</td><td>只有路由器（或三层设备）才能做网关</td></tr>
-    <tr><td>路由器接口处于 <code>shutdown</code> 状态</td><td>整个房间没有网络，ping 不通网关</td><td><code>no shutdown</code>；<code>show ip interface brief</code></td></tr>
+    <tr><td>路由器接口处于<code>shutdown</code>状态</td><td>整个房间没有网络，ping 不通网关</td><td><code>no shutdown</code>；<code>show ip interface brief</code></td></tr>
     <tr><td>计算机上的网关与路由器接口地址不一致</td><td>请求发出了，应答没有返回</td><td>让两边保持一致（包括 DHCP 的 <code>default-router</code>）</td></tr>
     <tr><td>以为“IP 地址会在途中改变”</td><td>错误的分析</td><td>每一跳 MAC 都会改变，IP 不变（NAT 除外）</td></tr>
   </tbody></table></div>
@@ -1168,7 +1168,7 @@ else:
     <p>你是帮助台工程师。程序根据计算机的设置和本地网络中的设备列表，给出 <code>ping</code> 的结果及其原因。输入：IP/前缀；网关（<code>-</code> 表示没有）；网络中的设备，写在一行并用空格分隔（路由器用 <code>:R</code> 标记，例如 <code>192.168.1.1:R</code>）；一个地址。输出为两行：<code>Qaror: lokal</code> 或 <code>Qaror: shlyuz orqali</code>，然后是 <code>Natija: …</code> <span class="xp">+60 XP</span></p>
     <ul>
       <li>本地：如果该地址在设备列表中 —— <code>Natija: Reply from MANZIL</code>，否则 <code>Natija: Destination host unreachable (ARP javobsiz)</code>。</li>
-      <li>经由网关：没有网关 → <code>Natija: General failure (shlyuz yo‘q)</code>；网关在其他网络 → <code>Natija: General failure (shlyuz boshqa tarmoqda)</code>；设备中没有该网关 → <code>Natija: Destination host unreachable (shlyuz javob bermadi)</code>；网关存在但不是路由器 → <code>Natija: Request timed out (shlyuz router emas)</code>；否则 <code>Natija: paket shlyuzga topshirildi</code>。</li>
+      <li>经由网关：没有网关 → <code>Natija: General failure (shlyuz yo‘q)</code>；网关在另一个网络 → <code>Natija: General failure (shlyuz boshqa tarmoqda)</code>；设备中没有该网关 → <code>Natija: Destination host unreachable (shlyuz javob bermadi)</code>；网关存在但不是路由器 → <code>Natija: Request timed out (shlyuz router emas)</code>；否则 <code>Natija: paket shlyuzga topshirildi</code>。</li>
     </ul>
     <div class="w-py" id="py-8" data-title="ping 预测器" data-stdin="192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n8.8.8.8" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1214,7 +1214,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"PC-A（192.168.1.10/24）向 8.8.8.8 发送数据包。以太网帧中的 dst MAC 是谁的？","o":["网关的（R1 G0/0）","8.8.8.8 serveriniki","广播 FF:FF:…","PC-A 自己的"],"a":0,"e":"帧只存在于本地网段中 —— 它被发往下一跳，也就是网关。"},
    {"q":"数据包经过 R1 时，IP 头部中什么会改变？","o":["TTL 减 1（并重新计算校验和）","dst IP 变成路由器","src IP 变成路由器（总是如此）","什么都不变"],"a":0,"e":"地址不变（没有 NAT 时），而 TTL 在每台路由器处都会减小。"},
    {"q":"在 <code>route print</code> 中，网关在哪一行？","o":["在 0.0.0.0 / 0.0.0.0 这一行的 Gateway 列","在 127.0.0.0 这一行","在 On-link 的行中","在 192.168.1.255 这一行"],"a":0,"e":"默认路由是 0.0.0.0/0。"},
@@ -1255,7 +1255,7 @@ else:
    "工厂：172.31.0.0/24（办公室）和 172.31.1.0/24（车间）。比较两侧的 arp -a 和 show arp 表。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>网络正常：各局域网之间 ping 和 tracert 成功</td><td>2</td></tr>
     <tr><td>帧头表（每个网段的 MAC 和 IP）正确</td><td>1</td></tr>
     <tr><td>已制造故障，并展示其表现和修复方法</td><td>1</td></tr>
@@ -1271,9 +1271,9 @@ else:
     <div><b>远程</b>对网关做 ARP，帧发给路由器，而 IP 地址仍然是最终目标。</div>
     <div><b>网关的条件</b>必须与计算机在同一子网中，并且是真正的路由器接口。</div>
     <div><b>途中</b>每一跳 MAC 都会更新，TTL 减小；IP 不变。</div>
-    <div><b>工具</b>ipconfig、route print、arp -a、tracert；在路由器上用 show ip interface brief、show ip route。</div>
+    <div><b>工具</b>ipconfig、route print、arp -a、tracert；路由器上用show ip interface brief、show ip route。</div>
     <div><b>错误信息</b>General failure、unreachable、timed out —— 三种不同的原因。</div>
-    <div><b>下一步</b>实践课 8–9：CIDR；10–12：路由与静态路由。</div>
+    <div><b>下一步</b>实践课8–9：CIDR；10–12：路由与静态路由。</div>
   </div>
 </section>
 <section class="final" id="natija">

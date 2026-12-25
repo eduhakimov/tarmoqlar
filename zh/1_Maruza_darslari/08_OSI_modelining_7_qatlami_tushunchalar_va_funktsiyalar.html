@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是<b>OSI 模型的 7 层</b>。本课你将了解每一层各做什么，通过动画一步步观察消息如何变成“套娃”（封装），并练习按层查找网络故障。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 8</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 七层信封</span>
+    <span class="chip">⚡ 七层套装的信封</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>按顺序说出 OSI 模型的 7 层，并解释每一层的作用</li><li>了解每一层数据单元（PDU）的名称——比特、帧、数据包、段、数据</li><li>把协议和设备（Ethernet、IP、TCP、HTTP、集线器、交换机、路由器）对应到相应的层</li><li>区分层与层之间的纵向（服务）通信和横向（协议）通信</li><li>在头部层面描述封装与解封装的过程</li><li>按层“自下而上”分析网络故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能</li><li>层与层之间的相互作用，以及封装与解封装的过程</li></ol></div></div><div class="pyto"><p>我是一个数据包。每一层都给我穿上自己的“衣服”：传输层——写着端口号的夹克，网络层——带 IP 地址的大衣，数据链路层——带 MAC 地址的雨衣。到了接收方，它们再按相反的顺序一件件脱掉。在动画里你会亲眼看到这一幕！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按顺序说出 OSI 模型的 7 层，并解释每一层的作用</li><li>了解每一层数据单元（PDU）的名称——比特、帧、数据包、段、数据</li><li>把协议和设备（Ethernet、IP、TCP、HTTP、集线器、交换机、路由器）对应到相应的层</li><li>区分层与层之间的纵向（服务）通信和横向（协议）通信</li><li>在头部层面描述封装与解封装的过程</li><li>按层“自下而上”分析网络故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能</li><li>层与层之间的相互作用，以及封装与解封装的过程</li></ol></div></div><div class="pyto"><p>我是一个数据包。每一层都给我穿上自己的“衣服”：传输层——写着端口号的夹克，网络层——带 IP 地址的大衣，数据链路层——带 MAC 地址的雨衣。到了接收方，它们再按相反的顺序一件件脱掉。在动画里你会亲眼看到这一幕！</p></div></section>
 <div class="hook"><b class="q">为什么不同厂商的手机、路由器和服务器能够“听懂”彼此？</b><p>你的手机是三星，路由器是 TP-Link，而 Telegram 服务器在另一个大洲，用的是另一家公司的设备。它们从来没有“商量”过什么，可消息照样能送达。秘诀在于<b>一套共同的规则</b>：网络中的工作被划分成层，每一层都按标准完成自己的任务。1984 年，ISO（国际标准化组织）把这一思想作为<b>OSI</b>（Open Systems Interconnection，开放系统互连）参考模型公布。如今每位网络工程师描述问题时都会说“这是第 2 层的问题”或“第 3 层出了点毛病”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回想这个术语，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"OSI 模型","d":"ISO 于 1984 年采纳的 7 层参考模型（ISO 7498）。它把网络任务划分为若干逻辑部分。"},
    {"t":"层（layer）","d":"一组特定的任务。每一层使用下一层提供的服务，并向上一层提供服务。"},
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="七个层" data-sub="主题 8.1">
+<section class="sec" data-toc="七层" data-sub="主题 8.1">
   <h2>OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能</h2>
   <p class="lead-p">把复杂的工作拆成若干部分，是工程学的黄金法则。想想邮政：你写好信，装进信封，写上地址；邮递员不看里面写了什么，只看地址；卡车司机连地址都不知道——他只是把邮袋从 A 市运到 B 市。每个人都清楚自己的工作，也不插手别人的事。OSI 模型就是这样。</p>
 
@@ -701,7 +701,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <rect x="20" y="230" width="380" height="38" rx="8" fill="#3B82F6"/><text x="36" y="255" fill="#fff" font-weight="700">2 · 数据链路层（Data Link）</text>
         <rect x="20" y="274" width="380" height="38" rx="8" fill="#8B5CF6"/><text x="36" y="299" fill="#fff" font-weight="700">1 · 物理层（Physical）</text>
         <text x="300" y="79" fill="#fff" font-size="12">数据</text>
-        <text x="300" y="167" fill="#fff" font-size="12">段</text>
+        <text x="300" y="167" fill="#fff" font-size="12">报文段</text>
         <text x="300" y="211" fill="#fff" font-size="12">数据包</text>
         <text x="300" y="255" fill="#fff" font-size="12">帧</text>
         <text x="300" y="299" fill="#fff" font-size="12">比特</text>
@@ -722,33 +722,33 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="tabs">
     <div class="tab" data-label="1 · Fizik">
       <p><b>作用：</b>把比特（0 和 1）转换成物理信号并通过介质传送。电压电平、光脉冲、无线电频率、连接器形状、引脚数、线缆长度、速率（bit/s）——这些都在这一层规定。</p>
-      <p><b>示例：</b>UTP 线缆、光纤、RJ-45（第 7 讲）、1000BASE-T、Wi-Fi 无线电、<b>集线器</b>和<b>中继器（repeater）</b>——它们不认识地址，只是把收到的信号放大后转发给所有端口。</p>
+      <p><b>示例：</b>UTP网线、光纤、RJ-45（第7讲）、1000BASE-T、Wi-Fi无线电、<b>集线器</b>和<b>中继器（repeater）</b>——它们不认识地址，只是把收到的信号放大后发给所有端口。</p>
       <p><b>PDU：</b>比特。</p>
     </div>
     <div class="tab" data-label="2 · Kanal">
       <p><b>作用：</b>在同一个网络段（一间“屋子”）内，把数据可靠地从一个节点送到另一个节点。它把比特组装成<b>帧</b>，在帧中写入发送方和接收方的<b>MAC 地址</b>，在末尾添加<b>FCS</b>（CRC）以检测错误，并控制对共享介质的访问（MAC——Media Access Control）。</p>
       <p>IEEE 把它分成两个子层：<b>LLC</b>（Logical Link Control，逻辑链路控制）——向上的接口；<b>MAC</b>——介质访问和寻址。</p>
-      <p><b>示例：</b>Ethernet（IEEE 802.3）、Wi-Fi（802.11）、PPP、<b>交换机</b>、网卡。<b>PDU：</b>帧（frame）。</p>
+      <p><b>示例：</b>Ethernet（IEEE 802.3）、Wi-Fi（802.11）、PPP、<b>交换机（switch）</b>、网卡。<b>PDU：</b>帧（frame）。</p>
     </div>
     <div class="tab" data-label="3 · Tarmoq">
       <p><b>作用：</b>跨越不同的网络，把数据从源送到目的地——<b>逻辑寻址</b>（IP 地址）和<b>路由选择</b>（选择最佳路径）。如果说数据链路层在“同一间屋子里”工作，那么网络层就在“城市之间”工作。</p>
-      <p><b>示例：</b>IPv4、IPv6、ICMP（ping）、<b>路由器</b>。<b>PDU：</b>数据包。这一层将在第 11 讲和实践课 10–15 中深入学习。</p>
+      <p><b>示例：</b>IPv4、IPv6、ICMP（ping）、<b>路由器（router）</b>。<b>PDU：</b>数据包。这一层你将在第11讲和实践课10–15中深入学习。</p>
     </div>
     <div class="tab" data-label="4 · Transport">
-      <p><b>作用：</b>在两个<b>程序</b>（进程）之间进行端到端（end-to-end）的传送。把大块数据分成若干部分（分段），用<b>端口号</b>识别程序，并在需要时进行确认、重传、恢复顺序和流量控制。</p>
-      <p><b>示例：</b>TCP（可靠、面向连接）、UDP（快速、无连接）。<b>PDU：</b>段（TCP）或数据报（UDP）。详见第 12 讲。</p>
+      <p><b>功能：</b>在两个<b>程序</b>（进程）之间实现端到端传送。把大数据分成小块（分段），用<b>端口号</b>识别程序，必要时还进行确认、重传、恢复顺序和流量控制。</p>
+      <p><b>示例：</b>TCP（可靠、面向连接），UDP（快速、无连接）。<b>PDU：</b>报文段（TCP）或数据报（UDP）。详见第12讲。</p>
     </div>
     <div class="tab" data-label="5 · Seans">
       <p><b>作用：</b><b>建立、维持和关闭</b>两个程序之间的通信会话；规定对话的次序（谁在什么时候说话）；在长时间传输中设置“检查点”（checkpoint）——一旦中断，就从最后一个检查点继续，而不是从头再来。</p>
-      <p><b>示例：</b>NetBIOS 会话、RPC、视频会议中的会话管理。在现代互联网中，这些工作往往由应用程序自己完成。</p>
+      <p><b>示例：</b>NetBIOS会话、RPC、视频会议中的会话管理。在现代互联网中，这些任务往往由应用程序自己完成。</p>
     </div>
     <div class="tab" data-label="6 · Taqdimot">
       <p><b>作用：</b>把数据转换成双方都能理解的<b>通用形式</b>——“翻译官”。字符编码（ASCII、UTF-8）、压缩（JPEG、MP3、ZIP）、加密与解密。</p>
-      <p><b>示例：</b>UTF-8 中的乌兹别克语字母“o‘”、JPEG 图片、MP4 视频格式；TLS 加密也常被解释为这一层的工作。</p>
+      <p><b>示例：</b>UTF-8编码的乌兹别克语字母“o‘”、JPEG图片和MP4视频格式；TLS加密常常被解释为这一层的任务。</p>
     </div>
     <div class="tab" data-label="7 · Amaliy">
-      <p><b>作用：</b>向用户程序提供网络服务。注意：应用层<b>不是浏览器本身</b>，而是浏览器所使用的<b>协议</b>。</p>
-      <p><b>示例：</b>HTTP/HTTPS（网页）、DNS（名称 → IP）、SMTP/IMAP（邮件）、FTP（文件）、DHCP（获取地址）。<b>PDU：</b>数据（消息）。</p>
+      <p><b>功能：</b>向用户程序提供网络服务。注意：应用层<b>并不是浏览器本身</b>，而是浏览器所使用的<b>协议</b>。</p>
+      <p><b>示例：</b>HTTP/HTTPS（网页）、DNS（域名 → IP）、SMTP/IMAP（邮件）、FTP（文件）、DHCP（获取地址）。<b>PDU：</b>数据（data，报文）。</p>
     </div>
   </div>
 
@@ -757,13 +757,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>7</td><td>应用层</td><td>需要哪种服务？</td><td>URL、域名</td><td>数据</td><td>—</td></tr>
     <tr><td>6</td><td>表示层</td><td>采用什么形式？</td><td>—</td><td>数据</td><td>—</td></tr>
     <tr><td>5</td><td>会话层</td><td>如何管理对话？</td><td>会话标识符</td><td>数据</td><td>—</td></tr>
-    <tr><td>4</td><td>传输层</td><td>交给哪个程序？是否可靠送达？</td><td>端口</td><td>段 / 数据报</td><td>（防火墙）</td></tr>
+    <tr><td>4</td><td>传输</td><td>交给哪个程序？是否可靠送达？</td><td>端口</td><td>段 / 数据报</td><td>（防火墙）</td></tr>
     <tr><td>3</td><td>网络</td><td>去哪个网络？走哪条路径？</td><td>IP 地址</td><td>数据包</td><td>路由器</td></tr>
     <tr><td>2</td><td>链路层</td><td>在这个网段里发给谁？</td><td>MAC 地址</td><td>帧</td><td>交换机、网卡</td></tr>
     <tr><td>1</td><td>物理层</td><td>比特如何变成信号？</td><td>—</td><td>比特</td><td>集线器、线缆、中继器</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">你知道吗？</span><p>OSI 是一种<b>参考</b>（reference）模型：它描述的是“应该是什么样”。实际上互联网运行在<b>TCP/IP</b>协议栈上，其中上面三层（5–7）被合并成一个应用层。我们将在下一讲（第 9 讲）比较这两种模型。尽管如此，工程师们说“二层交换机”“三层交换机”“七层负载均衡器”时，用的正是 OSI 的层号。</p></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>OSI是一个<b>参考</b>（reference）模型：它描述的是“应该是什么样”。实际上互联网运行在<b>TCP/IP</b>协议栈上，其中上面三层（5–7）合并成了一个应用层。这两个模型我们将在下一讲（第9讲）比较。尽管如此，工程师说“L2交换机”“L3交换机”“L7负载均衡器”时，用的正是OSI的层号。</p></div>
 
   <div class="w-match" data-title="这个协议或设备位于哪一层？"><script type="application/json">
   [["HTTP","7 · 应用层"],["UTF-8 编码、JPEG 压缩","6 · 表示层"],["建立会话与检查点","5 · 会话层"],["TCP，端口 443","4 · 传输层"],["IP 地址、路由器","3 · 网络层"],["MAC 地址、交换机","2 · 数据链路层"],["电压、RJ-45、集线器","1 · 物理层"]]
@@ -833,7 +833,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>两个方向的通信：纵向和横向</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">↕ 纵向：服务（接口）</h4><p style="margin:0">在同一台设备内部，第 N 层<b>使用</b>第 (N−1) 层的服务，并向第 (N+1) 层<b>提供服务</b>。它们之间的边界是服务访问点（SAP，Service Access Point）。例如，浏览器对 TCP 说“把这些数据可靠地送到 443 端口”——至于 TCP 怎么做，它并不关心。</p></div>
+    <div class="card"><h4 style="margin-top:0">↕ 纵向：服务（接口）</h4><p style="margin:0">在同一台设备内部，第N层<b>使用</b>第(N−1)层的服务，并向第(N+1)层<b>提供服务</b>。两层之间的分界是服务访问点（SAP，Service Access Point）。例如，浏览器对TCP说“把这些数据可靠地送到443端口”——至于怎么做到，它并不关心。</p></div>
     <div class="card"><h4 style="margin-top:0">↔ 横向：协议（对等层）</h4><p style="margin:0">不同设备上的<b>同一层</b>通过协议相互“对话”。发送方 TCP 部分添加的头部，只有接收方的 TCP 部分才会读取。这种通信是虚拟的：实际上数据先向下走，经过线缆，再向上走。</p></div>
   </div>
   <figure class="fig">
@@ -869,7 +869,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <li><div class="st-title">1. 比特</div><p>物理层把帧变成比特流和信号，并发送到介质上。</p></li>
   </ol>
 
-  <p>现在来看现场演示。输入你的消息并点击<b>下一步</b>（或开启自动播放）。左列是发送方，右列是接收方。注意观察中间的“传送带”上，PDU 是怎样先变大、后变小的。</p>
+  <p>现在我们来看动态演示。输入你的消息，然后点击<b>下一步</b>按钮（或开启自动播放）。左列是发送方，右列是接收方。观察中间的“传送带”上PDU是如何先变大、再变小的。</p>
   <div class="card" id="m08-enc">
     <style>
       #m08-enc .m08-wrap{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:stretch}
@@ -889,7 +889,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       #m08-enc input[type=text]{flex:1;min-width:160px;padding:8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .95rem var(--f-body)}
     </style>
     <h4 style="margin-top:0">:ik-quti: 封装与解封装动画</h4>
-    <div class="row" style="margin-bottom:10px"><input type="text" class="m08-msg" value="Salom, Aziz!" maxlength="40" aria-label="消息文本"><button class="btn sm m08-new" type="button">↺ 从头开始</button></div>
+    <div class="row" style="margin-bottom:10px"><input type="text" class="m08-msg" value="Salom, Aziz!" maxlength="40" aria-label="消息文本"><button class="btn sm m08-new" type="button">↺ 重新开始</button></div>
     <div class="m08-wrap">
       <div class="m08-st m08-A"></div>
       <div class="m08-mid">
@@ -1019,7 +1019,7 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误认识</th><th>实际情况</th></tr></thead><tbody>
-    <tr><td>把各层自上而下编号（应用层为 1）</td><td>编号是<b>自下而上</b>：物理层为 1，应用层为 7。</td></tr>
+    <tr><td>把各层自上而下编号（应用层为 1）</td><td>编号<b>从下往上</b>：物理层为1，应用层为7。</td></tr>
     <tr><td>“应用层就是 Chrome、Telegram”</td><td>应用层是程序所使用的协议（HTTP、DNS……）。</td></tr>
     <tr><td>“路由器按 MAC 地址转发帧”</td><td>路由器按 IP（第 3 层）转发；按 MAC 转发的是交换机。</td></tr>
     <tr><td>“帧中的目的 MAC 就是最终服务器的 MAC 地址”</td><td>只在同一个网段内成立：通常那是下一台路由器（网关）的 MAC 地址。</td></tr>
@@ -1106,7 +1106,7 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
    "登录大学的 HEMIS 系统查看成绩。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>7 层表格完整且正确（协议、PDU）</td><td>2</td></tr>
     <tr><td>封装示意图清晰，标明了头部和大小</td><td>1</td></tr>
     <tr><td>正确说明了各种地址（MAC、IP、端口）分别属于哪一层</td><td>1</td></tr>
@@ -1120,7 +1120,7 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
     <div><b>7 层</b>物理层、数据链路层、网络层、传输层、会话层、表示层、应用层——自下而上。</div>
     <div><b>每一层一个问题</b>信号？网段里发给谁？去哪个网络？交给哪个程序？会话？格式？服务？</div>
     <div><b>PDU</b>比特、帧、数据包、段、数据。</div>
-    <div><b>地址</b>MAC——2，IP——3，端口——4。</div>
+    <div><b>地址</b>MAC——2层，IP——3层，端口——4层。</div>
     <div><b>设备</b>集线器——1，交换机——2，路由器——3。</div>
     <div><b>两种通信</b>纵向——服务，横向——协议（虚拟）。</div>
     <div><b>封装</b>向下传递时添加头部；数据链路层还会添加 FCS。</div>

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "Network authentication and authorization", "lead": "Why does the university Wi-Fi ask for a login while the guest network does not? Why does a banking app wait for an SMS code even though it knows your password? In the last practical class of the course we put together the AAA system that controls <b>who is getting into</b> the network (authentication), <b>what they may do</b> (authorization) and <b>what they have done</b> (accounting): RADIUS and TACACS+, 802.1X, salted hashes and one-time codes — and at the end a capstone audit that ties the whole course together.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell the stages of identification, authentication, authorization and accounting (AAA) apart", "you can explain authentication factors and MFA and compute an HOTP/TOTP code in Python", "you can prove why passwords must be stored not in plain text but with a salt and a slow hash", "you can compare RADIUS and TACACS+ by port, encryption and functions", "you can explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X", "you can model role-based access control (RBAC), a lockout policy and accounting records in a program", "you can combine everything learned during the course and automatically audit a campus network"], "plan": ["Network authentication and authorization"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "Network authentication and authorization", "lead": "Why does the university Wi-Fi ask for a login while the guest network does not? Why does a banking app wait for an SMS code even though it knows your password? In the last practical class of the course we put together the AAA system that controls <b>who is getting into</b> the network (authentication), <b>what they may do</b> (authorization) and <b>what they have done</b> (accounting): RADIUS and TACACS+, 802.1X, salted hashes and one-time codes — and at the end a capstone audit that ties the whole course together.", "duration": "2 academic hours (80 minutes)", "goals": ["tell the stages of identification, authentication, authorization and accounting (AAA) apart", "explain authentication factors and MFA and compute an HOTP/TOTP code in Python", "prove why passwords must be stored not in plain text but with a salt and a slow hash", "compare RADIUS and TACACS+ by port, encryption and functions", "explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X", "model role-based access control (RBAC), a lockout policy and accounting records in a program", "combine everything learned during the course and automatically audit a campus network"], "plan": ["Network authentication and authorization"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">21</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can tell the stages of identification, authentication, authorization and accounting (AAA) apart</li><li>you can explain authentication factors and MFA and compute an HOTP/TOTP code in Python</li><li>you can prove why passwords must be stored not in plain text but with a salt and a slow hash</li><li>you can compare RADIUS and TACACS+ by port, encryption and functions</li><li>you can explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X</li><li>you can model role-based access control (RBAC), a lockout policy and accounting records in a program</li><li>you can combine everything learned during the course and automatically audit a campus network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Network authentication and authorization</li></ol></div></div><div class="pyto"><p>Compare AAA with an airport: passport control is <b>authentication</b>, which flights the boarding pass lets you board is <b>authorization</b>, the cameras and the logbook are <b>accounting</b>. If one is missing, the others work only by halves.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>tell the stages of identification, authentication, authorization and accounting (AAA) apart</li><li>explain authentication factors and MFA and compute an HOTP/TOTP code in Python</li><li>prove why passwords must be stored not in plain text but with a salt and a slow hash</li><li>compare RADIUS and TACACS+ by port, encryption and functions</li><li>explain step by step the exchange between the supplicant, the authenticator and the authentication server in 802.1X</li><li>model role-based access control (RBAC), a lockout policy and accounting records in a program</li><li>combine everything learned during the course and automatically audit a campus network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Network authentication and authorization</li></ol></div></div><div class="pyto"><p>Compare AAA to an airport: passport control is <b>authentication</b>, which flight your boarding pass lets you onto is <b>authorization</b>, and the cameras and logbook are <b>accounting</b>. If one is missing, the others only half work.</p></div></section>
 <div class="hook"><b class="q">They found out your password. Can your account still stay safe?</b><p>The student Malika used her LMS password on several sites. One of them was hacked, and the password database leaked onto the Internet. The next day someone tried to log in to the university system in Malika’s name — the password was right, but the system asked for the <b>6-digit code</b> on her phone. The attacker had no phone. The login was denied, Malika received a warning, and the administrator saw in the log which IP the attempt came from. In this small story all three “A”s of AAA worked. Today we learn to build them at the network level — on Wi-Fi, a switch port and a router console.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -732,7 +732,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">Three sample tasks: storing a password correctly, configuring AAA through RADIUS on a router, and 802.1X on a switch port. Two simulators: the 802.1X/RADIUS exchange and a password-strength meter. Then you compute one-time codes (HOTP) yourself.</p>
 
   <h3>Sample task 1. How should a password be stored?</h3>
-  <p><b>Condition:</b> suppose the users table of the department website has leaked. What does the attacker get with each of three storage methods?</p>
+  <p><b>Task:</b> suppose the user table of the department website has leaked. What does an attacker achieve with each of three storage methods?</p>
   <div class="table-wrap"><table><thead><tr><th>Method</th><th>What is in the database</th><th>If it leaks</th></tr></thead><tbody>
     <tr><td>Plain text</td><td><code>aziz | Andijon#2026</code></td><td>Every password is known at once — the worst case</td></tr>
     <tr><td>A fast hash without a salt (SHA-256)</td><td><code>aziz | 3f1a…</code></td><td>Identical passwords give identical hashes; popular passwords are found in an instant from ready-made tables; the rest are guessed on a GPU at billions per second</td></tr>
@@ -806,10 +806,10 @@ for login in ("aziz", "malika"):
     w.querySelector('.a21-in').addEventListener('input',upd); upd();
   })();
   </script>
-  <div class="callout tip"><p><b>Experiment</b> <span class="xp">+10 XP</span>: compare “Andijon2026”, “andijon2026!”, “Choynak-Olma-Metro-42” and “xQ7#pL9!”. Which one is easy to remember yet came out the strongest? Which has more effect — the length or the variety of characters?</p></div>
+  <div class="callout tip"><p><b>Experiment</b> <span class="xp">+10 XP</span>: compare “Andijon2026”, “andijon2026!”, “Choynak-Olma-Metro-42” and “xQ7#pL9!”. Which one is easy to remember yet turned out to be the strongest? Which has more effect, length or variety of characters?</p></div>
 
   <h3>Sample task 2. AAA through RADIUS on a router</h3>
-  <p><b>Condition:</b> the department has 6 routers and switches. Keeping a separate <code>admin</code> password on each is risky and inconvenient. Control access to all the devices through a central RADIUS server (10.2.0.20), and if the server goes down — a local backup account.</p>
+  <p><b>Task:</b> a department has 6 routers and switches. Keeping a separate <code>admin</code> password on each is dangerous and inconvenient. Manage access to all devices through a central RADIUS server (10.2.0.20), with a local backup account in case the server stops working.</p>
   <pre class="code"><span class="code-cap">Cisco IOS: centralised AAA</span>aaa new-model
 <span class="tc">! RADIUS server and the shared secret key</span>
 radius server KAFEDRA-RAD
@@ -833,7 +833,7 @@ username zaxira privilege 15 secret <span class="ts">&lt;kuchli-parol&gt;</span>
   </ol>
 
   <h3>Sample task 3. 802.1X on a switch port</h3>
-  <p><b>Condition:</b> nobody should be able to plug their laptop into a socket in the computer lab and get into the internal network. The port should open only after the user has authenticated, and a VLAN should be assigned according to the RADIUS reply.</p>
+  <p><b>Task:</b> nobody should be able to plug their own laptop into a socket in the computer lab and get into the internal network. The port should open only after the user has authenticated, and a VLAN should be assigned according to the RADIUS reply.</p>
   <pre class="code"><span class="code-cap">Cisco IOS: port-based control</span>aaa authentication dot1x default group RAD-GRP
 aaa authorization network default group RAD-GRP
 dot1x system-auth-control
@@ -854,7 +854,7 @@ interface GigabitEthernet1/0/5
   </div>
 
   <h3>Simulator 2: the 802.1X + RADIUS exchange</h3>
-  <p>Choose a scenario and press <b>Next step</b>. Watch which message goes from which side to which, and over which protocol. The port state and the assigned VLAN are shown at the top.</p>
+  <p>Choose a scenario and press <b>Next step</b>. Watch from which side to which side each message goes, and by which protocol. The port state and the assigned VLAN are shown above.</p>
   <div class="card" id="a21-aaa">
     <style>
       #a21-aaa select{padding:6px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);max-width:100%}
@@ -1202,9 +1202,9 @@ else:
   <div class="boss">
     <h3>Boss level: a mini-RADIUS server with MFA</h3>
     <p>Write a simplified AAA server for the department Wi-Fi <span class="xp">+70 XP</span>. The user database is in the code: a salt, a hash, a role, an HOTP key (or <code>None</code> — no MFA) and a counter.</p>
-    <p><b>Input:</b> n, then n lines <code>login parol otp</code> (for a user without MFA put <code>-</code> in place of otp).<br>
-    <b>Rules</b> (in this order): no such login → <code>Access-Reject: login (foydalanuvchi yo‘q)</code>; the hash does not match → <code>(parol xato)</code>; if there is a key, otp must equal one of the HOTP codes from the counter’s current value c to c+2, otherwise <code>(OTP xato)</code>; on a match, counter = the found value + 1 (so a code cannot be reused!).<br>
-    Success: <code>Access-Accept: login (rol=talaba, VLAN=20)</code>. At the end <code>Accept: a, Reject: b</code>.</p>
+    <p><b>Input:</b> n, then n lines of <code>login parol otp</code> (for a user without MFA, <code>-</code> instead of otp).<br>
+    <b>Rules</b> (in this order): no such login → <code>Access-Reject: login (foydalanuvchi yo‘q)</code>; hash does not match → <code>(parol xato)</code>; if there is a key, otp must equal one of the HOTP codes from the current counter value c to c+2, otherwise <code>(OTP xato)</code>; if it matches, counter = the value found + 1 (so a code cannot be reused!).<br>
+    Success: <code>Access-Accept: login (rol=talaba, VLAN=20)</code>. At the end, <code>Accept: a, Reject: b</code>.</p>
     <div class="w-py" id="py-11" data-title="Mini-RADIUS + MFA" data-stdin="7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508" data-rows="18">
     <script type="text/plain" class="kod">
 import hashlib, hmac, struct
@@ -1429,7 +1429,7 @@ print(f"Moslik: {ok}/{n}")
     <div><b>RADIUS and TACACS+</b>UDP 1812/1813 — users getting in; TCP 49 — managing devices, command-level control.</div>
     <div><b>802.1X</b>The port is closed until authentication; the RADIUS reply sets the VLAN; MAB — only for a restricted VLAN.</div>
     <div><b>Least privilege</b>RBAC, personal accounts, a lockout policy and accounting — the foundation of central AAA.</div>
-    <div><b>End of the course</b>Addressing, routing, services and security — the layers of a single network. The capstone audit ties them together.</div>
+    <div><b>Course wrap-up</b>Addressing, routing, services and security are layers of one network. The capstone audit brings them together.</div>
   </div>
 </section>
 <section class="final" id="natija">

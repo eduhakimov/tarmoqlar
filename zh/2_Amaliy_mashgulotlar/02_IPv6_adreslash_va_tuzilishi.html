@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6寻址及其结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2 个学时（80 分钟）", "goals": ["你能够解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "你能够运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "你能够根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "你能够把地址拆分为前缀（/64）和接口标识符", "你能够用 EUI-64 方法根据 MAC 地址生成接口标识符", "你能够根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6寻址及其结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6寻址及其结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2 个学时（80 分钟）", "goals": ["解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "把地址拆分为前缀（/64）和接口标识符", "用 EUI-64 方法根据 MAC 地址生成接口标识符", "根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6寻址及其结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,14 +656,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 2</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 128位——无穷无尽的地址</span>
+    <span class="chip">⚡ 128位——用不完的地址</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）</li><li>你能够运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址</li><li>你能够根据前缀区分全局单播、链路本地、ULA、组播和环回地址</li><li>你能够把地址拆分为前缀（/64）和接口标识符</li><li>你能够用 EUI-64 方法根据 MAC 地址生成接口标识符</li><li>你能够根据主要特征比较 IPv4 和 IPv6</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IPv6寻址及其结构</li></ol></div></div><div class="pyto"><p>在 IPv6 中不出错的黄金法则：<b>“::”只能出现一次！</b> 如果写两次，谁也（连计算机也）无法知道到底隐藏了多少个零。第二条规则：每组是 4 个十六进制数字 = 16 位。</p></div></section>
-<div class="hook"><b class="q">你在 ipconfig 里看到的 <code>fe80::4d2a:91c3:7b1e:2f10%12</code> 是什么？</b><p>上一节课我们读了 IPv4 地址，但它上方还有一行奇怪的、带冒号的长字符串。那就是你的计算机的 <b>IPv6 地址</b>。你从没配置过它，它是自己出现的。是怎么做到的？中间的“::”又是什么？今天我们就来揭开这些秘密。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）</li><li>运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址</li><li>根据前缀区分全局单播、链路本地、ULA、组播和环回地址</li><li>把地址拆分为前缀（/64）和接口标识符</li><li>用 EUI-64 方法根据 MAC 地址生成接口标识符</li><li>根据主要特征比较 IPv4 和 IPv6</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IPv6寻址及其结构</li></ol></div></div><div class="pyto"><p>在 IPv6 中不出错的黄金法则：<b>“::”只能出现一次！</b> 如果写两次，谁也（连计算机也）无法知道到底隐藏了多少个零。第二条规则：每组是 4 个十六进制数字 = 16 位。</p></div></section>
+<div class="hook"><b class="q">你在ipconfig里看到的<code>fe80::4d2a:91c3:7b1e:2f10%12</code>是什么？</b><p>上一节课我们读了 IPv4 地址，但它上方还有一行奇怪的、带冒号的长字符串。那就是你的计算机的 <b>IPv6 地址</b>。你从没配置过它，它是自己出现的。是怎么做到的？中间的“::”又是什么？今天我们就来揭开这些秘密。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>IPv6 地址长 <b>128 位</b>。它被分成 8 个 16 位的组，每组用 4 个十六进制（hex）数字书写（一个十六进制数字 = 4 位）。例如：</p>
+  <p>IPv6地址为<b>128位</b>。它分为8组，每组16位，每组用4个十六进制（hex）数字书写（一个十六进制数字 = 4位）。例如：</p>
   <pre class="code"><span class="code-cap">完整（exploded）形式</span>2001:0db8:0000:0000:0000:ff00:0042:8329
  组1  组2  组3  组4  组5  组6  组7  组8
 <span class="tc"># 每组：4 个 hex 数字 × 4 位 = 16 位；8 × 16 = 128 位</span></pre>
@@ -732,8 +732,8 @@ a <span class="tk">in</span> ipaddress.ip_network(<span class="ts">"2000::/3"</s
 ipaddress.ip_interface(<span class="ts">"2001:db8:1:2::7/64"</span>).network  <span class="tc"># 2001:db8:1:2::/64</span></pre>
   <div class="table-wrap"><div class="cap">表 2.3. IPv4 与 IPv6 简要对比</div>
   <table><thead><tr><th>特征</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
-    <tr><td>长度</td><td>32 位</td><td>128 位</td></tr>
-    <tr><td>条目</td><td>点分十进制</td><td>冒号分隔的十六进制</td></tr>
+    <tr><td>长度</td><td>32 位</td><td>128位</td></tr>
+    <tr><td>记录</td><td>点分十进制</td><td>冒号分隔的十六进制</td></tr>
     <tr><td>地址数量</td><td>≈ 4,3·10<sup>9</sup></td><td>≈ 3,4·10<sup>38</sup></td></tr>
     <tr><td>广播（broadcast）</td><td>有</td><td>无（用组播）</td></tr>
     <tr><td>自动配置</td><td>DHCP（或手动）</td><td>SLAAC（自行配置）、DHCPv6</td></tr>
@@ -766,11 +766,11 @@ ipaddress.ip_interface(<span class="ts">"2001:db8:1:2::7/64"</span>).network  <s
   <p><b>已知：</b> MAC <code>00:1A:2B:3C:4D:5E</code>（48 位）。求：64 位标识符和链路本地地址。</p>
   <ol class="steps">
     <li><div class="st-title">把 MAC 从中间一分为二，插入 fffe</div><p><code>00:1A:2B</code> | <code>FF:FE</code> | <code>3C:4D:5E</code> → <code>001A:2BFF:FE3C:4D5E</code>.</p></li>
-    <li><div class="st-title">翻转第一个字节的第 7 位（U/L 位）</div><p><code>00</code> = <code>00000000</code> → <code>00000010</code> = <code>02</code>。在 Python 中：<code>0x00 ^ 0x02</code>。</p></li>
+    <li><div class="st-title">翻转第一个字节的第 7 位（U/L 位）</div><p><code>00</code> = <code>00000000</code> → <code>00000010</code> = <code>02</code>。在Python中：<code>0x00 ^ 0x02</code>。</p></li>
     <li><div class="st-title">标识符</div><p><code>021a:2bff:fe3c:4d5e</code>.</p></li>
     <li><div class="st-title">链路本地地址</div><p><code>fe80::</code> + 标识符 → <code>fe80::21a:2bff:fe3c:4d5e</code>.</p></li>
   </ol>
-  <div class="callout note"><span class="ct">你知道吗？</span><p>EUI-64 地址会“暴露”设备的 MAC 地址，便于被跟踪。因此 Windows、Android、iOS 等系统通常会 <b>随机</b>生成接口标识符（隐私扩展）。上面 ipconfig 里的 <code>fe80::4d2a:91c3:7b1e:2f10</code> 就是这样——其中没有 <code>ff:fe</code>。</p></div>
+  <div class="callout note"><span class="ct">你知道吗？</span><p>EUI-64地址会“暴露”设备的MAC地址，便于被跟踪。因此Windows、Android、iOS等系统通常会生成<b>随机</b>的接口标识符（隐私扩展）。上面ipconfig中的<code>fe80::4d2a:91c3:7b1e:2f10</code>就是如此——其中没有<code>ff:fe</code>。</p></div>
   <div class="w-py" id="py-1" data-title="用 Python 检验示例" data-desc="运行它，并把结果与你手算的结果对比。">
   <script type="text/plain" class="kod">
 import ipaddress
@@ -1098,7 +1098,7 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>2001:0db8:0000:0000:0000:0000:1428:57ab</code> 的正确缩写形式是什么？","o":["2001:db8::1428:57ab","2001:db8:0::1428:57ab","2001:db8::0:1428:57ab","2001:db8:1428:57ab"],"a":0,"e":"4 个零组全部变成“::”。最后一个选项中零丢失了——那是另一个地址。"},
    {"q":"在 <code>2001:db8::1</code> 中，“::”隐藏了多少个组？","o":["5","6","4","3"],"a":0,"e":"可见的组：2001、db8、1——共 3 个。8 − 3 = 5。"},
    {"q":"哪个前缀属于链路本地地址？","o":["fe80::/10","ff00::/8","fc00::/7","2000::/3"],"a":0,"e":"ff — multicast, fc/fd — ULA, 2/3 — global unicast."},
@@ -1134,7 +1134,7 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
   ["2001:0db8:0000:0000:0008:0800:200c:417a · fe80::1 · MAC 00:0C:29:4F:8A:11","2001:db8:85a3::8a2e:370:7334 · ff02:0000:0000:0000:0000:0000:0000:0002 · MAC 3C:52:82:10:AB:CD","fd00:0000:0000:0001:0000:0000:0000:0010 · 2001:db8:0:0:1:0:0:1 · MAC 00:1B:44:11:3A:B7","2a02:e98:0020:0000:0000:0000:0000:0001 · ::1 · MAC 08:00:27:00:00:05","fe80:0000:0000:0000:0213:72ff:fe0a:bcde · 2001:db8:a::/48 中 /64 的数量 · MAC 00:13:72:0A:BC:DE","2001:0db8:1234:5678:0000:0000:0000:0000 · fc00::abcd · MAC F0:DE:F1:22:33:44","3fff:0000:0000:0000:0000:0000:0000:00ff · ff05::1:3 · MAC 00:50:56:C0:00:08","2001:db8:0:1:1:1:1:1 · fe80::a:b:c:d · MAC 52:54:00:12:34:56","2001:0db8:00aa:0000:0000:00bb:0000:0001 · fd12:3456:789a::1 · MAC AC:DE:48:00:11:22","2001:db8::/56 中 /64 的数量 · 2001:db8:0000:0000:0000:0000:0000:0000 · MAC 00:25:96:FF:FE:12","fe80::200:5aee:feaa:20a2 · 2001:4860:4860::8888 · MAC 00:00:5A:AA:20:A2","2001:0db8:0001:0000:0000:0000:0001:0000 · ff02::1:ff00:1 · MAC 02:42:AC:11:00:02"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>缩写/完整书写规则运用正确</td><td>2</td></tr>
     <tr><td>地址类型和 /64 网络判断正确</td><td>1</td></tr>
     <tr><td>完整写出 EUI-64 的各步骤</td><td>1</td></tr>
@@ -1145,7 +1145,7 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>128 位</b>8 个组 × 16 位，十六进制书写。</div>
+    <div><b>128位</b>8组 × 16位，十六进制书写。</div>
     <div><b>缩写</b>省略前导零；最长的零链只替换成一个“::”。</div>
     <div><b>等长的链</b>缩写最左边的；单独的 0 保留。</div>
     <div><b>类型</b>2000::/3 全局，fe80::/10 链路本地，fc00::/7 ULA，ff00::/8 组播，::1 环回。</div>

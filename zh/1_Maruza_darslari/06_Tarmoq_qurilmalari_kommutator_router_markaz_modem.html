@@ -656,22 +656,22 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">家里被称为“路由器”的小盒子里其实藏着四种设备：调制解调器、路由器、交换机和 Wi-Fi 接入点。而在大学机房里，它们是各自独立的，各干各的活。本课你将在实验模拟器中亲自试验<b>集线器</b>、<b>交换机</b>、<b>路由器</b>和<b>调制解调器</b>是如何工作的：帧会到达哪些设备，交换机怎样“学习”地址，路由器会拦住什么，调制解调器怎样把比特变成波形。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 6</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 谁把数据送给谁</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释集线器、交换机、路由器和调制解调器的功能与工作原理</li><li>演示交换机如何学习 MAC 地址表，以及过滤、转发和泛洪（flooding）的过程</li><li>区分冲突域与广播域，并在给定的拓扑图中数出它们</li><li>说明路由器如何分隔网络并把数据包转发到另一个网络</li><li>说明调制解调器的类型（DSL、有线电视电缆、光纤 ONT、移动）以及调制的基本思想</li><li>把设备对应到 OSI 各层，并比较它们在局域网和广域网中的作用</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>交换机、路由器、集线器和调制解调器的功能与工作原理</li><li>按 OSI 各层划分网络设备，并比较它们在局域网和广域网中的作用</li></ol></div></div><div class="pyto"><p>在模拟器中用三种不同的设备重复同一个实验：发送一个“A → B”的帧，数一数有多少设备收到了它。然后点击“同时发送：A→B 和 C→D”。看出区别之后，你就掌握了本主题的一半。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释集线器、交换机、路由器和调制解调器的功能与工作原理</li><li>演示交换机如何学习 MAC 地址表，以及过滤、转发和泛洪（flooding）的过程</li><li>区分冲突域与广播域，并在给定的拓扑图中数出它们</li><li>说明路由器如何分隔网络并把数据包转发到另一个网络</li><li>说明调制解调器的类型（DSL、有线电视电缆、光纤 ONT、移动）以及调制的基本思想</li><li>把设备对应到 OSI 各层，并比较它们在局域网和广域网中的作用</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>交换机、路由器、集线器和调制解调器的功能与工作原理</li><li>按 OSI 各层划分网络设备，并比较它们在局域网和广域网中的作用</li></ol></div></div><div class="pyto"><p>在模拟器中用三种不同的设备重复同一个实验：发送一个“A → B”的帧，数一数有多少设备收到了它。然后点击“同时发送：A→B 和 C→D”。看出区别之后，你就掌握了本主题的一半。</p></div></section>
 <div class="hook"><b class="q">为什么在 2000 年代的网吧里，只要有一个人下载电影，所有人的网络都会“卡住”？</b><p>那时很多地方的电脑是通过<b>集线器</b>连接的。集线器会把收到的每个帧都转发给<b>所有设备</b>，而且同一时刻只有一台设备能“说话”。如今的交换机则聪明地完成同样的工作：只把帧送给它的接收者，所有人可以同时通信。两者外观几乎一样，内部逻辑却截然不同。今天我们就来看看这些设备的内部。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回想这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"集线器（hub）","d":"第 1 层设备：把从一个端口收到的信号重复发送到其他所有端口。它不理解地址。"},
-   {"t":"交换机 (switch)","d":"第 2 层设备：根据 MAC 地址表，只把帧转发到需要的那个端口。"},
+   {"t":"交换机（switch）","d":"第 2 层设备：根据 MAC 地址表，只把帧转发到需要的那个端口。"},
    {"t":"路由器 (router)","d":"第 3 层设备：根据 IP 地址和路由表，在不同网络之间转发数据包。"},
    {"t":"调制解调器（modem）","d":"MOdulator-DEModulator（调制器—解调器）：把数字比特转换成适合传输介质的信号（波形），并能反向转换。"},
    {"t":"MAC 地址表（CAM）","d":"交换机中的“MAC 地址 → 端口”表。它是根据收到帧的源 MAC 地址学习得到的。"},
@@ -942,7 +942,7 @@ C        203.0.113.0/30 is directly connected, GigabitEthernet0/2</pre></div>
     <figcaption><b>图 6.1</b> 设备被归到它所读取头部的“最高”一层。路由器在工作中也会用到第 1–2 层（端口、帧）。</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">表 6.2 设备对比</div>
-  <table><thead><tr><th>标准</th><th>集线器</th><th>交换机</th><th>路由器</th><th>调制解调器（modem）</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>集线器</th><th>交换机</th><th>路由器</th><th>调制解调器（modem）</th></tr></thead><tbody>
     <tr><td>OSI 层</td><td>1</td><td>2（三层交换机为 3）</td><td>3</td><td>1（带有部分第 2 层功能）</td></tr>
     <tr><td>决策依据</td><td>否</td><td>MAC 地址</td><td>IP 地址</td><td>无（信号转换）</td></tr>
     <tr><td>数据单位</td><td>比特</td><td>帧</td><td>数据包</td><td>比特 / 信号</td></tr>
@@ -953,8 +953,8 @@ C        203.0.113.0/30 is directly connected, GigabitEthernet0/2</pre></div>
   </tbody></table></div>
   <h3>在 LAN 和 WAN 中的作用</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">在局域网（LAN）中</h4><ul style="margin:0"><li><b>交换机</b>——主力设备：连接电脑、打印机和接入点，并通过 VLAN 进行分段。</li><li><b>路由器 / 三层交换机</b>——在 VLAN 之间进行路由，是 LAN 的网关。</li><li><b>接入点</b>——把无线用户接入交换机网络。</li></ul></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">在广域网（WAN）中</h4><ul style="margin:0"><li><b>路由器</b>——核心设备：连接分支机构和运营商，并选择最佳路径（动态路由，实践课 13–14）。</li><li><b>调制解调器 / ONT</b>——把用户接入运营商线路。</li><li>在运营商内部——高速骨干路由器和交换机。</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">在局域网（LAN）中</h4><ul style="margin:0"><li><b>交换机</b>是主力“干将”：连接计算机、打印机和接入点，并用VLAN划分网段。</li><li><b>路由器 / 三层交换机</b>——在 VLAN 之间进行路由，是 LAN 的网关。</li><li><b>接入点</b>——把无线用户接入交换机网络。</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">在广域网（WAN）中</h4><ul style="margin:0"><li><b>路由器</b>是核心设备：连接各分支机构和运营商，选择最佳路径（动态路由，见实践课13–14）。</li><li><b>调制解调器 / ONT</b>——把用户接入运营商线路。</li><li>在运营商内部——高速骨干路由器和交换机。</li></ul></div>
   </div>
   <div class="w-match" data-title="场景与设备"><script type="application/json">
   [["在系里的一个房间里连接 24 台电脑","交换机"],["通过运营商把大学网络接入互联网","路由器"],["把引入家中的光纤转换成以太网","光网络终端（ONT）/ 调制解调器"],["会计部门和学生 VLAN 之间的流量","路由器或三层交换机"],["把比特重复发送到所有端口的老式设备","Hub"]]
@@ -1014,7 +1014,7 @@ print("Broadcast domenlari:", bc)
     <tr><td>“交换机根据 IP 地址工作”</td><td>普通（二层）交换机只看 MAC。IP 是路由器（或三层交换机）的工作。</td></tr>
     <tr><td>“交换机会拦住广播”</td><td>不会：它会把广播转发到所有端口。能拦住广播的是路由器或 VLAN 边界。</td></tr>
     <tr><td>“家里的那个设备就是调制解调器”</td><td>通常它是调制解调器/ONT + 路由器 + 交换机 + Wi-Fi 的组合体。</td></tr>
-    <tr><td>“交换机根据目的 MAC 学习 MAC 地址表”</td><td>只根据<b>源</b> MAC。目的地址用于做出转发决定。</td></tr>
+    <tr><td>“交换机根据目的 MAC 学习 MAC 地址表”</td><td>只从<b>源</b>MAC地址学习。目的地址用于做转发决策。</td></tr>
     <tr><td>“集线器和交换机是一回事，只是价格不同”</td><td>集线器工作在第 1 层，共享一个冲突域，半双工；交换机工作在第 2 层，每个端口独立，全双工。</td></tr>
     <tr><td>“路由器只有上互联网时才需要”</td><td>任意两个 IP 网络（例如两个 VLAN）之间要通信，都需要路由器（三层设备）。</td></tr>
   </tbody></table></div>
@@ -1092,7 +1092,7 @@ print("Broadcast domenlari:", bc)
    "两个分支机构：每个都有一个 LAN（交换机），分支机构之间通过两台路由器和一条 WAN 线路相连。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>网络搭建完成并能正常工作，附有 Simulation 模式下观察结果的截图</td><td>2</td></tr>
     <tr><td>MAC 地址表的各个阶段记录正确并有说明</td><td>1</td></tr>
     <tr><td>冲突域和广播域数得正确，并已在拓扑图上标出</td><td>1</td></tr>
@@ -1104,8 +1104,8 @@ print("Broadcast domenlari:", bc)
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>集线器</b>第 1 层：向所有端口重复发送，共享一个冲突域，半双工。</div>
-    <div><b>交换机</b>第 2 层：根据源 MAC 学习；转发、过滤、泛洪。</div>
-    <div><b>路由器</b>第 3 层：IP 和路由表；连接各个网络并拦住广播。</div>
+    <div><b>交换机</b>第2层：从源MAC地址学习；转发、过滤、泛洪。</div>
+    <div><b>路由器</b>第3层：依据IP和路由表；连接不同网络并阻隔广播。</div>
     <div><b>调制解调器</b>把比特变成波形：ASK、FSK、PSK、QAM；DSL、电缆、ONT、4G/5G。</div>
     <div><b>域</b>交换机端口划分出冲突域，路由器接口划分出广播域。</div>
     <div><b>在 OSI 中的位置</b>设备位于它所读取的头部对应的那一层。</div>

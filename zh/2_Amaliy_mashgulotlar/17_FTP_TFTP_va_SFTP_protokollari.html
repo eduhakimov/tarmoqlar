@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "net", "title": "FTP、TFTP和SFTP协议", "lead": "把实验报告上传到教研室服务器、备份路由器的配置文件、把网站迁移到主机托管——这些都是<b>文件传输协议</b>的工作。今天你将认识三位“兄弟”：经典的<b>FTP</b>（双通道，主动和被动模式）、非常简单的<b>TFTP</b>（基于 UDP，用于网络设备）和安全的<b>SFTP</b>（在 SSH 内部）。你将在模拟器中演练一次 FTP 会话，并用 Python 分析协议命令。", "duration": "2 个学时（80 分钟）", "goals": ["你能说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令", "你能说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题", "你能从 PORT 和 PASV 的响应中计算出 IP 地址和端口号", "你能读懂 FTP 响应码（1xx–5xx）", "你能说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制", "你能从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议"], "plan": ["FTP、TFTP和SFTP协议"], "file": "17_FTP_TFTP_va_SFTP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "net", "title": "FTP、TFTP和SFTP协议", "lead": "把实验报告上传到教研室服务器、备份路由器的配置文件、把网站迁移到主机托管——这些都是<b>文件传输协议</b>的工作。今天你将认识三位“兄弟”：经典的<b>FTP</b>（双通道，主动和被动模式）、非常简单的<b>TFTP</b>（基于 UDP，用于网络设备）和安全的<b>SFTP</b>（在 SSH 内部）。你将在模拟器中演练一次 FTP 会话，并用 Python 分析协议命令。", "duration": "2 个学时（80 分钟）", "goals": ["说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令", "说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题", "从 PORT 和 PASV 的响应中计算出 IP 地址和端口号", "读懂 FTP 响应码（1xx–5xx）", "说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制", "从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议"], "plan": ["FTP、TFTP和SFTP协议"], "file": "17_FTP_TFTP_va_SFTP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令</li><li>你能说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题</li><li>你能从 PORT 和 PASV 的响应中计算出 IP 地址和端口号</li><li>你能读懂 FTP 响应码（1xx–5xx）</li><li>你能说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制</li><li>你能从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>FTP、TFTP和SFTP协议</li></ol></div></div><div class="pyto"><p>把 FTP 想象成两条电话线：一条用来商量“我们要做什么？”（控制通道），另一条传来文件本身（数据通道）。主动模式与被动模式的全部区别就在于：<b>第二个电话由谁来打</b> :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令</li><li>说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题</li><li>从 PORT 和 PASV 的响应中计算出 IP 地址和端口号</li><li>读懂 FTP 响应码（1xx–5xx）</li><li>说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制</li><li>从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>FTP、TFTP和SFTP协议</li></ol></div></div><div class="pyto"><p>把 FTP 想象成两条电话线：一条用来商量“我们要做什么？”（控制通道），另一条传来文件本身（数据通道）。主动模式与被动模式的全部区别就在于：<b>第二个电话由谁来打</b> :ik-quti:</p></div></section>
 <div class="hook"><b class="q">为什么你通过校园 Wi-Fi 连上了 FTP 服务器，文件夹列表却“卡住”了？</b><p>用户名和密码通过了，也出现了“230 Login successful”——但执行 <code>ls</code> 命令后却毫无反应。原因是：FTP 通过<b>单独的连接</b>传送文件，甚至连文件夹列表也是如此。在主动模式下，是服务器试图向你的计算机建立这条连接——而 NAT 和防火墙不会放它进来。今天你将在模拟器中看到这个问题，并理解被动模式是如何解决它的。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"FTP (File Transfer Protocol)","d":"基于 TCP 的经典文件传输协议（RFC 959）。两条通道：控制通道使用 21 端口，数据通道为单独的连接。密码以明文传输。"},
    {"t":"控制通道（control）","d":"一条持续存在的 TCP 连接，用来交换命令（USER、PASS、LIST、RETR…）和响应码（220、331、230…）；服务器端口为 21。"},
@@ -815,8 +815,8 @@ ftp&gt; bye
   })();
   </script>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">主动模式（PORT）</h4><ul><li>数据连接由<b>服务器</b>打开（从 20 端口发起）。</li><li>客户端一侧必须允许入站连接——在 NAT/防火墙之后无法使用。</li><li>服务器一侧只需要 20 和 21 端口。</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">被动模式（PASV）</h4><ul><li>数据连接由<b>客户端</b>打开。</li><li>可在家庭/校园网络中使用——是当今客户端的默认模式。</li><li>必须在服务器防火墙中开放一段被动端口范围。</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">主动模式（PORT）</h4><ul><li>数据连接由<b>服务器</b>发起（从20端口）。</li><li>客户端一侧必须允许入站连接——在 NAT/防火墙之后无法使用。</li><li>服务器一侧只需要 20 和 21 端口。</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">被动模式（PASV）</h4><ul><li>数据连接由<b>客户端</b>发起。</li><li>可在家庭/校园网络中使用——是当今客户端的默认模式。</li><li>必须在服务器防火墙中开放一段被动端口范围。</li></ul></div>
   </div>
 
   <h3>示范任务 3. TFTP 和 SFTP</h3>
@@ -1063,7 +1063,7 @@ for _ in range(n):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"FTP 的控制通道在哪个端口？","o":["TCP 21","TCP 20","UDP 69","TCP 22"],"a":0,"e":"20 是主动模式下的数据通道，69 是 TFTP，22 是 SSH/SFTP。"},
    {"q":"在被动模式下由谁打开数据连接？","o":["Mijoz","Server","路由器","DNS server"],"a":0,"e":"服务器告知端口，客户端去连接——在 NAT 之后也能工作。"},
    {"q":"<code>227 Entering Passive Mode (10,1,1,5,4,0)</code>——端口是多少？","o":["1024","40","400","4000"],"a":0,"e":"4 × 256 + 0 = 1024."},
@@ -1093,7 +1093,7 @@ for _ in range(n):
   ["安装 FileZilla Server（或 Linux 上的 vsftpd），测试主动和被动模式下的连接；在 Wireshark 中找到 PORT 和 PASV 命令。","Wireshark：证明在 FTP 会话中 USER 和 PASS 是明文可见的，然后用 SFTP 重复同样的操作并比较结果。","Packet Tracer：用 copy running-config tftp: 命令备份路由器，再用 copy tftp: running-config 恢复。","在 Windows 上启用 OpenSSH Server，并用 sftp（put/get）上传/下载文件——附上命令日志。","Python：用 ftplib 连接本地 FTP 服务器、获取文件夹列表并下载文件的脚本。","Python：把 TFTP 的 DATA 和 ACK 数据包（opcode、块编号）按字节构造出来并以十六进制输出的程序。","按端口、加密、身份验证和用途比较 FTP、FTPS、SFTP、TFTP 和 SCP 的对照表。","把网站发布到主机托管商：以操作指南的形式整理 FTP 和 SFTP 的连接设置（主机、端口、模式）。","用 curl 访问 FTP：试用 curl ftp://… --list-only，以及 -P -（主动）/ 默认（被动）模式。","把 SMTP、POP3、IMAP 的端口（25/587、110/995、143/993）和 FTP 端口一起写入一张防火墙规则表。","计算通过 TFTP 传输 5 KB、10 KB 和 512 KB 文件时的 DATA 数据包数量，并用 Wireshark 验证。","教研室的“文件交换策略”：在什么情况下使用哪种协议及原因（1 页）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>实践工作已完整完成，附有结果（截图或代码）</td><td>2</td></tr>
     <tr><td>协议命令、代码和端口的解释正确</td><td>1</td></tr>
     <tr><td>分析了安全方面（加密、模式选择）</td><td>1</td></tr>

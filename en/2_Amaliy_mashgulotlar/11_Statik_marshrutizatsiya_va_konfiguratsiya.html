@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>read the C, L, S, S* entries in a routing table and explain what each one means</li><li>determine, for each router, which networks are “directly connected” and which need a static route</li><li>write the <code>ip route</code> command in Cisco IOS correctly, with a next-hop and with an exit interface</li><li>understand the “return route” problem and check two-way connectivity with ping</li><li>shorten the configuration with a default route (0.0.0.0/0)</li><li>write the longest prefix match search in Python with the <code>ipaddress</code> module</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Static routing and configuration</li></ol></div></div><div class="pyto"><p>The golden rule of static routing: <b>a packet needs a path both to get there and to come back.</b> If ping fails, first ask “did it get there?”, then “is there a path for the reply?” This class is part 1; the continuation (backup routes, faults) is in practical class 12.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>read the C, L, S, S* entries in a routing table and explain what each one means</li><li>determine, for each router, which networks are “directly connected” and which need a static route</li><li>write the <code>ip route</code> command in Cisco IOS correctly, with a next-hop and with an exit interface</li><li>understand the “return route” problem and check two-way connectivity with ping</li><li>shorten the configuration with a default route (0.0.0.0/0)</li><li>write the longest prefix match search in Python with the <code>ipaddress</code> module</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Static routing and configuration</li></ol></div></div><div class="pyto"><p>The golden rule of static routing: <b>a packet needs a path both to get there and to come back.</b> If ping fails, first ask “did it get there?”, then “is there a path for the reply?” This class is part 1; the continuation (backup routes, faults) is in practical class 12.</p></div></section>
 <div class="hook"><b class="q">What does a router do when it does not know where to send a packet?</b><p>The answer is short and harsh: <b>it drops the packet.</b> A router does not “guess” and does not “ask” its neighbour (unless a dynamic protocol is enabled). All it knows is the networks attached to it and the routes the administrator wrote by hand. Today you become that administrator: you will draw a “map” for three branch routers and send the first ping from a computer in Andijan to a computer in Fergana.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -747,7 +747,7 @@ R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="t
   </figure>
 
   <h3>Worked task 1. Who is missing what?</h3>
-  <p><b>Condition:</b> for each router, determine the directly connected networks and the networks that need a static route.</p>
+  <p><b>Task:</b> for each router, determine the directly connected networks and the networks that need a static route.</p>
   <ol class="steps">
     <li><div class="st-title">List of all networks</div><p>192.168.1.0/24, 192.168.2.0/24, 192.168.3.0/24, 10.0.12.0/30, 10.0.23.0/30 — 5 in total.</p></li>
     <li><div class="st-title">Analyse R1</div><p>Connected: 192.168.1.0/24 (g0/0), 10.0.12.0/30 (g0/1). Missing: 192.168.2.0/24, 192.168.3.0/24, 10.0.23.0/30 — <b>3 networks</b>. The next hop for all of them is R2’s address facing us, <code>10.0.12.2</code>.</p></li>
@@ -774,7 +774,7 @@ R2(config)# ip route 192.168.3.0 255.255.255.0 10.0.23.2</pre></li>
     <li><div class="st-title">The second check</div><p>Ping again: now the packet reaches PC3, but the reply does not come back (<b>.....</b>) — R3 does not know the path to 192.168.1.0. This is the return route problem.</p></li>
     <li><div class="st-title">R3 (Fergana) — and victory</div><pre class="code">R3(config)# ip route 192.168.1.0 255.255.255.0 10.0.23.1
 R3(config)# ip route 192.168.2.0 255.255.255.0 10.0.23.1
-R3(config)# ip route 10.0.12.0 255.255.255.252 10.0.23.1</pre><p>Now <b>!!!!!</b> — Success rate is 100 percent.</p></li>
+R3(config)# ip route 10.0.12.0 255.255.255.252 10.0.23.1</pre><p>Now <b>!!!!!</b>: Success rate is 100 percent.</p></li>
   </ol>
 
   <h3>Lab: router console</h3>
@@ -1283,7 +1283,7 @@ while True:
     t = ipaddress.ip_network(p)
     print(f"ip route {t.network_address} {t.netmask} {nh}")
   </script></div>
-  <p>Hint: first work out why the program prints <b>nothing</b> (how is the input line being split?), then compare the output line with the sample.</p></section>
+  <p>Tip: first work out why the program prints <b>nothing</b> (how is the input line being split?), then compare the output line with the sample.</p></section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
@@ -1384,7 +1384,7 @@ for i in range(1, k + 1):
     <div><b>Default route</b>0.0.0.0/0 — for edge routers; sharply reduces the number of routes.</div>
     <div><b>LPM</b>The longest matching prefix is chosen.</div>
     <div><b>Diagnostics</b>U.U.U — no route; ..... — no reply came back; traceroute shows where it stopped.</div>
-    <div><b>Next step</b>Practical class 12 (session 2): backup routes, AD, summarization, troubleshooting.</div>
+    <div><b>Next step</b>Practical class 12 (class 2): backup paths, AD, summarization, troubleshooting.</div>
   </div>
 </section>
 <section class="final" id="natija">

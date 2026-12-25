@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "net", "title": "网络工作原理：分组传输与流式传输", "lead": "当你在 Telegram 上发送一个 2 GB 的视频时，它不是作为一整“块”飞过去的——它会被拆成成千上万个小<b>数据包</b>，经由不同的路线传输，并在目的地重新拼装起来。而普通电话通话在历史上的工作方式则完全不同：整个通话期间会为你分配一条<b>专用信道</b>，声音作为不间断的<b>流</b>传送。本课你将在模拟器中比较这两种原理，并一步步看到一个数据包如何诞生、编址、上路和被接收。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释分组传输（分组交换）和流式传输（电路交换）的原理", "能够从资源利用、延迟、可靠性和成本方面比较这两种方式", "能够说明数据包的组成（首部、有效载荷、校验部分）以及封装的思想", "能够区分 MAC 地址、IP 地址和端口地址在数据包中的作用", "能够计算传输延迟、传播延迟、排队延迟和处理延迟", "能够为各类流量（语音、视频、文件、Web）论证合适的传输方式和协议"], "plan": ["把数据拆分成数据包在网络中传输的原理，以及流式传输的原理", "数据包的形成、编址、传输和接收，以及适合不同类型流量的传输方式的特点"], "file": "05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "net", "title": "网络工作原理：分组传输与流式传输", "lead": "当你在 Telegram 上发送一个 2 GB 的视频时，它不是作为一整“块”飞过去的——它会被拆成成千上万个小<b>数据包</b>，经由不同的路线传输，并在目的地重新拼装起来。而普通电话通话在历史上的工作方式则完全不同：整个通话期间会为你分配一条<b>专用信道</b>，声音作为不间断的<b>流</b>传送。本课你将在模拟器中比较这两种原理，并一步步看到一个数据包如何诞生、编址、上路和被接收。", "duration": "2 个学时（80 分钟）", "goals": ["解释分组传输（分组交换）和流式传输（电路交换）的原理", "从资源利用、延迟、可靠性和成本方面比较这两种方式", "说明数据包的组成（首部、有效载荷、校验部分）以及封装的思想", "区分 MAC 地址、IP 地址和端口地址在数据包中的作用", "计算传输延迟、传播延迟、排队延迟和处理延迟", "为各类流量（语音、视频、文件、Web）论证合适的传输方式和协议"], "plan": ["把数据拆分成数据包在网络中传输的原理，以及流式传输的原理", "数据包的形成、编址、传输和接收，以及适合不同类型流量的传输方式的特点"], "file": "05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">当你在 Telegram 上发送一个 2 GB 的视频时，它不是作为一整“块”飞过去的——它会被拆成成千上万个小<b>数据包</b>，经由不同的路线传输，并在目的地重新拼装起来。而普通电话通话在历史上的工作方式则完全不同：整个通话期间会为你分配一条<b>专用信道</b>，声音作为不间断的<b>流</b>传送。本课你将在模拟器中比较这两种原理，并一步步看到一个数据包如何诞生、编址、上路和被接收。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 5</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 拆开发送，重新组装</span>
+    <span class="chip">⚡ 拆开发送，收齐重组</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释分组传输（分组交换）和流式传输（电路交换）的原理</li><li>能够从资源利用、延迟、可靠性和成本方面比较这两种方式</li><li>能够说明数据包的组成（首部、有效载荷、校验部分）以及封装的思想</li><li>能够区分 MAC 地址、IP 地址和端口地址在数据包中的作用</li><li>能够计算传输延迟、传播延迟、排队延迟和处理延迟</li><li>能够为各类流量（语音、视频、文件、Web）论证合适的传输方式和协议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>把数据拆分成数据包在网络中传输的原理，以及流式传输的原理</li><li>数据包的形成、编址、传输和接收，以及适合不同类型流量的传输方式的特点</li></ol></div></div><div class="pyto"><p>本课的“地铁”比喻：分组传输就像每位乘客自己选择路线的地铁；流式传输则像提前预订整节车厢。在模拟器中运行这两种模式，比较用时和“空座位”。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释分组传输（分组交换）和流式传输（电路交换）的原理</li><li>从资源利用、延迟、可靠性和成本方面比较这两种方式</li><li>说明数据包的组成（首部、有效载荷、校验部分）以及封装的思想</li><li>区分 MAC 地址、IP 地址和端口地址在数据包中的作用</li><li>计算传输延迟、传播延迟、排队延迟和处理延迟</li><li>为各类流量（语音、视频、文件、Web）论证合适的传输方式和协议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>把数据拆分成数据包在网络中传输的原理，以及流式传输的原理</li><li>数据包的形成、编址、传输和接收，以及适合不同类型流量的传输方式的特点</li></ol></div></div><div class="pyto"><p>本课的“地铁”比喻：分组传输就像每位乘客自己选择路线的地铁；流式传输则像提前预订整节车厢。在模拟器中运行这两种模式，比较用时和“空座位”。</p></div></section>
 <div class="hook"><b class="q">为什么 2 GB 的视频 3 分钟就能送达，而丢一个数据包却不会毁掉整个文件？</b><p>你在 Telegram 上给朋友发了一个很大的视频。途中塔什干的服务器很忙，某根线缆中断了一秒钟，有些片段绕了别的路。尽管如此，视频打开时没有任何错误。而与此同时，你正在和另一位朋友视频通话——在那里，一个延迟的片段不会被重发，因为“过去的那一秒”已经不需要了。同一个网络，两种不同的要求。今天我们就来揭开这个秘密。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"数据包（packet）","d":"在网络中单独传送的一段数据：首部（来自谁、发给谁、第几个）+ 有效载荷（数据本身）。"},
    {"t":"分组交换","d":"报文被拆分成数据包，每个数据包在网络中独立选路；不预先占用信道。互联网就是这样工作的。"},
@@ -818,11 +818,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>比较两种原理</h3>
   <div class="table-wrap"><div class="cap">表 5.1　流式（信道）传输与分组传输</div>
-  <table><thead><tr><th>标准</th><th>流式（电路交换）</th><th>分组（分组交换）</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>流式（电路交换）</th><th>分组（分组交换）</th></tr></thead><tbody>
     <tr><td>建立连接</td><td>必须，在会话开始时</td><td>不需要（或仅是逻辑上的，例如 TCP）</td></tr>
     <tr><td>资源</td><td>预先占用，沉默时也占用</td><td>按需使用，与他人共享</td></tr>
-    <tr><td>延迟</td><td>小且恒定（几乎没有抖动）</td><td>可变：取决于队列</td></tr>
-    <tr><td>顺序</td><td>始终保持</td><td>可能被打乱——凭序号恢复</td></tr>
+    <tr><td>时延</td><td>小且恒定（几乎没有抖动）</td><td>可变：取决于队列</td></tr>
+    <tr><td>操作步骤</td><td>始终保持</td><td>可能被打乱——凭序号恢复</td></tr>
     <tr><td>效率</td><td>低（空闲时信道也被占用）</td><td>高（链路不会空闲）</td></tr>
     <tr><td>容错能力</td><td>通路断了——会话就断了</td><td>数据包会找到另一条路</td></tr>
     <tr><td>额外开销</td><td>建立连接的时间</td><td>每个数据包都有首部</td></tr>
@@ -849,7 +849,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         <rect x="380" y="12" width="210" height="30" rx="5" fill="none" stroke="#059669" stroke-width="2"/><text x="485" y="32" text-anchor="middle" fill="#059669" font-weight="700">数据（例如 1460 B）</text>
         <rect x="300" y="58" width="80" height="30" rx="5" fill="none" stroke="#0284C7" stroke-width="2"/><text x="340" y="78" text-anchor="middle" fill="#0284C7" font-weight="700">TCP 20 B</text>
         <rect x="380" y="58" width="210" height="30" rx="5" fill="none" stroke="#059669" stroke-width="1" stroke-dasharray="4 3"/><text x="485" y="78" text-anchor="middle" fill="#64748B">数据</text>
-        <text x="610" y="78" fill="#0284C7">段</text>
+        <text x="610" y="78" fill="#0284C7">报文段</text>
         <rect x="220" y="104" width="80" height="30" rx="5" fill="none" stroke="#B45309" stroke-width="2"/><text x="260" y="124" text-anchor="middle" fill="#B45309" font-weight="700">IP 20 B</text>
         <rect x="300" y="104" width="290" height="30" rx="5" fill="none" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 3"/><text x="445" y="124" text-anchor="middle" fill="#64748B">TCP + 数据（1480 B）</text>
         <text x="610" y="124" fill="#B45309">数据包</text>
@@ -867,7 +867,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>2. 编址：三级地址</h3>
   <div class="table-wrap"><div class="cap">表 5.2　数据包中的地址</div>
-  <table><thead><tr><th>地址</th><th>位于何处</th><th>找到谁</th><th>途中会改变吗？</th><th>地铁类比</th></tr></thead><tbody>
+  <table><thead><tr><th>地址</th><th>应用场合</th><th>找到谁</th><th>途中会改变吗？</th><th>地铁类比</th></tr></thead><tbody>
     <tr><td>MAC（48 位）</td><td>Ethernet 帧</td><td>本地网段中的下一台设备</td><td>会，每一跳都变</td><td>下一站</td></tr>
     <tr><td>IP（32 位或 128 位）</td><td>IP 首部</td><td>最终设备（计算机、服务器）</td><td>不会（NAT 除外）</td><td>最终地址</td></tr>
     <tr><td>端口（16 位）</td><td>TCP/UDP 首部</td><td>设备内部的应用程序（443 — HTTPS）</td><td>不会</td><td>楼里的房间号</td></tr>
@@ -876,7 +876,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>3. 传输：存储转发与四种延迟</h3>
   <p>路由器<b>完整</b>接收数据包，检查校验和，查看路由表，然后把它放入输出端口的队列。数据包在途中会遇到四种延迟：</p>
   <div class="table-wrap"><div class="cap">表 5.3　延迟的组成</div>
-  <table><thead><tr><th>延迟</th><th>公式 / 原因</th><th>示例</th></tr></thead><tbody>
+  <table><thead><tr><th>时延</th><th>公式 / 原因</th><th>示例</th></tr></thead><tbody>
     <tr><td>处理（processing）</td><td>读取首部、检查、查找路由</td><td>微秒级</td></tr>
     <tr><td>排队（queuing）</td><td>如果输出端口上还有其他数据包在等待</td><td>从 0 到数百毫秒——最不稳定的部分</td></tr>
     <tr><td>传输（transmission）</td><td><code>L / R</code>——数据包大小 / 链路速率</td><td>1500 B = 12 000 bit，100 Mbit/s → 0.12 ms</td></tr>
@@ -908,7 +908,7 @@ print(f"Uzatish: {uzatish:.3f} ms")
 print(f"Tarqalish: {tarqalish:.3f} ms")
 print(f"Jami: {uzatish + tarqalish:.3f} ms")
   </script></div>
-  <p>比较各个测试：在高速链路（100 Mbit/s、1 Gbit/s）上，主要延迟是<b>距离</b>，在低速链路上则是<b>传输</b>。光速无法提高，所以大型服务会把服务器部署在靠近用户的地方（CDN）。</p>
+  <p>比较这些测试：在高速链路上（100 Mbit/s、1 Gbit/s），主要时延来自<b>距离</b>；在低速链路上则来自<b>发送</b>。光速无法提高，所以大型服务商把服务器部署在用户附近（CDN）。</p>
 
   <h3>4. 接收：检查、排序、重组</h3>
   <ol class="steps">
@@ -944,7 +944,7 @@ else:
   <h3>流量类型及其适用的传输方式</h3>
   <p>要求差别很大的各种流量都通过同一个分组网络。我们用四个问题来区分它们：对延迟敏感吗？对抖动敏感吗？对丢包敏感吗？需要多大速率？</p>
   <div class="table-wrap"><div class="cap">表 5.4　流量类型及要求</div>
-  <table><thead><tr><th>流量</th><th>示例</th><th>延迟</th><th>丢包</th><th>典型方式</th></tr></thead><tbody>
+  <table><thead><tr><th>流量</th><th>示例</th><th>时延</th><th>丢包</th><th>典型方式</th></tr></thead><tbody>
     <tr><td>实时语音/视频</td><td>Telegram 通话、Zoom、网络游戏</td><td>非常敏感（语音单向最好不超过约 150 ms）</td><td>能容忍一点</td><td>UDP（+RTP），QoS 优先级，小缓冲区</td></tr>
     <tr><td>流媒体（streaming）</td><td>YouTube、网络电台、Netflix</td><td>中等（缓冲区可以掩盖）</td><td>不能容忍（TCP 会恢复）</td><td>基于 HTTP 的 TCP 或 QUIC，自适应码率（adaptive bitrate）</td></tr>
     <tr><td>大批量传输</td><td>文件下载、操作系统更新、备份</td><td>不敏感</td><td>完全不能容忍</td><td>TCP，大数据包，最大吞吐量</td></tr>
@@ -984,7 +984,7 @@ else:
     <li>实时——UDP 和 QoS；文件和支付——TCP；streaming——缓冲区。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-telefon:</span><b>通话</b>旧电话线路——流；Telegram 通话——UDP 数据包。</div>
+    <div><span class="e">:ik-telefon:</span><b>打电话</b>老式电话线路是连续的数据流；Telegram通话则是UDP数据包。</div>
     <div><span class="e">:ik-video:</span><b>YouTube</b>数据包 + 缓冲区 = 用户眼中不间断的“流”。</div>
     <div><span class="e">:ik-pul:</span><b>Payme</b>虽小，但一个字节都不能丢——TCP + TLS。</div>
   </div>
@@ -1046,7 +1046,7 @@ else:
    "800 字节，5 Mbit/s，200 km，4 条链路；网站：payme.uz；流量：支付交易。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>延迟计算正确，并说明了哪个组成部分占主导</td><td>2</td></tr>
     <tr><td>给出了 ping/tracert 测量结果（截图），并计算了平均延迟和抖动</td><td>1</td></tr>
     <tr><td>论证了针对该流量类型的方式、协议和 QoS 的选择</td><td>1</td></tr>
@@ -1062,7 +1062,7 @@ else:
     <div><b>数据包的组成</b>首部 + 有效载荷（+ FCS）；Ethernet MTU 为 1500 字节。</div>
     <div><b>封装</b>数据 → 段 → 数据包 → 帧 → 比特；接收时顺序相反。</div>
     <div><b>地址</b>MAC——下一跳，IP——最终设备，端口——应用程序。</div>
-    <div><b>延迟</b>处理 + 排队 + L/R + d/s；距离无法加快。</div>
+    <div><b>时延</b>处理 + 排队 + L/R + d/s；距离带来的时延无法加速。</div>
     <div><b>接收</b>FCS 检查、排序、ACK，只重发丢失的片段。</div>
     <div><b>与流量相匹配的方式</b>实时——UDP + QoS；文件和支付——TCP（+TLS）；streaming——缓冲区。</div>
   </div>

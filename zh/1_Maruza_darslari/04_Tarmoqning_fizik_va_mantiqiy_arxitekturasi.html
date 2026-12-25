@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "网络的物理与逻辑架构", "lead": "同一个网络可以用两种“眼睛”来看。<b>物理的眼睛</b>看到线缆、端口、机柜和房间：“哪根线插在哪里？”。<b>逻辑的眼睛</b>看到地址、网段和数据流：“谁能和谁通信，走哪条路径？”。本课你将学习这两种视角，更重要的是，在模拟器中看到它们是如何相互联系的。", "duration": "2 个学时（80 分钟）", "goals": ["能够说明网络物理架构的组成（终端设备和中间设备、传输介质、接口）", "能够说出结构化布线系统的要素（工作区、水平线缆、主干、配线柜）以及 90 + 10 米规则", "能够评估设备端口与传输介质是否匹配（RJ-45、SFP、无线电）", "能够阐述逻辑架构的要素（编址、子网、VLAN、广播域、路由）", "能够通过实例说明同一物理结构上可以存在不同的逻辑结构", "能够区分数据包的物理路径和逻辑路径，并分析它们的相互影响"], "plan": ["网络的物理架构，以及设备与传输介质之间的联系", "逻辑架构、数据在网络中的传输，以及它与物理结构的相互关系"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "网络的物理与逻辑架构", "lead": "同一个网络可以用两种“眼睛”来看。<b>物理的眼睛</b>看到线缆、端口、机柜和房间：“哪根线插在哪里？”。<b>逻辑的眼睛</b>看到地址、网段和数据流：“谁能和谁通信，走哪条路径？”。本课你将学习这两种视角，更重要的是，在模拟器中看到它们是如何相互联系的。", "duration": "2 个学时（80 分钟）", "goals": ["说明网络物理架构的组成（终端设备和中间设备、传输介质、接口）", "说出结构化布线系统的要素（工作区、水平线缆、主干、配线柜）以及 90 + 10 米规则", "评估设备端口与传输介质是否匹配（RJ-45、SFP、无线电）", "阐述逻辑架构的要素（编址、子网、VLAN、广播域、路由）", "通过实例说明同一物理结构上可以存在不同的逻辑结构", "区分数据包的物理路径和逻辑路径，并分析它们的相互影响"], "plan": ["网络的物理架构，以及设备与传输介质之间的联系", "逻辑架构、数据在网络中的传输，以及它与物理结构的相互关系"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">同一个网络可以用两种“眼睛”来看。<b>物理的眼睛</b>看到线缆、端口、机柜和房间：“哪根线插在哪里？”。<b>逻辑的眼睛</b>看到地址、网段和数据流：“谁能和谁通信，走哪条路径？”。本课你将学习这两种视角，更重要的是，在模拟器中看到它们是如何相互联系的。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 4</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 用两只眼睛看</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够说明网络物理架构的组成（终端设备和中间设备、传输介质、接口）</li><li>能够说出结构化布线系统的要素（工作区、水平线缆、主干、配线柜）以及 90 + 10 米规则</li><li>能够评估设备端口与传输介质是否匹配（RJ-45、SFP、无线电）</li><li>能够阐述逻辑架构的要素（编址、子网、VLAN、广播域、路由）</li><li>能够通过实例说明同一物理结构上可以存在不同的逻辑结构</li><li>能够区分数据包的物理路径和逻辑路径，并分析它们的相互影响</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络的物理架构，以及设备与传输介质之间的联系</li><li>逻辑架构、数据在网络中的传输，以及它与物理结构的相互关系</li></ol></div></div><div class="pyto"><p>回想一下地铁线路图：城市地下有隧道和轨道（物理的），而线路图上是彩色线路和站点（逻辑的）。线路图不会显示轨道的确切弯曲，但会告诉你在哪里换乘。网络也是如此。</p></div></section>
-<div class="hook"><b class="q">通过同一根线缆连接的计算机，怎么会彼此“看不见”？</b><p>在大学楼里，财务室和机房在同一层，连在同一台交换机上。线缆一样，机柜一样，连端口都挨在一起。可是学生的计算机发不出任何数据包到财务服务器——仿佛它们在不同的楼里。反过来，二楼的会计和一楼的收银员却像坐在同一个房间里一样工作。原因在于：网络的<b>物理</b>结构和<b>逻辑</b>结构并不相同。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明网络物理架构的组成（终端设备和中间设备、传输介质、接口）</li><li>说出结构化布线系统的要素（工作区、水平线缆、主干、配线柜）以及 90 + 10 米规则</li><li>评估设备端口与传输介质是否匹配（RJ-45、SFP、无线电）</li><li>阐述逻辑架构的要素（编址、子网、VLAN、广播域、路由）</li><li>通过实例说明同一物理结构上可以存在不同的逻辑结构</li><li>区分数据包的物理路径和逻辑路径，并分析它们的相互影响</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络的物理架构，以及设备与传输介质之间的联系</li><li>逻辑架构、数据在网络中的传输，以及它与物理结构的相互关系</li></ol></div></div><div class="pyto"><p>回想一下地铁线路图：城市地下有隧道和轨道（物理的），而线路图上是彩色线路和站点（逻辑的）。线路图不会显示轨道的确切弯曲，但会告诉你在哪里换乘。网络也是如此。</p></div></section>
+<div class="hook"><b class="q">通过同一根线缆连接的计算机，怎么会彼此“看不见”？</b><p>在一栋大学楼里，财务室和机房在同一层，接在同一台交换机上。线是一样的，机柜是同一个，端口甚至紧挨着。然而学生电脑发出的任何数据包都到不了财务服务器，仿佛它们在不同的楼里。反过来，二楼的会计和一楼的出纳工作起来就像坐在同一间屋子里。原因在于：网络的<b>物理</b>结构和<b>逻辑</b>结构并不相同。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"物理架构","d":"网络的实体部分：设备放在哪里，用什么线缆或无线电连接，连到哪个端口。"},
    {"t":"逻辑架构","d":"数据如何组织和传输：地址、子网、VLAN、路由、服务。"},
@@ -697,7 +697,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
 
   <h3>设备与介质如何“对接”：接口和连接器</h3>
-  <p>设备与介质之间的连接是<b>接口</b>（端口）。端口类型必须与介质匹配：光纤不能插进 RJ-45 插座。若不匹配，中间需要<b>媒体转换器</b>或合适的模块。</p>
+  <p>设备与介质之间的连接处是<b>接口</b>（端口）。端口类型必须与介质匹配：光纤无法插进RJ-45插座。如果不匹配，就需要在中间加<b>介质转换器</b>或使用合适的模块。</p>
   <div class="table-wrap"><div class="cap">表 4.1　传输介质、接口及典型用途</div>
   <table><thead><tr><th>介质</th><th>信号</th><th>接口 / 连接器</th><th>典型距离</th><th>使用场合</th></tr></thead><tbody>
     <tr><td>双绞线（Cat5e/Cat6）</td><td>电信号</td><td>RJ-45 端口</td><td>最长 100 m</td><td>从工作区到机柜</td></tr>
@@ -740,7 +740,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </tbody></table></div>
 
   <h3>物理架构的文档化</h3>
-  <p>物理示意图回答“什么在哪里”：建筑平面图、机柜、每个插座和端口的标签。例如，标签<code>2-214-07</code>表示 2 楼 214 房间 7 号插座；它连到 2 楼机柜配线架的 7 号端口，再连到<code>SW-2</code>的<code>Gi1/0/7</code>端口。没有这样的文档，查找故障就得“用手逐根追踪”天花板里的线缆。</p>
+  <p>物理拓扑图回答“什么东西在哪里”：楼层平面图、机柜、每个插座和端口的标签。例如，标签<code>2-214-07</code>表示2楼214房间的7号插座；它连到2楼机柜配线架的7号端口，该端口又连到<code>SW-2</code>的<code>Gi1/0/7</code>端口。没有这样的文档，排查故障就得在天花板里“用手”一根根地追线缆。</p>
   <div class="hayot">
     <div><span class="e">:ik-bino:</span><b>大学</b>每层楼一个机柜，楼宇之间是光纤主干，机房里是核心交换机。</div>
     <div><span class="e">:ik-uy:</span><b>家庭网络</b>全都在一个盒子里：运营商光纤 → ONT/路由器 → Wi-Fi 和 4 个 LAN 端口。</div>
@@ -759,7 +759,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>逻辑架构的要素</h3>
   <div class="table-wrap"><div class="cap">表 4.3　逻辑要素及其解决的问题</div>
   <table><thead><tr><th>要素</th><th>示例</th><th>回答什么问题</th></tr></thead><tbody>
-    <tr><td>编址方案</td><td>财务 <code>10.10.10.0/24</code>，学生 <code>10.10.20.0/24</code></td><td>谁的“家”在哪个网络？</td></tr>
+    <tr><td>编址方案</td><td>财务室 <code>10.10.10.0/24</code>，学生 <code>10.10.20.0/24</code></td><td>谁的“家”在哪个网络？</td></tr>
     <tr><td>VLAN</td><td>VLAN 10 — 财务，VLAN 20 — 学生，VLAN 30 — 访客 Wi-Fi</td><td>在同一台交换机上，谁和谁在同一组？</td></tr>
     <tr><td>广播域</td><td>每个 VLAN 是独立的域</td><td>广播（ARP、DHCP Discover）能传多远？</td></tr>
     <tr><td>路由</td><td>R1：VLAN 之间的路由，通往 Internet 的默认路由</td><td>通过哪条路径到达另一个组？</td></tr>
@@ -783,7 +783,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout tip"><span class="ct">经典示例</span><p>用<b>集线器（hub）</b>构建的网络在物理上是<b>星型</b>（所有线缆汇聚到中心），而在逻辑上是<b>共享总线</b>：每个帧都会扩散到所有端口。用<b>交换机（switch）</b>时，物理上和逻辑上都是星型。你将在讲座 6 的模拟器中看到这一点。</p></div>
 
   <h3>模拟器：用“两双眼睛”看</h3>
-  <p>下面是一栋两层楼的网络。在<b>物理</b>视图中，设备按楼层和机柜排列；在<b>逻辑</b>视图中，则按 VLAN/子网分组。切换视图——设备会移到各自的“逻辑之家”。点击设备——会显示它的物理和逻辑档案。然后发送数据包，比较<b>物理路径</b>和<b>逻辑路径</b>。</p>
+  <p>下面是一栋两层楼的网络。在<b>物理</b>视图中，设备按楼层和机柜排列；在<b>逻辑</b>视图中，则按VLAN/子网分组排列。切换视图，设备就会搬到它们的“逻辑之家”。点击某个设备，会显示它的物理和逻辑“身份证”。然后发送一个数据包，比较<b>物理路径</b>和<b>逻辑路径</b>。</p>
   <div class="card" id="m04-arx">
     <style>
       #m04-arx .m04-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -887,7 +887,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>两种架构如何相互影响</h3>
   <div class="table-wrap"><div class="cap">表 4.4　物理架构与逻辑架构的比较</div>
-  <table><thead><tr><th>标准</th><th>物理架构</th><th>逻辑架构</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>物理架构</th><th>逻辑架构</th></tr></thead><tbody>
     <tr><td>描述什么</td><td>设备位置、线缆、端口、机柜</td><td>地址、网段、数据流、规则</td></tr>
     <tr><td>文档</td><td>建筑平面图、线缆台账、机架图</td><td>IP 规划、VLAN 表、路由图</td></tr>
     <tr><td>变更成本</td><td>昂贵且缓慢（拉线、设备）</td><td>便宜且快速（配置）</td></tr>
@@ -1011,7 +1011,7 @@ print("Broadcast domenlari:", len(sanoq))
    "农场：办公室、仓库、温室 IoT 传感器、田间摄像头（无线网桥）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>物理图完整：布置、机柜、介质类型、长度均符合标准</td><td>2</td></tr>
     <tr><td>逻辑图：标明了 VLAN/子网、网关、数据流和规则</td><td>1</td></tr>
     <tr><td>说明了两张图的对应关系（哪个端口在哪个 VLAN，trunk）</td><td>1</td></tr>
@@ -1022,12 +1022,12 @@ print("Broadcast domenlari:", len(sanoq))
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>两双眼睛</b>物理——“什么在哪里、用什么连接”；逻辑——“谁和谁通信、走哪条路径”。</div>
+    <div><b>两只眼睛</b>物理视角——“什么在哪里、用什么连接”；逻辑视角——“谁和谁、走哪条路通信”。</div>
     <div><b>物理组成</b>终端设备、中间设备、传输介质、接口。</div>
     <div><b>布线系统</b>工作区 → 水平 ≤ 90 m → IDF → 主干 → MDF。</div>
     <div><b>匹配</b>端口与介质必须匹配：RJ-45、SFP、天线。</div>
     <div><b>逻辑组成</b>IP 子网、VLAN、广播域、路由、规则。</div>
-    <div><b>独立性</b>一个物理——多个逻辑；一个逻辑——不同物理。</div>
+    <div><b>相互独立</b>一个物理结构可承载多个逻辑结构；一个逻辑结构可建立在不同的物理结构上。</div>
     <div><b>路径的差异</b>物理路径（线缆）和逻辑路径（L3 跳转）可能不同。</div>
     <div><b>诊断</b>自下而上：物理 → 逻辑。</div>
   </div>

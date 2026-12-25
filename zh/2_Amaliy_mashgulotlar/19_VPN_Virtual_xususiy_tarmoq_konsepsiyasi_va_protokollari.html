@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）", "lead": "在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被<b>封装</b>进隧道（封装/encapsulation）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何协商的，然后在模拟器中观察，并用 Python 验证。", "duration": "2 个学时（80 分钟）", "goals": ["你能区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型", "你能从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard", "你能计算封装后的数据包大小、开销（overhead）、MTU 和 MSS", "你能用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验", "你能比较两个 IPSec 网关的配置，找出隧道无法建立的原因"], "plan": ["VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）", "lead": "在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被<b>封装</b>进隧道（封装/encapsulation）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何协商的，然后在模拟器中观察，并用 Python 验证。", "duration": "2 个学时（80 分钟）", "goals": ["区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型", "从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard", "计算封装后的数据包大小、开销（overhead）、MTU 和 MSS", "用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验", "比较两个 IPSec 网关的配置，找出隧道无法建立的原因"], "plan": ["VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型</li><li>你能从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard</li><li>你能计算封装后的数据包大小、开销（overhead）、MTU 和 MSS</li><li>你能用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验</li><li>你能比较两个 IPSec 网关的配置，找出隧道无法建立的原因</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</li></ol></div></div><div class="pyto"><p>VPN 不是魔法，而是<b>信封里的信封</b>。每多一层新的“信封”（报头）就会增加字节，所以今天我们要做大量计算：MTU 1500 能装下多少字节——这是 VPN 工程师每天都会遇到的问题。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型</li><li>从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard</li><li>计算封装后的数据包大小、开销（overhead）、MTU 和 MSS</li><li>用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验</li><li>比较两个 IPSec 网关的配置，找出隧道无法建立的原因</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</li></ol></div></div><div class="pyto"><p>VPN 不是魔法，而是<b>信封里的信封</b>。每多一层新的“信封”（报头）就会增加字节，所以今天我们要做大量计算：MTU 1500 能装下多少字节——这是 VPN 工程师每天都会遇到的问题。</p></div></section>
 <div class="hook"><b class="q">在咖啡馆的免费 Wi-Fi 上，谁能看到你的奖学金卡信息？</b><p>你在“Andijon City”购物中心的咖啡馆里，连上了开放的 Wi-Fi，想访问大学内部的电子图书馆。你不知道这个网络是谁配置的，路由器上有什么。公司也有同样的问题：安集延分部每天都要通过 Internet 访问塔什干总部的服务器。租一条专用线缆很贵，而开放的 Internet 又很危险。解决办法就是 <b>VPN</b>：在开放的道路内部建起一条封闭的、加密的“隧道”。今天我们就从“里面”来看看这条隧道。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>VPN 完成三项任务：<b>机密性</b>（加密——外部观察者无法读取内容）、<b>完整性</b>（数据包在途中被改动，接收方能发现）和<b>身份验证</b>（确信隧道另一端正是预期的网关或用户）。我们将在下一课把这三者作为 CIA 三元组深入讨论。</p>
+  <p>VPN完成三项任务：<b>机密性</b>（加密——外部观察者读不到内容）、<b>完整性</b>（数据包在途中被修改，接收方能发现）和<b>身份认证</b>（确信隧道另一端正是预期的网关或用户）。这三者我们将在下一课作为CIA三要素深入学习。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 210" role="img" aria-label="站点到站点 VPN 示意图" style="width:100%;height:auto">
       <defs><marker id="a19-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker></defs>
@@ -741,8 +741,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="hayot">
     <div><span class="e">:ik-pul:</span><b>银行</b>地区分行和 ATM 机通过加密通道连接到中央处理系统。</div>
     <div><span class="e">:ik-uy:</span><b>远程办公</b>IT 公司的程序员只能通过 VPN 访问内部的 Git 服务器。</div>
-    <div><span class="e">:ik-talaba:</span><b>大学</b>宿舍里的学生以大学 IP 地址的“名义”访问图书馆的订阅数据库。</div>
-    <div><span class="e">:ik-bulut:</span><b>云</b>办公室的服务器通过站点到站点 IPSec 与云中的虚拟网络连接起来。</div>
+    <div><span class="e">:ik-talaba:</span><b>大学</b>学生在宿舍里“以”大学IP地址的身份访问图书馆订购的数据库。</div>
+    <div><span class="e">:ik-bulut:</span><b>云</b>办公室服务器通过站点到站点的IPSec与云上的虚拟网络连成一体。</div>
   </div>
   <div class="callout warn"><p><b>重要区别。</b> 本课中的 VPN 是<b>企业安全工具</b>：组织用它来保障对自己网络的安全访问。而广告里的“免费 VPN”应用，则会让你的流量经过某家不知名公司的服务器——这时你的隐私取决于你对该服务的信任。VPN 不是规避法律的工具：使用时请遵守乌兹别克斯坦的法律和所在组织的规定。</p></div>
 
@@ -750,7 +750,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="tabs">
     <div class="tab" data-label="PPTP">
       <p><b>Point-to-Point Tunneling Protocol</b>——由微软牵头，于 1990 年代末开发。它把 PPP 帧封装进 <b>GRE</b>，并使用 <b>TCP 1723</b> 进行控制。加密为 MPPE（RC4 流密码），身份验证通常是 MS-CHAPv2。</p>
-      <p><b>问题：</b>2012 年公开演示了：截获 MS-CHAPv2 交换后，不到一天就能恢复出密钥。从那以后 PPTP 就不再被认为是安全的，在现代系统中它默认被禁用，或者干脆被移除。</p>
+      <p><b>问题：</b>2012年有人公开演示：截获MS-CHAPv2的交互过程后，可以在不到一天内还原出密钥。从那以后PPTP就不再被认为是安全的，现代系统默认将其禁用或干脆移除。</p>
       <pre class="code"><span class="code-cap">PPTP 数据包结构</span>[ IP 20 ][ GRE ~16 ][ PPP ~4 ][ ichki IP paket (MPPE bilan shifrlangan) ]</pre>
     </div>
     <div class="tab" data-label="L2TP">
@@ -788,14 +788,14 @@ PersistentKeepalive = 25</pre>
   </div>
 
   <div class="minut"><h4>// 1分钟记住</h4><ol>
-    <li>VPN = <b>隧道</b>（封装）+ <b>加密</b> + <b>身份验证</b>。</li>
+    <li>VPN = <b>隧道（tunnel）</b>（封装）+ <b>加密</b> + <b>身份认证</b>。</li>
     <li>PPTP：TCP 1723 + GRE 47——<b>薄弱</b>。L2TP：UDP 1701——<b>不加密</b>，所以才有 L2TP/IPSec。</li>
     <li>IPSec：IKE（UDP 500/4500）协商密钥，ESP（50）加密，AH（51）只做签名。</li>
     <li>隧道模式——站点到站点；传输模式——主机到主机（以及 L2TP/IPSec）。</li>
   </ol></div>
 
   <h3>示范任务 1. ESP 隧道数据包有多少字节？</h3>
-  <p><b>条件：</b>安集延分部的一台计算机向总部服务器发送一个 <b>1000 字节</b>的 IP 数据包（含内层 IP 报头）。网关用隧道模式的 IPSec ESP、AES-CBC（16 字节块）和 HMAC-SHA1-96（12 字节 ICV）对其进行保护。请计算外层数据包的大小。</p>
+  <p><b>题目：</b>安集延分支机构的一台计算机向总部服务器发送一个<b>1000字节</b>的IP数据包（含内层IP首部）。网关以IPSec ESP隧道模式对其保护，使用AES-CBC（分组16字节）和HMAC-SHA1-96（ICV 12字节）。计算外层数据包的大小。</p>
   <ol class="steps">
     <li><div class="st-title">拼出需要加密的部分</div><p>内层数据包（1000）+ 报尾（trailer）必需的 2 字节（Pad Length 和 Next Header）= 1002 字节。</p></li>
     <li><div class="st-title">填充到块大小（padding）</div><p>AES 的块大小是 16 字节，所以需要加密的部分必须是 16 的整数倍：不小于 1002 的最小的 16 的倍数是 <b>1008</b>（padding 6 字节）。</p></li>
@@ -846,7 +846,7 @@ if jami > 1500:
     </style>
     <h4 style="margin-top:0">:ik-xarita: 数据包穿过隧道的旅程</h4>
     <div class="a19-prot" role="group" aria-label="协议"></div>
-    <div class="a19-row"><span>内层数据包：<b class="a19-pv" style="font-family:var(--f-mono)">1000</b> 字节</span><input type="range" class="a19-p" min="40" max="1480" step="2" value="1000" aria-label="内层数据包大小"><label><input type="checkbox" class="a19-natt"> 位于 NAT 之后（NAT-T，+UDP 8）</label></div>
+    <div class="a19-row"><span>内层数据包：<b class="a19-pv" style="font-family:var(--f-mono)">1000</b>字节</span><input type="range" class="a19-p" min="40" max="1480" step="2" value="1000" aria-label="内层数据包大小"><label><input type="checkbox" class="a19-natt"> 位于 NAT 之后（NAT-T，+UDP 8）</label></div>
     <div class="a19-bar"></div>
     <div class="a19-stat">
       <div>外层数据包<b class="a19-tot">—</b></div><div>开销（overhead）<b class="a19-ov">—</b></div><div>有效载荷占比<b class="a19-ef">—</b></div><div>放入 MTU 1500<b class="a19-mtu">—</b></div>
@@ -875,7 +875,7 @@ if jami > 1500:
       wg:{n:'WireGuard',f:function(P){var e=c16(P);return [['IP',20,C.ip,0],['UDP 51820',8,C.udp,0],['WG 头部',16,C.wg,0],['内层数据包',P,C.pay,1],['pad',e-P,C.pad,1],['Poly1305',16,C.icv,0]];},
         see:['笔记本电脑：内层数据包用 ChaCha20-Poly1305 加密，并放入 UDP 中。','咖啡馆 Wi-Fi：外层 IP 和 <code>UDP 51820</code>。内容已加密 :ik-qulf:。服务器对没有握手的数据包连响应都不给——对扫描来说它是“沉默”的。','运营商：发往网关的 UDP 流。','VPN 网关：校验密钥和计数器（counter），然后解密。','服务器：:ik-ok: 到达了。在 IPv4 之上的开销约 60 字节，协议精简且快速。']}
     };
-    var ST=['笔记本电脑','Kafe Wi-Fi','运营商','VPN shlyuz','Server'];
+    var ST=['笔记本电脑','Kafe Wi-Fi','服务商','VPN shlyuz','Server'];
     var pos=[4,27,50,73,96], cur='esp', at=0, busy=false;
     var line=w.querySelector('.a19-line'), pk=w.querySelector('.a19-pk'), see=w.querySelector('.a19-see');
     ST.forEach(function(s,i){var d=document.createElement('div');d.className='a19-st';d.style.left=pos[i]+'%';d.innerHTML='<span>'+s+'</span>';line.insertBefore(d,pk);});
@@ -915,7 +915,7 @@ if jami > 1500:
   <div class="callout tip"><p><b>用模拟器做 3 个小研究</b> <span class="xp">+15 XP</span>：（1）在 ESP 隧道中把内层数据包从 1438 改为 1440——放入 MTU 的界限在哪里？（2）把数据包减小到 60 字节并比较各协议：哪一种的有效载荷占比甚至低于 50%？（3）在“不使用 VPN”模式下，服务器为什么收不到数据包？</p></div>
 
   <h3>示范任务 2. 阅读 Cisco 路由器上的站点到站点 IPSec 配置</h3>
-  <p><b>条件：</b>安集延分部的网关（外部地址 198.51.100.7）有如下配置。总部网关是 203.0.113.2。请判断每一块的作用。</p>
+  <p><b>题目：</b>安集延分支网关（外网地址198.51.100.7）上有如下配置。总部网关为203.0.113.2。判断每个配置块的作用。</p>
   <pre class="code"><span class="code-cap">网关 A（Cisco IOS，经典 crypto map）</span><span class="tc">! 1-faza: IKE siyosati (ISAKMP SA)</span>
 crypto isakmp policy 10
  encryption aes 256
@@ -1166,7 +1166,7 @@ print("Jami:", jami)
       <li>如果A.local ≠ B.remote或A.remote ≠ B.local——输出<code>Proxy-ID mos emas</code>；</li>
       <li>如果 A.local 和 A.remote 这两个网络重叠——<code>Subnetlar ustma-ust</code>；</li>
       <li>如果没有错误——<code>Tunnel UP</code>，否则在最后输出 <code>Tunnel DOWN</code>；</li>
-      <li>无论有没有错误，<b>在最后</b>：如果 A 的 dh 为 1、2 或 5——<code>Ogohlantirish: DH guruhi zaif</code>；如果 enc 为 des 或 3des——<code>Ogohlantirish: shifr eskirgan</code>。</li>
+      <li>无论是否有错误，<b>在最后</b>输出：如果A的dh为1、2或5，输出<code>Ogohlantirish: DH guruhi zaif</code>；如果enc为des或3des，输出<code>Ogohlantirish: shifr eskirgan</code>。</li>
     </ol>
     <div class="w-py" id="py-10" data-title="IPSec 配置审计器" data-stdin="enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256" data-rows="16">
     <script type="text/plain" class="kod">
@@ -1220,7 +1220,7 @@ if A["enc"] in ("des", "3des"):
   <div class="w-match" data-title="协议——它的“特征”"><script type="application/json">
   [["PPTP","TCP 1723 + GRE (IP 47)"],["L2TP","UDP 1701，本身没有加密"],["IKE","UDP 500，在 NAT 之后为 UDP 4500"],["ESP","IP 协议 50：加密 + 完整性"],["AH","IP 协议 51：只提供完整性，无法与 NAT 一起工作"],["WireGuard","UDP 51820, ChaCha20-Poly1305"]]
   </script></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"要永久连接两个办公室，哪种方案最合适？","o":["站点到站点 IPSec（隧道模式）","给每位员工配 PPTP","L2TP shifrlashsiz","只用传输模式的 AH"],"a":0,"e":"站点到站点隧道由网关建立，内部计算机上无需安装任何东西。"},
    {"q":"在 ESP 隧道模式下，内层数据包为 200 字节。模型：20+8+16+ceil16(P+2)+12。外层数据包是多少字节？","o":["264","256","248","272"],"a":0,"e":"P+2 = 202 → 208；20+8+16+208+12 = 264。"},
    {"q":"为什么 L2TP 几乎总是和 IPSec 一起使用？","o":["L2TP 自己不加密","L2TP 只能在 IPv6 上工作","IPSec 能给 L2TP 加速","L2TP 自己无法打开端口"],"a":0,"e":"L2TP 只是隧道协议。机密性由 IPSec ESP 提供。"},
@@ -1262,7 +1262,7 @@ if A["enc"] in ("des", "3des"):
    "运营商：向客户提供 L2TP 服务。逐字节画出 L2TP/IPSec 数据包的结构，并计算内层数据包为 1400 字节时的外层大小（含 NAT-T 与不含 NAT-T 两种情况）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>网络示意图正确清晰（地址、网关、隧道）</td><td>1</td></tr>
     <tr><td>协议和参数的选择有依据，端口标注正确</td><td>1</td></tr>
     <tr><td>大小 / MTU / MSS 的计算正确，并附有 Python 程序</td><td>1</td></tr>
@@ -1278,7 +1278,7 @@ if A["enc"] in ("des", "3des"):
     <div><b>PPTP——历史</b>TCP 1723 + GRE；由于 MS-CHAPv2 的弱点，如今已不再使用。</div>
     <div><b>L2TP 不加密</b>所以才有 L2TP/IPSec：UDP 500、4500 和 ESP。</div>
     <div><b>IPSec——一套协议</b>IKE 协商密钥，ESP 加密并校验完整性，AH 只做签名。</div>
-    <div><b>模式</b>隧道模式——站点到站点，传输模式——主机到主机。</div>
+    <div><b>工作模式</b>隧道模式——站点到站点，传输模式——主机到主机。</div>
     <div><b>每个字节都要算</b>ESP 增加约 60–70 字节，WireGuard 约 60 字节——隧道的 MTU 和 MSS 由此而来。</div>
     <div><b>一致是关键</b>如果两个网关上的第 1 阶段参数、PSK 和镜像的 proxy-ID 不一致，隧道就无法建立。</div>
     <div><b>下一站</b>VPN 是防护手段之一。下一课我们将讨论网络面临哪些威胁，以及如何防范它们。</div>

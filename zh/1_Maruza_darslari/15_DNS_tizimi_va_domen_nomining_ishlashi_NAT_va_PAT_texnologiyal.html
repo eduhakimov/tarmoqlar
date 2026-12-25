@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "net", "title": "DNS系统与域名的工作原理。NAT与PAT技术", "lead": "你在浏览器里输入<code>my.gov.uz</code>——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是<b>DNS</b>——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由<b>NAT</b>和<b>PAT</b>完成的。今天我们将借助模拟器和Python代码揭开这两种机制。", "duration": "2 个学时（80 分钟）", "goals": ["你能够解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）", "你能够逐步描述递归DNS查询与迭代DNS查询的区别", "你能够解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL", "你能够读懂nslookup的输出并发现DNS问题", "你能够区分私有（RFC 1918）和全局IP地址", "你能够解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表", "你能够用Python模拟DNS查询和PAT转换"], "plan": ["DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型", "NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义"], "file": "15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "net", "title": "DNS系统与域名的工作原理。NAT与PAT技术", "lead": "你在浏览器里输入<code>my.gov.uz</code>——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是<b>DNS</b>——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由<b>NAT</b>和<b>PAT</b>完成的。今天我们将借助模拟器和Python代码揭开这两种机制。", "duration": "2 个学时（80 分钟）", "goals": ["解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）", "逐步描述递归DNS查询与迭代DNS查询的区别", "解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL", "读懂nslookup的输出并发现DNS问题", "区分私有（RFC 1918）和全局IP地址", "解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表", "用Python模拟DNS查询和PAT转换"], "plan": ["DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型", "NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义"], "file": "15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">你在浏览器里输入<code>my.gov.uz</code>——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是<b>DNS</b>——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由<b>NAT</b>和<b>PAT</b>完成的。今天我们将借助模拟器和Python代码揭开这两种机制。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 15</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 从名称到地址，从内网到外网</span>
+    <span class="chip">⚡ 从名字到地址，从内网到外网</span>
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）</li><li>你能够逐步描述递归DNS查询与迭代DNS查询的区别</li><li>你能够解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL</li><li>你能够读懂nslookup的输出并发现DNS问题</li><li>你能够区分私有（RFC 1918）和全局IP地址</li><li>你能够解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表</li><li>你能够用Python模拟DNS查询和PAT转换</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型</li><li>NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义</li></ol></div></div><div class="pyto"><p>本课分为两部分：先是“是谁？”（名称 → IP，DNS），然后是“从哪扇门出去？”（内部IP → 外部IP:端口，NAT/PAT）。两者都靠表格工作——请在模拟器中观察表格是怎样被填满的 :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）</li><li>逐步描述递归DNS查询与迭代DNS查询的区别</li><li>解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL</li><li>读懂nslookup的输出并发现DNS问题</li><li>区分私有（RFC 1918）和全局IP地址</li><li>解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表</li><li>用Python模拟DNS查询和PAT转换</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型</li><li>NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义</li></ol></div></div><div class="pyto"><p>本课分为两部分：先是“是谁？”（名称 → IP，DNS），然后是“从哪扇门出去？”（内部IP → 外部IP:端口，NAT/PAT）。两者都靠表格工作——请在模拟器中观察表格是怎样被填满的 :ik-quti:</p></div></section>
 <div class="hook"><b class="q">如果DNS停摆一天，互联网还能工作吗？</b><p>从技术上说——能：服务器照常运行，电缆也都在。但你打不开<code>telegram.org</code>、<code>uzum.uz</code>或<code>youtube.com</code>，因为你记不住它们的IP地址。2021年10月，一家大型社交网络瘫痪了好几个小时：原因是BGP路由停止发布，它的DNS服务器从互联网上“消失”了。可见，DNS是互联网中最重要、却最不显眼的部分之一。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"DNS（域名系统，Domain Name System）","d":"把域名映射到IP地址（以及反向映射）的分布式层级系统。主要使用UDP 53端口，较大的响应使用TCP 53端口。"},
    {"t":"FQDN","d":"完全限定域名（Fully Qualified Domain Name）：<code>www.adu.uz.</code>——末尾的点代表根。"},
@@ -727,7 +727,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>名称是如何被“解析”的：递归查询与迭代查询</h3>
   <ol class="steps">
     <li><div class="st-title">本地检查</div><p>浏览器缓存 → 操作系统缓存 → <code>hosts</code>文件（在Windows中为<code>C:\Windows\System32\drivers\etc\hosts</code>）。如果找到了，就不会访问网络。</p></li>
-    <li><div class="st-title">向解析器发出的递归查询</div><p>计算机（stub resolver）向DHCP分配的DNS服务器询问：“<i>请帮我完整查出 www.adu.uz 的IP地址</i>”。这是<b>递归</b>查询：期待得到答案或错误，而不是“去问别人”。</p></li>
+    <li><div class="st-title">向解析器发出的递归查询</div><p>计算机（存根解析器）对DHCP分配的DNS服务器说：“<i>帮我把www.adu.uz的IP地址完整查出来</i>”。这是<b>递归</b>查询：期待的是答案或错误，而不是“去问别人”。</p></li>
     <li><div class="st-title">迭代查询链</div><p>如果解析器的缓存里没有，它就先问根服务器 → “去问.uz的服务器”（转介）；再问.uz服务器 → “去问adu.uz的NS服务器”；再问权威服务器 → <b>A记录</b>。每台服务器只指出“下一步”——这就是<b>迭代</b>查询。</p></li>
     <li><div class="st-title">答案与缓存</div><p>解析器把答案返回给客户端，并在TTL期间缓存。如果下一位同学查询这个名称，就会立即从缓存中得到答案。</p></li>
   </ol>
@@ -785,7 +785,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     w.querySelector('.m15d-fl').addEventListener('click',function(){ if(busy) return; kesh={}; n=0; cnt.textContent=0; hi(''); log.textContent='缓存已清除（类似于 ipconfig /flushdns）。'; });
   })();
   </script>
-  <div class="callout note"><span class="ct">提示</span><p>模拟器中的IP地址是为教学而设定的，并非真实值——请自己用<code>nslookup</code>查验真实值。</p></div>
+  <div class="callout note"><span class="ct">说明</span><p>模拟器中的IP地址是为教学而设定的，并非真实值——请自己用<code>nslookup</code>查验真实值。</p></div>
 
   <h3>DNS的主要记录类型</h3>
   <div class="table-wrap"><div class="cap">表15.2　资源记录（Resource Records）</div>
@@ -838,7 +838,7 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
 
 <section class="sec" data-toc="NAT与PAT" data-sub="主题15.2">
   <h2>NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义</h2>
-  <p class="lead-p">IPv4大约有43亿个地址，而连接到互联网的设备要多得多。它们是怎么都容纳下的？你家里的手机、笔记本电脑和电视使用的是<b>私有</b>地址（192.168.x.x），并通过路由器的<b>同一个全局</b>地址访问互联网。这个“魔法”的名字就是NAT。</p>
+  <p class="lead-p">IPv4大约有43亿个地址，而连接到互联网的设备远多于此。它们怎么装得下？你家的手机、笔记本和电视使用<b>私有</b>地址（192.168.x.x），通过路由器的<b>一个公网</b>地址访问互联网。这个“魔法”的名字叫NAT。</p>
   <div class="callout def"><span class="ct">定义</span><p><strong>NAT（Network Address Translation）</strong>是路由器或防火墙替换数据包头中的IP地址（在PAT中还包括端口号），从而把私有网络接入全局网络的技术（RFC 3022）。路由器会把每一次转换记录在<b>NAT表</b>中，所以回复的数据包能被送回正确的内部设备。</p></div>
 
   <h3>私有地址与全局地址</h3>
@@ -854,7 +854,7 @@ gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google
   <div class="grid c3">
     <div class="feature"><div class="ic">1:1</div><h4>静态NAT</h4><p>一个内部地址永久绑定到一个全局地址。用于把内部服务器开放给外部访问。<br><code>ip nat inside source static 192.168.1.10 203.0.113.10</code></p></div>
     <div class="feature"><div class="ic">N:M</div><h4>动态NAT</h4><p>内部设备从全局地址的<b>地址池</b>中临时获得一个地址。全局地址用完后，新设备就无法出去。</p></div>
-    <div class="feature"><div class="ic">N:1</div><h4>PAT（NAT overload）</h4><p>所有内部设备都通过<b>同一个</b>全局IP出去，靠源<b>端口号</b>来区分。家用路由器就是这样工作的。<br><code>ip nat inside source list 1 interface g0/1 overload</code></p></div>
+    <div class="feature"><div class="ic">N:1</div><h4>PAT（NAT overload）</h4><p>所有内网设备都从<b>一个</b>公网IP出去；它们靠源<b>端口号</b>来区分。家用路由器正是这样工作的。<br><code>ip nat inside source list 1 interface g0/1 overload</code></p></div>
   </div>
   <div class="table-wrap"><div class="cap">表15.5　Cisco的NAT术语</div>
   <table><thead><tr><th>术语</th><th>含义</th><th>示例</th></tr></thead><tbody>
@@ -1142,7 +1142,7 @@ else:
   ["域名adu.uz：用nslookup分析所有记录类型，并画出它在DNS树中的位置。","my.gov.uz和gov.uz：比较NS和SOA记录，并解释TTL的取值。","gmail.com和mail.ru：比较MX记录和优先级。","www.wikipedia.org：跟踪CNAME链，并确定A和AAAA地址。","8.8.8.8、1.1.1.1和运营商的DNS：对同样的10个域名比较响应时间（nslookup / Resolve-DnsName）。","在hosts文件中添加一条测试记录，并证明它先于DNS被检查（附截图，之后删除该记录）。","Python：一个小型“权威服务器”——一个区域字典，加上一个回答A/CNAME/MX查询的函数。","Python：模拟PAT表，并考虑端口耗尽的情况（地址池限制为64个端口）。","Cisco Packet Tracer：3台PC，配置PAT（overload），并分析 show ip nat translations 的输出。","家用路由器上的端口转发方案：为摄像头或游戏服务器设计规则（附安全建议）。","DNSSEC、DoH和DoT的对比表，以及在浏览器中启用DoH的操作说明。","一页纸的CGNAT分析：运营商为什么采用它、它对用户的影响，以及IPv6如何解决这个问题。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>命令输出或代码完整且运行正确</td><td>2</td></tr>
     <tr><td>对DNS记录/NAT转换的解读正确</td><td>1</td></tr>
     <tr><td>用示意图或表格清楚地展示</td><td>1</td></tr>
@@ -1156,7 +1156,7 @@ else:
     <div><b>DNS</b>互联网的电话簿：名称 → IP，UDP/TCP 53。</div>
     <div><b>层级</b>根 → 顶级域（.uz）→ 二级域（adu）→ 子域名（www）。</div>
     <div><b>查询</b>客户端 → 解析器为递归；解析器 → 各服务器为迭代；缓存与TTL。</div>
-    <div><b>记录</b>A、AAAA、CNAME、MX、NS、TXT、PTR、SOA；用nslookup检查。</div>
+    <div><b>记录类型</b>A、AAAA、CNAME、MX、NS、TXT、PTR、SOA；用nslookup查验。</div>
     <div><b>私有地址</b>10/8、172.16/12、192.168/16——不在互联网上路由。</div>
     <div><b>NAT类型</b>静态1:1，动态——地址池，PAT——带端口的N:1。</div>
     <div><b>NAT表</b>Inside local ↔ inside global；没有匹配表项——数据包被丢弃；端口转发。</div>

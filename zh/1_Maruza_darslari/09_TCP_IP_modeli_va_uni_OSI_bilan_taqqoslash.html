@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP模型及其与OSI的比较", "lead": "OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。", "duration": "2 个学时（80 分钟）", "goals": ["能够说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能", "能够解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上", "能够把 OSI 与 TCP/IP 的各层相互对应起来", "能够把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中", "能够按层拆分真实数据包的字节并读出报头字段", "能够有理有据地比较两种模型的优缺点"], "plan": ["TCP/IP 模型的各层及其在 Internet 网络中的实际意义", "TCP/IP 与 OSI 模型的层次、功能和协议的相互比较"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP模型及其与OSI的比较", "lead": "OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。", "duration": "2 个学时（80 分钟）", "goals": ["说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能", "解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上", "把 OSI 与 TCP/IP 的各层相互对应起来", "把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中", "按层拆分真实数据包的字节并读出报头字段", "有理有据地比较两种模型的优缺点"], "plan": ["TCP/IP 模型的各层及其在 Internet 网络中的实际意义", "TCP/IP 与 OSI 模型的层次、功能和协议的相互比较"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,13 +656,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 9</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
-    <span class="chip">⚡ 地图与真实道路</span>
+    <span class="chip">⚡ 地图与真实的道路</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能</li><li>能够解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上</li><li>能够把 OSI 与 TCP/IP 的各层相互对应起来</li><li>能够把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中</li><li>能够按层拆分真实数据包的字节并读出报头字段</li><li>能够有理有据地比较两种模型的优缺点</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>TCP/IP 模型的各层及其在 Internet 网络中的实际意义</li><li>TCP/IP 与 OSI 模型的层次、功能和协议的相互比较</li></ol></div></div><div class="pyto"><p>OSI 向我许诺了 7 层信封，但在 Internet 上我通常只穿 4 层：应用数据、TCP 或 UDP、IP，以及 Ethernet 或 Wi-Fi。今天你将在数据包分析器里把我“脱光”——我才不害羞呢！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能</li><li>解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上</li><li>把 OSI 与 TCP/IP 的各层相互对应起来</li><li>把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中</li><li>按层拆分真实数据包的字节并读出报头字段</li><li>有理有据地比较两种模型的优缺点</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>TCP/IP 模型的各层及其在 Internet 网络中的实际意义</li><li>TCP/IP 与 OSI 模型的层次、功能和协议的相互比较</li></ol></div></div><div class="pyto"><p>OSI 向我许诺了 7 层信封，但在 Internet 上我通常只穿 4 层：应用数据、TCP 或 UDP、IP，以及 Ethernet 或 Wi-Fi。今天你将在数据包分析器里把我“脱光”——我才不害羞呢！</p></div></section>
 <div class="hook"><b class="q">哪种模型“赢”了，为什么？</b><p>20 世纪 80 年代，世界站在了岔路口：一边是国际组织支持的、精心设计的 <b>OSI</b> 协议，另一边是已经在美国科研网络上运行的 <b>TCP/IP</b>。各国政府宣布 OSI 为正式标准，但大学和公司仍继续部署免费、久经考验、当下就能用的 TCP/IP。结果是：今天 OSI 主要是一种<b>教学和讲解用的模型</b>，而 TCP/IP 则是整个 Internet 的<b>实际运行的协议栈</b>。不过，不了解这两者，就当不好网络工程师。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -696,7 +696,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div class="tl"><span class="yr">1991 年至今</span><h4>Web 与移动 Internet</h4><p>WWW，随后是智能手机、云服务——全都建立在同一个 TCP/IP 基础之上。IPv6 正在逐步部署，以解决地址短缺问题（截至 2026 年，相当一部分 Internet 流量，但还不是全部，走的是 IPv6）。</p></div>
   </div>
 
-  <h3>四个层</h3>
+  <h3>四层</h3>
   <figure class="fig">
     <svg viewBox="0 0 640 260" role="img" aria-label="TCP/IP 模型的 4 个层">
       <g font-family="Barlow, sans-serif" font-size="14">
@@ -739,7 +739,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>端口号：连接传输层与应用层的桥梁</h3>
   <div class="table-wrap"><div class="cap">表 9.1 常用端口</div>
-  <table><thead><tr><th>端口</th><th>协议</th><th>传输层</th><th>用途</th></tr></thead><tbody>
+  <table><thead><tr><th>端口</th><th>协议</th><th>传输</th><th>用途</th></tr></thead><tbody>
     <tr><td>20, 21</td><td>FTP</td><td>TCP</td><td>文件传输（数据、控制）</td></tr>
     <tr><td>22</td><td>SSH</td><td>TCP</td><td>安全的远程管理</td></tr>
     <tr><td>25</td><td>SMTP</td><td>TCP</td><td>发送邮件（服务器之间）</td></tr>
@@ -795,8 +795,8 @@ print(portlar.get(port, "Noma’lum port"))
   (function(){
     var w=document.getElementById('m09-map'); if(!w) return;
     var O=[[7,'7 · 应用层','#E11D48'],[6,'6 · 表示层','#F97316'],[5,'5 · 会话层','#EAB308'],[4,'4 · 传输层','#22C55E'],[3,'3 · 网络层','#06B6D4'],[2,'2 · 数据链路层','#3B82F6'],[1,'1 · 物理层','#8B5CF6']];
-    var T4=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输层',[4],'#22C55E'],['net','网际层',[3],'#06B6D4'],['link','网络接入层（Link）',[2,1],'#3B82F6']];
-    var T5=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输层',[4],'#22C55E'],['net','网络层',[3],'#06B6D4'],['link','链路层',[2],'#3B82F6'],['phy','物理层',[1],'#8B5CF6']];
+    var T4=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输',[4],'#22C55E'],['net','网际层',[3],'#06B6D4'],['link','网络接入层（Link）',[2,1],'#3B82F6']];
+    var T5=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输',[4],'#22C55E'],['net','网络层',[3],'#06B6D4'],['link','链路层',[2],'#3B82F6'],['phy','物理层',[1],'#8B5CF6']];
     var P={'HTTP':[[7],'app','网页的请求与响应。基于 TCP（80 端口）。'],'HTTPS':[[7,6],'app','HTTP + TLS 加密（443 端口）。在 OSI 中，加密被解释为表示层的功能。'],'DNS':[[7],'app','把域名转换为 IP 地址，主要使用 UDP 53。'],'SMTP':[[7],'app','发送邮件，TCP 25。'],'DHCP':[[7],'app','自动分配 IP（讲座 14）。运行在 UDP 67/68 之上的应用层协议。'],'SSH':[[7],'app','加密的远程终端，TCP 22。'],'TLS':[[6,5],'app','加密与安全会话。在 TCP/IP 中，它是位于应用层与传输层之间的一个库。'],'UTF-8, JPEG':[[6],'app','编码与压缩格式——属于 OSI 的表示层；在 TCP/IP 中则位于应用程序内部。'],'RPC, NetBIOS':[[5],'app','会话管理——OSI 第 5 层，在 TCP/IP 中属于应用层。'],'TCP':[[4],'tr','可靠的、面向连接的传输。'],'UDP':[[4],'tr','快速的、无连接的传输。'],'IPv4 / IPv6':[[3],'net','逻辑编址与路由选择。'],'ICMP':[[3],'net','服务消息与错误消息（ping、traceroute）。虽然封装在 IP 内部传送，但属于第 3 层。'],'ARP':[[2,3],'link','把 IP 地址映射为 MAC 地址。在 OSI 中它处于第 2 层和第 3 层的交界处；RFC 1122 将其放在链路层。'],'Ethernet':[[2,1],'link','帧格式（第 2 层）以及线缆/信号标准（第 1 层）。'],'Wi-Fi 802.11':[[2,1],'link','通过无线电传输帧。'],'Switch':[[2],'link','按 MAC 地址转发帧的设备。'],'Router':[[3],'net','按 IP 地址对数据包进行路由的设备。'],'光纤、UTP':[[1],'link','物理介质（讲座 7）。']};
     var v=4,sel=null;
     function draw(){
@@ -817,15 +817,15 @@ print(portlar.get(port, "Noma’lum port"))
   </script>
 
   <div class="table-wrap"><div class="cap">表 9.2 OSI 与 TCP/IP：详细比较</div>
-  <table><thead><tr><th>标准</th><th>OSI</th><th>TCP/IP</th></tr></thead><tbody>
-    <tr><td>制定者</td><td>ISO（国际标准化组织）</td><td>DARPA 的研究人员，后来是 IETF</td></tr>
+  <table><thead><tr><th>评分标准</th><th>OSI</th><th>TCP/IP</th></tr></thead><tbody>
+    <tr><td>作者</td><td>ISO（国际标准化组织）</td><td>DARPA 的研究人员，后来是 IETF</td></tr>
     <tr><td>层数</td><td>7</td><td>4（教学版本为 5）</td></tr>
     <tr><td>产生方式</td><td>先有模型，后有协议</td><td>先有协议，后有模型</td></tr>
     <tr><td>服务、接口、协议</td><td>界限清晰——理论上很严谨</td><td>划分不清晰</td></tr>
     <tr><td>会话层与表示层</td><td>单独的层</td><td>位于应用层内部</td></tr>
     <tr><td>传输层</td><td>面向连接与无连接的服务</td><td>TCP（面向连接）和 UDP（无连接）</td></tr>
     <tr><td>网络层</td><td>面向连接和无连接两种模式</td><td>只有无连接（IP 数据报）</td></tr>
-    <tr><td>实际应用</td><td>参考标准、教学语言和诊断语言</td><td>整个 Internet 以及几乎所有 LAN</td></tr>
+    <tr><td>实际表现</td><td>参考标准、教学语言和诊断语言</td><td>整个 Internet 以及几乎所有 LAN</td></tr>
     <tr><td>标准</td><td>ISO 文档</td><td>公开的 RFC 文档，免费获取</td></tr>
   </tbody></table></div>
 
@@ -925,7 +925,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
     <li>数据包分析器：Ethernet 14 B → IP 20 B → TCP 20 B → 数据。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-globus:</span><b>每天</b>你的 Instagram 动态：HTTPS（应用层）→ TCP 或 QUIC/UDP（传输层）→ IP（网际层）→ Wi-Fi 或 4G（接入层）。</div>
+    <div><span class="e">:ik-globus:</span><b>每一天</b>刷Instagram：HTTPS（应用层）→ TCP或QUIC/UDP（传输层）→ IP（网际层）→ Wi-Fi或4G（网络接入层）。</div>
     <div><span class="e">:ik-server:</span><b>在工作中</b>工程师会说“L2 交换机”“L3 交换机”“L7 负载均衡器”——这些都是 OSI 的层号。</div>
     <div><span class="e">:ik-qidiruv:</span><b>Wireshark</b>每个数据包的树状结构都恰好按 TCP/IP 各层的顺序展开。</div>
   </div>
@@ -942,8 +942,8 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
   [{"q":"按照 RFC 1122，TCP/IP 模型由几个层组成？","o":["4","7","5","3"],"a":0,"e":"Link、Internet、Transport、Application。"},
-   {"q":"OSI 的会话层、表示层和应用层对应 TCP/IP 的哪一层？","o":["应用层","传输层","网际层","网络接入层"],"a":0,"e":"这三种功能都合并在应用层中。"},
-   {"q":"IP 协议位于 TCP/IP 模型的哪一层？","o":["网际层","传输层","应用层","网络接入层"],"a":0,"e":"网际层——对应 OSI 第 3 层。"},
+   {"q":"OSI 的会话层、表示层和应用层对应 TCP/IP 的哪一层？","o":["应用层","传输","网际层","网络接入层"],"a":0,"e":"这三种功能都合并在应用层中。"},
+   {"q":"IP 协议位于 TCP/IP 模型的哪一层？","o":["网际层","传输","应用层","网络接入层"],"a":0,"e":"网际层——对应 OSI 第 3 层。"},
    {"q":"ARPANET 是什么时候全面切换到 TCP/IP 的？","o":["1983 年 1 月 1 日","1969 年","1991 年","1974 年"],"a":0,"e":"“旗日”——1983 年 1 月 1 日。"},
    {"q":"下列哪种说法正确地表达了 OSI 与 TCP/IP 的区别？","o":["OSI——先有模型，后有协议；TCP/IP——先有协议，后有模型","两者由同一个组织同时创建","TCP/IP 的层数比 OSI 多","OSI 只适用于无线网络"],"a":0,"e":"因此 OSI 在理论上很严谨，而 TCP/IP 则很实用。"},
    {"q":"DNS 查询通常使用哪种传输层协议和端口？","o":["UDP, 53","TCP, 80","UDP, 67","TCP, 443"],"a":0,"e":"较大的响应也会使用 TCP 53。"},
@@ -974,7 +974,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <p>课程大纲中的自主学习主题：<b>“OSI 与 TCP/IP 模型及网络各层的相互作用。”</b>（6 学时）。如果你在讲座 8 中完成了 OSI 部分，现在就从 TCP/IP 一侧完成这个主题。</p>
   <ol class="num-list">
     <li>针对你所分到的协议组合，制作一张两栏的表格：列出每个协议所属的 OSI 层和 TCP/IP 层、传输层协议及端口。</li>
-    <li>在你的计算机上执行 <code>netstat -an</code>（Windows）或 <code>ss -tuln</code>（Linux）命令；选出 5 个连接，查明它们的端口属于哪项服务。</li>
+    <li>在你的电脑上执行<code>netstat -an</code>（Windows）或<code>ss -tuln</code>（Linux）命令；挑选5条连接，查明它们的端口属于哪些服务。</li>
     <li>写一篇 1 页的比较性短文，论述这两种模型：“为什么工程师说的是 OSI 的语言，用的却是 TCP/IP？”</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
@@ -992,7 +992,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
    "路由选择：OSPF、BGP、RIP、IP、Ethernet。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>协议在两种模型中放置正确</td><td>2</td></tr>
     <tr><td>传输层协议和端口标注正确</td><td>1</td></tr>
     <tr><td>已分析 netstat/ss 的输出结果</td><td>1</td></tr>
@@ -1004,7 +1004,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>TCP/IP——4 层</b>应用层、传输层、网际层、网络接入层（教学中为 5 层）。</div>
-    <div><b>历史</b>ARPANET → 1983 年采用 TCP/IP；OSI——1984 年，ISO。</div>
+    <div><b>历史</b>ARPANET → 1983年改用TCP/IP；OSI——1984年，ISO发布。</div>
     <div><b>对应关系</b>OSI 5–7 = 应用层，4 = 传输层，3 = 网际层，1–2 = 接入层。</div>
     <div><b>沙漏</b>IP 是把所有应用和所有网络连接起来的狭窄瓶颈。</div>
     <div><b>区别</b>OSI 是参考标准和语言，TCP/IP 是实际运行的协议栈。</div>

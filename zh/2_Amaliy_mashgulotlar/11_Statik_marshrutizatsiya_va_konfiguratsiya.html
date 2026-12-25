@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>读懂路由表中的 C、L、S、S* 条目，并解释每一种的含义</li><li>判断每台路由器上哪些网络是“直连”的，哪些需要静态路由</li><li>在 Cisco IOS 中正确书写 <code>ip route</code> 命令，分别使用下一跳和出接口</li><li>理解“回程路由”问题，并用 ping 检查双向连通性</li><li>用默认路由（0.0.0.0/0）简化配置</li><li>用 Python 的 <code>ipaddress</code> 模块编写最长前缀匹配（longest prefix match）查找</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>静态路由与配置</li></ol></div></div><div class="pyto"><p>静态路由的黄金法则：<b>数据包去程需要路径，回程也需要路径。</b> 如果 ping 不通，先问“包到了吗？”，再问“回包有路径吗？”本次课是第 1 部分；后续内容（备份路由、故障）在实践课 12 中。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>读懂路由表中的 C、L、S、S* 条目，并解释每一种的含义</li><li>判断每台路由器上哪些网络是“直连”的，哪些需要静态路由</li><li>在 Cisco IOS 中正确书写 <code>ip route</code> 命令，分别使用下一跳和出接口</li><li>理解“回程路由”问题，并用 ping 检查双向连通性</li><li>用默认路由（0.0.0.0/0）简化配置</li><li>用 Python 的 <code>ipaddress</code> 模块编写最长前缀匹配（longest prefix match）查找</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>静态路由与配置</li></ol></div></div><div class="pyto"><p>静态路由的黄金法则：<b>数据包去程需要路径，回程也需要路径。</b> 如果 ping 不通，先问“包到了吗？”，再问“回包有路径吗？”本次课是第 1 部分；后续内容（备份路由、故障）在实践课 12 中。</p></div></section>
 <div class="hook"><b class="q">路由器不知道该把数据包发往哪里时会怎么做？</b><p>答案简短而冷酷：<b>丢弃该数据包。</b> 路由器不会“猜测”，也不会“询问”邻居（除非启用了动态协议）。它只知道与自己直连的网络和管理员手工写入的路由。今天你就是这位管理员：为三个分支机构的路由器绘制“地图”，并从安集延的计算机向费尔干纳的计算机发出第一个 ping。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"静态路由（static route）","d":"管理员手工写入的路径：“去往网络 X 请经由 Y”。它不会自行改变——网络变化时需手工修改。"},
    {"t":"路由表","d":"路由器内存中的列表：网络/前缀 → 下一跳或出接口。用 <code>show ip route</code> 查看。"},
@@ -747,7 +747,7 @@ R1(config)# no ip route 192.168.3.0 255.255.255.0 10.0.12.2       <span class="t
   </figure>
 
   <h3>示例题 1. 谁缺少什么？</h3>
-  <p><b>条件：</b>为每台路由器确定直连网络，以及需要静态路由的网络。</p>
+  <p><b>题目：</b>确定每台路由器的直连网络，以及需要配置静态路由的网络。</p>
   <ol class="steps">
     <li><div class="st-title">所有网络列表</div><p>192.168.1.0/24、192.168.2.0/24、192.168.3.0/24、10.0.12.0/30、10.0.23.0/30——共 5 个。</p></li>
     <li><div class="st-title">分析 R1</div><p>直连：192.168.1.0/24（g0/0）、10.0.12.0/30（g0/1）。缺少：192.168.2.0/24、192.168.3.0/24、10.0.23.0/30——<b>3 个</b>。它们的下一跳都是 R2 朝向我们的地址 <code>10.0.12.2</code>。</p></li>
@@ -774,7 +774,7 @@ R2(config)# ip route 192.168.3.0 255.255.255.0 10.0.23.2</pre></li>
     <li><div class="st-title">第二次检查</div><p>再次 ping：现在数据包到达了 PC3，但回复没有返回（<b>.....</b>）——R3 不知道通往 192.168.1.0 的路径。这就是回程路由问题。</p></li>
     <li><div class="st-title">R3（费尔干纳）——胜利</div><pre class="code">R3(config)# ip route 192.168.1.0 255.255.255.0 10.0.23.1
 R3(config)# ip route 192.168.2.0 255.255.255.0 10.0.23.1
-R3(config)# ip route 10.0.12.0 255.255.255.252 10.0.23.1</pre><p>现在是 <b>!!!!!</b>——Success rate is 100 percent。</p></li>
+R3(config)# ip route 10.0.12.0 255.255.255.252 10.0.23.1</pre><p>现在是<b>!!!!!</b>——Success rate is 100 percent。</p></li>
   </ol>
 
   <h3>实验：路由器控制台</h3>
@@ -1252,7 +1252,7 @@ while True:
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>迹象</th><th>解决办法</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>迹象</th><th>改正方法</th></tr></thead><tbody>
     <tr><td>忘记配置回程路由</td><td>ping：<code>.....</code>（请求到达，没有回复）</td><td>在目的端一侧的路由器上添加通往源网络的路由</td></tr>
     <tr><td>路径上的中间路由器没有路由</td><td>ping：<code>U.U.U</code>；traceroute 在该路由器处停止</td><td>检查路径上的<b>每一台</b>路由器</td></tr>
     <tr><td>下一跳是远端路由器的地址</td><td>路由没有进入路由表，或走向错误</td><td>下一跳是直连邻居的地址</td></tr>
@@ -1283,7 +1283,7 @@ while True:
     t = ipaddress.ip_network(p)
     print(f"ip route {t.network_address} {t.netmask} {nh}")
   </script></div>
-  <p>提示：先弄清程序为什么<b>什么也不输出</b>（输入行是怎么被拆分的？），再把输出行与样例对照。</p></section>
+  <p>提示：先弄清程序为什么<b>什么都不</b>输出（输入行是怎样拆分的？），然后把输出行与示例对照。</p></section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
@@ -1319,7 +1319,7 @@ for i in range(1, k + 1):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"R1 上只直连了 192.168.1.0/24 和 10.0.12.0/30。拓扑中共有 5 个网络。需要多少条具体的静态路由？","o":["3","2","5","1"],"a":0,"e":"5 − 2 个直连 = 3。"},
    {"q":"从 PC1 到 PC3 的 ping 结果是“.....”，而 traceroute 能到达 PC3。最可能的原因是什么？","o":["目的端一侧的路由器没有回程路由","R1 上没有路由","PC3 已关机","线缆断了"],"a":0,"e":"请求到达了——说明去程路径存在；回复没有返回——说明没有回程路径。"},
    {"q":"对于地址 10.1.5.9，会选择哪条表项：10.0.0.0/8、10.1.0.0/16、10.1.5.0/24、0.0.0.0/0？","o":["10.1.5.0/24","10.0.0.0/8","0.0.0.0/0","10.1.0.0/16"],"a":0,"e":"全部匹配；最长前缀是 /24。"},
@@ -1366,7 +1366,7 @@ for i in range(1, k + 1):
    "链式：4 台路由器，静态路由只用接口书写（不用下一跳）——适用于点对点链路。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>编址方案正确，没有重叠</td><td>1</td></tr>
     <tr><td>每台路由器缺失的网络判断正确</td><td>1</td></tr>
     <tr><td>ip route 命令在语法和逻辑上都正确（两种方案）</td><td>2</td></tr>
@@ -1384,7 +1384,7 @@ for i in range(1, k + 1):
     <div><b>默认路由</b>0.0.0.0/0——用于边缘路由器；可大幅减少路由数量。</div>
     <div><b>LPM</b>选择匹配的最长前缀。</div>
     <div><b>诊断</b>U.U.U——没有路由；.....——没有回复；traceroute 会显示在哪里停止。</div>
-    <div><b>下一步</b>实践课 12（第 2 次课）：备份路由、AD、路由汇总、故障排查。</div>
+    <div><b>下一步</b>实践课12（第2次课）：备份路径、AD、路由汇总、故障排查。</div>
   </div>
 </section>
 <section class="final" id="natija">

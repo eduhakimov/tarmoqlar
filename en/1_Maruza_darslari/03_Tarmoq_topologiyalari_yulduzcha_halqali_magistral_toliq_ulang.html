@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>define network topology and distinguish physical from logical topology</li><li>explain, using a hub, a switch, Token Ring and Wi-Fi as examples, that physical and logical topology may not match</li><li>draw and show how star, ring, bus, mesh and hybrid topologies work</li><li>calculate the number of cables and ports for each topology</li><li>predict how each topology “behaves” when a failure occurs</li><li>choose a suitable topology for a given situation and justify it with its advantages and disadvantages</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of network topology and the differences between physical and logical topologies</li><li>How star, ring, bus, mesh and hybrid topologies work, and their advantages and disadvantages</li></ol></div></div><div class="pyto"><p>When choosing a topology, always ask three questions: 1) how many cables and ports are needed (cost)? 2) what happens if one cable or device breaks (reliability)? 3) how easy is it to add a new computer (scalability)? “Interrogate” every topology in the simulator with these three questions.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define network topology and distinguish physical from logical topology</li><li>explain, using a hub, a switch, Token Ring and Wi-Fi as examples, that physical and logical topology may not match</li><li>draw and show how star, ring, bus, mesh and hybrid topologies work</li><li>calculate the number of cables and ports for each topology</li><li>predict how each topology “behaves” when a failure occurs</li><li>choose a suitable topology for a given situation and justify it with its advantages and disadvantages</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of network topology and the differences between physical and logical topologies</li><li>How star, ring, bus, mesh and hybrid topologies work, and their advantages and disadvantages</li></ol></div></div><div class="pyto"><p>When choosing a topology, always ask three questions: 1) how many cables and ports are needed (cost)? 2) what happens if one cable or device breaks (reliability)? 3) how easy is it to add a new computer (scalability)? “Interrogate” every topology in the simulator with these three questions.</p></div></section>
 <style>
   .m03-svg text{font-family:var(--f-body)}
   .m03-svg .t{fill:var(--text)} .m03-svg .m{fill:var(--muted)}
@@ -689,9 +689,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Physical and logical" data-sub="Topic 3.1">
   <h2>The concept of network topology and the differences between physical and logical topologies</h2>
-  <p class="lead-p">The Tashkent metro map is a set of neat colored lines on the wall — a <b>logical</b> picture of where the trains “go”. The real tunnels underground are crooked and at different depths — that is the <b>physical</b> structure. It is the same in a network: the cables may be laid in one way, while the data moves in a completely different “direction”.</p>
+  <p class="lead-p">The map of the Tashkent metro is a set of pretty coloured lines on the wall: it is a <b>logical</b> picture of where the trains “go” from and to. The real tunnels underground are winding and lie at different depths: that is the <b>physical</b> structure. A network is the same: the cables may be laid one way, while the data moves in a completely different “direction”.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Network topology</strong> is the scheme of how network nodes (computers, switches, routers) and the communication channels connecting them are arranged and linked. It is viewed at two levels: <b>physical topology</b> — the actual connection of cables and devices; <b>logical topology</b> — the path of the data signal through the network and the rules for accessing the medium.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Network topology</strong> is the layout showing how network nodes (computers, switches, routers) and the communication channels joining them are arranged and connected. It is viewed at two levels: <b>physical topology</b> is the actual wiring of cables and devices; <b>logical topology</b> is the path the data signal takes across the network and the rule for accessing the medium.</p></div>
 
   <figure class="fig">
     <svg class="m03-svg" viewBox="0 0 720 230" role="img" aria-label="Physical star, logical bus">
@@ -770,7 +770,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <p><b>Where:</b> the Internet backbone and providers’ routers (partial mesh), data centers, “Wi-Fi mesh” systems for the home, military and emergency communication networks.</p>
     </div>
     <div class="tab" data-label="Gibrid">
-      <p><b>How it works:</b> several topologies are combined. The most common is the <b>tree</b> (hierarchical star): each floor has a star (a floor switch), and the floor switches are connected to the building’s central switch. Another example is a star inside each branch, with a ring or partial mesh between branches.</p>
+      <p><b>How it works:</b> several topologies are combined. The most common is the <b>tree</b> (hierarchical star): a star on each floor (floor switch), with the floor switches connected to the building’s central switch. Another example is a star inside each branch, with a ring or partial mesh between branches.</p>
       <p><b>Advantages:</b> the best-suited solution for each part; a large network is easy to expand step by step; a balance of reliability and cost.</p>
       <p><b>Disadvantages:</b> complex to design and document; if a higher-level switch fails, the whole “branch” is cut off (so a backup is placed at the upper level).</p>
       <p><b>Where:</b> a university campus, an enterprise, a hospital — in practice almost all large networks are hybrid.</p>
@@ -1009,8 +1009,8 @@ else:
   <table><thead><tr><th>Criterion</th><th>Star</th><th>Ring</th><th>Bus</th><th>Mesh</th><th>Hybrid</th></tr></thead><tbody>
     <tr><td>Cost (cables, ports)</td><td>medium</td><td>low</td><td>lowest</td><td>highest</td><td>medium–high</td></tr>
     <tr><td>If one cable is cut</td><td>1 device is cut off</td><td>the ring stops (with a dual ring — no)</td><td>on a bus — everything</td><td>imperceptible</td><td>a part may be cut off</td></tr>
-    <tr><td>Single point of failure</td><td>the center</td><td>every node</td><td>the bus cable</td><td>no</td><td>the upper-level switch</td></tr>
-    <tr><td>Extend</td><td>easy</td><td>difficult</td><td>easy, but speed drops</td><td>hard and expensive</td><td>easy</td></tr>
+    <tr><td>Single point of failure</td><td>centre</td><td>every node</td><td>the bus cable</td><td>no</td><td>the upper-level switch</td></tr>
+    <tr><td>Extension</td><td>easy</td><td>difficult</td><td>easy, but speed drops</td><td>hard and expensive</td><td>easy</td></tr>
     <tr><td>Finding faults</td><td>easy</td><td>medium</td><td>difficult</td><td>complex</td><td>medium</td></tr>
     <tr><td>Use today</td><td>almost all LANs</td><td>MAN optical rings</td><td>industrial and automotive buses</td><td>Internet backbone, Wi-Fi mesh</td><td>campus, enterprise</td></tr>
   </tbody></table></div>
@@ -1115,7 +1115,7 @@ else:
     <div><b>Topology</b>The scheme of connecting nodes and channels — the shape of the network.</div>
     <div><b>Physical ≠ logical</b>The cables may be the same while the signal path differs (hub, Token Ring).</div>
     <div><b>Star</b>Today’s LAN standard; the center is the single point of failure.</div>
-    <div><b>Ring</b>Taking turns with a token, no collisions; a dual ring for backup.</div>
+    <div><b>Ring</b>Turn-taking with a token, no collisions; a dual ring for redundancy.</div>
     <div><b>Bus</b>The cheapest, but if the bus is cut — the whole segment.</div>
     <div><b>Mesh</b>n·(n−1)/2 cables: the most reliable and the most expensive; in practice a partial mesh.</div>
     <div><b>Hybrid</b>The real choice for large networks: the suitable shape for each part.</div>

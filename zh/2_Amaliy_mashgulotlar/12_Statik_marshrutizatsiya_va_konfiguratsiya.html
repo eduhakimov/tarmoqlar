@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>根据管理距离（AD）判断通往同一网络的多条路由中哪一条会进入路由表</li><li>用浮动（floating）静态路由配置备份链路，并解释它的局限</li><li>把多个网络合并为一条汇总（summary）路由，并评估其风险</li><li>逐步完成递归查找（经由下一跳的下一跳）</li><li>用 ping、traceroute 和 show ip route 找出并修复“没有路由”“没有回程路由”“掩码错误”和“环路”等故障</li><li>用 Python 模拟路由环路和双向传递</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>静态路由与配置</li></ol></div></div><div class="pyto"><p>回想实践课 11：<b>去程和回程都要有。</b>今天再加一条规则：<b>“数据包在哪里停下了？”</b>——traceroute 会告诉你。登录那台路由器，执行 <code>show ip route</code>——答案通常就在那里。这是第 2 次课；基础内容在实践课 11 中。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据管理距离（AD）判断通往同一网络的多条路由中哪一条会进入路由表</li><li>用浮动（floating）静态路由配置备份链路，并解释它的局限</li><li>把多个网络合并为一条汇总（summary）路由，并评估其风险</li><li>逐步完成递归查找（经由下一跳的下一跳）</li><li>用 ping、traceroute 和 show ip route 找出并修复“没有路由”“没有回程路由”“掩码错误”和“环路”等故障</li><li>用 Python 模拟路由环路和双向传递</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>静态路由与配置</li></ol></div></div><div class="pyto"><p>回想实践课 11：<b>去程和回程都要有。</b>今天再加一条规则：<b>“数据包在哪里停下了？”</b>——traceroute 会告诉你。登录那台路由器，执行 <code>show ip route</code>——答案通常就在那里。这是第 2 次课；基础内容在实践课 11 中。</p></div></section>
 <div class="hook"><b class="q">塔什干的一台路由器宕机了——为什么整个安集延分支都与数据中心断开了？</b><p>因为安集延路由器上只写了一条路径。经由纳曼干的备份链路实际上是存在的，线缆也已铺好，但路由器并不“知道”要使用它。静态路由是一条严格的指令：“只能走这条路”。今天你将学会让路由器<b>“主路径断了就走备份路径”</b>——同时也会看到这种方法的薄弱之处。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"管理距离（AD）","d":"对路由来源的信任程度（0–255）。越小越优先：connected——0，static——1，OSPF——110，RIP——120。255 表示“不可信”，该路由不会进入路由表。"},
    {"t":"浮动静态路由（floating static）","d":"特意用较大 AD 配置的备份路由：主路由在表中时它“潜在水下”，主路由消失后它就“浮出水面”。"},
@@ -694,7 +694,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>浮动静态（典型选择）</td><td>5, 10, 200, 254…</td><td>必须大于主路由的 AD</td></tr>
     <tr><td>不可靠</td><td>255</td><td>永远不会进入路由表</td></tr>
   </tbody></table></div>
-  <div class="callout def"><span class="ct">顺序</span><p>路由器分两个阶段做出路由决策：（1）<b>写入路由表时</b>——对同一前缀选择最小的 AD；（2）<b>转发数据包时</b>——在表中匹配的表项里选最长前缀。AD 不会比较不同长度的前缀：/24 的 RIP 路由仍然比 /16 的静态路由“更具体”。</p></div>
+  <div class="callout def"><span class="ct">步骤</span><p>路由器分两个阶段做出路由决策：（1）<b>写入路由表时</b>——对同一前缀选择最小的 AD；（2）<b>转发数据包时</b>——在表中匹配的表项里选最长前缀。AD 不会比较不同长度的前缀：/24 的 RIP 路由仍然比 /16 的静态路由“更具体”。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果通往同一网络有 AD=1 和 AD=200 两条静态路由，路由表中显示 AD=1 的那条。","a":true,"e":"AD 越小越可信。AD=200 的那条处于待命状态。"},
    {"s":"AD=1 的 10.0.0.0/8 路由胜过 AD=120 的 10.1.1.0/24 路由，因为 AD 更小。","a":false,"e":"前缀不同——两条都会在路由表中，对于 10.1.1.x 会选择最长前缀（/24）。"},
@@ -735,7 +735,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </figure>
 
   <h3>示例题 1. 用浮动路由实现备份</h3>
-  <p><b>条件：</b>从 R1 到数据中心的流量通常经由 R2；如果 R2 一侧的链路中断，则自动改走 R3。</p>
+  <p><b>题目：</b>从R1到数据中心的流量平时经R2转发；R2一侧链路中断时自动改走R3。</p>
   <ol class="steps">
     <li><div class="st-title">主路由（AD = 1）</div><pre class="code">R1(config)# ip route 172.16.0.0 255.255.252.0 10.0.12.2</pre></li>
     <li><div class="st-title">备份路由（AD = 200）</div><pre class="code">R1(config)# ip route 172.16.0.0 255.255.252.0 10.0.13.2 200</pre><p>现在 <code>show ip route</code> 中只能看到第一条：<code>S 172.16.0.0/22 [1/0] via 10.0.12.2</code>。第二条“潜在水下”。</p></li>
@@ -745,11 +745,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </ol>
 
   <h3>示例题 2. 路由汇总</h3>
-  <p><b>条件：</b>R4 之后有 4 个服务器网络：172.16.0.0/24、172.16.1.0/24、172.16.2.0/24、172.16.3.0/24。在 R1 上用一条路由表示它们。</p>
+  <p><b>题目：</b>R4后面有4个服务器网络：172.16.0.0/24、172.16.1.0/24、172.16.2.0/24、172.16.3.0/24。在R1上用一条路由表示它们。</p>
   <ol class="steps">
     <li><div class="st-title">把第三个八位组写成二进制</div><p>0 = <code>000000<b>00</b></code>, 1 = <code>000000<b>01</b></code>, 2 = <code>000000<b>10</b></code>, 3 = <code>000000<b>11</b></code>.</p></li>
     <li><div class="st-title">数出共同的起始位</div><p>前两个八位组（16 位）相同，第三个八位组的前 6 位相同 → 16 + 6 = <b>22</b>。</p></li>
-    <li><div class="st-title">结果</div><p><code>172.16.0.0/22</code>，掩码 <code>255.255.252.0</code>：<code>ip route 172.16.0.0 255.255.252.0 10.0.12.2</code>——用 1 条路由代替 4 条。</p></li>
+    <li><div class="st-title">结果</div><p><code>172.16.0.0/22</code>，掩码<code>255.255.252.0</code>：<code>ip route 172.16.0.0 255.255.252.0 10.0.12.2</code>——一条路由代替4条。</p></li>
     <li><div class="st-title">评估风险</div><p>如果只有 172.16.1.0 和 172.16.2.0，最小的公共块仍然是 /22，它也会把<b>并不存在的</b> 172.16.0.0 和 172.16.3.0 “吞进去”。发往这些“多余”地址的数据包会走无用的路径或形成环路；防护办法是在 R4 上配置 <code>ip route 172.16.0.0 255.255.252.0 Null0</code>。</p></li>
   </ol>
 
@@ -1283,7 +1283,7 @@ else:
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>迹象</th><th>解决办法</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>迹象</th><th>改正方法</th></tr></thead><tbody>
     <tr><td>浮动路由的 AD 小于或等于主路由</td><td>备份路径总被使用，或者负载被平分</td><td>把 AD 设得比主来源大（静态路由 ≥ 2）</td></tr>
     <tr><td>备份只在一侧配置了</td><td>中断时请求走备份，但回复仍返回到已失效的路径</td><td>回程路径也要做备份（R4 和 R3）</td></tr>
     <tr><td>汇总时掩码错误</td><td>有些主机能通，有些不能（如 172.16.1.10）</td><td>重新用二进制数一遍公共位</td></tr>
@@ -1383,7 +1383,7 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"同一前缀配置了 AD=1（via A）和 AD=10（via B）两条静态路由，且都可用。路由表中会是什么？","o":["只有 via A","只有 via B","两条都有，负载平分","都不会变"],"a":0,"e":"AD 小的胜出；via B 是浮动备份。"},
    {"q":"汇总 172.16.0.0/24 … 172.16.3.0/24 的路由，其掩码是什么？","o":["255.255.252.0","255.255.255.0","255.255.248.0","255.255.0.0"],"a":0,"e":"/22."},
    {"q":"traceroute 的结果中 10.0.24.2 和 10.0.34.1 轮流重复出现。这是什么？","o":["路由环路","正常工作","DNS 错误","线缆断了"],"a":0,"e":"数据包在两台路由器之间兜圈子。"},
@@ -1430,7 +1430,7 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
    "四台路由器的环（R1–R2–R3–R4–R1）：对每个 LAN，顺时针方向为主路由，逆时针方向为备份路由。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>主路由和备份路由在两个方向上都正确，AD 合理</td><td>2</td></tr>
     <tr><td>汇总正确（掩码、多余块分析）</td><td>1</td></tr>
     <tr><td>故障现象和修复命令写得清楚</td><td>1</td></tr>
@@ -1443,12 +1443,12 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
   <div class="takeaways">
     <div><b>AD</b>同一前缀——AD 最小的进入路由表；不同前缀——由 LPM 决定。</div>
     <div><b>浮动路由</b>备份 = 较大的 AD；两侧都要配置。</div>
-    <div><b>局限</b>静态路由发现不了远端中断——因此需要动态协议。</div>
+    <div><b>局限</b>静态路由察觉不到远处的链路中断——因此需要动态路由协议。</div>
     <div><b>汇总</b>公共位 → 较短的前缀；当心多余的块（Null0）。</div>
-    <div><b>递归</b>下一跳也需要路径——最终必须到达直连接口。</div>
+    <div><b>递归查找</b>到下一跳也需要路由——最终必须落到一个直连接口上。</div>
     <div><b>环路</b>跳点重复出现且 TTL 耗尽；原因是路由互相指向对方。</div>
     <div><b>方法</b>traceroute → show ip route → 回程路径 → 一次只改一处。</div>
-    <div><b>下一步</b>实践课 13–14：路由器之间“对话”——RIP、OSPF、BGP。</div>
+    <div><b>下一步</b>实践课13–14：路由器之间开始“对话”——RIP、OSPF、BGP。</div>
   </div>
 </section>
 <section class="final" id="natija">

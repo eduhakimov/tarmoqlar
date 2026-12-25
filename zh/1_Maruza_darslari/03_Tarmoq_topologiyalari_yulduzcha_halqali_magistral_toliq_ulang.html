@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "网络拓扑：星型、环型、总线型、全连接型等", "lead": "看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫<b>拓扑</b>。本课你将在模拟器中亲手搭建星型、环型、总线型、网状和混合型拓扑，“剪断”网线，并通过计算证明哪种拓扑适合什么场合。", "duration": "2 个学时（80 分钟）", "goals": ["能够给出网络拓扑的定义，并区分物理拓扑和逻辑拓扑", "能够以集线器、交换机、Token Ring 和 Wi-Fi 为例，说明物理拓扑与逻辑拓扑可能不一致", "能够画出并演示星型、环型、总线型、网状和混合型拓扑的工作原理", "能够计算每种拓扑所需的线缆数和端口数", "能够预测发生故障时各种拓扑的“表现”", "能够为给定情境选择合适的拓扑，并用其优缺点说明理由"], "plan": ["网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别", "星型、环型、总线型、网状和混合型拓扑的工作特点、优点与缺点"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "net", "title": "网络拓扑：星型、环型、总线型、全连接型等", "lead": "看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫<b>拓扑</b>。本课你将在模拟器中亲手搭建星型、环型、总线型、网状和混合型拓扑，“剪断”网线，并通过计算证明哪种拓扑适合什么场合。", "duration": "2 个学时（80 分钟）", "goals": ["给出网络拓扑的定义，并区分物理拓扑和逻辑拓扑", "以集线器、交换机、Token Ring 和 Wi-Fi 为例，说明物理拓扑与逻辑拓扑可能不一致", "画出并演示星型、环型、总线型、网状和混合型拓扑的工作原理", "计算每种拓扑所需的线缆数和端口数", "预测发生故障时各种拓扑的“表现”", "为给定情境选择合适的拓扑，并用其优缺点说明理由"], "plan": ["网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别", "星型、环型、总线型、网状和混合型拓扑的工作特点、优点与缺点"], "file": "03_Tarmoq_topologiyalari_yulduzcha_halqali_magistral_toliq_ulang.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,13 +656,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">看看地铁线路图：有的线路像射线一样从中心向外辐射，有的绕着城市形成环线，有的站点连通多条线路。网络设备也以不同的“形状”相连——这就叫<b>拓扑</b>。本课你将在模拟器中亲手搭建星型、环型、总线型、网状和混合型拓扑，“剪断”网线，并通过计算证明哪种拓扑适合什么场合。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 3</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 形状决定命运</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够给出网络拓扑的定义，并区分物理拓扑和逻辑拓扑</li><li>能够以集线器、交换机、Token Ring 和 Wi-Fi 为例，说明物理拓扑与逻辑拓扑可能不一致</li><li>能够画出并演示星型、环型、总线型、网状和混合型拓扑的工作原理</li><li>能够计算每种拓扑所需的线缆数和端口数</li><li>能够预测发生故障时各种拓扑的“表现”</li><li>能够为给定情境选择合适的拓扑，并用其优缺点说明理由</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别</li><li>星型、环型、总线型、网状和混合型拓扑的工作特点、优点与缺点</li></ol></div></div><div class="pyto"><p>选择拓扑时，始终要问三个问题：1）需要多少线缆和端口（成本）？2）一根线缆或一台设备坏了会怎样（可靠性）？3）添加一台新计算机有多容易（可扩展性）？请在模拟器中用这三个问题“审问”每一种拓扑。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>给出网络拓扑的定义，并区分物理拓扑和逻辑拓扑</li><li>以集线器、交换机、Token Ring 和 Wi-Fi 为例，说明物理拓扑与逻辑拓扑可能不一致</li><li>画出并演示星型、环型、总线型、网状和混合型拓扑的工作原理</li><li>计算每种拓扑所需的线缆数和端口数</li><li>预测发生故障时各种拓扑的“表现”</li><li>为给定情境选择合适的拓扑，并用其优缺点说明理由</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别</li><li>星型、环型、总线型、网状和混合型拓扑的工作特点、优点与缺点</li></ol></div></div><div class="pyto"><p>选择拓扑时，始终要问三个问题：1）需要多少线缆和端口（成本）？2）一根线缆或一台设备坏了会怎样（可靠性）？3）添加一台新计算机有多容易（可扩展性）？请在模拟器中用这三个问题“审问”每一种拓扑。</p></div></section>
 <style>
   .m03-svg text{font-family:var(--f-body)}
   .m03-svg .t{fill:var(--text)} .m03-svg .m{fill:var(--muted)}
@@ -671,7 +671,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"拓扑（topology）","d":"网络节点及其之间通信链路的相互布局与连接方案——网络的“形状”。"},
    {"t":"物理拓扑","d":"线缆和设备<b>实际上</b>是如何连接的：哪根线缆从哪里拉到哪里。"},
@@ -689,9 +689,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="物理与逻辑" data-sub="主题 3.1">
   <h2>网络拓扑的概念，以及物理拓扑与逻辑拓扑的区别</h2>
-  <p class="lead-p">塔什干地铁线路图是挂在墙上的整齐彩色线条——这是列车“往哪里走”的<b>逻辑</b>图示。而地下真实的隧道弯弯曲曲、深浅不一——这是<b>物理</b>结构。网络也是如此：线缆可以按这种方式铺设，而数据却可能沿着完全不同的“方向”传输。</p>
+  <p class="lead-p">塔什干地铁线路图是挂在墙上的漂亮彩色线条，它是对列车从哪里“开往”哪里的<b>逻辑</b>描绘。而地下真实的隧道弯弯曲曲、深浅不一，这才是<b>物理</b>结构。网络也是如此：网线可能按一种方式铺设，数据却朝着完全不同的“方向”流动。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>网络拓扑</strong>是网络节点（计算机、交换机、路由器）及连接它们的通信链路的相互布局与连接方案。它分两个层面来看：<b>物理拓扑</b>——线缆和设备的实际连接；<b>逻辑拓扑</b>——数据信号在网络中的传输路径以及访问介质的规则。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>网络拓扑</strong>是指网络节点（计算机、交换机、路由器）以及连接它们的通信信道的布局和连接方式。它从两个层面来考察：<b>物理拓扑</b>是线缆和设备的实际连接；<b>逻辑拓扑</b>是数据信号在网络中的传输路径以及访问介质的规则。</p></div>
 
   <figure class="fig">
     <svg class="m03-svg" viewBox="0 0 720 230" role="img" aria-label="物理星型，逻辑总线型">
@@ -721,7 +721,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>技术</th><th>物理拓扑</th><th>逻辑拓扑</th><th>说明</th></tr></thead><tbody>
     <tr><td>基于集线器的以太网</td><td>星型</td><td>总线型</td><td>集线器把信号转发到所有端口；大家共享同一介质，会发生冲突（collision）。</td></tr>
     <tr><td>基于交换机的以太网</td><td>星型</td><td>星型（点对点）</td><td>交换机只把帧转发到所需端口；每个端口是独立的信道。</td></tr>
-    <tr><td>Token Ring（IBM）</td><td>星型（通过 MAU 设备）</td><td>环型</td><td>线缆通向中心设备，但在设备内部它们连成环；“令牌”（token）在节点之间依次传递。</td></tr>
+    <tr><td>Token Ring（IBM）</td><td>星型（通过 MAU 设备）</td><td>环形</td><td>线缆通向中心设备，但在设备内部它们连成环；“令牌”（token）在节点之间依次传递。</td></tr>
     <tr><td>经典同轴电缆以太网（10BASE2）</td><td>总线型</td><td>总线型</td><td>一根同轴电缆，两端装有终结器。如今几乎不再使用。</td></tr>
     <tr><td>Wi-Fi（单个接入点）</td><td>无线“星型”（所有设备连到 AP）</td><td>共享介质（类似总线）</td><td>无线信道是大家共用的：同一时刻只有一台设备能“说话”。</td></tr>
   </tbody></table></div>
@@ -770,7 +770,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <p><b>应用：</b>互联网骨干和运营商的路由器（部分网状）、数据中心、家用“Wi-Fi mesh”系统、军用和应急通信网络。</p>
     </div>
     <div class="tab" data-label="Gibrid">
-      <p><b>工作方式：</b>把几种拓扑组合起来。最常见的是<b>树型</b>（层次星型）：每层楼一个星型（楼层交换机），楼层交换机再连接到大楼的中心交换机。另一个例子是各分支机构内部为星型，分支机构之间为环型或部分网状。</p>
+      <p><b>工作方式：</b>把几种拓扑组合起来。最常见的是<b>树形</b>（分层星形）：每层楼是一个星形（楼层交换机），各楼层交换机再连到大楼的中心交换机。另一个例子是分支机构内部用星形，分支机构之间用环形或部分网状。</p>
       <p><b>优点：</b>每一部分都可采用最合适的方案；大型网络容易分阶段扩展；可靠性与成本之间取得平衡。</p>
       <p><b>缺点：</b>设计和文档编制复杂；上层交换机出故障时，整个“分支”都会断开（因此在上层要设置备份）。</p>
       <p><b>应用：</b>大学校园、企业、医院——实际上几乎所有大型网络都是混合型的。</p>
@@ -1006,11 +1006,11 @@ else:
 
   <h3>总体比较</h3>
   <div class="table-wrap"><div class="cap">表 3.3　各种拓扑的比较特征</div>
-  <table><thead><tr><th>标准</th><th>星型</th><th>环形</th><th>总线型</th><th>网状</th><th>混合型</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>星型</th><th>环形</th><th>总线型</th><th>网状</th><th>混合型</th></tr></thead><tbody>
     <tr><td>成本（线缆、端口）</td><td>中</td><td>低</td><td>最低</td><td>最高</td><td>中等偏高</td></tr>
     <tr><td>一根线缆被剪断时</td><td>1 台设备掉线</td><td>环停止工作（双环则不会）</td><td>总线型——全部瘫痪</td><td>不可察觉</td><td>可能有一部分掉线</td></tr>
     <tr><td>单点故障</td><td>中心</td><td>每个节点</td><td>总线线缆</td><td>否</td><td>上层交换机</td></tr>
-    <tr><td>扩展</td><td>容易</td><td>困难</td><td>容易，但速度下降</td><td>困难且昂贵</td><td>容易</td></tr>
+    <tr><td>扩展方式</td><td>容易</td><td>困难</td><td>容易，但速度下降</td><td>困难且昂贵</td><td>容易</td></tr>
     <tr><td>故障查找</td><td>容易</td><td>中</td><td>困难</td><td>复杂</td><td>中</td></tr>
     <tr><td>当今应用</td><td>几乎所有 LAN</td><td>MAN 光纤环网</td><td>工业和汽车总线</td><td>互联网骨干、Wi-Fi mesh</td><td>校园、企业</td></tr>
   </tbody></table></div>
@@ -1065,7 +1065,7 @@ else:
    {"q":"在哪种拓扑中，中心设备是单点故障？","o":["Yulduz","全网状","双环","部分网状"],"a":0,"e":"中心一关机，所有路径都会中断。"},
    {"q":"12 个节点的全网状需要多少条链路？","o":["66","132","144","12"],"a":0,"e":"12·11/2 = 66."},
    {"q":"在总线型拓扑中，线缆两端要安装什么？","o":["Terminatorlar","Kommutatorlar","Routerlar","Antennalar"],"a":0,"e":"终结器可防止信号被反射。"},
-   {"q":"借助令牌（token）依次访问介质，是哪种拓扑的特点？","o":["Halqa","星型（带交换机）","Mesh","树型"],"a":0,"e":"Token Ring 是经典例子。"},
+   {"q":"借助令牌（token）依次访问介质，是哪种拓扑的特点？","o":["Halqa","星型（带交换机）","Mesh","树"],"a":0,"e":"Token Ring 是经典例子。"},
    {"q":"全网状中的每台计算机需要多少个网络端口（n 个节点）？","o":["n−1","1","2","n·(n−1)/2"],"a":0,"e":"与其余每个节点各一个。"},
    {"q":"楼层交换机连接到大楼中心交换机的网络是哪种拓扑？","o":["混合型（树型）","Halqa","Magistral","全网状"],"a":0,"e":"层次星型——树型。"},
    {"q":"互联网骨干部分主要接近哪种拓扑？","o":["部分网状","普通环","单个星型","总线型"],"a":0,"e":"路由器之间有许多备用路径，但并非全部两两相连。"},
@@ -1101,7 +1101,7 @@ else:
   ["3 层楼的系办公楼：每层 12 台计算机和 1 台打印机","网吧：40 台游戏电脑和 1 台服务器，对中断非常敏感","银行：总部和市内 4 个分行，绝不允许中断","学校信息课教室：16 台计算机，预算很少","工厂：5 个车间，每个车间 8 台控制计算机和传感器","医院：重症监护室的监护仪和中心站","小型办公室：6 台计算机、1 台打印机、Wi-Fi","大学校园：4 栋教学楼、宿舍和数据中心","购物中心：30 家商店的收银机和中心服务器","城市视频监控：50 个摄像头和监控中心","仓库：20 个无线扫描终端和账务计算机","酒店：5 层楼，每层 20 个房间，前台和服务器机房"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>拓扑示意图绘制正确、清晰</td><td>2</td></tr>
     <tr><td>线缆和端口计算正确，并与网状做了比较</td><td>1</td></tr>
     <tr><td>分析了故障场景，并提出了备份方案</td><td>1</td></tr>
@@ -1115,11 +1115,11 @@ else:
     <div><b>拓扑</b>节点与链路的连接方案——网络的形状。</div>
     <div><b>物理 ≠ 逻辑</b>线缆可以相同，而信号路径可以不同（集线器、Token Ring）。</div>
     <div><b>星型</b>当今 LAN 的标准；中心是单点故障。</div>
-    <div><b>环型</b>凭令牌轮流发送，无冲突；双环用于备份。</div>
+    <div><b>环形</b>用令牌排队，无冲突；用双环作备份。</div>
     <div><b>总线型</b>最便宜，但总线一断——整个网段瘫痪。</div>
     <div><b>网状</b>n·(n−1)/2 根线缆：最可靠也最昂贵；实际中采用部分网状。</div>
     <div><b>混合型</b>大型网络的现实选择：每一部分采用合适的形状。</div>
-    <div><b>三个问题</b>成本、容错能力、扩展的便利性。</div>
+    <div><b>三个问题</b>成本、容错能力、扩展便利性。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "net", "title": "IPv4寻址与地址类别", "lead": "你的手机上写着“IP地址：192.168.1.105”。这四个数字并非随意：它们其实是<b>32个0和1</b>，里面藏着“哪个网络”和“哪台设备”的答案。在今天的实践课上，你将手工把IPv4地址转换成二进制，判断地址的类别和类型（私有、公有、特殊），然后用Python的<code>ipaddress</code>模块把同样的工作自动化。", "duration": "2 个学时（80 分钟）", "goals": ["你能够解释IPv4地址的结构（32位、4个八位组、网络部分和主机部分）", "你能够手工和用Python把八位组从十进制转换为二进制，也能反过来转换", "你能够根据第一个八位组判断A、B、C、D、E类以及默认掩码", "你能够区分私有（RFC 1918）、公有、环回、APIPA以及其他特殊地址", "你能够为分类地址计算网络地址、广播地址和主机数量", "你能够读懂Windows的ipconfig输出，并分析自己电脑的地址"], "plan": ["IPv4寻址与地址类别"], "file": "01_IPv4_adreslash_va_manzil_sinflari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "net", "title": "IPv4寻址与地址类别", "lead": "你的手机上写着“IP地址：192.168.1.105”。这四个数字并非随意的：它们实际上是<b>32个0和1</b>，里面藏着“哪个网络”和“哪台设备”的答案。在今天的实践课上，你将手工把IPv4地址转换成二进制，判断地址的类别和类型（私有、公网、特殊），然后用Python的<code>ipaddress</code>模块把这些工作自动化。", "duration": "2 个学时（80 分钟）", "goals": ["解释IPv4地址的结构（32位、4个八位组、网络部分和主机部分）", "手工和用Python把八位组从十进制转换为二进制，也能反过来转换", "根据第一个八位组判断A、B、C、D、E类以及默认掩码", "区分私有（RFC 1918）、公有、环回、APIPA以及其他特殊地址", "为分类地址计算网络地址、广播地址和主机数量", "读懂Windows的ipconfig输出，并分析自己电脑的地址"], "plan": ["IPv4寻址与地址类别"], "file": "01_IPv4_adreslash_va_manzil_sinflari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -653,21 +653,21 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <header class="hero">
   <span class="kicker">实践课 · 计算机网络</span>
   <h1>IPv4寻址与地址类别</h1>
-  <p class="lead">你的手机上写着“IP地址：192.168.1.105”。这四个数字并非随意：它们其实是<b>32个0和1</b>，里面藏着“哪个网络”和“哪台设备”的答案。在今天的实践课上，你将手工把IPv4地址转换成二进制，判断地址的类别和类型（私有、公有、特殊），然后用Python的<code>ipaddress</code>模块把同样的工作自动化。</p>
+  <p class="lead">你的手机上写着“IP地址：192.168.1.105”。这四个数字并非随意的：它们实际上是<b>32个0和1</b>，里面藏着“哪个网络”和“哪台设备”的答案。在今天的实践课上，你将手工把IPv4地址转换成二进制，判断地址的类别和类型（私有、公网、特殊），然后用Python的<code>ipaddress</code>模块把这些工作自动化。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 1</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 藏在32位里的地址</span>
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够解释IPv4地址的结构（32位、4个八位组、网络部分和主机部分）</li><li>你能够手工和用Python把八位组从十进制转换为二进制，也能反过来转换</li><li>你能够根据第一个八位组判断A、B、C、D、E类以及默认掩码</li><li>你能够区分私有（RFC 1918）、公有、环回、APIPA以及其他特殊地址</li><li>你能够为分类地址计算网络地址、广播地址和主机数量</li><li>你能够读懂Windows的ipconfig输出，并分析自己电脑的地址</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IPv4寻址与地址类别</li></ol></div></div><div class="pyto"><p>为了在二进制里不出错，请记住一行“魔法数列”：<b>128 64 32 16 8 4 2 1</b>。每个八位组都写成这些权值之和。今天这一行你至少会用到50次。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释IPv4地址的结构（32位、4个八位组、网络部分和主机部分）</li><li>手工和用Python把八位组从十进制转换为二进制，也能反过来转换</li><li>根据第一个八位组判断A、B、C、D、E类以及默认掩码</li><li>区分私有（RFC 1918）、公有、环回、APIPA以及其他特殊地址</li><li>为分类地址计算网络地址、广播地址和主机数量</li><li>读懂Windows的ipconfig输出，并分析自己电脑的地址</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IPv4寻址与地址类别</li></ol></div></div><div class="pyto"><p>为了在二进制里不出错，请记住一行“魔法数列”：<b>128 64 32 16 8 4 2 1</b>。每个八位组都写成这些权值之和。今天这一行你至少会用到50次。</p></div></section>
 <div class="hook"><b class="q">192.168.1.105 和 8.8.8.8——哪一个“生活在互联网上”？</b><p>第一个是你家庭网络中的<b>私有</b>地址：这个地址同时被全世界数百万个家庭使用。第二个是Google的DNS服务器，是<b>公有</b>地址，在全球唯一。怎样区分它们？需要把地址“打开”，看看里面的比特。今天你将学会像X光一样看穿IPv4地址。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"IPv4地址","d":"网络中接口的32位逻辑地址。通常以点分十进制书写：<code>192.168.1.105</code>。"},
    {"t":"八位组（octet）","d":"由8位组成的一段。IPv4地址由4个八位组构成，每个取值0到255。"},
@@ -691,7 +691,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>168 = 128+32+8</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">表1.2　IPv4地址类别（分类寻址）</div>
-  <table><thead><tr><th>类别</th><th>起始比特</th><th>第1个八位组</th><th>默认掩码</th><th>网络数</th><th>每网主机数</th><th>作用</th></tr></thead><tbody>
+  <table><thead><tr><th>类</th><th>起始比特</th><th>第1个八位组</th><th>默认掩码</th><th>网络</th><th>每网主机数</th><th>作用</th></tr></thead><tbody>
     <tr><td><b>A</b></td><td>0…</td><td>1–126</td><td>255.0.0.0 (/8)</td><td>126</td><td>16 777 214</td><td>超大型网络</td></tr>
     <tr><td><b>B</b></td><td>10…</td><td>128–191</td><td>255.255.0.0 (/16)</td><td>16 384</td><td>65 534</td><td>中型网络</td></tr>
     <tr><td><b>C</b></td><td>110…</td><td>192–223</td><td>255.255.255.0 (/24)</td><td>2 097 152</td><td>254</td><td>小型网络</td></tr>
@@ -749,7 +749,7 @@ for o, b in zip(oktetlar, ikkilik):
 
   <h3>示例题3：172.20.45.9——分类分析</h3>
   <ol class="steps">
-    <li><div class="st-title">类别</div><p>第1个八位组172 → 落在128–191范围内 → <b>B类</b>（其比特以<code>10</code>……开头：172 = <code>10101100</code>）。</p></li>
+    <li><div class="st-title">类</div><p>第1个八位组172 → 位于128–191范围 → <b>B类</b>（二进制以<code>10</code>……开头：172 = <code>10101100</code>）。</p></li>
     <li><div class="st-title">默认掩码与各部分</div><p>B类 → 255.255.0.0（/16）。网络部分是<b>172.20</b>，主机部分是<b>45.9</b>。</p></li>
     <li><div class="st-title">网络地址与广播地址</div><p>把主机位全部填0 → 网络地址<b>172.20.0.0</b>；全部填1 → 广播（broadcast）地址<b>172.20.255.255</b>。</p></li>
     <li><div class="st-title">主机数量</div><p>16个主机位 → 2<sup>16</sup> − 2 = <b>65 534</b>。第一个主机是172.20.0.1，最后一个是172.20.255.254。</p></li>
@@ -1054,7 +1054,7 @@ Sinf: C
 Turi: Xususiy
 Standart niqob: 255.255.255.0
 Tarmoq: 192.168.1.0</pre>
-    <p>规则：<b>Sinf</b>（类别）——A/B/C/D/E（第1个八位组为0和127时也写成A）。<b>Turi</b>（类型）——按第6题的顺序（Loopback、APIPA、Xususiy、Multicast、Umumiy）。对于D类和E类，输出“Standart niqob: yo‘q”和“Tarmoq: yo‘q”。<span class="xp">+50 XP</span></p>
+    <p>规则：<b>Sinf</b>为A/B/C/D/E（第1个八位组为0和127时也写A）。<b>Turi</b>按第6题中的顺序判断（Loopback、APIPA、Xususiy、Multicast、Umumiy）。D类和E类输出“Standart niqob: yo‘q”和“Tarmoq: yo‘q”。<span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-11" data-title="IP护照" data-stdin="192.168.1.105" data-rows="16">
     <script type="text/plain" class="kod">
 import ipaddress
@@ -1104,7 +1104,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>11000000.10101000.00000000.00000001</code>——这是哪个地址？","o":["192.168.0.1","192.168.1.0","172.16.0.1","10.168.0.1"],"a":0,"e":"11000000 = 192, 10101000 = 168, 0, 1."},
    {"q":"下列哪个地址不是私有地址？","o":["172.33.10.1","10.255.0.1","172.20.0.1","192.168.200.1"],"a":0,"e":"B类私有范围只有172.16–172.31。"},
    {"q":"B类网络中最多可以有多少台主机？","o":["65 534","65 536","254","16 777 214"],"a":0,"e":"16个主机位：2^16 − 2。"},
@@ -1139,7 +1139,7 @@ else:
   ["10.15.200.3 · 172.25.1.1 · 200.10.20.30","192.168.5.77 · 130.45.12.9 · 127.0.0.53","8.8.4.4 · 172.16.0.254 · 169.254.1.100","100.1.2.3 · 192.168.100.200 · 225.1.1.1","172.31.255.254 · 1.1.1.1 · 198.51.100.17","10.0.0.1 · 150.150.150.150 · 192.0.2.10","176.12.3.4 · 192.168.0.1 · 240.1.2.3","45.67.89.10 · 172.20.30.40 · 10.10.10.10","213.230.100.5 · 192.168.88.1 · 172.32.0.1","90.156.1.1 · 10.255.255.254 · 169.254.200.1","128.0.0.1 · 191.255.255.254 · 223.255.255.1","126.1.1.1 · 172.15.0.1 · 192.169.1.1"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>二进制转换无误（手工完成）</td><td>2</td></tr>
     <tr><td>类别、类型、掩码、网络/广播地址判断正确</td><td>1</td></tr>
     <tr><td>已用Python程序验证</td><td>1</td></tr>
@@ -1152,7 +1152,7 @@ else:
   <div class="takeaways">
     <div><b>32位</b>IPv4 = 4个八位组 × 8位；约43亿个地址。</div>
     <div><b>128 64 32 16 8 4 2 1</b>八位组与二进制互相转换的钥匙；始终是8位。</div>
-    <div><b>类别</b>A类 1–126，B类 128–191，C类 192–223，D类组播，E类实验。</div>
+    <div><b>地址类别</b>A 1–126，B 128–191，C 192–223，D组播，E实验用。</div>
     <div><b>默认掩码</b>A类 /8，B类 /16，C类 /24——区分网络部分和主机部分。</div>
     <div><b>私有地址</b>10/8、172.16/12、192.168/16——不在互联网上路由。</div>
     <div><b>特殊地址</b>127/8环回，169.254/16 APIPA，255.255.255.255广播。</div>

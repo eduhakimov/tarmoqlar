@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>name the 4 layers of the TCP/IP model (and the 5-layer teaching variant) with their functions</li><li>explain how TCP/IP came into being and why the Internet runs on exactly this stack</li><li>map the OSI and TCP/IP layers onto each other</li><li>place the main protocols (HTTP, DNS, TCP, UDP, IP, ICMP, ARP, Ethernet) in both models</li><li>split the bytes of a real packet by layer and read the header fields</li><li>compare the strengths and weaknesses of the two models with sound arguments</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The layers of the TCP/IP model and their practical importance in Internet networks</li><li>Comparing the layers, functions and protocols of the TCP/IP and OSI models</li></ol></div></div><div class="pyto"><p>OSI promised me 7 envelopes, but on the Internet I usually wear only 4: application data, TCP or UDP, IP, and Ethernet or Wi-Fi. Today you will “undress” me in a packet analyzer — I am not shy!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>name the 4 layers of the TCP/IP model (and the 5-layer teaching variant) with their functions</li><li>explain how TCP/IP came into being and why the Internet runs on exactly this stack</li><li>map the OSI and TCP/IP layers onto each other</li><li>place the main protocols (HTTP, DNS, TCP, UDP, IP, ICMP, ARP, Ethernet) in both models</li><li>split the bytes of a real packet by layer and read the header fields</li><li>compare the strengths and weaknesses of the two models with sound arguments</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The layers of the TCP/IP model and their practical importance in Internet networks</li><li>Comparing the layers, functions and protocols of the TCP/IP and OSI models</li></ol></div></div><div class="pyto"><p>OSI promised me 7 envelopes, but on the Internet I usually wear only 4: application data, TCP or UDP, IP, and Ethernet or Wi-Fi. Today you will “undress” me in a packet analyzer — I am not shy!</p></div></section>
 <div class="hook"><b class="q">Which model “won” and why?</b><p>In the 1980s the world stood at a fork: the carefully designed <b>OSI</b> protocols backed by international organizations, or <b>TCP/IP</b>, already running on the US research network. Governments declared OSI an official standard, but universities and companies kept installing TCP/IP, which was free, tested and working right now. The result: today OSI is mostly a <b>teaching and explanation model</b>, while TCP/IP is the <b>working stack</b> of the whole Internet. Still, you cannot be a network engineer without knowing both.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -925,7 +925,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
     <li>Packet analyzer: Ethernet 14 B → IP 20 B → TCP 20 B → data.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-globus:</span><b>Every day</b>Your Instagram feed: HTTPS (application) → TCP or QUIC/UDP (transport) → IP (Internet) → Wi-Fi or 4G (access).</div>
+    <div><span class="e">:ik-globus:</span><b>Every day</b>Your Instagram feed: HTTPS (application) → TCP or QUIC/UDP (transport) → IP (Internet) → Wi-Fi or 4G (network access).</div>
     <div><span class="e">:ik-server:</span><b>At work</b>An engineer says “L2 switch”, “L3 switch”, “L7 load balancer” — these are OSI numbers.</div>
     <div><span class="e">:ik-qidiruv:</span><b>Wireshark</b>Every packet tree opens in exactly the order of the TCP/IP layers.</div>
   </div>
@@ -974,7 +974,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <p>The independent study topic in the course syllabus: <b>“Interaction of the OSI and TCP/IP models and of network layers.”</b> (6 hours). If you did the OSI part in Lecture 8, now you will finish the topic from the TCP/IP side.</p>
   <ol class="num-list">
     <li>For the set of protocols in your assigned variant, build a two-column table: for each protocol, its OSI layer and TCP/IP layer, transport protocol and port.</li>
-    <li>On your computer run <code>netstat -an</code> (Windows) or <code>ss -tuln</code> (Linux); choose 5 connections and find out which service their ports belong to.</li>
+    <li>On your computer, run the command <code>netstat -an</code> (Windows) or <code>ss -tuln</code> (Linux); pick 5 connections and find out which service each of their ports belongs to.</li>
     <li>Write a 1-page comparative essay on the two models: “Why do engineers speak the language of OSI but work with TCP/IP?”</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
@@ -1004,7 +1004,7 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>TCP/IP — 4 layers</b>Application, Transport, Internet, Network access (5 in teaching).</div>
-    <div><b>History</b>ARPANET → TCP/IP in 1983; OSI — 1984, ISO.</div>
+    <div><b>History</b>ARPANET → TCP/IP in 1983; OSI in 1984, by ISO.</div>
     <div><b>Mapping</b>OSI 5–7 = application, 4 = transport, 3 = Internet, 1–2 = access.</div>
     <div><b>Hourglass</b>IP is the narrow waist that joins all applications and all networks.</div>
     <div><b>Difference</b>OSI is a reference and a language, TCP/IP is a working stack.</div>

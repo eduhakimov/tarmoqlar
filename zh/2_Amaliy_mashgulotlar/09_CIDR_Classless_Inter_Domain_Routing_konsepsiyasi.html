@@ -656,18 +656,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">这是 CIDR 主题的<b>第 2 次课：复杂情形</b>。在第 8 次课（第 1 次课）中你学会了手工分析单个地址。现在你要扮演运营商的工程师：把几十个网络合并成一条路由<b>（聚合）</b>，用 <b>VLSM</b> 给不同规模的部门分配地址，从运营商的地址块中划出一部分给客户，并找出相互重叠的网络。所有这些都以可由 <code>ipaddress</code> 模块自动检查的题目形式完成。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 9</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 多个网络，一条路由</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>手工用二进制把多个网络合并成一条汇总路由</li><li>检查聚合条件（连续性、2 的幂、边界对齐）并识别过度覆盖</li><li>用 VLSM 给不同规模的网络分配地址，并解释为什么必须从最大的开始</li><li>模拟地址块在 IANA → RIR → 运营商 → 客户这一层级中的分配方式</li><li>使用 ipaddress 模块的 collapse_addresses、subnets、supernet、address_exclude、overlaps 函数</li><li>按下一跳压缩路由表，减少表项数量</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>CIDR（Classless Inter-Domain Routing）概念</li></ol></div></div><div class="pyto"><p>运营商的路由器不必分别了解每个家庭网络：只需一条“198.18.0.0/20 的全部流量——都交给我”的表项就够了。今天你要学的正是这个魔法——<b>聚合</b>。但要小心：如果“收”得太多，我的数据包就会掉进黑洞！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>手工用二进制把多个网络合并成一条汇总路由</li><li>检查聚合条件（连续性、2 的幂、边界对齐）并识别过度覆盖</li><li>用 VLSM 给不同规模的网络分配地址，并解释为什么必须从最大的开始</li><li>模拟地址块在 IANA → RIR → 运营商 → 客户这一层级中的分配方式</li><li>使用 ipaddress 模块的 collapse_addresses、subnets、supernet、address_exclude、overlaps 函数</li><li>按下一跳压缩路由表，减少表项数量</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>CIDR（Classless Inter-Domain Routing）概念</li></ol></div></div><div class="pyto"><p>运营商的路由器不必分别了解每个家庭网络：只需一条“198.18.0.0/20 的全部流量——都交给我”的表项就够了。今天你要学的正是这个魔法——<b>聚合</b>。但要小心：如果“收”得太多，我的数据包就会掉进黑洞！</p></div></section>
 <div class="hook"><b class="q">互联网上的路由器如何“记住”数十亿个地址？</b><p>如果为世界上每一个家庭、办公室和手机网络都单独设一条表项，骨干路由器的内存根本装不下。实际上，截至 2026 年，互联网全球路由表中大约有一百万条 IPv4 表项——很多，但还能管得住。秘诀是<b>层级与聚合</b>：运营商把其客户的数百个小网络作为一个大地址块对外通告。这是 CIDR 的第二种“大”威力。今天我们就来实际操作。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"聚合（route aggregation）","d":"用一条前缀更短、能覆盖所有这些网络的路由来表示多个网络。同义词：汇总、超网化（supernetting）。"},
    {"t":"超网（supernet）","d":"前缀比有类别边界更短的地址块，例如用 200.1.0.0/22 代替四个 C 类网络。"},
@@ -705,7 +705,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">这是<b>第 2 次课</b>。基本计算（掩码、块、网络地址/广播地址）见<b>第 8 次课</b>。这里我们把它们用于大规模场景。</p>
 
   <h3>示例题 1：把四个分支合并为一条路由</h3>
-  <p><b>条件：</b>“Andijon Agro”公司有四个分支：172.16.12.0/24、172.16.13.0/24、172.16.14.0/24、172.16.15.0/24。中心路由器必须向运营商通告一条覆盖它们的汇总路由。</p>
+  <p><b>题目：</b>“Andijon Agro”公司有四个分支机构：172.16.12.0/24、172.16.13.0/24、172.16.14.0/24、172.16.15.0/24。中心路由器需要向运营商通告一条汇总路由。</p>
   <ol class="steps">
     <li><div class="st-title">把不同的八位组转换为二进制</div><p>只有第 3 个八位组不同：12 = 000011<b>00</b>，13 = 000011<b>01</b>，14 = 000011<b>10</b>，15 = 000011<b>11</b>。</p></li>
     <li><div class="st-title">数出相同的开头部分</div><p>前 6 位（000011）在所有网络中都相同。前两个八位组共 16 位。公共前缀：16 + 6 = <b>/22</b>。</p></li>
@@ -778,7 +778,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script>
 
   <h3>示例题 2：VLSM：大学的院系</h3>
-  <p><b>条件：</b>院系分到了 192.168.10.0/24。需求：计算机教室——100 台主机，教师——50 台，访客 Wi-Fi——20 台，两台路由器之间的链路——2 个。请为每项分配合适的块，并减少浪费。</p>
+  <p><b>题目：</b>某学院分得192.168.10.0/24。需求：机房100台主机，教师50台，Wi-Fi访客20台，两台路由器之间的链路2台。给每一项分配合适的地址块，减少浪费。</p>
   <ol class="steps">
     <li><div class="st-title">按从大到小排序</div><p>100、50、20、2。原因：大块要对齐到大的边界；先放大块，小块就能“无空洞”地放进剩余空间。</p></li>
     <li><div class="st-title">为每项选择最小的块</div><p>100 → /25（126），50 → /26（62），20 → /27（30），2 → /30（2）——用的是第 8 次课第 6 题的公式。</p></li>
@@ -847,7 +847,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     </svg>
     <figcaption><b>图 9.1</b> 层级分配：向下——拆分，向上——汇总通告。（198.18.0.0/15 是为测试保留的地址块，此处仅作示例使用）</figcaption>
   </figure>
-  <p><b>条件：</b>运营商拥有 198.18.0.0/20。客户依次前来，申请 /22、/23、/24、/24、/26。运营商给每个客户分配<b>第一个合适的</b>（first-fit）已对齐的空闲块。步骤如下：</p>
+  <p><b>题目：</b>运营商拥有198.18.0.0/20。客户依次前来，申请/22、/23、/24、/24、/26。运营商给每位客户分配<b>第一个合适的</b>（首次适应，first-fit）对齐的空闲块。步骤：</p>
   <ol class="steps">
     <li><div class="st-title">/22</div><p>空闲：198.18.0.0/20 → 第一个 /22：<b>198.18.0.0/22</b>。剩余：4.0/22、8.0/21。</p></li>
     <li><div class="st-title">/23</div><p>地址最小的合适块是 4.0/22 → 它的前一半是 <b>198.18.4.0/23</b>。剩余：6.0/23、8.0/21。</p></li>
@@ -1113,7 +1113,7 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"网络 10.8.32.0/24、10.8.33.0/24、10.8.34.0/24、10.8.35.0/24 的精确汇总路由是什么？","o":["10.8.32.0/22","10.8.32.0/21","10.8.0.0/16","10.8.32.0/23"],"a":0,"e":"32 = 00100000，35 = 00100011 → 6 个公共位 → /22；32 是 4 的倍数。"},
    {"q":"哪一对可以合并成一个 /23？","o":["192.168.4.0/24 和 192.168.5.0/24","192.168.5.0/24 和 192.168.6.0/24","192.168.3.0/24 和 192.168.4.0/24","192.168.7.0/24 和 192.168.8.0/24"],"a":0,"e":"/23 从偶数开始：4 和 5 是“孪生”块。"},
    {"q":"为什么在 VLSM 中先放最大的网络？","o":["为了避免对齐造成的空洞，并充分利用地址块","因为大网络更重要","因为路由器要求这样","为了减少广播"],"a":0,"e":"大块要对齐到大的边界；先放大块，小块就能无空洞地放进剩余空间。"},
@@ -1155,7 +1155,7 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
    "地址块 192.168.0.0/23：IT 初创公司——开发人员 120、测试服务器 60、办公室 Wi-Fi 200、VPN 客户端 50。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>VLSM 表正确，各块互不重叠且已对齐</td><td>2</td></tr>
     <tr><td>汇总路由及过度覆盖分析</td><td>1</td></tr>
     <tr><td>Python 脚本验证了计算结果</td><td>1</td></tr>
@@ -1167,12 +1167,12 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>聚合</b>孪生的 /n 块 → 一个 /(n−1)；路由器表变小。</div>
-    <div><b>三个条件</b>连续性、2 的幂、对齐——否则会过度覆盖。</div>
+    <div><b>三个条件</b>连续、数量为2的幂、边界对齐——否则会覆盖多余的地址。</div>
     <div><b>黑洞</b>不要通告不属于你的块；collapse_addresses 是安全的做法。</div>
     <div><b>VLSM</b>从大到小，取最小的合适块，依次放置。</div>
     <div><b>层级</b>IANA → RIPE NCC → 运营商 → 客户；向上——汇总通告。</div>
     <div><b>ipaddress</b>subnets、supernet、collapse_addresses、address_exclude、overlaps、subnet_of。</div>
-    <div><b>下一步</b>第 10 次课：路由器如何选择更具体的前缀——路由。</div>
+    <div><b>下一步</b>第10次课：路由器如何选择更精确的前缀——路由。</div>
   </div>
 </section>
 <section class="final" id="natija">

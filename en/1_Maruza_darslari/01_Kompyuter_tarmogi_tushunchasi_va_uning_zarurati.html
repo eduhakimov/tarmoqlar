@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>give a precise definition of a computer network and tell it apart from a mere set of devices</li><li>identify the main components of a network (end and intermediary devices, transmission medium, protocols) with examples</li><li>explain what role each component plays as a message travels across the network</li><li>name the reasons networks appeared and the main historical stages (ARPANET, Ethernet, TCP/IP, WWW, Wi-Fi)</li><li>justify, with calculations, the benefit of resource sharing (hardware, data, software, computing power)</li><li>assess how modern information systems (banking, public services, education, trade) rely on the network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a computer network, its main components and their functions in information exchange</li><li>Reasons for the emergence of computer networks, resource sharing and the importance of networks in modern information systems</li></ol></div></div><div class="pyto"><p>Hi! I’m Paketman, the course mascot and your travel companion across the network. In this course I ride from station to station (device to device) like a metro passenger. Watch me in every simulator: wherever I stop, something important happens there.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>give a precise definition of a computer network and tell it apart from a mere set of devices</li><li>identify the main components of a network (end and intermediary devices, transmission medium, protocols) with examples</li><li>explain what role each component plays as a message travels across the network</li><li>name the reasons networks appeared and the main historical stages (ARPANET, Ethernet, TCP/IP, WWW, Wi-Fi)</li><li>justify, with calculations, the benefit of resource sharing (hardware, data, software, computing power)</li><li>assess how modern information systems (banking, public services, education, trade) rely on the network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a computer network, its main components and their functions in information exchange</li><li>Reasons for the emergence of computer networks, resource sharing and the importance of networks in modern information systems</li></ol></div></div><div class="pyto"><p>Hi! I’m Paketman, the course mascot and your travel companion across the network. In this course I ride from station to station (device to device) like a metro passenger. Watch me in every simulator: wherever I stop, something important happens there.</p></div></section>
 <style>
   .m01-svg text{font-family:var(--f-body)}
   .m01-svg .t{fill:var(--text)} .m01-svg .m{fill:var(--muted)}
@@ -693,7 +693,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>The concept of a computer network, its main components and their functions in information exchange</h2>
   <p class="lead-p">Think of the Tashkent metro: there are <b>stations</b>, they are linked by <b>tracks</b>, <b>trains</b> carry passengers, and everyone moves by the same <b>rules</b> (timetable, signals, “doors are closing”). A computer network is just the same: stations are devices, tracks are cable and radio channels, passengers are data packets, rules are protocols.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p>A <strong>computer network</strong> is the connection of two or more autonomous (able to work independently) computing devices through a <b>transmission medium</b>, working on the basis of <b>common protocols</b>, for the purpose of exchanging data and sharing resources.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>computer network</strong> is two or more autonomous (able to work independently) computing devices, linked to one another through a <b>transmission medium</b> in order to exchange data and share resources, and operating according to <b>common protocols</b>.</p></div>
 
   <p>Every word in the definition matters. “Autonomous” — each computer can also work on its own (old terminal “screens” were just an extension of one big mainframe and were not considered network nodes). “Transmission medium” — the signal has to pass through something. “Common protocols” — if two devices do not speak the same language, nothing happens even when the cable is plugged in: like an Uzbek and a Japanese person phoning each other without knowing each other’s language.</p>
 
@@ -740,7 +740,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Protocol</td><td>IP, TCP, HTTP</td><td>traffic rules, timetable</td><td>agreeing on the format, order and handling of errors</td></tr>
   </tbody></table></div>
 
-  <div class="callout tip"><span class="ct">Remember</span><p>A <b>switch</b> works “inside one network” (it recognizes devices by MAC address), while a <b>router</b> works “between networks” (it chooses a route by IP address). The “Wi-Fi router” at home is actually several devices in one box: router + switch + access point (+ often a modem). Details — in Lecture 6.</p></div>
+  <div class="callout tip"><span class="ct">Remember</span><p>A <b>switch</b> works “inside one network” (it recognizes devices by MAC address), while a <b>router</b> works “between networks” (it chooses a path by IP address). The “Wi-Fi router” at home is actually several devices in one box: router + switch + access point (+ often a modem). More details in Lecture 6.</p></div>
 
   <h3>Simulator: the metro journey of a message</h3>
   <p>Aziz in Andijan wrote “Hello!” to Malika in Tashkent on Telegram. On the map below, move the yellow packet station by station and read <b>which component</b> is working at each station and <b>what task</b> it performs. The “Auto” button runs the whole route by itself.</p>
@@ -829,7 +829,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><b>Addressing</b></td><td>Who is it being sent to?</td><td>MAC and IP addresses</td><td>the address on a postal envelope</td></tr>
     <tr><td><b>Routing</b></td><td>By which route?</td><td>routers</td><td>Yandex Navigator choosing a route</td></tr>
     <tr><td><b>Transmission</b></td><td>How do the bits arrive?</td><td>NIC, cable, radio</td><td>a train running on rails</td></tr>
-    <tr><td><b>Reliability</b></td><td>What if it gets lost?</td><td>TCP: retransmission, acknowledgment</td><td>the courier’s “delivered” signature</td></tr>
+    <tr><td><b>Reliability</b> (reliability)</td><td>What if it gets lost?</td><td>TCP: retransmission, acknowledgment</td><td>the courier’s “delivered” signature</td></tr>
     <tr><td><b>Flow control</b></td><td>Will the receiver keep up?</td><td>TCP window</td><td>going onto an escalator one after another</td></tr>
     <tr><td><b>Naming</b></td><td>Where is “telegram.org”?</td><td>DNS</td><td>a phone book</td></tr>
     <tr><td><b>Security</b></td><td>Can others read it?</td><td>encryption, firewall, authentication</td><td>a sealed envelope, a guard</td></tr>
@@ -1025,7 +1025,7 @@ else:
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>At home</b>Phone, laptop, TV — hosts; Wi-Fi router — intermediary device; air and cable — the medium.</div>
     <div><span class="e">:ik-kompyuter:</span><b>In a computer class</b>20 computers are connected to a switch; one projector and one printer serve everyone.</div>
-    <div><span class="e">:ik-pul:</span><b>In a bank</b>Every branch is connected to the central database — your account is the same everywhere.</div>
+    <div><span class="e">:ik-pul:</span><b>In a bank</b>Every branch is connected to a central database, so your account is the same everywhere.</div>
   </div>
   <div class="w-order" data-title="Put the historical stages in order" data-desc="Arrange from the oldest to the newest."><script type="application/json">
   ["Large mainframes and terminals","ARPANET was launched","Ethernet was invented","ARPANET switched to TCP/IP","The World Wide Web appeared","The Wi-Fi (IEEE 802.11) standard","The era of smartphones and 4G"]
@@ -1102,7 +1102,7 @@ else:
     <div><b>History</b>ARPANET → Ethernet → TCP/IP → WWW → Wi-Fi → mobile Internet and the cloud.</div>
     <div><b>Why do we need it?</b>Resource sharing, communication, single data, reliability, scalability, cost saving.</div>
     <div><b>n·(n−1)/2</b>The number of pairwise connections — the formula for a network’s value and for the number of mesh cables.</div>
-    <div><b>Today</b>Banking, public services, education, trade — everything runs on top of the network.</div>
+    <div><b>Today</b>Banking, government services, education, trade: all of them run on networks.</div>
   </div>
 </section>
 <section class="final" id="natija">

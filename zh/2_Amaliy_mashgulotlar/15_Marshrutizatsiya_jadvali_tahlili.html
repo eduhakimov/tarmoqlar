@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "路由表分析", "lead": "在之前的实践课中，你手动（静态）以及借助协议（RIP、OSPF、BGP）添加过路由。今天是“侦探”日：你要阅读现成的路由表，判断数据包会走哪条路径。你将分析 Windows 中 <code>route print</code>、Linux 中 <code>ip route</code> 和 Cisco 中 <code>show ip route</code> 的输出，在实践中应用<b>最长前缀</b>规则、<b>管理距离</b>和<b>度量值</b>，并用 Python 将这一切自动化。", "duration": "2 个学时（80 分钟）", "goals": ["你能读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码", "你能用最长前缀匹配（longest prefix match）规则确定数据包的下一跳", "你能在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由", "你能解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用", "你能找出路由表中的错误（缺失路由、错误的 next-hop、环路）", "你能编写分析路由表的 Python 程序（解析器、LPM、AD 选择）"], "plan": ["路由表分析"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "路由表分析", "lead": "在之前的实践课中，你手动（静态）以及借助协议（RIP、OSPF、BGP）添加过路由。今天是“侦探”日：你要阅读现成的路由表，判断数据包会走哪条路径。你将分析 Windows 中 <code>route print</code>、Linux 中 <code>ip route</code> 和 Cisco 中 <code>show ip route</code> 的输出，在实践中应用<b>最长前缀</b>规则、<b>管理距离</b>和<b>度量值</b>，并用 Python 将这一切自动化。", "duration": "2 个学时（80 分钟）", "goals": ["读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码", "用最长前缀匹配（longest prefix match）规则确定数据包的下一跳", "在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由", "解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用", "找出路由表中的错误（缺失路由、错误的 next-hop、环路）", "编写分析路由表的 Python 程序（解析器、LPM、AD 选择）"], "plan": ["路由表分析"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码</li><li>你能用最长前缀匹配（longest prefix match）规则确定数据包的下一跳</li><li>你能在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由</li><li>你能解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用</li><li>你能找出路由表中的错误（缺失路由、错误的 next-hop、环路）</li><li>你能编写分析路由表的 Python 程序（解析器、LPM、AD 选择）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>路由表分析</li></ol></div></div><div class="pyto"><p>记住规则：<b>先看最长前缀，再看最小 AD，最后看最小度量值</b>。AD 和度量值只在前缀相同的路由之间比较——无论 AD 是多少，/24 总是优于 /16 :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码</li><li>用最长前缀匹配（longest prefix match）规则确定数据包的下一跳</li><li>在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由</li><li>解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用</li><li>找出路由表中的错误（缺失路由、错误的 next-hop、环路）</li><li>编写分析路由表的 Python 程序（解析器、LPM、AD 选择）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>路由表分析</li></ol></div></div><div class="pyto"><p>记住规则：<b>先看最长前缀，再看最小 AD，最后看最小度量值</b>。AD 和度量值只在前缀相同的路由之间比较——无论 AD 是多少，/24 总是优于 /16 :ik-quti:</p></div></section>
 <div class="hook"><b class="q">为什么发往 10.1.1.5 的数据包去了内部服务器，而不是通过默认路由去了互联网？</b><p>路由器里有两条路由：<code>0.0.0.0/0</code>（所有地方）和 <code>10.1.1.0/24</code>。两条都与 10.1.1.5“匹配”。路由器选择<b>最精确</b>——前缀最长——的路由。就像地铁里：“诺夫扎站——2 号出口”这样的精确指示，比“朝奇兰扎尔方向”这样的笼统指示更优先。今天你将学会把这套逻辑用到路由表上。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"路由表（routing table）","d":"路由器（或计算机）用来保存“到哪个网络该走哪条路”的表。每一行是一条路由。"},
    {"t":"Prefiks","d":"地址和掩码：<code>10.1.1.0/24</code>。前缀长度——掩码中 1 的个数。"},
@@ -713,7 +713,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">我们分步完成三个示范任务：阅读 Cisco 路由表、阅读 Windows 路由表、用 LPM 做决定。请依次点击“完成”按钮。</p>
 
   <h3>示范任务 1. 阅读 Cisco show ip route</h3>
-  <p><b>情境：</b>大学主楼里的路由器 R1。各院系的网络通过 OSPF 连接，互联网通过静态默认路由连接。</p>
+  <p><b>情境：</b>大学主楼的路由器R1。各学院网络通过OSPF连接，互联网则通过一条静态默认路由连接。</p>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>R1# show ip route</span></div><pre>Codes: L - local, C - connected, S - static, R - RIP, O - OSPF, B - BGP
        D - EIGRP, * - candidate default
 
@@ -736,7 +736,7 @@ L        203.0.113.2/32 is directly connected, Serial0/0/0</pre></div>
   <ol class="steps">
     <li><div class="st-title">看“Gateway of last resort”这一行</div><p>存在默认路由：未知目的地被发往 203.0.113.1（运营商）。如果是“is not set”，发往未知目的地的数据包会被丢弃。</p></li>
     <li><div class="st-title">读括号中的 [AD/度量值]</div><p><code>[110/20]</code>——AD 110（OSPF），cost 20。<code>[120/2]</code>——RIP，2 跳。<code>[1/0]</code>——静态。</p></li>
-    <li><div class="st-title">via 和接口</div><p><code>via 10.0.0.2</code>——next-hop；末尾的 <code>GigabitEthernet0/1</code>——出接口；<code>00:12:44</code>——该路由已在表中多久。</p></li>
+    <li><div class="st-title">via 和接口</div><p><code>via 10.0.0.2</code>是下一跳；末尾的<code>GigabitEthernet0/1</code>是出接口；<code>00:12:44</code>是该路由在表中已存在的时间。</p></li>
     <li><div class="st-title">标题行</div><p><code>10.0.0.0/8 is variably subnetted, 6 subnets, 4 masks</code>——这不是路由，只是分组标题：这个大网络内部有 6 个不同掩码的小网络。</p></li>
     <li><div class="st-title">重叠的前缀</div><p>10.1.0.0/16 和 10.1.5.0/24 都在表中。对于 10.1.5.77 适用 /24，对于 10.1.9.9 适用 /16。</p></li>
   </ol>
@@ -759,7 +759,7 @@ Network Destination        Netmask          Gateway       Interface  Metric
 Persistent Routes:
   None</pre></div>
   <ol class="steps">
-    <li><div class="st-title">各列</div><p><b>Network Destination + Netmask</b>——前缀（掩码为点分十进制：255.255.255.0 = /24）。<b>Gateway</b>——next-hop。<b>Interface</b>——数据包从哪个本地地址发出。<b>Metric</b>——越小越优先。</p></li>
+    <li><div class="st-title">列数</div><p><b>Network Destination + Netmask</b>——前缀（掩码为点分十进制：255.255.255.0 = /24）。<b>Gateway</b>——next-hop。<b>Interface</b>——数据包从哪个本地地址发出。<b>Metric</b>——越小越优先。</p></li>
     <li><div class="st-title">On-link</div><p>Gateway 处为“On-link”——目的地就在本网段，直接发送（通过 ARP 询问目的地自己的 MAC 地址——第 13 讲）。</p></li>
     <li><div class="st-title">VPN 路由</div><p><code>10.8.0.0/16 via 10.8.0.1</code>——连接 VPN 时添加。因此发往 10.8.x.x 的流量走 VPN 隧道，其余走家用路由器（split tunneling）。</p></li>
     <li><div class="st-title">Linux 中的同样内容</div><p><code>ip route</code>：<code>default via 192.168.1.1 dev wlan0</code>、<code>192.168.1.0/24 dev wlan0 proto kernel scope link src 192.168.1.105</code>。查看针对某个地址的选择：<code>ip route get 8.8.8.8</code>。</p></li>
@@ -1018,7 +1018,7 @@ print(eng[0], "→", eng[1])
     <h3>Boss level：show ip route“翻译器”</h3>
     <p>第一行是路由表的行数 n，然后是 <b>show ip route</b> 的 n 行（也可能出现标题行——“is variably subnetted”或“Gateway of last resort”——请忽略）。然后是查询数 k 和 k 个目的 IP。对每个 IP，找出前缀最长的路由并输出：</p>
     <ul>
-      <li>带“via”的路由：<code>IP → next-hop (kod prefiks)</code>，例如 <code>10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)</code>；</li>
+      <li>带“via”的路由：<code>IP → next-hop (kod prefiks)</code>，例如<code>10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)</code>；</li>
       <li>“directly connected”：<code>IP → bevosita, interfeys (kod prefiks)</code>；</li>
       <li>没有匹配的路由：<code>IP → tashlanadi</code>。</li>
     </ul>
@@ -1062,7 +1062,7 @@ for _ in range(k):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在 <code>O 10.1.0.0/16 [110/20] via 10.0.0.2</code> 这一行中，20 表示什么？","o":["OSPF 度量值（cost）","管理距离","跳数","路由存在时间（秒）"],"a":0,"e":"[AD/metrika]: 110 — AD, 20 — cost."},
    {"q":"对于 10.5.5.5，路由表中有 0.0.0.0/0、10.0.0.0/8 和 10.5.0.0/16。选哪一条？","o":["10.5.0.0/16","10.0.0.0/8","0.0.0.0/0","AD 最小的"],"a":0,"e":"三条都匹配，最长前缀是 /16。"},
    {"q":"同一个 172.16.0.0/16 既通过静态路由（AD 1）又通过 RIP（AD 120）得知。哪一条进入路由表？","o":["静态路由","RIP","两条都进入（ECMP）","度量值较小的"],"a":0,"e":"前缀相同——AD 较小者。"},
@@ -1092,7 +1092,7 @@ for _ in range(k):
   ["3 台路由器串联（R1–R2–R3），每台带一个 LAN；仅使用静态路由；R1 上配置默认路由。","大学：一台中心路由器和 4 台院系路由器，运行 OSPF；中心路由器上有指向互联网的静态默认路由。","三角形拓扑（R1、R2、R3 互联），OSPF——分析 cost 相等和 ECMP 的情况。","有两家运营商的办公室：主链路通过 OSPF，备份链路使用 floating static（AD 120）。","RIP 和 OSPF 同时运行的网络：按 AD 说明哪些路由会进入路由表。","家用电脑：比较连接和未连接 VPN 时 route print 的结果（split tunneling）。","Python：根据 show ip route 文本计算路由代码统计和最长前缀的程序。","Python：读取 route print 输出，为给定的 IP 列表选择 Gateway/Interface 的程序。","人为制造路由环路（Packet Tracer），用 tracert 发现并修复。","嵌套前缀：10.0.0.0/8、10.10.0.0/16、10.10.10.0/24、10.10.10.128/25——8 个 IP 的 LPM 表。","在 Linux 中用 ip route、ip route get 和 ip route add 命令添加并分析路由（截图）。","小型运营商：2 个客户网络、通过 eBGP 获得的默认路由和内部 OSPF——编制总路由表。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>每台路由器的路由表完整且正确（代码、AD/度量值、next-hop）</td><td>2</td></tr>
     <tr><td>5 个 IP 的选择按 LPM → AD → 度量值的顺序论证</td><td>1</td></tr>
     <tr><td>有 Packet Tracer 或终端结果佐证</td><td>1</td></tr>

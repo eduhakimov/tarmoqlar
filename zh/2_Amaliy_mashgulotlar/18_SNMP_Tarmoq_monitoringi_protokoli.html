@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "net", "title": "SNMP——网络监控协议", "lead": "大学网络里有数百台交换机、路由器、打印机和服务器。管理员怎么知道哪个端口“断了”、哪条链路负载达到了 90%、哪台打印机缺纸了？他不会逐台设备去查看——他通过 <b>SNMP</b> 来询问，设备自己也会发出“信号”。今天你将了解 SNMP 的架构、MIB 和 OID 树，学会读懂 snmpwalk 的结果，并用 Python 编写计算链路负载的监控程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能说明 SNMP 的架构（管理者、代理、MIB）以及 UDP 161/162 端口的作用", "你能区分 SNMP 的各种操作（Get、GetNext、GetBulk、Set、Response、Trap、Inform）", "你能读懂 OID 树，并找到 1.3.6.1.2.1（mib-2）下的主要对象（sysDescr、sysUpTime、ifTable）", "你能从安全性角度比较 SNMPv1、v2c 和 v3", "你能读懂 snmpget/snmpwalk 的结果，并判断接口的状态和负载", "你能编写 Python 程序，根据计数器的值计算链路负载，并沿着 OID “遍历”"], "plan": ["SNMP——网络监控协议"], "file": "18_SNMP_Tarmoq_monitoringi_protokoli.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "net", "title": "SNMP——网络监控协议", "lead": "大学网络里有数百台交换机、路由器、打印机和服务器。管理员怎么知道哪个端口“断了”、哪条链路负载达到了 90%、哪台打印机缺纸了？他不会逐台设备去查看——他通过 <b>SNMP</b> 来询问，设备自己也会发出“信号”。今天你将了解 SNMP 的架构、MIB 和 OID 树，学会读懂 snmpwalk 的结果，并用 Python 编写计算链路负载的监控程序。", "duration": "2 个学时（80 分钟）", "goals": ["说明 SNMP 的架构（管理者、代理、MIB）以及 UDP 161/162 端口的作用", "区分 SNMP 的各种操作（Get、GetNext、GetBulk、Set、Response、Trap、Inform）", "读懂 OID 树，并找到 1.3.6.1.2.1（mib-2）下的主要对象（sysDescr、sysUpTime、ifTable）", "从安全性角度比较 SNMPv1、v2c 和 v3", "读懂 snmpget/snmpwalk 的结果，并判断接口的状态和负载", "编写 Python 程序，根据计数器的值计算链路负载，并沿着 OID “遍历”"], "plan": ["SNMP——网络监控协议"], "file": "18_SNMP_Tarmoq_monitoringi_protokoli.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能说明 SNMP 的架构（管理者、代理、MIB）以及 UDP 161/162 端口的作用</li><li>你能区分 SNMP 的各种操作（Get、GetNext、GetBulk、Set、Response、Trap、Inform）</li><li>你能读懂 OID 树，并找到 1.3.6.1.2.1（mib-2）下的主要对象（sysDescr、sysUpTime、ifTable）</li><li>你能从安全性角度比较 SNMPv1、v2c 和 v3</li><li>你能读懂 snmpget/snmpwalk 的结果，并判断接口的状态和负载</li><li>你能编写 Python 程序，根据计数器的值计算链路负载，并沿着 OID “遍历”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>SNMP——网络监控协议</li></ol></div></div><div class="pyto"><p>OID 就像地铁线路图上的站点地址：<code>1.3.6.1.2.1.1.5.0</code>——“iso → org → dod → internet → mgmt → mib-2 → system → sysName”。不必死记这些数字——只要理解了这棵树，你就能读懂任何 OID :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明 SNMP 的架构（管理者、代理、MIB）以及 UDP 161/162 端口的作用</li><li>区分 SNMP 的各种操作（Get、GetNext、GetBulk、Set、Response、Trap、Inform）</li><li>读懂 OID 树，并找到 1.3.6.1.2.1（mib-2）下的主要对象（sysDescr、sysUpTime、ifTable）</li><li>从安全性角度比较 SNMPv1、v2c 和 v3</li><li>读懂 snmpget/snmpwalk 的结果，并判断接口的状态和负载</li><li>编写 Python 程序，根据计数器的值计算链路负载，并沿着 OID “遍历”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>SNMP——网络监控协议</li></ol></div></div><div class="pyto"><p>OID 就像地铁线路图上的站点地址：<code>1.3.6.1.2.1.1.5.0</code>——“iso → org → dod → internet → mgmt → mib-2 → system → sysName”。不必死记这些数字——只要理解了这棵树，你就能读懂任何 OID :ik-quti:</p></div></section>
 <div class="hook"><b class="q">昨天 03:12 与教研室服务器的连接中断了。管理员早上是怎么知道的？</b><p>监控系统（如 Zabbix、PRTG、LibreNMS）每分钟都会问交换机：“你的 24 号端口状态如何？经过了多少字节？”而一旦端口断开，交换机自己就会发出“linkDown!”消息。这一切都通过同一个协议完成——<b>SNMP</b>（Simple Network Management Protocol，简单网络管理协议）。今天你将学习这门“网络医学”的工具。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"SNMP","d":"Simple Network Management Protocol（简单网络管理协议）——用于监视和管理网络设备的协议。应用层，基于 UDP：代理使用 161 端口，接收 trap 的管理者使用 162 端口。"},
    {"t":"管理者（NMS）","d":"监控系统：向设备请求数据、接收 trap，并生成图表和告警。"},
@@ -702,9 +702,9 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>图 18.1.</b> 管理者发出请求（161），代理作出响应，并主动报告事件（162）</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">表 18.1. SNMP 操作（PDU 类型）</div>
-  <table><thead><tr><th>操作</th><th>专业方向</th><th>作用</th><th>版本</th></tr></thead><tbody>
+  <table><thead><tr><th>操作</th><th>方向</th><th>作用</th><th>版本</th></tr></thead><tbody>
     <tr><td><code>GetRequest</code></td><td>管理者 → 代理</td><td>请求某个具体 OID 的值</td><td>v1+</td></tr>
-    <tr><td><code>GetNextRequest</code></td><td>管理者 → 代理</td><td>请求给定 OID 之后的<b>下一个</b> OID 及其值——用于沿着树“遍历”（walk）</td><td>v1+</td></tr>
+    <tr><td><code>GetNextRequest</code></td><td>管理者 → 代理</td><td>请求给定OID的<b>下一个</b>OID及其值——用于沿树“遍历”（walk）</td><td>v1+</td></tr>
     <tr><td><code>GetBulkRequest</code></td><td>管理者 → 代理</td><td>在一次请求中获取多个后续值（用于大型表）</td><td>v2c+</td></tr>
     <tr><td><code>SetRequest</code></td><td>管理者 → 代理</td><td>修改某个值（例如关闭一个端口）</td><td>v1+</td></tr>
     <tr><td><code>Response</code></td><td>代理 → 管理者</td><td>对请求的响应</td><td>v1+</td></tr>
@@ -712,7 +712,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><code>InformRequest</code></td><td>代理 → 管理者</td><td>需要确认（Response）的消息</td><td>v2c+</td></tr>
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">表 18.2. SNMP 版本</div>
-  <table><thead><tr><th>版本</th><th>安全性</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>版本</th><th>安全</th><th>说明</th></tr></thead><tbody>
     <tr><td>SNMPv1</td><td>Community string，明文</td><td>32 位计数器；已过时</td></tr>
     <tr><td>SNMPv2c</td><td>Community string，明文</td><td>GetBulk、Inform、64 位计数器（Counter64）；至今仍很普遍</td></tr>
     <tr><td>SNMPv3</td><td>USM：用户、身份验证（auth）和加密（priv）</td><td>模式：noAuthNoPriv、authNoPriv、authPriv。推荐使用的版本</td></tr>
@@ -742,7 +742,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td><code>ifOperStatus.N</code></td><td>1.3.6.1.2.1.2.2.1.8.N</td><td>状态：1——up，2——down</td></tr>
     <tr><td><code>ifInOctets.N</code> / <code>ifOutOctets.N</code></td><td>…2.2.1.10.N / …2.2.1.16.N</td><td>接收 / 发送的字节数（Counter32）</td></tr>
   </tbody></table></div>
-  <p>末尾的 <code>.0</code> 表示标量（单一）对象的实例；对于表中的对象，最后一个数字是<b>索引</b>（例如接口编号）。请沿着下面的树走一走：点击一个节点——会显示它的完整 OID；“GetNext”则展示代理按什么顺序作答。</p>
+  <p>末尾的<code>.0</code>表示标量（单一）对象的实例；对于表对象，最后一个数字是<b>索引</b>（例如接口编号）。沿下面的树走一走：点击节点即可看到它的完整OID；“GetNext”则演示代理按什么顺序应答。</p>
 
   <div class="card" id="a18-oid">
     <style>
@@ -845,7 +845,7 @@ print(f"Delta: {delta} bayt, {bps:.0f} bit/s, yuklama {foiz:.2f}%")
 
   <h3>Trap：设备主动报告</h3>
   <div class="table-wrap"><div class="cap">表 18.4. 标准 trap</div>
-  <table><thead><tr><th>Trap</th><th>何时</th></tr></thead><tbody>
+  <table><thead><tr><th>Trap</th><th>适用场合</th></tr></thead><tbody>
     <tr><td><code>coldStart</code> / <code>warmStart</code></td><td>代理已重新启动（断电重启 / 软件重载）</td></tr>
     <tr><td><code>linkDown</code> / <code>linkUp</code></td><td>接口断开 / 恢复</td></tr>
     <tr><td><code>authenticationFailure</code></td><td>收到了 community 错误的请求——有人在“猜密码”</td></tr>
@@ -1086,7 +1086,7 @@ print("So‘rovlar:", sorov)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"trap 发送到管理者的哪个端口？","o":["UDP 162","UDP 161","TCP 161","TCP 22"],"a":0,"e":"请求发往代理的 161 端口，trap 发往管理者的 162 端口。"},
    {"q":"标准管理对象（mib-2）位于哪个 OID 之下？","o":["1.3.6.1.2.1","1.3.6.1.4.1","1.3.6.1.6","1.2.840"],"a":0,"e":"1.3.6.1.4.1——enterprises（各厂商）。"},
    {"q":"snmpwalk 基于哪种操作？","o":["GetNext（在 v2c 中还有 GetBulk）","Set","Trap","Inform"],"a":0,"e":"walk 就是一连串“给我下一个”的请求。"},
@@ -1116,7 +1116,7 @@ print("So‘rovlar:", sorov)
   ["Packet Tracer：在交换机上配置 SNMP（community、location、contact），并用 PC 上的 MIB Browser 读取 sysName 和 sysUpTime。","在 Linux（或 WSL）中安装 snmpd，用 snmpwalk 读取 system 和 interfaces 子树并解读结果。","Python：针对包含 10 次测量的 ifInOctets 序列，输出每个时间间隔的 Mbit/s 以及（文本形式的）负载图的程序。","Python：从 snmpwalk 的输出中整理出接口表（索引、名称、速率、状态）的解析程序。","配置一个 authPriv 模式的 SNMPv3 用户（Cisco 或 snmpd），并在 Wireshark 中与 v2c 比较。","在 Zabbix 或 LibreNMS（演示版/虚拟机）中，通过 SNMP 把一台设备加入监控，并分析 3 张图表。","Trap：启用 linkDown/linkUp trap，并用 snmptrapd 或在 Packet Tracer 中接收它们。","教研室网络的监控方案：哪些设备、哪些 OID、轮询间隔、告警阈值。","Counter32 和 Counter64：100 Mbit/s、1 Gbit/s 和 10 Gbit/s 链路上回绕时间的计算表。","Printer MIB：用 snmpwalk 查出网络打印机的墨粉余量和页数计数器（Printer-MIB，1.3.6.1.2.1.43）。","SNMP 安全审计检查表（10 项），并把它应用到教学网络中。","把 SNMP、NetFlow 和 syslog 作为监控工具进行比较（1 页，附表格）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>实践工作已完成，附有结果（截图、代码）</td><td>2</td></tr>
     <tr><td>OID、操作和版本的解释正确</td><td>1</td></tr>
     <tr><td>已计算并分析了性能指标（负载、状态、运行时间）</td><td>1</td></tr>
@@ -1132,7 +1132,7 @@ print("So‘rovlar:", sorov)
     <div><b>操作</b>Get、GetNext、GetBulk、Set、Response、Trap、Inform。</div>
     <div><b>Walk</b>GetNext 请求链；OID 按数字排序。</div>
     <div><b>负载</b>Δ 字节数 × 8 / Δ t / ifSpeed；Counter32 回绕时使用 ifHC* 计数器。</div>
-    <div><b>版本</b>v1/v2c——明文 community；推荐使用 v3 authPriv。</div>
+    <div><b>版本</b>v1/v2c——团体名明文传输；v3 authPriv——推荐使用。</div>
     <div><b>实践</b>snmpget、snmpwalk、sysUpTime、ifOperStatus——网络“健康状况”的指标。</div>
   </div>
 </section>

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "The IP protocol and its function", "lead": "The Instagram picture you send from Andijan reaches a server in Frankfurt through 15–20 routers — and not one of them knows you. All of them look at just one thing: the <b>IP address</b> on the packet’s “envelope”. Today you will look inside the IP protocol — the “postal service” of the Internet: you will assemble a packet header byte by byte, calculate the TTL and the checksum, and compare IPv4 with IPv6.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the place of the IP protocol in the TCP/IP architecture and the “best effort” service principle", "determine, using the concepts of address, network part, host part and mask, whether a packet is sent locally or through a gateway", "explain how a packet is passed from router to router (hop-by-hop) and what TTL is for", "list the fields of the IPv4 header and read a header given in hex", "calculate the header checksum and fragmentation", "compare IPv4 and IPv6 headers and shorten IPv6 addresses"], "plan": ["The function of the IP protocol in the TCP/IP architecture, and the principles of addressing packets and delivering them between networks", "The main content of an IP packet, its role in the routing process, and its relation to IPv4 and IPv6"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "The IP protocol and its function", "lead": "The Instagram photo you send from Andijan reaches a server in Frankfurt through 15–20 routers, and not one of them knows you. All of them look at just one thing: the <b>IP address</b> on the packet’s “envelope”. Today you will see the IP protocol, the Internet’s “postal service”, from the inside: you will assemble a packet header byte by byte, calculate TTL and the checksum, and compare IPv4 with IPv6.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the place of the IP protocol in the TCP/IP architecture and the “best effort” service principle", "determine, using the concepts of address, network part, host part and mask, whether a packet is sent locally or through a gateway", "explain how a packet is passed from router to router (hop-by-hop) and what TTL is for", "list the fields of the IPv4 header and read a header given in hex", "calculate the header checksum and fragmentation", "compare IPv4 and IPv6 headers and shorten IPv6 addresses"], "plan": ["The function of the IP protocol in the TCP/IP architecture, and the principles of addressing packets and delivering them between networks", "The main content of an IP packet, its role in the routing process, and its relation to IPv4 and IPv6"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Computer Networks</span></a>
@@ -653,17 +653,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <header class="hero">
   <span class="kicker">Lecture · Computer networks</span>
   <h1>The IP protocol and its function</h1>
-  <p class="lead">The Instagram picture you send from Andijan reaches a server in Frankfurt through 15–20 routers — and not one of them knows you. All of them look at just one thing: the <b>IP address</b> on the packet’s “envelope”. Today you will look inside the IP protocol — the “postal service” of the Internet: you will assemble a packet header byte by byte, calculate the TTL and the checksum, and compare IPv4 with IPv6.</p>
+  <p class="lead">The Instagram photo you send from Andijan reaches a server in Frankfurt through 15–20 routers, and not one of them knows you. All of them look at just one thing: the <b>IP address</b> on the packet’s “envelope”. Today you will see the IP protocol, the Internet’s “postal service”, from the inside: you will assemble a packet header byte by byte, calculate TTL and the checksum, and compare IPv4 with IPv6.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 11</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Every packet gets an address and a TTL</span>
+    <span class="chip">⚡ An address and a TTL for every packet</span>
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the place of the IP protocol in the TCP/IP architecture and the “best effort” service principle</li><li>determine, using the concepts of address, network part, host part and mask, whether a packet is sent locally or through a gateway</li><li>explain how a packet is passed from router to router (hop-by-hop) and what TTL is for</li><li>list the fields of the IPv4 header and read a header given in hex</li><li>calculate the header checksum and fragmentation</li><li>compare IPv4 and IPv6 headers and shorten IPv6 addresses</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The function of the IP protocol in the TCP/IP architecture, and the principles of addressing packets and delivering them between networks</li><li>The main content of an IP packet, its role in the routing process, and its relation to IPv4 and IPv6</li></ol></div></div><div class="pyto"><p>IP is not a metro ticket, but an address label on the passenger’s forehead. Every station (router) looks at the label, pushes the passenger one station onward and subtracts one from a counter (TTL). When the counter drops to zero, the passenger is removed from the route.</p></div></section>
-<div class="hook"><b class="q">How does a packet “know” where to go?</b><p>No packet knows anything. Its header holds just two addresses — <b>from whom</b> and <b>to whom</b> — and a few service fields. Every router on the way looks at the header in a millionth part of a second and answers one question: “which of my neighbors should I give this packet to?” All the “intelligence” of the Internet lies in this simple but extremely fast repeated decision.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the place of the IP protocol in the TCP/IP architecture and the “best effort” service principle</li><li>determine, using the concepts of address, network part, host part and mask, whether a packet is sent locally or through a gateway</li><li>explain how a packet is passed from router to router (hop-by-hop) and what TTL is for</li><li>list the fields of the IPv4 header and read a header given in hex</li><li>calculate the header checksum and fragmentation</li><li>compare IPv4 and IPv6 headers and shorten IPv6 addresses</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The function of the IP protocol in the TCP/IP architecture, and the principles of addressing packets and delivering them between networks</li><li>The main content of an IP packet, its role in the routing process, and its relation to IPv4 and IPv6</li></ol></div></div><div class="pyto"><p>IP is not a metro ticket, but an address label on the passenger’s forehead. Every station (router) looks at the label, pushes the passenger one station onward and subtracts one from a counter (TTL). When the counter drops to zero, the passenger is removed from the route.</p></div></section>
+<div class="hook"><b class="q">How does a packet “know” where to go?</b><p>No packet knows anything. Its header holds only two addresses, <b>from whom</b> and <b>to whom</b>, plus a few service fields. Every router along the way looks at the header for a few millionths of a second and answers a single question: “which of my neighbours should I hand this packet to?” The whole “intelligence” of the Internet lies in this simple but extremely rapidly repeated decision.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -715,13 +715,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p>Why did the inventors of the Internet deliberately make IP “simple and unreliable”? Because the simpler the routers are, the <b>faster and cheaper</b> they are. The complicated jobs (resending, ordering) are done only on the computers at the two ends. This idea is called the “end-to-end principle”.</p>
 
   <h3>Addressing packets</h3>
-  <p>An IPv4 address is 32 bits. To be convenient for people it is split into 4 groups of 8 bits and written in decimal. An address consists of two parts: the <b>network part</b> (which “street”) and the <b>host part</b> (the “house number” on that street). The boundary is set by the <b>mask</b> (or the prefix length).</p>
+  <p>An IPv4 address is 32 bits. To make it convenient for people, it is split into 4 groups of 8 bits and written in decimal. The address has two parts: the <b>network part</b> (which “street”) and the <b>host part</b> (the “house number” on that street). The boundary is set by the <b>mask</b> (or prefix length).</p>
   <div class="table-wrap"><div class="cap">Table 11.1. “Taking apart” the address 192.168.10.37/24</div>
   <table><thead><tr><th>View</th><th>Network part (24 bits)</th><th>Host part (8 bits)</th></tr></thead><tbody>
     <tr><td>Decimal</td><td><code>192.168.10</code></td><td><code>.37</code></td></tr>
     <tr><td>Binary</td><td><code>11000000.10101000.00001010</code></td><td><code>.00100101</code></td></tr>
     <tr><td>Mask</td><td><code>255.255.255</code> (all 1s)</td><td><code>.0</code> (all 0s)</td></tr>
-    <tr><td>Result</td><td colspan="2">The network address is <code>192.168.10.0</code>, the host is number 37, the broadcast is <code>192.168.10.255</code></td></tr>
+    <tr><td>Result</td><td colspan="2">Network address <code>192.168.10.0</code>, host number 37, broadcast <code>192.168.10.255</code></td></tr>
   </tbody></table></div>
   <p>Address classes, subnetting and CIDR are studied in depth in the practical classes (1, 3 and 8). Here we need just one basic decision: <b>is the address in my network or not?</b></p>
 
@@ -860,7 +860,7 @@ Trace complete.</pre></div>
     <tr><td>Identification, Flags, Fragment Offset</td><td>16 + 3 + 13</td><td>For fragmentation: the common ID of the pieces of one packet, the DF (“don’t fragment”) and MF (“more fragments”) flags, the position of the piece (in 8-byte units)</td></tr>
     <tr><td>TTL</td><td>8</td><td>The number of hops remaining; every router decreases it by 1</td></tr>
     <tr><td>Protocol</td><td>8</td><td>Which protocol the payload belongs to: 1 — ICMP, 6 — TCP, 17 — UDP</td></tr>
-    <tr><td>Header Checksum</td><td>16</td><td>A checksum for the <b>header</b> only; it is recalculated at every router (because the TTL changes)</td></tr>
+    <tr><td>Header Checksum</td><td>16</td><td>A checksum for the <b>header</b> only; recalculated at every router (because TTL changes)</td></tr>
     <tr><td>Source / Destination</td><td>32 + 32</td><td>The source and destination IPv4 addresses</td></tr>
   </tbody></table></div>
 
@@ -1000,7 +1000,7 @@ while data > 0:
   <ol class="steps">
     <li><div class="st-title">Checking</div><p>Are the version, header length and checksum correct? If not, the packet is silently discarded.</p></li>
     <li><div class="st-title">TTL−1</div><p>The TTL is decreased; at 0 the packet is discarded and an ICMP Time Exceeded is sent to the source.</p></li>
-    <li><div class="st-title">Lookup by address</div><p>The <b>Destination Address</b> is compared with the entries of the routing table; of the matching entries, the one with the <b>longest prefix</b> is chosen (longest prefix match) — this is written in Python in practical classes 11–12.</p></li>
+    <li><div class="st-title">Lookup by address</div><p>The <b>Destination Address</b> is compared with the entries in the routing table; among the matching entries the one with the <b>longest prefix</b> is chosen (longest prefix match). You will program this in Python in Practical classes 11–12.</p></li>
     <li><div class="st-title">Fragmenting if necessary</div><p>If the MTU of the outgoing interface is small and DF=0, the packet is fragmented; if DF=1 it is discarded and an ICMP “Fragmentation needed” is sent.</p></li>
     <li><div class="st-title">The checksum is recalculated and the packet is sent</div><p>Because the TTL changed, the checksum is updated; the packet is placed into a new link frame and passed to the next hop. The source and destination IP <b>do not change</b> (NAT is the exception — Lecture 15).</p></li>
   </ol>
@@ -1109,7 +1109,7 @@ else:
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-terminal:</span><b>tracert</b>Is the Internet “slow”? <code>tracert kun.uz</code> shows at which hop the delay grows.</div>
-    <div><span class="e">:ik-telefon:</span><b>Mobile operator</b>In many mobile networks phones are already given an IPv6 address — check it in the settings.</div>
+    <div><span class="e">:ik-telefon:</span><b>Mobile operator</b>In many mobile networks phones are already given IPv6 addresses; check in your settings.</div>
     <div><span class="e">:ik-oyin:</span><b>Online games</b>Through the DSCP field, game and voice traffic can be given priority — the “ping” drops.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
@@ -1160,7 +1160,7 @@ else:
     <li>Decode every field of the IPv4 header (hex) in your variant by hand and build a table; check the checksum by hand (or with a Python program you wrote yourself).</li>
     <li>Solve the fragmentation problem of your variant: Total Length, Offset and MF for all fragments.</li>
     <li>Write the IPv6 address of your variant in its short and full forms.</li>
-    <li>On your computer get the results of <code>ipconfig /all</code> (or <code>ip addr</code>) and <code>tracert</code>: write a short comment on your IPv4/IPv6 addresses, the gateway and the number of hops.</li>
+    <li>On your own computer, get the output of <code>ipconfig /all</code> (or <code>ip addr</code>) and <code>tracert</code>: write a short comment on your IPv4/IPv6 addresses, gateway and number of hops.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Header: 4500 0054 a1b2 4000 4001 0000 c0a8 0a05 0808 0808. Fragmentation: 3200 bytes, MTU 1500. IPv6: 2001:0db8:0001:0000:0000:0000:0000:00ff",

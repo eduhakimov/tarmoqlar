@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the components of the client-server architecture and the “request → response” cycle</li><li>explain the concepts of a socket (IP:port), a server program and service ports with examples</li><li>explain the pure and hybrid types of P2P networks and the working principle of BitTorrent (pieces, seeder, tracker)</li><li>compare the two architectures by resource management, scalability, security and field of use</li><li>calculate file distribution time (D<sub>cs</sub> and D<sub>P2P</sub>) with formulas and interpret the result</li><li>justify the choice of a suitable architecture for a real service (Telegram, Zoom, Steam, my.gov.uz…)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The structure and working principles of client-server and peer-to-peer network architectures</li><li>Comparing the two architectures by resource management, scalability, security and field of use</li></ol></div></div><div class="pyto"><p>In this lesson there are two “metro lines”: one takes every passenger to one central station (the server), and on the other every station carries passengers itself (P2P). Change the numbers in the simulators and find out for yourself when each line gets jammed.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the components of the client-server architecture and the “request → response” cycle</li><li>explain the concepts of a socket (IP:port), a server program and service ports with examples</li><li>explain the pure and hybrid types of P2P networks and the working principle of BitTorrent (pieces, seeder, tracker)</li><li>compare the two architectures by resource management, scalability, security and field of use</li><li>calculate file distribution time (D<sub>cs</sub> and D<sub>P2P</sub>) with formulas and interpret the result</li><li>justify the choice of a suitable architecture for a real service (Telegram, Zoom, Steam, my.gov.uz…)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The structure and working principles of client-server and peer-to-peer network architectures</li><li>Comparing the two architectures by resource management, scalability, security and field of use</li></ol></div></div><div class="pyto"><p>In this lesson there are two “metro lines”: one takes every passenger to one central station (the server), and on the other every station carries passengers itself (P2P). Change the numbers in the simulators and find out for yourself when each line gets jammed.</p></div></section>
 <div class="hook"><b class="q">Why does the official site “freeze” on the day a new game is released, while a torrent, on the contrary, gets faster?</b><p>On the official site, one server (or a group of servers) gives the file to <b>everybody</b>: the more downloaders there are, the lower the speed each of them gets. In a torrent, every downloader <b>also passes on the pieces it has received to others</b>: the more people there are, the more distributors there are. The same file, the same Internet — but a different architecture, and the result is completely the opposite. Today we will prove why with formulas and a simulator.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -724,7 +724,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </figure>
 
   <h3>Client-server architecture</h3>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>The client-server architecture</strong> is a model in which the roles of a network application are strictly separated: the <b>server</b>, always switched on, waits for requests at a known address and port, and the <b>clients</b> send it a request when needed and receive a response. Clients usually do not communicate directly with one another.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Client–server architecture</strong> is a model in which the roles in a network application are strictly separated: the <b>server</b> is always on and waits for requests at a known address and port, while <b>clients</b> send it a request when they need to and receive a response. Clients usually do not communicate with each other directly.</p></div>
   <p>A real-life example: you log in to HEMIS and look at your grades. Your browser (the client) sends the university server the request “give me this student’s grades”; the server takes the grades from the database and returns them as an HTML page. Your groupmate’s browser does not “know” your browser at all — both of you talk only to the server.</p>
 
   <h4>Main features of client-server</h4>
@@ -734,7 +734,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
 
   <h4>The life path of one request</h4>
-  <p>From the moment you type <code>hemis.adu.uz</code> in the browser and press Enter until the page opens, the following stages take place. Each of them is studied separately in later lessons — for now just look at the overall picture.</p>
+  <p>From the moment you type <code>hemis.adu.uz</code> into the browser and press Enter until the page opens, the following stages take place. Each of them is studied separately in later lessons; for now, look at the big picture.</p>
   <ol class="steps">
     <li><div class="st-title">Turning a name into an address (DNS)</div><p>The client asks a DNS server for the IP address of the domain name. This is also a small client-server exchange (Lecture 15).</p></li>
     <li><div class="st-title">Establishing a connection (TCP)</div><p>The client asks to connect to the server’s <b>port 443</b>. On the client side the operating system chooses a temporary port, for example 51834 (Lecture 12).</p></li>
@@ -825,8 +825,8 @@ while True:
       <button class="btn sm m10-reset" type="button">Reset</button>
     </div>
     <div class="m10-grid"></div>
-    <div class="m10-stat">Tick: <span class="m10-big m10-t">0</span>   Mode: <b class="m10-rej">Client-server</b>
-<span class="m10-log">The results are collected here.</span></div>
+    <div class="m10-stat">Tick: <span class="m10-big m10-t">0</span>   Mode: <b class="m10-rej">Client–server</b>
+<span class="m10-log">Results are collected here.</span></div>
   </div>
   <script>
   (function(){

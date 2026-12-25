@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "DHCP协议与动态寻址", "lead": "你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 <b>DHCP</b> 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，了解 IP 地址的“租约”是如何续订的，并弄清为什么计算机有时会得到 169.254.x.x 这样的怪地址。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口", "能够说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）", "能够描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）", "能够计算租期以及 T1（续订）和 T2（重新绑定）计时器", "能够读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）", "能够解释为什么需要 DHCP relay agent", "能够用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模"], "plan": ["DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理", "DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "DHCP协议与动态寻址", "lead": "你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 <b>DHCP</b> 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，了解 IP 地址的“租约”是如何续订的，并弄清为什么计算机有时会得到 169.254.x.x 这样的怪地址。", "duration": "2 个学时（80 分钟）", "goals": ["解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口", "说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）", "描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）", "计算租期以及 T1（续订）和 T2（重新绑定）计时器", "读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）", "解释为什么需要 DHCP relay agent", "用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模"], "plan": ["DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理", "DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 <b>DHCP</b> 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，了解 IP 地址的“租约”是如何续订的，并弄清为什么计算机有时会得到 169.254.x.x 这样的怪地址。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 14</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 租来的IP地址</span>
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口</li><li>能够说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）</li><li>能够描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）</li><li>能够计算租期以及 T1（续订）和 T2（重新绑定）计时器</li><li>能够读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）</li><li>能够解释为什么需要 DHCP relay agent</li><li>能够用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理</li><li>DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程</li></ol></div></div><div class="pyto"><p>把 DHCP 想象成租房：服务器是房东，IP 地址是房子，租期是合同。如果你不及时续约，房子就会租给别人 :ik-uy:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口</li><li>说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）</li><li>描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）</li><li>计算租期以及 T1（续订）和 T2（重新绑定）计时器</li><li>读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）</li><li>解释为什么需要 DHCP relay agent</li><li>用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理</li><li>DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程</li></ol></div></div><div class="pyto"><p>把 DHCP 想象成租房：服务器是房东，IP 地址是房子，租期是合同。如果你不及时续约，房子就会租给别人 :ik-uy:</p></div></section>
 <div class="hook"><b class="q">为什么 200 名学生同时连接 Wi-Fi，也没有人的 IP 地址会冲突？</b><p>如果每个学生都手动输入 IP 地址，肯定会有人选中邻居的地址，结果两人的网络都会断掉。而在大学网络里，由一台服务器（通常就是路由器本身）用一本“账本”记录所有地址：哪个地址分给了谁，到什么时候为止。管这本账的协议就是 <b>DHCP</b>。它运行得如此之好，以至于大多数人甚至不知道它的存在。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"DHCP (Dynamic Host Configuration Protocol)","d":"自动向网络中的设备分发 IP 地址及其他设置的协议 (RFC 2131)。UDP：服务器——67 端口，客户端——68 端口。"},
    {"t":"动态编址","d":"IP 地址不是手动设置的，而是由服务器临时（以租约方式）分配给设备。"},
@@ -686,7 +686,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="DHCP 的任务" data-sub="主题 14.1">
   <h2>DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理</h2>
-  <p class="lead-p">计算机要在网络中工作，至少需要四项设置：<b>IP 地址</b>、<b>网络掩码</b>、<b>默认网关</b>和 <b>DNS 服务器</b>。可以在每台设备上手动输入（静态），但在拥有数百台笔记本电脑和手机的网络里，这是不可能的。DHCP 把这项工作自动化了。</p>
+  <p class="lead-p">计算机要在网络中工作，至少需要四项设置：<b>IP地址</b>、<b>子网掩码</b>、<b>默认网关</b>和<b>DNS服务器</b>。可以在每台设备上手动输入（静态配置），但在有数百台笔记本和手机的网络里这是做不到的。DHCP把这项工作自动化了。</p>
 
   <div class="callout def"><span class="ct">定义</span><p><strong>DHCP (Dynamic Host Configuration Protocol)</strong>是一种按客户端-服务器模型工作的应用层协议，它为接入网络的设备自动分配 IP 地址和网络设置，并且是<b>临时的（以租约方式）</b>。传输层使用 <b>UDP</b>：服务器监听 <b>67</b> 端口，客户端监听 <b>68</b> 端口。DHCP 是旧的 BOOTP 协议的扩展。</p></div>
 
@@ -697,7 +697,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>静态编址与动态编址</h3>
   <div class="table-wrap"><div class="cap">表 14.1 手动分配与自动分配的比较</div>
-  <table><thead><tr><th>标准</th><th>静态（手动）</th><th>动态 (DHCP)</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>静态（手动）</th><th>动态 (DHCP)</th></tr></thead><tbody>
     <tr><td>配置</td><td>在每台设备上分别进行</td><td>一次——在服务器上</td></tr>
     <tr><td>出错概率</td><td>高（IP 冲突、掩码错误）</td><td>低</td></tr>
     <tr><td>地址稳定性</td><td>普遍型</td><td>可能改变（有预留时——固定）</td></tr>
@@ -763,7 +763,7 @@ Router# show ip dhcp binding               <span class="tc">! berilgan ijaralar<
   <p class="lead-p">DHCP 就像找租房：你发出广告（“我要租房”），房东们提出方案，你选定一个，房主确认“成交”。这四个步骤简称 <b>DORA</b>。</p>
 
   <div class="table-wrap"><div class="cap">表 14.2 DORA 消息（无 relay，在同一网络中）</div>
-  <table><thead><tr><th>步骤</th><th>发送方 → 接收方</th><th>源 IP → 目的 IP</th><th>内容</th></tr></thead><tbody>
+  <table><thead><tr><th>单步</th><th>发送方 → 接收方</th><th>源 IP → 目的 IP</th><th>内容</th></tr></thead><tbody>
     <tr><td><b>D</b>iscover</td><td>客户端 → 所有设备</td><td><code>0.0.0.0:68 → 255.255.255.255:67</code></td><td>“我需要一个 IP！”其中包含客户端的 MAC 地址 (chaddr) 和事务编号 (xid)</td></tr>
     <tr><td><b>O</b>ffer</td><td>服务器 → 客户端</td><td><code>192.168.1.1:67 → 所提供的 IP 或广播</code></td><td>“我给你提供 192.168.1.105”+ 掩码、网关、DNS、租期</td></tr>
     <tr><td><b>R</b>equest</td><td>客户端 → 所有设备</td><td><code>0.0.0.0:68 → 255.255.255.255:67</code></td><td>“我接受这台服务器的方案”（Server Identifier 选项）。广播——让其他服务器也知道它们的方案被拒绝了</td></tr>
@@ -855,7 +855,7 @@ Router# show ip dhcp binding               <span class="tc">! berilgan ijaralar<
     <li><div class="st-title">L——租约到期</div><p>如果没有人应答，客户端就放弃该地址，并从头开始 DORA。</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">表 14.3 DHCP 的附加消息</div>
-  <table><thead><tr><th>消息</th><th>由谁发送</th><th>何时</th></tr></thead><tbody>
+  <table><thead><tr><th>消息</th><th>由谁发送</th><th>适用场合</th></tr></thead><tbody>
     <tr><td><code>DHCPNAK</code></td><td>服务器</td><td>无法分配客户端请求的地址（例如笔记本电脑被移到了另一个网络，却还在请求旧地址）</td></tr>
     <tr><td><code>DHCPDECLINE</code></td><td>客户端</td><td>分配到的地址在 ARP 检查中发现已被占用</td></tr>
     <tr><td><code>DHCPRELEASE</code></td><td>客户端</td><td>客户端主动放弃地址（<code>ipconfig /release</code>）</td></tr>
@@ -1075,7 +1075,7 @@ for _ in range(n):
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>家里的 Wi-Fi</b>路由器内部有一个小型 DHCP 服务器：手机、电视和笔记本电脑自动获得地址。</div>
-    <div><span class="e">:ik-bino:</span><b>大学</b>一台中央 DHCP 服务器，加上每栋楼路由器上的 relay agent——一本“账本”管理成千上万台设备。</div>
+    <div><span class="e">:ik-bino:</span><b>大学</b>一台中央DHCP服务器，加上每栋楼路由器上的中继代理——几千台设备共用一本“登记簿”。</div>
     <div><span class="e">:ik-avtobus:</span><b>机场 / 汽车站的 Wi-Fi</b>租期很短（几小时）：乘客来去很快，地址必须尽快释放。</div>
   </div>
   <div class="w-match" data-title="DHCP 消息与任务"><script type="application/json">
@@ -1119,15 +1119,15 @@ for _ in range(n):
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“DHCP、ICMP、NAT 和 IPv6 技术在网络中的作用。”</b>（6 学时；本课涉及 DHCP 部分）。</p>
   <ol class="num-list">
-    <li>根据 <code>ipconfig /all</code> 的结果计算租期，并把 T1 和 T2 的时间写成精确的钟点。</li>
-    <li>执行 <code>ipconfig /release</code> 和 <code>ipconfig /renew</code>，在 Wireshark 中捕获 DORA 消息（过滤器：<code>dhcp</code>）；把每条消息的源/目的 IP 和 MAC 地址记入表格。</li>
+    <li>根据<code>ipconfig /all</code>的输出计算租期，并写出T1和T2对应的具体钟点。</li>
+    <li>执行<code>ipconfig /release</code>和<code>ipconfig /renew</code>，并在Wireshark中（过滤器：<code>dhcp</code>）抓取DORA报文；把每条报文的源/目的IP地址和MAC地址填入表格。</li>
     <li>为你的方案设计 DHCP 方案：说明地址池、排除、预留、选项和租期的理由。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["教研室机房：30 台 PC、2 台打印机、1 台投影仪——192.168.10.0/24 的 DHCP 规划。","宿舍 Wi-Fi：400 名学生，每人 2 台设备——计算地址池大小和租期。","小型办公室（Uzum 商店的分店）：15 台收银机、3 台服务器、单独的访客 Wi-Fi——两个地址池的规划。","图书馆：3 层楼、3 个 VLAN、一台中央 DHCP 服务器——relay agent 的方案与配置。","咖啡馆的访客 Wi-Fi：分析租期为 2 小时和 24 小时时地址池的不足。","Python：把 DHCP 服务器建模为一个类（discover、request、release、老化）。","Wireshark：把 DHCP 消息中的选项（1、3、6、51、53、54）整理进表格并加以说明。","Cisco Packet Tracer：在路由器上配置 DHCP 地址池，并向 4 台 PC 分发地址（附截图）。","关于人为制造 APIPA 状态（断开 DHCP 服务器）并恢复的指南。","关于 DHCP Snooping 和 rogue DHCP 攻击的 1 页分析，附示意图。","DHCPv4 与 DHCPv6 / SLAAC 差异的对比表。","针对学校：5 间教室，每间 25 台计算机——地址池和预留规划。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>方案或程序完整且正确（地址池、选项、租期已计算）</td><td>2</td></tr>
     <tr><td>DORA 与租约过程解释正确</td><td>1</td></tr>
     <tr><td>附上了截图 / Wireshark 记录或代码</td><td>1</td></tr>
@@ -1142,7 +1142,7 @@ for _ in range(n):
     <div><b>动态编址</b>地址是临时的，以租约方式分配；冲突少，管理集中。</div>
     <div><b>服务器设置</b>地址池、排除、预留、选项、租期。</div>
     <div><b>DORA</b>Discover (bc) → Offer → Request (bc) → ACK；拒绝——NAK。</div>
-    <div><b>租约</b>T1 = 50%（单播），T2 = 87.5%（广播），L——地址被归还。</div>
+    <div><b>租约</b>T1 = 50%（单播），T2 = 87.5%（广播），L——地址被收回。</div>
     <div><b>Relay</b>ip helper-address——一台服务器为多个网络服务。</div>
     <div><b>诊断</b>ipconfig /all、/release、/renew；169.254.x.x——没有服务器。</div>
     <div><b>安全</b>防范 rogue DHCP——DHCP Snooping。</div>

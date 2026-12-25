@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。", "duration": "2 个学时（80 分钟）", "goals": ["你能够在子网掩码和前缀（/n）两种写法之间相互转换", "你能够对 IP 地址和掩码做 AND 运算，手工求出网络地址", "你能够用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围", "你能够根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数", "你能够把网络划分为等大小的子网，并列出完整的子网表", "你能够通过计算说明两个地址是否在同一个子网中"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。", "duration": "2 个学时（80 分钟）", "goals": ["在子网掩码和前缀（/n）两种写法之间相互转换", "对 IP 地址和掩码做 AND 运算，手工求出网络地址", "用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围", "根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数", "把网络划分为等大小的子网，并列出完整的子网表", "通过计算说明两个地址是否在同一个子网中"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,18 +656,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 3</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 一个网络，多个网段</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够在子网掩码和前缀（/n）两种写法之间相互转换</li><li>你能够对 IP 地址和掩码做 AND 运算，手工求出网络地址</li><li>你能够用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围</li><li>你能够根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数</li><li>你能够把网络划分为等大小的子网，并列出完整的子网表</li><li>你能够通过计算说明两个地址是否在同一个子网中</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>子网划分（Subnetting）——将网络划分为较小的网段</li></ol></div></div><div class="pyto"><p>这节课请把计算器放一边！先手算，再用 Python 题目或小部件检验。在考试和实际工作中最能帮到你的是 <b>魔数</b>：256 − 掩码中的“关键”八位组。在实践课 4 中，我们的 VLSM 正是建立在这项技能之上。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>在子网掩码和前缀（/n）两种写法之间相互转换</li><li>对 IP 地址和掩码做 AND 运算，手工求出网络地址</li><li>用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围</li><li>根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数</li><li>把网络划分为等大小的子网，并列出完整的子网表</li><li>通过计算说明两个地址是否在同一个子网中</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>子网划分（Subnetting）——将网络划分为较小的网段</li></ol></div></div><div class="pyto"><p>这节课请把计算器放一边！先手算，再用 Python 题目或小部件检验。在考试和实际工作中最能帮到你的是 <b>魔数</b>：256 − 掩码中的“关键”八位组。在实践课 4 中，我们的 VLSM 正是建立在这项技能之上。</p></div></section>
 <div class="hook"><b class="q">为什么一个大网络不好？</b><p>假设宿舍里的 500 部手机、教务处的财务计算机和图书馆的打印机都在同一个网络里：每条广播消息所有人都能听到（网络很“嘈杂”），一个学生的病毒很容易传到财务室，而排查故障就像大海捞针。地铁也不是一条巨大的线路，而是分成了若干条线路。今天我们就学习如何把网络同样地分成“线路”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Subnetting（划分子网）","d":"通过“借用”一部分主机位，把一个 IP 网络划分为若干较小的网络（子网）。"},
    {"t":"子网掩码（subnet mask）","d":"一个 32 位数：左边是连续的 1（网络部分），右边是 0（主机部分）。例如 255.255.255.192。"},
@@ -710,7 +710,7 @@ n = ipaddress.ip_network(<span class="ts">"192.168.10.77/26"</span>, strict=<spa
 
 <section class="sec" data-toc="子网划分：第 1 次课" data-sub="实践 3">
   <h2>子网划分（Subnetting）——将网络划分为较小的网段</h2>
-  <div class="callout info"><span class="ct">第 1 次课 · 基础</span><p>这是子网划分两次课中的 <b>第一次</b>：掩码、AND、魔数和等大小（FLSM）划分——全部手算。<b>第 2 次课（实践课 4）</b>将讲授不同大小的子网（VLSM）、大学项目、点对点链路、路由器控制台和故障排查。</p></div>
+  <div class="callout info"><span class="ct">第 1 次课 · 基础</span><p>这是子网划分两次课中的<b>第一次</b>：掩码、AND运算、魔法数以及等长子网划分（FLSM）——全部手工完成。<b>第2次课（实践课4）</b>学习变长子网（VLSM）、大学网络项目、点对点链路、路由器控制台和故障排查。</p></div>
 
   <h3>示例任务 1. 192.168.10.77/26 在哪个子网？（AND 方法）</h3>
   <ol class="steps">
@@ -740,7 +740,7 @@ n = ipaddress.ip_network(<span class="ts">"192.168.10.77/26"</span>, strict=<spa
   </ol>
   <div class="table-wrap"><div class="cap">表 3.2. 192.168.10.0/24 → 4 × /26</div>
   <table><thead><tr><th>№</th><th>网络</th><th>第一个主机</th><th>最后一个主机</th><th>广播（broadcast）</th><th>用于</th></tr></thead><tbody>
-    <tr><td>1</td><td>192.168.10.0/26</td><td>.1</td><td>.62</td><td>.63</td><td>教务处</td></tr>
+    <tr><td>1</td><td>192.168.10.0/26</td><td>.1</td><td>.62</td><td>.63</td><td>院办</td></tr>
     <tr><td>2</td><td>192.168.10.64/26</td><td>.65</td><td>.126</td><td>.127</td><td>机房</td></tr>
     <tr><td>3</td><td>192.168.10.128/26</td><td>.129</td><td>.190</td><td>.191</td><td>图书馆</td></tr>
     <tr><td>4</td><td>192.168.10.192/26</td><td>.193</td><td>.254</td><td>.255</td><td>访客 Wi-Fi</td></tr>
@@ -1045,7 +1045,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"/27 的掩码是什么？","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.255.248"],"a":0,"e":"27 − 24 = 3 位：128 + 64 + 32 = 224。"},
    {"q":"192.168.1.150/26 属于哪个网络？","o":["192.168.1.128","192.168.1.64","192.168.1.150","192.168.1.192"],"a":0,"e":"块大小 64：150 // 64 = 2 → 128。"},
    {"q":"需要从 /24 网络划分出至少 6 个子网。应使用哪个前缀？","o":["/27","/26","/29","/25"],"a":0,"e":"2^3 = 8 ≥ 6 → 24 + 3 = 27."},
@@ -1081,7 +1081,7 @@ else:
   ["192.168.20.0/24 → 4 个等大小子网；检验地址 192.168.20.150","192.168.30.0/24 → 每个至少 25 台主机；检验地址 192.168.30.99","10.10.10.0/24 → 8 个等大小子网；检验地址 10.10.10.77","172.16.0.0/16 → 4 个等大小子网；检验地址 172.16.130.5","192.168.100.0/24 → 每个至少 12 台主机；检验地址 192.168.100.200","10.0.0.0/22 → 4 个等大小子网；检验地址 10.0.2.130","172.20.0.0/20 → 每个至少 500 台主机；检验地址 172.20.9.9","192.168.5.0/24 → 6 个子网；检验地址 192.168.5.190","10.50.0.0/16 → 16 个等大小子网；检验地址 10.50.77.1","192.168.77.0/24 → 每个至少 60 台主机；检验地址 192.168.77.64","172.31.0.0/23 → 4 个等大小子网；检验地址 172.31.1.129","192.168.200.0/24 → 每个至少 5 台主机；检验地址 192.168.200.47"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>借用位、掩码和魔数都正确</td><td>1</td></tr>
     <tr><td>子网表手工列出，没有错误</td><td>2</td></tr>
     <tr><td>用 AND 正确分析了检验地址</td><td>1</td></tr>

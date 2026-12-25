@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the difference between static and dynamic routing and the types of dynamic protocols (distance vector, link-state, path vector)</li><li>carry out by hand the operating principle of RIP (hop metric, 30-second updates, 15-hop limit) and the Bellman–Ford update</li><li>explain step by step the link-state idea of OSPF, the cost metric and Dijkstra’s algorithm</li><li>explain the role of BGP between autonomous systems (AS) and the loop protection via AS_PATH</li><li>calculate and show why RIP and OSPF choose different paths in the same network</li><li>write the Bellman–Ford and Dijkstra algorithms in Python and pass the tests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Dynamic routing: the RIP, OSPF and BGP protocols</li></ol></div></div><div class="pyto"><p>Picture the two methods with a metro. RIP — the duty officer at each station hears only from neighbouring stations: “3 stations to Tashkent”. OSPF — every duty officer holds the whole metro map. BGP — the agreement between the metros of different cities. This is session 1; the continuation is in practical class 14.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the difference between static and dynamic routing and the types of dynamic protocols (distance vector, link-state, path vector)</li><li>carry out by hand the operating principle of RIP (hop metric, 30-second updates, 15-hop limit) and the Bellman–Ford update</li><li>explain step by step the link-state idea of OSPF, the cost metric and Dijkstra’s algorithm</li><li>explain the role of BGP between autonomous systems (AS) and the loop protection via AS_PATH</li><li>calculate and show why RIP and OSPF choose different paths in the same network</li><li>write the Bellman–Ford and Dijkstra algorithms in Python and pass the tests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Dynamic routing: the RIP, OSPF and BGP protocols</li></ol></div></div><div class="pyto"><p>Picture the two methods with a metro. RIP — the duty officer at each station hears only from neighbouring stations: “3 stations to Tashkent”. OSPF — every duty officer holds the whole metro map. BGP — the agreement between the metros of different cities. This is session 1; the continuation is in practical class 14.</p></div></section>
 <div class="hook"><b class="q">There are hundreds of thousands of routers on the Internet — who writes their tables?</b><p>Nobody. If every path had to be written by hand as in practical classes 11–12, the Internet would not work for a single day: whenever a cable broke, thousands of administrators around the world would have to rewrite tables. Instead, routers send each other messages through <b>routing protocols</b> — “these are the networks I know and this is how far they are” — and update their tables themselves. Today we listen in on this “conversation”.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -687,7 +687,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="table-wrap"><div class="cap">Table 13.1. The three protocols at a glance</div>
   <table><thead><tr><th></th><th>RIP (v2)</th><th>OSPF (v2)</th><th>BGP (v4)</th></tr></thead><tbody>
     <tr><td>Type</td><td>Distance vector</td><td>Link-state</td><td>Path vector</td></tr>
-    <tr><td>Where used</td><td>Inside a small AS (IGP)</td><td>Inside large corporate and provider networks (IGP)</td><td>Between ASes — the “backbone” of the Internet (EGP)</td></tr>
+    <tr><td>Where</td><td>Inside a small AS (IGP)</td><td>Inside large corporate and provider networks (IGP)</td><td>Between ASes — the “backbone” of the Internet (EGP)</td></tr>
     <tr><td>Metric</td><td>Hop count (1–15; 16 = unreachable)</td><td>Cost = reference bandwidth / link bandwidth</td><td>Attributes and policy (LOCAL_PREF, AS_PATH length…)</td></tr>
     <tr><td>Algorithm</td><td>Bellman–Ford</td><td>Dijkstra (SPF)</td><td>Path vector + policy rules</td></tr>
     <tr><td>Updates</td><td>The whole table to the neighbours every 30 seconds</td><td>Hello packets (usually 10 s); on a change — only the changed LSA</td><td>TCP session (port 179); on a change — only the update</td></tr>
@@ -817,7 +817,7 @@ R1# show ip route rip                         <span class="tc"># R 192.168.3.0/2
     </style>
     <h4 style="margin-top:0">:ik-xarita: OSPF: Dijkstra (SPF) algorithm</h4>
     <div class="a13-src"></div>
-    <div class="row"><button class="btn sm primary a13-sstep" type="button">Step ▶</button><button class="btn sm a13-sall" type="button">Run to the end</button></div>
+    <div class="row"><button class="btn sm primary a13-sstep" type="button">Step ▶</button><button class="btn sm a13-sall" type="button">Run to end</button></div>
     <svg viewBox="0 0 680 300" class="a13-ssvg" role="img" aria-label="Dijkstra graph"></svg>
     <table class="a13-tab"></table>
     <div class="a13-log"></div>
@@ -1151,7 +1151,7 @@ for d in sorted(g):
     <tr><td>“OSPF cost is the link length (km)”</td><td>Cost is inversely related to bandwidth (reference / speed), and the administrator can also change it by hand</td></tr>
     <tr><td>“Once a dynamic protocol is enabled, static routes are unnecessary”</td><td>In many networks both are used together: for example a static default route to the Internet and OSPF inside</td></tr>
     <tr><td>“BGP always chooses the shortest AS_PATH”</td><td>Policy first (LOCAL_PREF and others); the AS_PATH length is a later criterion</td></tr>
-    <tr><td>“In Dijkstra the first neighbour encountered immediately becomes permanent”</td><td>The one that becomes permanent is the node with the <b>smallest distance</b> among all the tentative ones</td></tr>
+    <tr><td>“In Dijkstra the first neighbour encountered immediately becomes permanent”</td><td>The node to be made permanent is the one with the <b>smallest distance</b> among all tentative nodes</td></tr>
     <tr><td>“A plain mask is written in the OSPF network command”</td><td>A wildcard mask: /24 → 0.0.0.255, /30 → 0.0.0.3</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-7" data-bug data-title="Bug hunt: OSPF cost" data-desc="The program must compute the OSPF cost from the reference and the speeds (integer part, at least 1). There are 3 bugs." data-stdin="100\n10 1000">
@@ -1174,7 +1174,7 @@ for t in input().split():
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: RIP and OSPF — one network, two decisions</h3>
-    <p>The program reads the network (links and costs) and a root router, and for each destination determines through which <b>neighbour</b> RIP (fewest hops) and OSPF (lowest cost) would send. Format: «D: RIP -> Q1 (H hop) | OSPF -> Q2 (cost C)», with « *» appended if the neighbours differ. On a tie — the alphabetically earlier neighbour. Destinations in alphabetical order. <span class="xp">+70 XP</span></p>
+    <p>The program must read the network (links and costs) and the root router, and for each destination determine through which <b>neighbour</b> RIP (fewest hops) and OSPF (lowest cost) send. Format: “D: RIP -> Q1 (H hop) | OSPF -> Q2 (cost C)”, with “ *” at the end if the neighbours differ. In a tie, take the neighbour that comes first alphabetically. Destinations in alphabetical order. <span class="xp">+70 XP</span></p>
     <p><b>Hint:</b> Run Dijkstra twice — once with every link weight 1, once with the real cost. If you put the triple (distance, first_neighbour, node) into the heap, ties are resolved alphabetically by themselves.</p>
     <div class="w-py" id="py-8" data-title="RIP vs OSPF comparator" data-stdin="8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1297,7 +1297,7 @@ for d in sorted(g):
     <div><b>Bellman–Ford</b>min (cost to the neighbour + the neighbour’s distance).</div>
     <div><b>Dijkstra</b>Make the smallest tentative node permanent, update the neighbours.</div>
     <div><b>Different “minds”</b>In the same network RIP and OSPF may choose different paths.</div>
-    <div><b>Next step</b>Practical class 14 (session 2): counting to infinity, reconvergence, BGP policy, faults.</div>
+    <div><b>Next step</b>Practical class 14 (class 2): count to infinity, reconvergence, BGP policy, faults.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "ICMP和ARP协议的工作原理", "lead": "你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）", "能够读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里", "能够通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制", "能够逐步描述 ARP 请求（广播）和应答（单播）的过程", "能够读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化", "能够判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模", "能够说出 ARP 欺骗的危险以及防范方法"], "plan": ["ICMP 协议在网络诊断和传递服务消息中的作用", "借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "ICMP和ARP协议的工作原理", "lead": "你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。", "duration": "2 个学时（80 分钟）", "goals": ["解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）", "读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里", "通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制", "逐步描述 ARP 请求（广播）和应答（单播）的过程", "读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化", "判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模", "说出 ARP 欺骗的危险以及防范方法"], "plan": ["ICMP 协议在网络诊断和传递服务消息中的作用", "借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 13</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 谁在？请回答！</span>
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）</li><li>能够读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里</li><li>能够通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制</li><li>能够逐步描述 ARP 请求（广播）和应答（单播）的过程</li><li>能够读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化</li><li>能够判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模</li><li>能够说出 ARP 欺骗的危险以及防范方法</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>ICMP 协议在网络诊断和传递服务消息中的作用</li><li>借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合</li></ol></div></div><div class="pyto"><p>今天的课是“诊断日”。在每个模拟器中，先自己做出预测：数据包会去哪儿，谁会应答？然后点击按钮检验。这个习惯以后会帮你快速找到真实的网络故障 :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）</li><li>读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里</li><li>通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制</li><li>逐步描述 ARP 请求（广播）和应答（单播）的过程</li><li>读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化</li><li>判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模</li><li>说出 ARP 欺骗的危险以及防范方法</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>ICMP 协议在网络诊断和传递服务消息中的作用</li><li>借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合</li></ol></div></div><div class="pyto"><p>今天的课是“诊断日”。在每个模拟器中，先自己做出预测：数据包会去哪儿，谁会应答？然后点击按钮检验。这个习惯以后会帮你快速找到真实的网络故障 :ik-quti:</p></div></section>
 <div class="hook"><b class="q">为什么第一次 ping 有时会以“Request timed out”开头，而后面的却都正常？</b><p>如果从刚开机的计算机向旁边的打印机发送 <code>ping</code>，有时第一个回复会延迟或丢失。原因很简单：计算机<b>还不知道打印机的 MAC 地址</b>。它先向整个局域网喊一声“谁是 192.168.1.40？”（ARP），收到回答之后才发送 ICMP 数据包。学完本课，你将在模拟器中亲眼看到这两个协议是如何“合作”的。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"ICMP (Internet Control Message Protocol)","d":"在 IP 网络中传送服务消息和错误消息的协议。它携带的不是用户数据，而是“数据包未送达”“TTL 已耗尽”之类的消息。"},
    {"t":"Echo Request / Echo Reply","d":"ICMP 的 8 型（请求）和 0 型（应答）。<code>ping</code> 命令用的正是这一对。"},
@@ -741,7 +741,7 @@ Ping statistics for 8.8.8.8:
 Approximate round trip times in milli-seconds:
     Minimum = 33ms, Maximum = 41ms, Average = 35ms</pre></div>
   <div class="table-wrap"><div class="cap">表 13.2 “翻译”ping 的消息</div>
-  <table><thead><tr><th>屏幕上</th><th>含义</th><th>怎么办</th></tr></thead><tbody>
+  <table><thead><tr><th>屏幕上</th><th>含义</th><th>应该怎么做</th></tr></thead><tbody>
     <tr><td><code>Reply from … time=34ms</code></td><td>收到了 Echo Reply，连通正常</td><td>一切正常；留意时间的大小</td></tr>
     <tr><td><code>Request timed out.</code></td><td>在规定时间内没有收到应答</td><td>主机已关机、防火墙拦截了 ICMP，或数据包丢失</td></tr>
     <tr><td><code>Reply from 192.168.1.1: Destination host unreachable.</code></td><td>路由器（或你自己的计算机）找不到通往该主机的路径——ICMP type 3</td><td>地址对吗？主机在这个网络里吗？</td></tr>
@@ -816,7 +816,7 @@ over a maximum of 30 hops:
     draw();
   })();
   </script>
-  <div class="callout note"><span class="ct">注意</span><p>模拟器中的 198.51.100.x 和 203.0.113.x 是专为文档和教学示例保留的地址 (RFC 5737)。真实路径会因运营商而异。如果 tracert 中出现 <code>*</code> 符号，说明那个路由器被配置为不发送 ICMP 应答，这并不总是故障。</p></div>
+  <div class="callout note"><span class="ct">说明</span><p>模拟器中的 198.51.100.x 和 203.0.113.x 是专为文档和教学示例保留的地址 (RFC 5737)。真实路径会因运营商而异。如果 tracert 中出现 <code>*</code> 符号，说明那个路由器被配置为不发送 ICMP 应答，这并不总是故障。</p></div>
 
   <h3>ICMP 还有哪些用途？</h3>
   <div class="grid c3">
@@ -841,7 +841,7 @@ over a maximum of 30 hops:
   <h2>借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合</h2>
   <p class="lead-p">想象一下：在宿舍里你知道房间号（IP），但要把信交给人，还得认出这个人的脸（MAC）。你走到走廊里喊一声“312 房间住的是谁？”——只有那个人会回答“是我！”。ARP 的工作方式正是这样。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>ARP (Address Resolution Protocol)</strong>是在局域网（同一链路网段）中确定已知 IPv4 地址的设备的 MAC 地址的协议。原因是：传送以太网和 Wi-Fi 帧需要 <b>MAC 地址</b>，而应用程序使用的是 <b>IP 地址</b>。ARP 就是这两个世界之间的“翻译”。ARP 消息直接放在以太网帧中（EtherType <code>0x0806</code>），而不是放在 IP 数据包中。在 IPv6 中，ARP 的位置由基于 ICMPv6 的 <b>Neighbor Discovery</b> 取代。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>ARP（Address Resolution Protocol，地址解析协议）</strong>是在本地网络（同一链路网段）中，根据已知的IPv4地址查出设备MAC地址的协议。原因是：传送Ethernet和Wi-Fi帧需要<b>MAC地址</b>，而应用程序使用的是<b>IP地址</b>。ARP就是这两个世界之间的“翻译”。ARP报文直接装入Ethernet帧（EtherType <code>0x0806</code>），而不是装入IP数据包。在IPv6中，基于ICMPv6的<b>Neighbor Discovery</b>（邻居发现）取代了ARP。</p></div>
 
   <h3>ARP 逐步解析</h3>
   <ol class="steps">
@@ -963,7 +963,7 @@ Interface: 192.168.1.10 --- 0x7
   224.0.0.251           01-00-5e-00-00-fb     static
   255.255.255.255       ff-ff-ff-ff-ff-ff     static</pre></div>
   <div class="table-wrap"><div class="cap">表 13.3 arp -a 的列和条目</div>
-  <table><thead><tr><th>条目</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>记录</th><th>说明</th></tr></thead><tbody>
     <tr><td><code>Interface: 192.168.1.10 --- 0x7</code></td><td>显示的是哪块网卡的缓存（若有多块网卡，则每块各有一张表）</td></tr>
     <tr><td><code>dynamic</code></td><td>通过 ARP 学到，过一段时间会老化</td></tr>
     <tr><td><code>static</code></td><td>手动或由系统设置，不会老化。广播地址（<code>.255</code>）和组播地址（<code>224.x.x.x</code> → <code>01-00-5e-…</code>）就在这里</td></tr>
@@ -1187,7 +1187,7 @@ if not topildi:
   ["tracert: google.com——分析跳数、最慢的一跳以及出现“*”的行。","tracert：my.gov.uz——分析乌兹别克斯坦境内的路由；将各跳与国际路径进行比较。","ping -n 20 8.8.8.8 和 ping -n 20 1.1.1.1：在表格中比较平均 RTT 和丢包情况。","ping -l 1472 -f 8.8.8.8：通过改变数据包大小直到收到“Packet needs to be fragmented”消息，来确定 MTU。","ping 家庭网络中的所有设备（手机、电视、打印机），从 arp -a 中查出它们的 MAC 地址，并查明制造商 (OUI)。","Python：把 ICMP Type/Code 表写成字典，并为用户输入的一对值输出说明的程序。","Python：读取 tracert 结果（文本）并找出延迟最大的一跳的程序。","Python：把 ARP 缓存模型（add/get/老化）写成一个类 (class)。","Wireshark：用“arp”过滤器抓包 5 分钟；统计 Request 和 Reply 的数量，检查是否存在免费 ARP。","画出 ARP 欺骗攻击的示意图，并解释 Dynamic ARP Inspection 如何防护（1 页）。","ping 和 tracert 的 Windows 版本与其 Linux 对应命令（ping、traceroute、mtr）的对比表。","为学院机房编写一份“用 ping/arp 排查故障”的指南（5–7 步）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>任务完整完成，附上了命令结果（截图或代码）</td><td>2</td></tr>
     <tr><td>ICMP/ARP 消息解读正确（类型、代码、方向）</td><td>1</td></tr>
     <tr><td>结论有依据，并用表格或示意图呈现</td><td>1</td></tr>

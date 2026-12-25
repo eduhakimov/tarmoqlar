@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "网络身份验证与授权", "lead": "为什么大学 Wi-Fi 要登录，而访客网络不用？为什么银行应用明明知道密码，还要等短信验证码？在本课程的最后一次实践课上，我们来搭建 AAA 系统，管理<b>谁在进入</b>网络（身份认证）、<b>能做什么</b>（授权）以及<b>做了什么</b>（审计）：RADIUS 与 TACACS+、802.1X、加盐哈希和一次性验证码——最后是贯穿整门课程的 capstone 综合审计。", "duration": "2 个学时（80 分钟）", "goals": ["你能区分标识、身份认证、授权和审计（AAA）这几个阶段", "你能解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码", "你能论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希", "你能从端口、加密和功能方面比较 RADIUS 与 TACACS+", "你能逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程", "你能在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录", "你能综合课程中学到的全部内容，对校园网络进行自动审计"], "plan": ["网络身份验证与授权"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "网络身份验证与授权", "lead": "为什么大学 Wi-Fi 要登录，而访客网络不用？为什么银行应用明明知道密码，还要等短信验证码？在本课程的最后一次实践课上，我们来搭建 AAA 系统，管理<b>谁在进入</b>网络（身份认证）、<b>能做什么</b>（授权）以及<b>做了什么</b>（审计）：RADIUS 与 TACACS+、802.1X、加盐哈希和一次性验证码——最后是贯穿整门课程的 capstone 综合审计。", "duration": "2 个学时（80 分钟）", "goals": ["区分标识、身份认证、授权和审计（AAA）这几个阶段", "解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码", "论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希", "从端口、加密和功能方面比较 RADIUS 与 TACACS+", "逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程", "在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录", "综合课程中学到的全部内容，对校园网络进行自动审计"], "plan": ["网络身份验证与授权"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">21</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能区分标识、身份认证、授权和审计（AAA）这几个阶段</li><li>你能解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码</li><li>你能论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希</li><li>你能从端口、加密和功能方面比较 RADIUS 与 TACACS+</li><li>你能逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程</li><li>你能在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录</li><li>你能综合课程中学到的全部内容，对校园网络进行自动审计</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络身份验证与授权</li></ol></div></div><div class="pyto"><p>把 AAA 比作机场：护照检查是<b>身份认证</b>，登机牌允许你登上哪个航班是<b>授权</b>，监控摄像头和登记簿是<b>审计</b>（accounting）。缺少其中一个，其余的也只能发挥一半作用。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分标识、身份认证、授权和审计（AAA）这几个阶段</li><li>解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码</li><li>论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希</li><li>从端口、加密和功能方面比较 RADIUS 与 TACACS+</li><li>逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程</li><li>在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录</li><li>综合课程中学到的全部内容，对校园网络进行自动审计</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络身份验证与授权</li></ol></div></div><div class="pyto"><p>把AAA比作机场：护照检查是<b>认证</b>，登机牌允许你上哪个航班是<b>授权</b>，摄像头和登记簿是<b>记账</b>（accounting）。缺了其中一个，另外两个也只能发挥一半作用。</p></div></section>
 <div class="hook"><b class="q">有人知道了你的密码。账号还能保持安全吗？</b><p>学生 Malika 在好几个网站上用了同一个 LMS 密码。其中一个网站被攻破，密码库流到了互联网上。第二天，有人试图以 Malika 的名义登录大学系统——密码是对的，但系统要求输入手机上的<b>6 位验证码</b>。攻击者没有那部手机。登录被拒绝，Malika 收到了警告，管理员则在日志里看到了这次尝试来自哪个 IP。在这个小故事里，AAA 的三个“A”都发挥了作用。今天我们学习在网络层面构建它们——在 Wi-Fi、交换机端口和路由器控制台上。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -712,7 +712,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout info"><p><b>MFA = 不同类型的因素。</b>密码 + 密保问题都属于“你知道的”，所以不算 MFA。密码 + 手机上的验证码才是真正的双因素认证（2FA）。政务服务门户登录时，除密码外也会使用短信验证码、电子数字签名（ERI）或 ID 卡等附加因素。</p></div>
   <div class="table-wrap"><div class="cap">表 21.2. RADIUS 与 TACACS+</div>
   <table><thead><tr><th>特性</th><th>RADIUS</th><th>TACACS+</th></tr></thead><tbody>
-    <tr><td>传输层</td><td>UDP 1812（认证）、1813（accounting）；旧版：1645/1646</td><td>TCP 49</td></tr>
+    <tr><td>传输</td><td>UDP 1812（认证）、1813（accounting）；旧版：1645/1646</td><td>TCP 49</td></tr>
     <tr><td>加密</td><td>仅隐藏密码字段</td><td>整个报文主体都被加密</td></tr>
     <tr><td>AAA 的划分</td><td>认证和授权在同一个应答中完成（Access-Accept）</td><td>三个 A 相互独立——可以对每条命令单独授权</td></tr>
     <tr><td>标准</td><td>开放标准（RFC 2865、2866）</td><td>源自 Cisco，在 RFC 8907 中有描述</td></tr>
@@ -732,7 +732,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">三个示范任务：正确保存密码、在路由器上通过 RADIUS 配置 AAA、在交换机端口上配置 802.1X。两个模拟器：802.1X/RADIUS 交互过程和密码强度测试器。然后你将亲手计算一次性验证码（HOTP）。</p>
 
   <h3>示范任务 1. 密码应该怎样保存？</h3>
-  <p><b>条件：</b>假设教研室网站的用户表泄露了。在三种保存方式下，攻击者分别能得到什么？</p>
+  <p><b>题目：</b>假设教研室网站的用户表泄露了。在三种不同的存储方式下，攻击者分别能得到什么？</p>
   <div class="table-wrap"><table><thead><tr><th>方法</th><th>数据库中存放的内容</th><th>泄露后果</th></tr></thead><tbody>
     <tr><td>明文</td><td><code>aziz | Andijon#2026</code></td><td>所有密码立刻暴露——最糟糕的情况</td></tr>
     <tr><td>不加盐的快速哈希（SHA-256）</td><td><code>aziz | 3f1a…</code></td><td>相同的密码得到相同的哈希；常见密码用现成的表瞬间就能查出；其余的在 GPU 上每秒可以尝试数十亿次</td></tr>
@@ -806,10 +806,10 @@ for login in ("aziz", "malika"):
     w.querySelector('.a21-in').addEventListener('input',upd); upd();
   })();
   </script>
-  <div class="callout tip"><p><b>实验</b> <span class="xp">+10 XP</span>：比较“Andijon2026”“andijon2026!”“Choynak-Olma-Metro-42”和“xQ7#pL9!”。哪个密码容易记，却又是最强的？长度和字符种类相比，哪个影响更大？</p></div>
+  <div class="callout tip"><p><b>实验</b> <span class="xp">+10 XP</span>：比较“Andijon2026”“andijon2026!”“Choynak-Olma-Metro-42”和“xQ7#pL9!”。哪一个既容易记又最强？长度和字符种类，哪个影响更大？</p></div>
 
   <h3>示范任务 2. 在路由器上通过 RADIUS 配置 AAA</h3>
-  <p><b>条件：</b>教研室有 6 台路由器和交换机。给每台设备单独保存一个 <code>admin</code> 密码既危险又不方便。请通过中央 RADIUS 服务器（10.2.0.20）管理对所有设备的访问，如果服务器宕机，则使用本地备用账号。</p>
+  <p><b>题目：</b>某教研室有6台路由器和交换机。在每台上各设一个<code>admin</code>密码既危险又不方便。请通过中央RADIUS服务器（10.2.0.20）管理对所有设备的访问，服务器故障时使用本地备用账户。</p>
   <pre class="code"><span class="code-cap">Cisco IOS：集中式 AAA</span>aaa new-model
 <span class="tc">! RADIUS 服务器和共享密钥</span>
 radius server KAFEDRA-RAD
@@ -833,7 +833,7 @@ username zaxira privilege 15 secret <span class="ts">&lt;kuchli-parol&gt;</span>
   </ol>
 
   <h3>示范任务 3. 交换机端口上的 802.1X</h3>
-  <p><b>条件：</b>不能让任何人把自己的笔记本电脑插到机房的网口上就进入内部网络。端口应在用户通过认证之后才打开，并根据 RADIUS 的应答分配 VLAN。</p>
+  <p><b>题目：</b>不能让任何人把自己的笔记本插到机房的网口上就进入内网。端口只有在用户通过认证后才开放，并根据RADIUS的响应分配VLAN。</p>
   <pre class="code"><span class="code-cap">Cisco IOS：基于端口的控制</span>aaa authentication dot1x default group RAD-GRP
 aaa authorization network default group RAD-GRP
 dot1x system-auth-control
@@ -854,7 +854,7 @@ interface GigabitEthernet1/0/5
   </div>
 
   <h3>模拟器 2：802.1X + RADIUS 交互过程</h3>
-  <p>选择一个场景并点击<b>“下一步”</b>。观察每条报文从哪一方发往哪一方，使用的是什么协议。端口状态和分配的 VLAN 显示在上方。</p>
+  <p>选择一个场景，然后点击<b>下一步</b>。观察每条消息从哪一方发往哪一方、用什么协议。端口状态和分配的VLAN显示在上方。</p>
   <div class="card" id="a21-aaa">
     <style>
       #a21-aaa select{padding:6px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);max-width:100%}
@@ -1202,9 +1202,9 @@ else:
   <div class="boss">
     <h3>Boss level：带 MFA 的迷你 RADIUS 服务器</h3>
     <p>为教研室 Wi-Fi 编写一个简化的 AAA 服务器 <span class="xp">+70 XP</span>。用户数据库在代码中：盐、哈希、角色、HOTP 密钥（或 <code>None</code>——不使用 MFA）以及计数器。</p>
-    <p><b>输入：</b>n，然后是 n 行 <code>login parol otp</code>（对没有 MFA 的用户，在 otp 的位置写 <code>-</code>）。<br>
-    <b>规则</b>（按此顺序）：没有该登录名 → <code>Access-Reject: login (foydalanuvchi yo‘q)</code>；哈希不匹配 → <code>(parol xato)</code>；如果有密钥，otp 必须等于计数器当前值 c 到 c+2 之间的某个 HOTP 验证码，否则 <code>(OTP xato)</code>；匹配时，计数器 = 找到的值 + 1（因此同一个验证码不能重复使用！）。<br>
-    成功：<code>Access-Accept: login (rol=talaba, VLAN=20)</code>。最后输出 <code>Accept: a, Reject: b</code>。</p>
+    <p><b>输入：</b>n，然后是n行<code>login parol otp</code>（未启用MFA的用户，otp处填<code>-</code>）。<br>
+    <b>规则</b>（按此顺序）：登录名不存在 → <code>Access-Reject: login (foydalanuvchi yo‘q)</code>；哈希不匹配 → <code>(parol xato)</code>；如果有密钥，otp必须等于计数器当前值c到c+2范围内的某个HOTP码，否则 <code>(OTP xato)</code>；匹配则计数器 = 找到的值 + 1（因此同一个验证码不能重复使用！）。<br>
+    成功时：<code>Access-Accept: login (rol=talaba, VLAN=20)</code>。最后输出 <code>Accept: a, Reject: b</code>。</p>
     <div class="w-py" id="py-11" data-title="迷你 RADIUS + MFA" data-stdin="7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508" data-rows="18">
     <script type="text/plain" class="kod">
 import hashlib, hmac, struct
@@ -1294,7 +1294,7 @@ print(f"Accept: {qabul}, Reject: {rad}")
           <text x="40" y="40">IPv4</text><text x="110" y="40">IPv6</text><text x="180" y="40">子网划分</text><text x="250" y="40">DHCP</text>
           <text x="300" y="140">网关</text><text x="380" y="95">CIDR</text><text x="460" y="95">路由</text>
           <text x="580" y="40">RIP/OSPF/BGP</text><text x="650" y="40">路由表分析</text><text x="720" y="40">HTTP(S)</text>
-          <text x="390" y="205">FTP/SFTP</text><text x="480" y="205">SNMP</text><text x="570" y="205">VPN</text><text x="650" y="205">安全性</text>
+          <text x="390" y="205">FTP/SFTP</text><text x="480" y="205">SNMP</text><text x="570" y="205">VPN</text><text x="650" y="205">安全</text>
           <text x="720" y="215" font-weight="700" fill="#F43F5E">AAA——你在这里</text>
         </g>
         <text x="30" y="20" fill="#0EA5E9" font-weight="700">编址与路由线路</text>
@@ -1368,7 +1368,7 @@ print(f"Moslik: {ok}/{n}")
   <div class="w-match" data-title="概念——示例"><script type="application/json">
   [["Autentifikatsiya","验证密码和手机上的验证码"],["Avtorizatsiya","给教师分配 VLAN 10 并授予录入成绩的权限"],["Hisobdorlik","记录了 09:02–10:47 的会话和 312 MB 的流量"],["Supplicant","Noutbukdagi 802.1X mijozi"],["Authenticator","交换机或 Wi-Fi 接入点"],["TACACS+","TCP 49，每条命令单独授权"]]
   </script></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"下面哪一组才是真正的双因素认证？","o":["密码 + 认证器应用中的验证码","密码 + 密保问题","PIN 码 + 密码","登录名 + 密码"],"a":0,"e":"密码是“你知道的”，应用中的验证码是“你拥有的”（手机）。其余几组都是同一类型的因素。"},
    {"q":"RADIUS accounting 通常使用哪个端口？","o":["UDP 1813","UDP 1812","TCP 49","UDP 500"],"a":0,"e":"1812 是认证，1813 是 accounting；TCP 49 是 TACACS+。"},
    {"q":"保存密码时为什么需要盐（salt）？","o":["让相同的密码得到不同的哈希，使现成的彩虹表失效","为了先加密密码，之后再解密","为了缩短哈希","为了提醒用户密码"],"a":0,"e":"盐迫使攻击者对每个密码单独计算。"},
@@ -1410,7 +1410,7 @@ print(f"Moslik: {ok}/{n}")
    "网络运营商：用户认证。RADIUS 属性表（速率套餐、IP 地址池）。Python：按套餐统计的流量限额报告。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>AAA 示意图正确，角色明确</td><td>1</td></tr>
     <tr><td>角色与权限表符合最小权限原则</td><td>1</td></tr>
     <tr><td>密码与 MFA 策略有依据</td><td>1</td></tr>
@@ -1429,7 +1429,7 @@ print(f"Moslik: {ok}/{n}")
     <div><b>RADIUS 与 TACACS+</b>UDP 1812/1813——用户接入；TCP 49——设备管理，命令级管控。</div>
     <div><b>802.1X</b>认证之前端口保持关闭；RADIUS 的应答决定 VLAN；MAB 只对应受限的 VLAN。</div>
     <div><b>最小权限</b>RBAC、个人账号、锁定策略和 accounting——集中式 AAA 的基础。</div>
-    <div><b>课程收官</b>编址、路由、服务和安全——同一个网络的不同层面。Capstone 审计把它们整合在一起。</div>
+    <div><b>课程总结</b>编址、路由、服务与安全，是同一个网络的不同层面。结课综合审计项目把它们串在一起。</div>
   </div>
 </section>
 <section class="final" id="natija">

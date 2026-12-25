@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2 个学时（80 分钟）", "goals": ["你能解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "你能找出 OSPF 参考带宽问题并重新计算 cost", "你能用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "你能找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "你能应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "你能在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2 个学时（80 分钟）", "goals": ["解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "找出 OSPF 参考带宽问题并重新计算 cost", "用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它</li><li>你能找出 OSPF 参考带宽问题并重新计算 cost</li><li>你能用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）</li><li>你能找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）</li><li>你能应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果</li><li>你能在来自多个协议的路由中做出最终选择（AD + LPM）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>动态路由：RIP、OSPF、BGP协议</li></ol></div></div><div class="pyto"><p>今天我们“边破坏边学习”。每个实验都先预测：<b>什么会中断，谁在何时得知，新路径是哪一条？</b> 基础在实践课 13（第 1 次课）——如果忘了 Bellman–Ford 或 Dijkstra，请回到那里的模拟器。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它</li><li>找出 OSPF 参考带宽问题并重新计算 cost</li><li>用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）</li><li>找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）</li><li>应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果</li><li>在来自多个协议的路由中做出最终选择（AD + LPM）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>动态路由：RIP、OSPF、BGP协议</li></ol></div></div><div class="pyto"><p>今天我们“边破坏边学习”。每个实验都先预测：<b>什么会中断，谁在何时得知，新路径是哪一条？</b> 基础在实践课 13（第 1 次课）——如果忘了 Bellman–Ford 或 Dijkstra，请回到那里的模拟器。</p></div></section>
 <div class="hook"><b class="q">一条错误的通告，能让全世界打不开 YouTube 吗？</b><p>能——而且真的发生过。2008 年，某国的运营商为了在本地封锁 YouTube，通过 BGP 把 YouTube 前缀的一部分通告为“自己的”；这条通告意外传到了相邻运营商，并因最长前缀规则，世界上大部分地区的 YouTube 流量约两个小时都流向了错误的方向。动态协议能自己修复网络——但同样会很快传播错误信息。今天我们就来模拟这样的“坏日子”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"数到无穷（count to infinity）","d":"距离向量协议中一种缓慢的环路状况：到已断开网络的距离在相邻路由器之间一步步增大，直到达到“无穷”（RIP 中为 16）。"},
    {"t":"水平分割","d":"路由器不会把路由从学到它的接口再通告回去：“从你那里听来的，我不再告诉你。”"},
@@ -721,7 +721,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <span class="seg"><button class="btn sm primary a14-m0" type="button">普通 RIP</button><button class="btn sm a14-m1" type="button">水平分割 + 毒性逆转</button></span>
       <button class="btn sm a14-cut" type="button">断开 C–D 链路</button>
       <button class="btn sm primary a14-step" type="button">下一轮 ▶</button>
-      <button class="btn sm a14-all" type="button">运行到结束</button>
+      <button class="btn sm a14-all" type="button">执行到底</button>
       <button class="btn sm a14-rst" type="button">重新开始</button>
     </div>
     <svg viewBox="0 0 640 120" class="a14-svg" role="img" aria-label="A-B-C-D 链"></svg>
@@ -1136,10 +1136,10 @@ else:
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>迹象</th><th>解决办法</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>迹象</th><th>改正方法</th></tr></thead><tbody>
     <tr><td>水平分割被关闭（或拓扑有环）</td><td>故障后度量值逐渐增大，出现临时环路</td><td>水平分割/毒性逆转、触发更新；更大的网络——OSPF</td></tr>
     <tr><td>OSPF 参考带宽只在一台路由器上修改</td><td>不对称、意想不到的路径</td><td>整个域内统一 <code>auto-cost reference-bandwidth</code></td></tr>
-    <tr><td>Hello/Dead 计时器或区域不匹配</td><td><code>show ip ospf neighbor</code> 为空</td><td>两侧设置成一致</td></tr>
+    <tr><td>Hello/Dead 计时器或区域不匹配</td><td><code>show ip ospf neighbor</code>输出为空</td><td>两侧设置成一致</td></tr>
     <tr><td>MTU 不匹配</td><td>邻居卡在 EXSTART/EXCHANGE</td><td>把 MTU 调成一致</td></tr>
     <tr><td>混淆 LOCAL_PREF 和 prepending</td><td>流量没有按预期方向改变</td><td>LOCAL_PREF 用于出站流量，prepending 用于入站流量</td></tr>
     <tr><td>同一前缀来自两个协议：以为“度量值小的获胜”</td><td>路由表中出现意想不到的协议路由</td><td>不同协议的度量值不可比较——先看 AD</td></tr>
@@ -1174,7 +1174,7 @@ else:
     <h3>Boss level：BGP——带策略的路径向量</h3>
     <p>用 Python 重现模拟器中 BGP 的“大脑”。<span class="xp">+90 XP</span></p>
     <p><b>输入：</b>第 1 行——m；接下来 m 行“AS1 AS2”（邻居）。然后是源 AS（前缀所有者）。然后是 k；接下来 k 行是策略：“LP A B V”——A 对从邻居 AS B 收到的路径设置 LOCAL_PREF = V（默认 100）；“PREPEND A B K”——A 向 B 通告时额外重复自己的编号 K 次。</p>
-    <p><b>规则：</b>按轮进行（所有 AS 同时，根据邻居上一轮的最佳路径）——直到不再变化（最多 50 轮）。邻居 B 的通告：[B]×(1+K) + B 的路径。AS_PATH 中含有自己的编号——拒绝。选择：LOCAL_PREF 大 → AS_PATH 短 → 邻居编号小。<b>输出：</b>对除源 AS 以外的每个 AS，按升序输出“AS x: AS_PATH”或“AS x: yo‘l yo‘q”。</p>
+    <p><b>规则：</b>按轮次进行（所有节点同时，依据邻居上一轮的最优路径）——直到不再变化（最多50轮）。邻居B的通告：[B]×(1+K) + B的路径。如果AS_PATH中包含自己的编号，则拒绝。选路：LOCAL_PREF大者优先 → AS_PATH短者优先 → 邻居编号小者优先。<b>输出：</b>除源AS外，按升序为每个AS输出“AS x: AS_PATH”或“AS x: yo‘l yo‘q”。</p>
     <div class="w-py" id="py-8" data-title="BGP 策略模拟器" data-stdin="6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n1\nPREPEND 500 400 3" data-rows="20">
     <script type="text/plain" class="kod">
 m = int(input())
@@ -1240,7 +1240,7 @@ for a in sorted(qoshni):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"水平分割规则禁止什么？","o":["把路由从学到它的接口再通告回去","与多个邻居协同工作","大于 16 的度量值","发送触发更新"],"a":0,"e":"“从你那里听来的，我不再告诉你。”"},
    {"q":"两台 OSPF 路由器能互相看到，但卡在 EXSTART 状态。最可能的原因是什么？","o":["MTU 不匹配","区域号不同","Hello 计时器不同","线缆断了"],"a":0,"e":"区域和计时器不匹配时，完全看不到邻居；MTU 则是 LSDB 交换阶段的问题。"},
    {"q":"参考带宽为 100 Mbit/s。1G 和 10G 链路的 cost 是多少？","o":["1 和 1","10 和 1","100 和 10","1 和 0.1"],"a":0,"e":"取整数部分，至少为 1——所以需要调大参考带宽。"},
@@ -1287,7 +1287,7 @@ for a in sorted(qoshni):
    "OSPF 区域：区域 0 与区域 1，ABR 的作用；区域 1 中的故障如何影响区域 0 的路由器？"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>对场景和预期行为的分析正确</td><td>2</td></tr>
     <tr><td>Python 程序或手工计算结果正确并有解释</td><td>1</td></tr>
     <tr><td>模拟器/纸上模型及 show 结果</td><td>1</td></tr>
@@ -1303,7 +1303,7 @@ for a in sorted(qoshni):
     <div><b>重新收敛</b>新的 LSA → 所有路由器重新计算 SPF；只有受影响的路由会改变。</div>
     <div><b>邻接关系</b>区域、计时器、子网、认证、MTU、唯一的 RID。</div>
     <div><b>BGP 选路</b>LOCAL_PREF → AS_PATH → ORIGIN → MED → eBGP → RID。</div>
-    <div><b>策略</b>LOCAL_PREF——出站，prepending——入站流量。</div>
+    <div><b>路由策略</b>LOCAL_PREF控制出向流量，AS路径预置（prepending）影响入向流量。</div>
     <div><b>多个协议</b>同一前缀——AD 决定；对数据包——LPM。</div>
     <div><b>完整路线</b>实践课 11–12（静态）→ 13–14（动态）→ 实践课 15：路由表分析。</div>
   </div>

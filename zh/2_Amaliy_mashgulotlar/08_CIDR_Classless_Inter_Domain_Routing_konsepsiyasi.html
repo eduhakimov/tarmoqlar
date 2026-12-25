@@ -656,18 +656,18 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">CIDR 这一主题共分两次课。这是<b>第 1 次课：基础与手工计算</b>。你将学会一眼读懂“/26”，在前缀与掩码之间互相转换，用纸和笔求出网络地址、广播地址和主机范围，再用 Python 的 <code>ipaddress</code> 模块检验结果。在下一次课，即第 9 次课（第 2 次课）中，我们将在此基础上学习路由合并（聚合）、VLSM 和运营商的地址分配。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 8</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 斜杠后面的数字</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明有类别（A、B、C）与无类别（CIDR）编址的区别，以及引入 CIDR 的原因</li><li>手工把 /n 前缀转换成十进制掩码，并把掩码转换回前缀</li><li>用“块大小”方法在 1 分钟内求出任意 IP/n 的网络地址、广播地址、第一个和最后一个主机</li><li>根据前缀计算地址数和主机数（包括 /31 和 /32 的情况）</li><li>为所需的主机数选择最小的前缀</li><li>用 ipaddress 模块（ip_interface、ip_network）自动完成计算</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>CIDR（Classless Inter-Domain Routing）概念</li></ol></div></div><div class="pyto"><p>路由器根本不用看我，只看<b>前缀</b>就知道我的 IP 地址属于哪个网络。今天先在纸上计算，再用 Python 检验——两者一致，就说明你学会了！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明有类别（A、B、C）与无类别（CIDR）编址的区别，以及引入 CIDR 的原因</li><li>手工把 /n 前缀转换成十进制掩码，并把掩码转换回前缀</li><li>用“块大小”方法在 1 分钟内求出任意 IP/n 的网络地址、广播地址、第一个和最后一个主机</li><li>根据前缀计算地址数和主机数（包括 /31 和 /32 的情况）</li><li>为所需的主机数选择最小的前缀</li><li>用 ipaddress 模块（ip_interface、ip_network）自动完成计算</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>CIDR（Classless Inter-Domain Routing）概念</li></ol></div></div><div class="pyto"><p>路由器不用看我本人，只看<b>前缀</b>，就知道我的IP地址属于哪个网络。今天先在纸上计算，再用Python验证——两者结果一致，就说明你弄懂了！</p></div></section>
 <div class="hook"><b class="q">为什么只有 2000 台计算机的公司却分到 65,534 个地址？</b><p>20 世纪 80 年代，IP 地址只按三种规格“出售”：A 类（超过 1600 万个地址）、B 类（65,534 台主机）和 C 类（254 台主机）。254 太少，65,534 又太多——没有中间档。结果成千上万的机构申请了 B 类，却让 90% 以上的地址闲置，而互联网路由器的路由表则不断膨胀。1993 年问题有了解决办法：<b>CIDR</b>——用 <code>/n</code> 的写法把地址块的大小设为 2 的任意次幂。你手机上的 <code>192.168.1.15/24</code> 这种写法，正是源自这一思想。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"CIDR","d":"Classless Inter-Domain Routing——无类别域间路由。网络边界由前缀长度决定，而不是由地址类别决定（RFC 1518/1519，1993 年；RFC 4632）。"},
    {"t":"前缀（/n）","d":"表示 IP 地址从开头起有多少位属于网络部分。<code>/24</code>——24 位网络位，8 位主机位。"},
@@ -688,7 +688,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th></th><th>有类别（1981–1993）</th><th>CIDR（1993 年至今）</th></tr></thead><tbody>
     <tr><td>网络边界</td><td>由第一个八位组决定：A 类为 /8，B 类为 /16，C 类为 /24</td><td>任意 /0 … /32</td></tr>
     <tr><td>块的大小</td><td>只有 16,777,216、65,536、256</td><td>2、4、8、…、1024、2048、… —— 任意 2<sup>k</sup></td></tr>
-    <tr><td>条目</td><td><code>172.16.0.0</code>（默认掩码是“不言自明”的）</td><td><code>172.16.0.0/22</code>——前缀必须写出</td></tr>
+    <tr><td>记录</td><td><code>172.16.0.0</code>（默认掩码是“不言自明”的）</td><td><code>172.16.0.0/22</code>——前缀必须写出</td></tr>
     <tr><td>浪费</td><td>很大：2000 台主机却用了有 65,534 个地址的 B 类</td><td>很小：2000 台主机用 /21（2046 台主机）</td></tr>
     <tr><td>路由器路由表</td><td>每个有类别网络占一条表项</td><td>相邻的块可以合并为一条表项（第 9 次课）</td></tr>
   </tbody></table></div>
@@ -1071,7 +1071,7 @@ for _ in range(k):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"/27 前缀的掩码是什么？","o":["255.255.255.224","255.255.255.240","255.255.255.192","255.255.224.0"],"a":0,"e":"27 = 8+8+8+3 → 第 4 个八位组中有 3 个 1 = 224。"},
    {"q":"172.20.77.200/21 的网络地址是什么？","o":["172.20.72.0","172.20.77.0","172.20.64.0","172.20.76.0"],"a":0,"e":"掩码是 255.255.248.0，块大小为 8：77 → 72。"},
    {"q":"网络 10.10.10.10/28 的广播地址是什么？","o":["10.10.10.15","10.10.10.255","10.10.10.16","10.10.10.31"],"a":0,"e":"块大小 16：网络是 10.10.10.0，广播地址是 10.10.10.15。"},
@@ -1102,7 +1102,7 @@ for _ in range(k):
   ["192.168.45.200/27","10.120.77.19/19","172.18.130.5/23","100.70.9.250/29","192.168.3.129/25","10.0.255.255/15","172.31.64.64/18","203.0.113.77/28","10.200.33.0/22","192.168.100.6/30","172.16.200.200/21","10.88.15.130/26"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>所有参数均已手工正确计算（含二进制写法）</td><td>2</td></tr>
     <tr><td>已用 Python（ipaddress）检验并对比了结果</td><td>1</td></tr>
     <tr><td>已说明有类别与 CIDR 视角的区别</td><td>1</td></tr>
@@ -1115,11 +1115,11 @@ for _ in range(k):
   <div class="takeaways">
     <div><b>CIDR</b>网络边界由 /n 前缀决定，而不是由类别决定（1993 年）。</div>
     <div><b>前缀 ↔ 掩码</b>128、192、224、240、248、252、254、255——记住这 8 个数。</div>
-    <div><b>块大小</b>256 − 掩码八位组；把地址向下取到块的倍数。</div>
+    <div><b>块大小</b>256 − 掩码八位组；把地址向下取到块大小的整数倍。</div>
     <div><b>数量</b>地址数 2<sup>32−n</sup>，主机数 2<sup>32−n</sup> − 2；/31 和 /32 是例外。</div>
     <div><b>陷阱</b>以 .0 结尾的地址也可能是主机（/23、/22 …）。</div>
     <div><b>ipaddress</b>ip_interface → .network、.netmask、broadcast_address、num_addresses。</div>
-    <div><b>下一步</b>第 9 次课：聚合、VLSM 与运营商地址分配。</div>
+    <div><b>下一步</b>第9次课：路由聚合、VLSM和运营商地址分配。</div>
   </div>
 </section>
 <section class="final" id="natija">

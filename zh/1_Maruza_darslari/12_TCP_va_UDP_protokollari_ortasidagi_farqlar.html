@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "TCP与UDP协议之间的区别", "lead": "在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释传输层的任务（进程间传递、端口、多路复用）", "能够用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程", "能够解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口", "能够比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处", "能够解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算", "能够为给定的应用有理有据地选择 TCP 或 UDP"], "plan": ["TCP 和 UDP 传输协议的工作机制与主要特点", "按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "TCP与UDP协议之间的区别", "lead": "在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。", "duration": "2 个学时（80 分钟）", "goals": ["解释传输层的任务（进程间传递、端口、多路复用）", "用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程", "解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口", "比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处", "解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算", "为给定的应用有理有据地选择 TCP 或 UDP"], "plan": ["TCP 和 UDP 传输协议的工作机制与主要特点", "按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -656,19 +656,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead">在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 12</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 要可靠还是要速度？</span>
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释传输层的任务（进程间传递、端口、多路复用）</li><li>能够用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程</li><li>能够解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口</li><li>能够比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处</li><li>能够解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算</li><li>能够为给定的应用有理有据地选择 TCP 或 UDP</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>TCP 和 UDP 传输协议的工作机制与主要特点</li><li>按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议</li></ol></div></div><div class="pyto"><p>本节课的核心问题：<b>“我们来得及重发丢失的数据包吗？”</b> 来得及——用 TCP；来不及（实时语音、游戏）——用 UDP。在模拟器里故意“丢”几个包试试——别怕，没人会罚你。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释传输层的任务（进程间传递、端口、多路复用）</li><li>用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程</li><li>解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口</li><li>比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处</li><li>解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算</li><li>为给定的应用有理有据地选择 TCP 或 UDP</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>TCP 和 UDP 传输协议的工作机制与主要特点</li><li>按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议</li></ol></div></div><div class="pyto"><p>本节课的核心问题：<b>“我们来得及重发丢失的数据包吗？”</b> 来得及——用 TCP；来不及（实时语音、游戏）——用 UDP。在模拟器里故意“丢”几个包试试——别怕，没人会罚你。</p></div></section>
 <div class="hook"><b class="q">为什么视频通话时声音会瞬间“断一下”，而下载的 PDF 却从不会只打开“一半”？</b><p>两种情况下的互联网是一样的：数据包总会不断丢失。区别在于传输协议。下载 PDF 时，TCP 会对每个丢失的片段<b>重新请求</b>，文件没有完整拼好之前不会交给应用程序。而视频通话中，应用程序通常运行在 UDP 之上：重发丢失的语音片段毫无意义——等它到达时，对话早已向前进行了。所以它只是被<b>直接丢弃</b>。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"传输层","d":"把数据从一台计算机上的<b>进程</b>（应用程序）传递到另一台计算机上的进程。主要协议是 TCP 和 UDP。"},
    {"t":"TCP (Transmission Control Protocol)","d":"面向连接、可靠、保持顺序的字节流协议。"},
@@ -690,7 +690,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>传输层做什么？</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-vilka:</div><h4>多路复用</h4><p>通过同一个 IP 地址发送多个应用程序的数据，并为每个应用加上<b>端口号</b>（源端口、目的端口）。</p></div>
+    <div class="feature"><div class="ic">:ik-vilka:</div><h4>复用</h4><p>通过同一个 IP 地址发送多个应用程序的数据，并为每个应用加上<b>端口号</b>（源端口、目的端口）。</p></div>
     <div class="feature"><div class="ic">:ik-strelka:</div><h4>多路分解</h4><p>根据目的端口把到达的段交给相应的程序：443 → 浏览器连接，53 → DNS。</p></div>
     <div class="feature"><div class="ic">:ik-qalqon:</div><h4>附加服务</h4><p>TCP：可靠性、排序、流量控制和拥塞控制。UDP：只有端口和校验和——没有别的。</p></div>
   </div>
@@ -924,7 +924,7 @@ print("TCP:", "".join(m for s, m in sorted(segmentlar)))
   <p class="lead-p">现在把两个协议并排放在一起，按五项标准进行比较。每项标准里没有“好”或“坏”，只有“适合什么”。</p>
 
   <div class="table-wrap"><div class="cap">表 12.1 TCP 与 UDP：五项标准</div>
-  <table><thead><tr><th>标准</th><th>TCP</th><th>UDP</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>TCP</th><th>UDP</th></tr></thead><tbody>
     <tr><td><b>可靠性</b></td><td>有保证：确认、重传、排序、丢弃重复数据</td><td>无保证：可能丢失、重复或乱序到达；只有校验和发现损坏的数据报才会被丢弃</td></tr>
     <tr><td><b>连接管理</b></td><td>连接要建立（3 条消息）和关闭（4 条消息）；会保存状态</td><td>没有连接；不保存状态——服务器可以同时为极多的客户端服务</td></tr>
     <tr><td><b>速度与延迟</b></td><td>开始时有延迟（握手）；丢失时要等待重传；由于慢启动，速度是逐渐提高的</td><td>立即发送，无需等待；延迟最小且稳定</td></tr>
@@ -1026,7 +1026,7 @@ for i in range(1, k + 1):
     <tr><td>“UDP 是过时的、糟糕的协议”</td><td>UDP 是为另一类任务设计的：DNS、语音、游戏、QUIC/HTTP/3 恰恰都运行在 UDP 之上</td></tr>
     <tr><td>“TCP 总是比 UDP 慢”</td><td>传输大文件时差别很小；TCP 的“慢”主要来自连接建立和丢失后的等待</td></tr>
     <tr><td>“ack 是最后收到的字节的编号”</td><td>ack 是<b>期待的下一个</b>字节的编号（最后收到的 + 1）</td></tr>
-    <tr><td>“seq 是段的编号：1、2、3……”</td><td>seq 是<b>字节</b>的编号：1001、1101、1301……（加上长度）</td></tr>
+    <tr><td>“seq 是段的编号：1、2、3……”</td><td>seq是<b>字节</b>编号：1001、1101、1301……（每次加上长度）</td></tr>
     <tr><td>“UDP 连校验和也没有”</td><td>UDP 是有校验和的（IPv4 中可选，IPv6 中必需）；只是没有重传</td></tr>
     <tr><td>“流量控制和拥塞控制是一回事”</td><td>rwnd 保护接收方，cwnd 保护网络</td></tr>
   </tbody></table></div>
@@ -1129,7 +1129,7 @@ for L in uz:
    "客户端 ISN = 8080，服务器 = 4430；各段长度 1400、600、1000。窗口 1 MB，RTT 90 毫秒，文件 700 MB。应用：观看 YouTube 视频。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>时序图完整，seq/ack 值正确</td><td>2</td></tr>
     <tr><td>窗口/RTT 速度和传输时间计算正确</td><td>1</td></tr>
     <tr><td>协议的选择按 5 项标准给出了理由</td><td>1</td></tr>
@@ -1143,7 +1143,7 @@ for L in uz:
     <div><b>传输层</b>从进程到进程；用端口实现多路复用。</div>
     <div><b>TCP 连接</b>SYN → SYN-ACK → ACK；关闭 FIN/ACK ×2；状态机。</div>
     <div><b>seq / ack</b>seq——字节编号；ack——下一个期待的字节（累积式）。</div>
-    <div><b>可靠性</b>确认、计时器、重传、排序、丢弃重复数据。</div>
+    <div><b>可靠性</b>确认、定时器、重传、排序、丢弃重复数据。</div>
     <div><b>窗口</b>速度 ≈ 窗口 / RTT；GBN——简单，SR——节省。</div>
     <div><b>控制</b>rwnd——接收方，cwnd——网络；慢启动 → AIMD。</div>
     <div><b>UDP</b>8 字节，无连接，无保证，无额外延迟；广播/组播。</div>

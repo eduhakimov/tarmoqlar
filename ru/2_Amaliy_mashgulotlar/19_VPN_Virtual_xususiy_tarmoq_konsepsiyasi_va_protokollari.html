@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)", "lead": "Зайти во внутренний портал университета из Wi-Fi кафе или объединить филиал в Андижане с главным офисом в Ташкенте в «одну сеть» — работа VPN. Сегодня вы вручную посчитаете, как пакет <b>упаковывается</b> в туннель (инкапсуляция), сколько байт «съедает» каждый протокол, почему PPTP остался в истории и как согласуется туннель IPSec, затем увидите это в симуляторе и проверите на Python.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете различать виды VPN (удалённый доступ и site-to-site) и выбирать подходящий для ситуации", "вы сможете сравнить PPTP, L2TP/IPSec, IPSec (ESP, AH, IKE), OpenVPN и WireGuard по порту, шифрованию и безопасности", "вы сможете вычислять размер пакета после инкапсуляции, накладные расходы (overhead), MTU и MSS", "вы сможете смоделировать на Python split tunneling, окно anti-replay и проверку целостности (HMAC)", "вы сможете сравнить настройки двух шлюзов IPSec и найти, почему туннель не поднимается"], "plan": ["VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)", "lead": "Зайти во внутренний портал университета из Wi-Fi кафе или объединить филиал в Андижане с главным офисом в Ташкенте в «одну сеть» — работа VPN. Сегодня вы вручную посчитаете, как пакет <b>упаковывается</b> в туннель (инкапсуляция), сколько байт «съедает» каждый протокол, почему PPTP остался в истории и как согласуется туннель IPSec, затем увидите это в симуляторе и проверите на Python.", "duration": "2 академических часа (80 минут)", "goals": ["различать виды VPN (удалённый доступ и site-to-site) и выбирать подходящий для ситуации", "сравнить PPTP, L2TP/IPSec, IPSec (ESP, AH, IKE), OpenVPN и WireGuard по порту, шифрованию и безопасности", "вычислять размер пакета после инкапсуляции, накладные расходы (overhead), MTU и MSS", "смоделировать на Python split tunneling, окно anti-replay и проверку целостности (HMAC)", "сравнить настройки двух шлюзов IPSec и найти, почему туннель не поднимается"], "plan": ["VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>Компьютерные сети</span></a>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете различать виды VPN (удалённый доступ и site-to-site) и выбирать подходящий для ситуации</li><li>вы сможете сравнить PPTP, L2TP/IPSec, IPSec (ESP, AH, IKE), OpenVPN и WireGuard по порту, шифрованию и безопасности</li><li>вы сможете вычислять размер пакета после инкапсуляции, накладные расходы (overhead), MTU и MSS</li><li>вы сможете смоделировать на Python split tunneling, окно anti-replay и проверку целостности (HMAC)</li><li>вы сможете сравнить настройки двух шлюзов IPSec и найти, почему туннель не поднимается</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)</li></ol></div></div><div class="pyto"><p>VPN — это не волшебство, а <b>конверт внутри конверта</b>. Каждый новый «конверт» (заголовок) добавляет байты, поэтому сегодня мы много считаем: сколько байт помещается в MTU 1500 — ежедневный вопрос инженера по VPN.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>различать виды VPN (удалённый доступ и site-to-site) и выбирать подходящий для ситуации</li><li>сравнить PPTP, L2TP/IPSec, IPSec (ESP, AH, IKE), OpenVPN и WireGuard по порту, шифрованию и безопасности</li><li>вычислять размер пакета после инкапсуляции, накладные расходы (overhead), MTU и MSS</li><li>смоделировать на Python split tunneling, окно anti-replay и проверку целостности (HMAC)</li><li>сравнить настройки двух шлюзов IPSec и найти, почему туннель не поднимается</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>VPN — концепция виртуальной частной сети и её протоколы (PPTP, L2TP, IPSec)</li></ol></div></div><div class="pyto"><p>VPN — это не волшебство, а <b>конверт внутри конверта</b>. Каждый новый «конверт» (заголовок) добавляет байты, поэтому сегодня мы много считаем: сколько байт помещается в MTU 1500 — ежедневный вопрос инженера по VPN.</p></div></section>
 <div class="hook"><b class="q">Кто может увидеть данные вашей стипендиальной карты в бесплатном Wi-Fi кафе?</b><p>Вы в кафе торгового центра «Andijon City», подключились к открытому Wi-Fi и хотите зайти во внутреннюю электронную библиотеку университета. Вы не знаете, кто настроил эту сеть и что стоит на маршрутизаторе. Та же проблема у компаний: филиал в Андижане ежедневно обращается к серверам главного офиса в Ташкенте через Интернет. Арендовать отдельный кабель дорого, а открытый Интернет опасен. Решение — <b>VPN</b>: построить закрытый, зашифрованный «туннель» внутри открытой дороги. Сегодня мы посмотрим на этот туннель «изнутри».</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <p>VPN выполняет три задачи: <b>конфиденциальность</b> (шифрование — внешний наблюдатель не может прочитать содержимое), <b>целостность</b> (если пакет изменён по дороге, получатель это заметит) и <b>аутентификация</b> (уверенность, что на другом конце туннеля именно ожидаемый шлюз или пользователь). Эту тройку мы подробнее рассмотрим на следующем занятии как триаду CIA.</p>
+  <p>VPN выполняет три задачи: <b>конфиденциальность</b> (шифрование — внешний наблюдатель не может прочитать содержимое), <b>целостность</b> (если пакет изменён в пути, получатель это заметит) и <b>аутентификация</b> (уверенность, что на другом конце туннеля именно ожидаемый шлюз или пользователь). Эту тройку мы подробнее рассмотрим на следующем занятии как триаду CIA.</p>
   <figure class="fig">
     <svg viewBox="0 0 760 210" role="img" aria-label="Схема site-to-site VPN" style="width:100%;height:auto">
       <defs><marker id="a19-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker></defs>
@@ -742,7 +742,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div><span class="e">:ik-pul:</span><b>Банки</b>Региональные филиалы и банкоматы подключаются к центральному процессингу по зашифрованным каналам.</div>
     <div><span class="e">:ik-uy:</span><b>Удалённая работа</b>Программист IT-компании может попасть на внутренний сервер Git только через VPN.</div>
     <div><span class="e">:ik-talaba:</span><b>Университет</b>Студент из общежития заходит в подписные базы библиотеки «от имени» IP-адреса университета.</div>
-    <div><span class="e">:ik-bulut:</span><b>Облако</b>Серверы офиса объединяются с виртуальной сетью в облаке через site-to-site IPSec.</div>
+    <div><span class="e">:ik-bulut:</span><b>Облако</b>Офисные серверы объединяются с виртуальной сетью в облаке через site-to-site IPSec.</div>
   </div>
   <div class="callout warn"><p><b>Важное отличие.</b> VPN в этом занятии — <b>корпоративное средство безопасности</b>: организация обеспечивает безопасный доступ к своей сети. А «бесплатные VPN»-приложения из рекламы пропускают ваш трафик через сервер неизвестной компании — в этом случае конфиденциальность зависит от вашего доверия к этому сервису. VPN — не средство обхода закона: при его использовании соблюдайте законодательство Узбекистана и правила организации.</p></div>
 
@@ -750,7 +750,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="tabs">
     <div class="tab" data-label="PPTP">
       <p><b>Point-to-Point Tunneling Protocol</b> — разработан в конце 1990-х под руководством Microsoft. Упаковывает кадры PPP в <b>GRE</b>, для управления использует <b>TCP 1723</b>. Шифрование — MPPE (потоковый шифр RC4), аутентификация — обычно MS-CHAPv2.</p>
-      <p><b>Проблема:</b> в 2012 году публично продемонстрировали, что, перехватив обмен MS-CHAPv2, ключ можно восстановить меньше чем за сутки. С тех пор PPTP не считается безопасным, а в современных системах он по умолчанию отключён или удалён вовсе.</p>
+      <p><b>Проблема:</b> в 2012 году было публично показано, что, перехватив обмен MS-CHAPv2, ключ можно восстановить менее чем за сутки. С тех пор PPTP не считается безопасным, в современных системах он по умолчанию отключён или вовсе удалён.</p>
       <pre class="code"><span class="code-cap">Структура пакета PPTP</span>[ IP 20 ][ GRE ~16 ][ PPP ~4 ][ внутренний IP-пакет (зашифрован MPPE) ]</pre>
     </div>
     <div class="tab" data-label="L2TP">
@@ -788,14 +788,14 @@ PersistentKeepalive = 25</pre>
   </div>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>VPN = <b>туннель</b> (инкапсуляция) + <b>шифрование</b> + <b>аутентификация</b>.</li>
+    <li>VPN = <b>tunnel</b> (инкапсуляция) + <b>шифрование</b> + <b>аутентификация</b>.</li>
     <li>PPTP: TCP 1723 + GRE 47 — <b>слаб</b>. L2TP: UDP 1701 — <b>без шифрования</b>, поэтому L2TP/IPSec.</li>
     <li>IPSec: IKE (UDP 500/4500) согласует ключи, ESP (50) шифрует, AH (51) только подписывает.</li>
     <li>Туннельный режим — site-to-site; транспортный режим — host-host (и L2TP/IPSec).</li>
   </ol></div>
 
   <h3>Образцовое задание 1. Сколько байт будет в пакете ESP в туннельном режиме?</h3>
-  <p><b>Условие:</b> Компьютер в филиале в Андижане отправляет серверу главного офиса IP-пакет размером <b>1000 байт</b> (вместе с внутренним IP-заголовком). Шлюз защищает его IPSec ESP в туннельном режиме с AES-CBC (блок 16 байт) и HMAC-SHA1-96 (ICV 12 байт). Вычислите размер внешнего пакета.</p>
+  <p><b>Условие:</b> компьютер в андижанском филиале отправляет серверу головного офиса IP-пакет размером <b>1000 байт</b> (вместе с внутренним IP-заголовком). Шлюз защищает его в туннельном режиме IPSec ESP с AES-CBC (блок 16 байт) и HMAC-SHA1-96 (ICV 12 байт). Вычислите размер внешнего пакета.</p>
   <ol class="steps">
     <li><div class="st-title">Соберите шифруемую часть</div><p>Внутренний пакет (1000) + обязательные 2 байта трейлера (Pad Length и Next Header) = 1002 байта.</p></li>
     <li><div class="st-title">Дополните до размера блока (padding)</div><p>Блок AES — 16 байт, значит шифруемая часть должна быть кратна 16: наименьшее кратное 16, не меньшее 1002, — <b>1008</b> (padding 6 байт).</p></li>
@@ -915,7 +915,7 @@ if jami > 1500:
   <div class="callout tip"><p><b>3 мини-исследования с симулятором</b> <span class="xp">+15 XP</span>: (1) в туннеле ESP измените внутренний пакет с 1438 → 1440 — где граница вписывания в MTU? (2) Уменьшите пакет до 60 байт и сравните протоколы: в каком из них полезная доля ниже даже 50%? (3) Почему в режиме «Без VPN» сервер не получает пакет?</p></div>
 
   <h3>Образцовое задание 2. Чтение настройки site-to-site IPSec на маршрутизаторе Cisco</h3>
-  <p><b>Условие:</b> На шлюзе филиала в Андижане (внешний адрес 198.51.100.7) есть приведённая ниже настройка. Шлюз главного офиса — 203.0.113.2. Определите, что делает каждый блок.</p>
+  <p><b>Условие:</b> на шлюзе андижанского филиала (внешний адрес 198.51.100.7) есть следующая настройка. Шлюз головного офиса — 203.0.113.2. Определите, что делает каждый блок.</p>
   <pre class="code"><span class="code-cap">Шлюз A (Cisco IOS, классический crypto map)</span><span class="tc">! Фаза 1: политика IKE (ISAKMP SA)</span>
 crypto isakmp policy 10
  encryption aes 256
@@ -1166,7 +1166,7 @@ print("Jami:", jami)
       <li>Если A.local ≠ B.remote или A.remote ≠ B.local — <code>Proxy-ID mos emas</code>;</li>
       <li>если сети A.local и A.remote пересекаются — <code>Subnetlar ustma-ust</code>;</li>
       <li>если ошибок нет — <code>Tunnel UP</code>, иначе в конце <code>Tunnel DOWN</code>;</li>
-      <li>независимо от ошибок, <b>в самом конце</b>: если dh у A равен 1, 2 или 5 — <code>Ogohlantirish: DH guruhi zaif</code>; если enc — des или 3des — <code>Ogohlantirish: shifr eskirgan</code>.</li>
+      <li>независимо от ошибок <b>в самом конце</b>: если dh у A равен 1, 2 или 5 — <code>Ogohlantirish: DH guruhi zaif</code>; если enc равен des или 3des — <code>Ogohlantirish: shifr eskirgan</code>.</li>
     </ol>
     <div class="w-py" id="py-10" data-title="Аудитор конфигурации IPSec" data-stdin="enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256" data-rows="16">
     <script type="text/plain" class="kod">
@@ -1278,7 +1278,7 @@ if A["enc"] in ("des", "3des"):
     <div><b>PPTP — история</b>TCP 1723 + GRE; сегодня не используется из-за слабости MS-CHAPv2.</div>
     <div><b>L2TP не шифрует</b>Поэтому L2TP/IPSec: UDP 500, 4500 и ESP.</div>
     <div><b>IPSec — набор протоколов</b>IKE согласует ключи, ESP шифрует и проверяет целостность, AH только подписывает.</div>
-    <div><b>Режимы</b>Туннельный режим — site-to-site, транспортный — host-host.</div>
+    <div><b>Режимы</b>Туннельный режим — site-to-site, транспортный режим — хост-хост.</div>
     <div><b>Каждый байт на счету</b>ESP добавляет ~60–70 байт, WireGuard ~60 байт — отсюда MTU и MSS туннеля.</div>
     <div><b>Совпадение — ключ</b>Если параметры фазы 1, PSK и зеркальные proxy-ID на двух шлюзах не совпадают, туннель не поднимется.</div>
     <div><b>Следующая остановка</b>VPN — одно из средств защиты. На следующем занятии мы рассмотрим, какие угрозы существуют для сети и как от них защищаться.</div>

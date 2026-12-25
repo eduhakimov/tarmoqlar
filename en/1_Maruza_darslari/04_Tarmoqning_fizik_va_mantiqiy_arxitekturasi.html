@@ -658,12 +658,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Lecture 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Seeing with two eyes</span>
+    <span class="chip">⚡ Looking with two eyes</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the composition of the physical architecture of a network (end and intermediary devices, transmission medium, interfaces)</li><li>name the elements of a structured cabling system (work area, horizontal cable, backbone, wiring cabinet) and the 90 + 10 meter rule</li><li>assess whether a device port matches the transmission medium (RJ-45, SFP, radio)</li><li>describe the elements of the logical architecture (addressing, subnet, VLAN, broadcast domain, route)</li><li>show with an example that different logical structures can exist on the same physical structure</li><li>tell the physical path and the logical path of a packet apart and analyze how they affect each other</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The physical architecture of a network and the links between devices and the transmission medium</li><li>The logical architecture, how data moves across the network, and how it interacts with the physical structure</li></ol></div></div><div class="pyto"><p>Recall the metro map: under the city there are tunnels and rails (physical), while the map shows colored lines and stations (logical). The map does not show the exact curves of the rails, but it tells you where you need to transfer. It is the same in a network.</p></div></section>
-<div class="hook"><b class="q">How can computers connected through the same cable “not see” each other?</b><p>In a university building, accounting and the computer lab are on the same floor, connected to the same switch. The wires are the same, the cabinet is the same, even the ports are side by side. Yet no packet goes from a student’s computer to the accounting server — as if they were in different buildings. Conversely, an accountant on the second floor and a cashier on the first floor work as if they sat in the same room. The reason: the <b>physical</b> structure of the network and its <b>logical</b> structure are not the same.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the composition of the physical architecture of a network (end and intermediary devices, transmission medium, interfaces)</li><li>name the elements of a structured cabling system (work area, horizontal cable, backbone, wiring cabinet) and the 90 + 10 meter rule</li><li>assess whether a device port matches the transmission medium (RJ-45, SFP, radio)</li><li>describe the elements of the logical architecture (addressing, subnet, VLAN, broadcast domain, route)</li><li>show with an example that different logical structures can exist on the same physical structure</li><li>tell the physical path and the logical path of a packet apart and analyze how they affect each other</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The physical architecture of a network and the links between devices and the transmission medium</li><li>The logical architecture, how data moves across the network, and how it interacts with the physical structure</li></ol></div></div><div class="pyto"><p>Recall the metro map: under the city there are tunnels and rails (physical), while the map shows colored lines and stations (logical). The map does not show the exact curves of the rails, but it tells you where you need to transfer. It is the same in a network.</p></div></section>
+<div class="hook"><b class="q">How can computers connected through the same cable “not see” each other?</b><p>In a university building the accounting office and a computer lab are on the same floor and plugged into the same switch. Same wires, same cabinet, even neighbouring ports. Yet not a single packet from a student’s computer reaches the accounting server, as if they were in different buildings. Conversely, an accountant on the second floor and a cashier on the first work as if they sat in the same room. The reason: a network’s <b>physical</b> structure and its <b>logical</b> structure are not the same.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -697,7 +697,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
 
   <h3>How a device and a medium “meet”: interface and connector</h3>
-  <p>The link between a device and the medium is the <b>interface</b> (port). The port type must match the medium: you cannot plug an optical fiber into an RJ-45 socket. If they do not match, a <b>media converter</b> or a suitable module is needed in between.</p>
+  <p>The connection between a device and the medium is an <b>interface</b> (port). The port type must match the medium: you cannot plug optical fibre into an RJ-45 socket. If they do not match, you need a <b>media converter</b> in between or a suitable module.</p>
   <div class="table-wrap"><div class="cap">Table 4.1. Transmission medium, interface and typical use</div>
   <table><thead><tr><th>Medium</th><th>Signal</th><th>Interface / connector</th><th>Typical distance</th><th>Where it is used</th></tr></thead><tbody>
     <tr><td>Twisted pair (Cat5e/Cat6)</td><td>electrical</td><td>RJ-45 port</td><td>up to 100 m</td><td>From the work area to the cabinet</td></tr>
@@ -731,7 +731,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <figcaption><b>Fig. 4.1.</b> Structured cabling system: work areas → horizontal cables → floor cabinets (IDF) → backbone → main cabinet (MDF).</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">Table 4.2. Elements of a structured cabling system</div>
-  <table><thead><tr><th>Element</th><th>What it contains</th><th>Key rule</th></tr></thead><tbody>
+  <table><thead><tr><th>Element</th><th>What it contains</th><th>Important rule</th></tr></thead><tbody>
     <tr><td>Work area</td><td>Wall outlet, patch cord, computer</td><td>Patch cords total up to ~10 m</td></tr>
     <tr><td>Horizontal cabling system</td><td>Permanent cable from the outlet to the patch panel in the floor cabinet</td><td><b>≤ 90 m</b> (90 + 10 = 100 m channel)</td></tr>
     <tr><td>Wiring cabinet (IDF)</td><td>19-inch rack, patch panel, access switch</td><td>One on every floor or in every zone</td></tr>
@@ -740,7 +740,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </tbody></table></div>
 
   <h3>Documenting the physical architecture</h3>
-  <p>The physical diagram answers the question “what is where”: the building plan, the cabinets, the label of every outlet and port. For example, the label <code>2-214-07</code> means floor 2, room 214, outlet 7; it is connected to port 7 of the patch panel in the floor 2 cabinet, and that to port <code>Gi1/0/7</code> of <code>SW-2</code>. Without such documentation, finding a fault would require “tracing by hand” the cables in the ceiling.</p>
+  <p>The physical diagram answers the question “what is where”: the building plan, cabinets, and the label on every socket and port. For example, the label <code>2-214-07</code> means floor 2, room 214, socket 7; it is wired to port 7 of the patch panel in the floor-2 cabinet, which in turn is connected to port <code>Gi1/0/7</code> of <code>SW-2</code>. Without such documentation, finding a fault would mean tracing the cables in the ceiling “by hand”.</p>
   <div class="hayot">
     <div><span class="e">:ik-bino:</span><b>University</b>A cabinet on every floor, an optical backbone between buildings, a core switch in the server room.</div>
     <div><span class="e">:ik-uy:</span><b>Home network</b>Everything in one box: provider fiber → ONT/router → Wi-Fi and 4 LAN ports.</div>
@@ -783,7 +783,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="callout tip"><span class="ct">Classic example</span><p>A network built with a <b>hub</b> is physically a <b>star</b> (all cables come to the center), but logically a <b>shared bus</b>: every frame spreads to all ports. With a <b>switch</b> it is a star both physically and logically. You will see this in the simulator in Lecture 6.</p></div>
 
   <h3>Simulator: looking with “two eyes”</h3>
-  <p>Below is the network of a two-story building. In the <b>physical</b> view the devices are arranged by floor and cabinet, and in the <b>logical</b> view by VLAN/subnet groups. Switch the view — the devices move to their “logical home”. Click a device — its physical and logical profile appears. Then send a packet and compare the <b>physical path</b> and the <b>logical path</b>.</p>
+  <p>Below is the network of a two-storey building. In the <b>physical</b> view, devices are placed by floors and cabinets; in the <b>logical</b> view, by VLAN/subnet groups. Switch the view and the devices move to their “logical home”. Click a device to see its physical and logical passport. Then send a packet and compare the <b>physical path</b> with the <b>logical path</b>.</p>
   <div class="card" id="m04-arx">
     <style>
       #m04-arx .m04-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -1022,12 +1022,12 @@ print("Broadcast domenlari:", len(sanoq))
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Two eyes</b>Physical — “what is where and with what it is connected”; logical — “who talks to whom, and by which path”.</div>
+    <div><b>Two eyes</b>Physical: “what is where and connected with what”; logical: “who talks to whom, and by which path”.</div>
     <div><b>Physical composition</b>End devices, intermediary devices, transmission medium, interfaces.</div>
     <div><b>Cabling system</b>Work area → horizontal ≤ 90 m → IDF → backbone → MDF.</div>
-    <div><b>Compatibility</b>The port and the medium must match: RJ-45, SFP, antenna.</div>
+    <div><b>Compatibility</b>Port and medium must match: RJ-45, SFP, antenna.</div>
     <div><b>Logical composition</b>IP subnets, VLANs, broadcast domains, routes, rules.</div>
-    <div><b>Independence</b>One physical — many logical; one logical — different physical.</div>
+    <div><b>Independence</b>One physical structure can carry many logical ones; one logical structure can sit on different physical ones.</div>
     <div><b>Difference of paths</b>The physical path (cables) and the logical path (L3 hops) can differ.</div>
     <div><b>Diagnosis</b>From the bottom up: physical → logical.</div>
   </div>

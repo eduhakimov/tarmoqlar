@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>merge several networks into a single summary route by hand, in binary</li><li>check the aggregation conditions (contiguity, a power of two, boundary alignment) and detect over-coverage</li><li>allocate addresses to networks of different sizes with VLSM and explain why you must start with the largest</li><li>model how an address block is distributed in the IANA → RIR → provider → customer hierarchy</li><li>use the collapse_addresses, subnets, supernet, address_exclude and overlaps functions of the ipaddress module</li><li>compress a routing table by next hop and reduce the number of entries</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The CIDR (Classless Inter-Domain Routing) concept</li></ol></div></div><div class="pyto"><p>A provider’s router does not need to know every home network separately: a single entry saying “all of 198.18.0.0/20 — send it to me” is enough. Today you will learn exactly this magic — <b>aggregation</b>. Just be careful: if you “collect” too much, my packets will fall into a black hole!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>merge several networks into a single summary route by hand, in binary</li><li>check the aggregation conditions (contiguity, a power of two, boundary alignment) and detect over-coverage</li><li>allocate addresses to networks of different sizes with VLSM and explain why you must start with the largest</li><li>model how an address block is distributed in the IANA → RIR → provider → customer hierarchy</li><li>use the collapse_addresses, subnets, supernet, address_exclude and overlaps functions of the ipaddress module</li><li>compress a routing table by next hop and reduce the number of entries</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The CIDR (Classless Inter-Domain Routing) concept</li></ol></div></div><div class="pyto"><p>A provider’s router does not need to know every home network separately: a single entry saying “all of 198.18.0.0/20 — send it to me” is enough. Today you will learn exactly this magic — <b>aggregation</b>. Just be careful: if you “collect” too much, my packets will fall into a black hole!</p></div></section>
 <div class="hook"><b class="q">How do routers on the Internet “remember” billions of addresses?</b><p>If there were a separate entry for every home, office and phone network in the world, it would not fit in the memory of backbone routers. In reality the Internet’s global routing table had roughly one million IPv4 entries as of 2026 — a lot, but manageable. The secret is <b>hierarchy and aggregation</b>: a provider announces hundreds of its customers’ small networks as one large block. This is the second, “big” power of CIDR. Today we do exactly that in practice.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -705,7 +705,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">This is <b>class 2</b>. The basic calculations (mask, block, network/broadcast) are in <b>class 8</b>. Here we apply them on a large scale.</p>
 
   <h3>Worked example 1. Merging four branches into one route</h3>
-  <p><b>Condition:</b> The company “Andijon Agro” has four branches: 172.16.12.0/24, 172.16.13.0/24, 172.16.14.0/24, 172.16.15.0/24. The central router must announce a single summary route for them to the provider.</p>
+  <p><b>Task:</b> the company “Andijon Agro” has four branches: 172.16.12.0/24, 172.16.13.0/24, 172.16.14.0/24, 172.16.15.0/24. The central router must advertise a single summary route for them to the provider.</p>
   <ol class="steps">
     <li><div class="st-title">Convert the differing octet to binary</div><p>Only the 3rd octet differs: 12 = 000011<b>00</b>, 13 = 000011<b>01</b>, 14 = 000011<b>10</b>, 15 = 000011<b>11</b>.</p></li>
     <li><div class="st-title">Count the common beginning</div><p>The first 6 bits (000011) are the same in all of them. The two previous octets are 16 bits. The common prefix: 16 + 6 = <b>/22</b>.</p></li>
@@ -778,7 +778,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script>
 
   <h3>Worked example 2. VLSM: a university faculty</h3>
-  <p><b>Condition:</b> the faculty has been allocated 192.168.10.0/24. The needs: computer classrooms — 100 hosts, teachers — 50, guest Wi-Fi — 20, the link between two routers — 2. Give each a suitable block and reduce the waste.</p>
+  <p><b>Task:</b> a faculty has been allocated 192.168.10.0/24. Needs: computer labs 100 hosts, teachers 50, Wi-Fi guests 20, the link between two routers 2. Give each a suitable block and minimize waste.</p>
   <ol class="steps">
     <li><div class="st-title">Sort from largest to smallest</div><p>100, 50, 20, 2. Reason: large blocks align to large boundaries; if they are placed first, the small ones fit into the remaining space “without holes”.</p></li>
     <li><div class="st-title">The smallest block for each</div><p>100 → /25 (126), 50 → /26 (62), 20 → /27 (30), 2 → /30 (2) — the formula from task 6 of class 8.</p></li>
@@ -847,7 +847,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     </svg>
     <figcaption><b>Fig. 9.1.</b> Hierarchical distribution: downward — splitting, upward — a summary announcement. (198.18.0.0/15 is a block reserved for testing; it is used here as a conventional example)</figcaption>
   </figure>
-  <p><b>Condition:</b> the provider has 198.18.0.0/20. Customers come in turn and ask for /22, /23, /24, /24, /26. The provider gives each the <b>first suitable</b> (first-fit) aligned free block. The steps:</p>
+  <p><b>Task:</b> a provider has 198.18.0.0/20. Customers arrive one after another and ask for /22, /23, /24, /24, /26. The provider gives each the <b>first suitable</b> (first-fit) aligned free block. Steps:</p>
   <ol class="steps">
     <li><div class="st-title">/22</div><p>Free: 198.18.0.0/20 → the first /22: <b>198.18.0.0/22</b>. The remainder: 4.0/22, 8.0/21.</p></li>
     <li><div class="st-title">/23</div><p>The suitable block with the smallest address is 4.0/22 → its first half is <b>198.18.4.0/23</b>. The remainder: 6.0/23, 8.0/21.</p></li>
@@ -1167,12 +1167,12 @@ print("Bo‘sh manzillar:", blok.num_addresses - sum(n.num_addresses for n in aj
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Aggregation</b>Twin /n blocks → one /(n−1); router tables shrink.</div>
-    <div><b>Three conditions</b>Contiguity, a power of two, alignment — otherwise over-coverage.</div>
+    <div><b>Three conditions</b>Contiguity, a power of 2, alignment; otherwise extra addresses get covered.</div>
     <div><b>Black hole</b>Do not announce a block that is not yours; collapse_addresses is the safe way.</div>
     <div><b>VLSM</b>Largest to smallest, the smallest suitable block, one after another.</div>
     <div><b>Hierarchy</b>IANA → RIPE NCC → provider → customer; upward — a summary announcement.</div>
     <div><b>ipaddress</b>subnets, supernet, collapse_addresses, address_exclude, overlaps, subnet_of.</div>
-    <div><b>Next step</b>Class 10: how a router chooses the more specific prefix — routing.</div>
+    <div><b>Next step</b>Class 10: how a router chooses the more specific prefix, that is, routing.</div>
   </div>
 </section>
 <section class="final" id="natija">

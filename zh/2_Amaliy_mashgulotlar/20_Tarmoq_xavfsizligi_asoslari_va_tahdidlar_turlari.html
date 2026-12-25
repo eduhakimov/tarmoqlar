@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "网络安全基础与威胁类型", "lead": "Telegram 里的“Payme 奖金”链接、宿舍 Wi-Fi 中的伪造网关、让游戏服务器瘫痪的僵尸网络——这些都是网络威胁。今天我们<b>以防御者的视角</b>来研究它们：你将在安全的模拟器中看到威胁如何运作，然后用 Python 检查防火墙规则，从日志中找出暴力破解和端口扫描，并编写一个小型 IDS。", "duration": "2 个学时（80 分钟）", "goals": ["你能结合实例解释保密性、完整性和可用性（CIA）原则", "你能区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险", "你能按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类", "你能按“首次匹配”原则读取并检查防火墙规则", "你能编写 Python 程序，从日志记录中自动识别攻击迹象", "你能为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）"], "plan": ["网络安全基础与威胁类型"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "网络安全基础与威胁类型", "lead": "Telegram 里的“Payme 奖金”链接、宿舍 Wi-Fi 中的伪造网关、让游戏服务器瘫痪的僵尸网络——这些都是网络威胁。今天我们<b>以防御者的视角</b>来研究它们：你将在安全的模拟器中看到威胁如何运作，然后用 Python 检查防火墙规则，从日志中找出暴力破解和端口扫描，并编写一个小型 IDS。", "duration": "2 个学时（80 分钟）", "goals": ["结合实例解释保密性、完整性和可用性（CIA）原则", "区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险", "按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类", "按“首次匹配”原则读取并检查防火墙规则", "编写 Python 程序，从日志记录中自动识别攻击迹象", "为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）"], "plan": ["网络安全基础与威胁类型"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">20</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能结合实例解释保密性、完整性和可用性（CIA）原则</li><li>你能区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险</li><li>你能按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类</li><li>你能按“首次匹配”原则读取并检查防火墙规则</li><li>你能编写 Python 程序，从日志记录中自动识别攻击迹象</li><li>你能为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络安全基础与威胁类型</li></ol></div></div><div class="pyto"><p>本课中的所有攻击场景都是<b>模拟</b>。未经许可在真实网络中扫描、猜解密码或截获流量属于违法行为。防御者要理解攻击，但只能在获得许可的实验环境中进行测试。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>结合实例解释保密性、完整性和可用性（CIA）原则</li><li>区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险</li><li>按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类</li><li>按“首次匹配”原则读取并检查防火墙规则</li><li>编写 Python 程序，从日志记录中自动识别攻击迹象</li><li>为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络安全基础与威胁类型</li></ol></div></div><div class="pyto"><p>本课中的所有攻击场景都是<b>模拟</b>。未经许可在真实网络中扫描、猜解密码或截获流量属于违法行为。防御者要理解攻击，但只能在获得许可的实验环境中进行测试。</p></div></section>
 <div class="hook"><b class="q">为什么“恭喜你赢得 iPhone！”消息里的链接竟然是 payme-uz.com？</b><p>群聊里来了一条消息：“Payme 为大学生送出 500 000 苏姆奖金！请绑定银行卡。”链接和真实网址几乎一样，页面配色也一模一样。几分钟内，几十名学生的银行卡信息和短信验证码就落入他人之手。这就是<b>网络钓鱼</b>，最常见的网络威胁。它既不破解路由器，也不破解加密——它欺骗的是<b>人</b>。今天我们既研究技术性威胁，也研究人为因素，最重要的是学会如何发现并阻止它们。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -685,7 +685,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>安全不是某一台设备，而是一个<b>过程</b>：了解资产、评估风险、部署防护、持续监控并响应事件。每项措施的目的，都是保护 CIA 三要素中的某一项。</p>
+  <p>安全不是某一台设备，而是一个<b>过程</b>：清点资产、评估风险、部署防护、持续监控、响应事件。任何措施的目的，都是保护CIA三要素中的某一根支柱。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 250" role="img" aria-label="CIA 三要素" style="width:100%;height:auto">
       <g font-family="Barlow, Segoe UI, sans-serif" font-size="13">
@@ -745,7 +745,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
 
   <h3>示范任务 1. 评估教研室网络的风险</h3>
-  <p><b>条件：</b>教研室有 Wi-Fi、教师电脑、成绩服务器和实验室电脑。找出三个主要风险，按 1–5 分打分并排出优先级。</p>
+  <p><b>题目：</b>某教研室有Wi-Fi、教师电脑、成绩服务器和实验室电脑。找出三个主要风险，按1–5分评估并排定优先级。</p>
   <ol class="steps">
     <li><div class="st-title">列出资产</div><p>成绩服务器（保密性和完整性重要）、Wi-Fi（可用性）、教师账号（保密性）。</p></li>
     <li><div class="st-title">找出“威胁 + 漏洞”的配对</div><p>(a) 服务器的 SSH 对互联网开放，密码简单 → brute-force。(b) Wi-Fi 密码人尽皆知，访客与员工同处一个网络 → ARP 欺骗 / 嗅探。(c) 给教师的钓鱼邮件 → 账号被盗。</p></li>
@@ -928,10 +928,10 @@ for nom, e, t in sorted(riskler, key=lambda r: -r[1] * r[2]):
     upd();
   })();
   </script>
-  <div class="callout tip"><p><b>小研究</b> <span class="xp">+15 XP</span>：针对每种攻击类型，找出能让服务恢复到 100% 的<b>最少</b>措施组合（僵尸流量 10 000）。为什么 rate limiting 对 UDP 放大攻击完全没有帮助？</p></div>
+  <div class="callout tip"><p><b>小探究</b> <span class="xp">+15 XP</span>：针对每种攻击类型，找出能让服务恢复到100%的<b>最少</b>措施组合（僵尸流量10 000）。为什么速率限制对UDP放大攻击完全不起作用？</p></div>
 
   <h3>示范任务 2. 阅读防火墙规则：“首次匹配”</h3>
-  <p><b>条件：</b>总部服务器前面的防火墙有下列规则。数据包到达时，规则<b>自上而下</b>检查；第一条匹配的规则生效，其余规则不再查看。如果没有任何规则匹配，则采用默认策略（DENY）。</p>
+  <p><b>题目：</b>总部服务器前面的防火墙上有如下规则。数据包到达时，规则<b>自上而下</b>依次检查；第一条匹配的规则生效，其余不再查看。如果都不匹配，则按默认策略处理（DENY）。</p>
   <pre class="code"><span class="code-cap">防火墙规则（简化写法）</span> #  动作     源地址               目的地址             proto  端口
  1  DENY   203.0.113.0/24    any              any    any    <span class="tc"># 黑名单网络</span>
  2  ALLOW  any               10.2.0.10/32     tcp    443    <span class="tc"># Web 门户（HTTPS）</span>
@@ -1229,8 +1229,8 @@ print(natija)
     <p>教研室服务器传来一份包含三类记录的混合日志。请用一个程序生成安全报告 <span class="xp">+70 XP</span>。</p>
     <p><b>输入：</b>n，然后是 n 行，每行属于以下三类之一：<br>
     <code>AUTH HH:MM:SS ip login OK|FAIL</code> · <code>CONN ip port</code> · <code>ARP ip mac</code></p>
-    <p><b>规则：</b>brute-force——与任务 3 相同（60 秒内 ≥ 5 次 FAIL）；扫描器——≥ 10 个不同端口；ARP——同一个 IP 对应多个 MAC。<br>
-    <b>输出</b>（各部分按此顺序，部分内的 IP 按字母顺序，如果某部分为空则输出 <code>yo‘q</code>）：</p>
+    <p><b>规则：</b>暴力破解——同第3题（60秒内FAIL ≥ 5次）；扫描器——≥ 10个不同端口；ARP——同一IP对应多个MAC。<br>
+    <b>输出</b>（各部分按此顺序，部分内的IP按字母顺序，若为空则输出<code>yo‘q</code>）：</p>
     <pre class="code">== Brute-force ==
 198.51.100.23 (5 ta xato)
   ! keyin muvaffaqiyatli kirish: admin     <span class="tc">← shu IP’dan oxirgi FAIL’dan keyin OK bo‘lsa (birinchi OK logini)</span>
@@ -1316,7 +1316,7 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
   <div class="w-match" data-title="威胁——防护"><script type="application/json">
   [["ARP spoofing","Dynamic ARP Inspection + DHCP snooping"],["SYN flood","SYN cookies"],["Brute-force","限制尝试次数、封禁和 MFA"],["Fishing","培训用户和 MFA"],["端口扫描","防火墙和关闭不需要的服务"],["Ransomware","系统更新和离线备份"]]
   </script></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"DDoS 攻击打击的是 CIA 三要素中的哪一项？","o":["可用性（Availability）","保密性（Confidentiality）","完整性（Integrity）","都不是"],"a":0,"e":"DDoS 会使服务瘫痪——用户无法访问。"},
    {"q":"可能性 3，影响 5。风险分数和等级是什么（按教材的等级划分）？","o":["15——高","8——中","15——严重","35——严重"],"a":0,"e":"3 × 5 = 15；10–16 的区间为“高”。"},
    {"q":"在 arp -a 中，网关（192.168.1.1）和 192.168.1.66 的 MAC 相同。这是什么的迹象？","o":["ARP 欺骗 / MITM","DHCP ishlamayapti","DNS 缓存过期","正常情况"],"a":0,"e":"网关的 MAC 地址可能已被陌生设备的地址替换。"},
@@ -1358,7 +1358,7 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
    "教研室服务器。Python：扩展迷你 IDS（boss 任务），并把结果写入 CSV 文件。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>网络拓扑图和资产清单</td><td>1</td></tr>
     <tr><td>风险表（至少 5 项，评估正确）</td><td>1</td></tr>
     <tr><td>防护措施有依据，并与 CIA 相对应</td><td>1</td></tr>

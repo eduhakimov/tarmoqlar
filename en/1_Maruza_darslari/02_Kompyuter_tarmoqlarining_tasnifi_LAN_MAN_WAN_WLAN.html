@@ -658,11 +658,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Lecture 2</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ From headphones to the ocean</span>
+    <span class="chip">⚡ From earphones to oceans</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>name the criteria for classifying networks (coverage area, connection technology, ownership, transmission method)</li><li>tell PAN, LAN, CAN, MAN and WAN apart by distance and purpose</li><li>compare the advantages and disadvantages of wired and wireless (WLAN) connection technologies</li><li>calculate the signal propagation delay for a given distance and explain why a WAN is “slower”</li><li>correctly calculate download time, taking the difference between bits and bytes into account</li><li>choose a suitable network type for a given situation and justify the choice</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Principles of classifying computer networks by coverage area and connection technology</li><li>The structure, areas of use, advantages and mutual differences of LAN, MAN, WAN and WLAN networks</li></ol></div></div><div class="pyto"><p>When identifying a network type, the first question is: “How far apart are the devices and who does the network belong to?” The second: “Are they connected by cable or through the air?” These two questions give the answer in 90% of cases.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>name the criteria for classifying networks (coverage area, connection technology, ownership, transmission method)</li><li>tell PAN, LAN, CAN, MAN and WAN apart by distance and purpose</li><li>compare the advantages and disadvantages of wired and wireless (WLAN) connection technologies</li><li>calculate the signal propagation delay for a given distance and explain why a WAN is “slower”</li><li>correctly calculate download time, taking the difference between bits and bytes into account</li><li>choose a suitable network type for a given situation and justify the choice</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Principles of classifying computer networks by coverage area and connection technology</li><li>The structure, areas of use, advantages and mutual differences of LAN, MAN, WAN and WLAN networks</li></ol></div></div><div class="pyto"><p>When identifying a network type, the first question is: “How far apart are the devices and who does the network belong to?” The second: “Are they connected by cable or through the air?” These two questions give the answer in 90% of cases.</p></div></section>
 <style>
   .m02-svg text{font-family:var(--f-body)}
   .m02-svg .t{fill:var(--text)} .m02-svg .m{fill:var(--muted)}
@@ -705,7 +705,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </tbody></table></div>
 
   <h3>By coverage area: the scale ruler</h3>
-  <p>The type of network can be roughly bounded by distance. The limits are not strict (even one building can be 300 m), but the <b>order of magnitude</b> — 1 m, 100 m, 10 km, 1000 km — matters.</p>
+  <p>A network type can be roughly delimited by distance. The boundaries are not strict (a single building can be 300 m long), but the <b>order of magnitude</b> (1 m, 100 m, 10 km, 1000 km) is what matters.</p>
   <figure class="fig">
     <svg class="m02-svg" viewBox="0 0 720 200" role="img" aria-label="Scale ruler of network types">
       <defs><linearGradient id="m02g" x1="0" x2="1"><stop offset="0" stop-color="#0284C7"/><stop offset="1" stop-color="#E11D48"/></linearGradient></defs>
@@ -828,7 +828,7 @@ print(f"RTT: {rtt:.1f} ms")
       <li><b>−</b> walls and obstacles weaken the signal, interference, speed is divided among users, risk of interception over the air (encryption is a must)</li>
     </ul></div>
   </div>
-  <div class="callout tip"><span class="ct">Practical rule</span><p>For stationary and “heavy” work (servers, a computer class, a gaming PC, an IP phone) — <b>cable</b>. For devices on the move (phone, laptop, tablet) — <b>Wi-Fi</b>. Most modern networks are exactly this kind of <b>mixed</b> one: the Wi-Fi access points themselves are also connected to a switch by cable.</p></div>
+  <div class="callout tip"><span class="ct">Practical rule</span><p>For stationary and “heavy” work (server, computer lab, gaming PC, IP phone), use a <b>cable</b>. For devices on the move (phone, laptop, tablet), use <b>Wi-Fi</b>. Most modern networks are exactly this kind of <b>mix</b>: even the Wi-Fi access points themselves are connected to a switch by cable.</p></div>
 
   <div class="w-tf" data-title="Quick check: topic 2.1"><script type="application/json">
   [{"s":"Networks can be classified by only one criterion — area.","a":false,"e":"There are many criteria: area, connection technology, ownership, topology, transmission method, management architecture."},
@@ -961,7 +961,7 @@ print(f"RTT: {rtt:.1f} ms")
   </script>
 
   <h3>Bandwidth: the bit and byte trap</h3>
-  <p>Network speed is measured in <b>bits</b> (Mbit/s, Mb/s), while file size is measured in <b>bytes</b> (MB, GB). 1 byte = 8 bits. That is why on a “100 Mbit/s” plan the browser shows at best ~12.5 MB/s — your provider has not cheated you. Network calculations usually use decimal prefixes: 1 GB = 1000 MB, 1 Mbit = 1 000 000 bits.</p>
+  <p>Network speed is measured in <b>bits</b> (Mbit/s, Mb/s), while file size is measured in <b>bytes</b> (MB, GB). 1 byte = 8 bits. So on a “100 Mbit/s” plan the browser will show a download speed of about 12.5 MB/s at best: your provider has not cheated you. Network calculations usually use decimal prefixes: 1 GB = 1000 MB, 1 Mbit = 1,000,000 bits.</p>
   <div class="w-trials" data-title="Predict, then calculate"><script type="application/json">
   [{"t":"A 1 GB film on a 100 Mbit/s plan","task":"<p>File: 1 GB = 1000 MB. Speed: 100 Mbit/s (ideal, fully used).</p>","predict":{"q":"How long does the download take?","o":["10 seconds","80 seconds","8 minutes","1 second"],"a":1},"result":"80 seconds","why":"1000 MB × 8 = 8000 Mbit. 8000 / 100 = 80 s. People who forget to convert to bits answer “10 seconds”.","more":"In practice it takes a little longer because of protocol headers and network load."},
    {"t":"5 people on Wi-Fi","task":"<p>The access point actually provides ~200 Mbit/s. 5 students are downloading a large file at the same time.</p>","predict":{"q":"Roughly what speed does each one get?","o":["200 Mbit/s","40 Mbit/s","1000 Mbit/s","5 Mbit/s"],"a":1},"result":"≈ 40 Mbit/s","why":"In a WLAN the radio channel is shared — the speed is divided among the active users.","more":"In a wired LAN every switch port has its own speed — that is why cable is more stable."},
@@ -1012,8 +1012,8 @@ else:
     <li>A larger area → larger latency, more expensive channels, more owners.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-talaba:</span><b>At the university</b>A lecture hall — WLAN, a computer class — LAN, between buildings — CAN, to the HEMIS server from home — WAN.</div>
-    <div><span class="e">:ik-telefon:</span><b>On your phone</b>Bluetooth earbuds — PAN, home Wi-Fi — WLAN, mobile Internet (4G/5G) — the operator’s WAN network.</div>
+    <div><span class="e">:ik-talaba:</span><b>At the university</b>A lecture room is a WLAN, a computer lab is a LAN, the links between buildings are a CAN, and reaching the HEMIS server from home is a WAN.</div>
+    <div><span class="e">:ik-telefon:</span><b>On your phone</b>A Bluetooth earphone is a PAN, home Wi-Fi is a WLAN, mobile Internet (4G/5G) is the operator’s WAN.</div>
     <div><span class="e">:ik-oyin:</span><b>In an online game</b>Closeness to the server determines the ping — that is why players choose a “nearby server”.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">

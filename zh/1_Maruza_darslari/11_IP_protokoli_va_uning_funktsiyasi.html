@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "IP协议及其功能", "lead": "你从安集延发出的 Instagram 照片要经过 15–20 个路由器才能到达法兰克福的服务器——而其中没有一个认识你。它们只看一样东西：数据包“信封”上的 <b>IP 地址</b>。今天你将深入了解 IP 协议——Internet 的“邮政服务”：你将逐字节组装数据包报头，计算 TTL 和校验和，并比较 IPv4 与 IPv6。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则", "能够借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送", "能够解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用", "能够列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头", "能够计算报头校验和与分片", "能够比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址"], "plan": ["IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理", "IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "IP协议及其功能", "lead": "你从安集延发出的一张Instagram照片，要经过15–20台路由器才能到达法兰克福的服务器——而它们当中没有一台认识你。它们都只看一样东西：数据包“信封”上的<b>IP地址</b>。今天你将从内部了解IP协议——互联网的“邮政服务”：逐字节拼装数据包首部，计算TTL和校验和，并比较IPv4与IPv6。", "duration": "2 个学时（80 分钟）", "goals": ["解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则", "借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送", "解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用", "列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头", "计算报头校验和与分片", "比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址"], "plan": ["IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理", "IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -653,22 +653,22 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <header class="hero">
   <span class="kicker">讲座 · 计算机网络</span>
   <h1>IP协议及其功能</h1>
-  <p class="lead">你从安集延发出的 Instagram 照片要经过 15–20 个路由器才能到达法兰克福的服务器——而其中没有一个认识你。它们只看一样东西：数据包“信封”上的 <b>IP 地址</b>。今天你将深入了解 IP 协议——Internet 的“邮政服务”：你将逐字节组装数据包报头，计算 TTL 和校验和，并比较 IPv4 与 IPv6。</p>
+  <p class="lead">你从安集延发出的一张Instagram照片，要经过15–20台路由器才能到达法兰克福的服务器——而它们当中没有一台认识你。它们都只看一样东西：数据包“信封”上的<b>IP地址</b>。今天你将从内部了解IP协议——互联网的“邮政服务”：逐字节拼装数据包首部，计算TTL和校验和，并比较IPv4与IPv6。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 11</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">🚇 <b>数据包模拟器</b></span>
     <span class="chip">⚡ 每个包都有地址和TTL</span>
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则</li><li>能够借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送</li><li>能够解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用</li><li>能够列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头</li><li>能够计算报头校验和与分片</li><li>能够比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理</li><li>IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系</li></ol></div></div><div class="pyto"><p>IP 不是地铁车票，而是贴在乘客额头上的地址标签。每个车站（路由器）都看一眼标签，把乘客往前推一站，并把计数器（TTL）减去一。计数器降到零时，这位乘客就会被请下线路。</p></div></section>
-<div class="hook"><b class="q">数据包是如何“知道”该去哪里的？</b><p>没有哪个数据包知道任何事情。它的报头里只写着两个地址——<b>从谁来</b>和<b>到谁去</b>——以及几个服务字段。沿途的每个路由器在百万分之一秒内查看报头，并回答一个问题：“我应该把这个数据包交给哪个邻居？”Internet 全部的“智慧”，就在于这个简单、但被极快地反复执行的决定。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则</li><li>借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送</li><li>解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用</li><li>列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头</li><li>计算报头校验和与分片</li><li>比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理</li><li>IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系</li></ol></div></div><div class="pyto"><p>IP 不是地铁车票，而是贴在乘客额头上的地址标签。每个车站（路由器）都看一眼标签，把乘客往前推一站，并把计数器（TTL）减去一。计数器降到零时，这位乘客就会被请下线路。</p></div></section>
+<div class="hook"><b class="q">数据包是如何“知道”该去哪里的？</b><p>任何数据包本身都一无所知。它的首部里只写着两个地址——<b>来自谁</b>和<b>发给谁</b>——外加几个控制字段。沿途的每台路由器用百万分之几秒看一眼首部，回答一个问题：“这个包该交给我的哪个邻居？”互联网的全部“智慧”，就在这个简单却以极高速度反复进行的决定之中。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"IP (Internet Protocol)","d":"TCP/IP 协议栈中网络层（网际层）的协议：为数据包编址，并尽力通过多个网络把它们送到目的地。"},
    {"t":"数据报（IP 数据包）","d":"IP 层的数据单元：报头（header）+ 有效载荷（payload，例如 TCP 段）。"},
@@ -715,13 +715,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p>Internet 的发明者为什么有意把 IP 设计成“简单且不可靠”？因为路由器越简单，就越<b>快速而廉价</b>。复杂的工作（重传、排序）只在两端的计算机上完成。这一思想被称为“端到端原则”（end-to-end principle）。</p>
 
   <h3>为数据包编址</h3>
-  <p>IPv4 地址为 32 位。为方便人读，它被分成 4 组、每组 8 位，用十进制书写。地址由两部分组成：<b>网络部分</b>（哪条“街”）和<b>主机部分</b>（这条街上的“门牌号”）。两者的分界由<b>掩码</b>（或前缀长度）决定。</p>
+  <p>IPv4地址是32位的。为了方便人阅读，把它按8位分成4组，用十进制书写。地址由两部分组成：<b>网络部分</b>（哪条“街”）和<b>主机部分</b>（这条街上的“门牌号”）。两者的分界由<b>掩码</b>（或前缀长度）决定。</p>
   <div class="table-wrap"><div class="cap">表 11.1 “拆解”地址 192.168.10.37/24</div>
   <table><thead><tr><th>表示形式</th><th>网络部分（24 位）</th><th>主机部分（8 位）</th></tr></thead><tbody>
     <tr><td>十进制</td><td><code>192.168.10</code></td><td><code>.37</code></td></tr>
     <tr><td>二进制</td><td><code>11000000.10101000.00001010</code></td><td><code>.00100101</code></td></tr>
     <tr><td>掩码</td><td><code>255.255.255</code>（全为 1）</td><td><code>.0</code>（全为 0）</td></tr>
-    <tr><td>结果</td><td colspan="2">网络地址是 <code>192.168.10.0</code>，主机是第 37 号，广播地址是 <code>192.168.10.255</code></td></tr>
+    <tr><td>结果</td><td colspan="2">网络地址<code>192.168.10.0</code>，主机号为37，广播地址<code>192.168.10.255</code></td></tr>
   </tbody></table></div>
   <p>地址分类、子网划分（subnetting）和 CIDR 将在实践课（第 1、3、8 次）中深入学习。这里我们只需要做一个基本判断：<b>这个地址在我的网络里吗？</b></p>
 
@@ -860,7 +860,7 @@ Trace complete.</pre></div>
     <tr><td>Identification, Flags, Fragment Offset</td><td>16 + 3 + 13</td><td>用于分片：同一个数据包各片共有的 ID、DF（“不要分片”）和 MF（“后面还有”）标志，以及分片的位置（以 8 字节为单位）</td></tr>
     <tr><td>TTL</td><td>8</td><td>剩余的跳数；每个路由器将其减 1</td></tr>
     <tr><td>Protocol</td><td>8</td><td>载荷属于哪个协议：1 — ICMP，6 — TCP，17 — UDP</td></tr>
-    <tr><td>首部校验和</td><td>16</td><td>仅针对<b>报头</b>的校验和；每个路由器都要重新计算（因为 TTL 会变）</td></tr>
+    <tr><td>首部校验和</td><td>16</td><td>只对<b>首部</b>计算校验和；每经过一台路由器都要重新计算（因为TTL会改变）</td></tr>
     <tr><td>源 / 目的</td><td>32 + 32</td><td>源 IPv4 地址和目的 IPv4 地址</td></tr>
   </tbody></table></div>
 
@@ -1000,7 +1000,7 @@ while data > 0:
   <ol class="steps">
     <li><div class="st-title">检查</div><p>版本、报头长度和校验和是否正确？如果不正确，数据包会被默默丢弃。</p></li>
     <li><div class="st-title">TTL−1</div><p>TTL 减 1；减到 0 时丢弃数据包，并向源端发送 ICMP Time Exceeded。</p></li>
-    <li><div class="st-title">按地址查找</div><p>把<b>Destination Address</b> 与路由表中的各条表项比较；在匹配的表项中选取<b>前缀最长</b>的那一条（longest prefix match）——这将在实践课 11–12 中用 Python 编写。</p></li>
+    <li><div class="st-title">按地址查找</div><p>把<b>Destination Address</b>与路由表中的条目进行比对；在匹配的条目中选择<b>前缀最长</b>的那一条（longest prefix match，最长前缀匹配）——这将在实践课11–12中用Python编写。</p></li>
     <li><div class="st-title">必要时分片</div><p>如果出接口的 MTU 较小且 DF=0，数据包就会被分片；如果 DF=1，则丢弃并发送 ICMP “Fragmentation needed”。</p></li>
     <li><div class="st-title">重新计算校验和并发送数据包</div><p>由于 TTL 变了，校验和随之更新；数据包被放入新的链路帧并交给下一跳。源 IP 和目的 IP<b>保持不变</b>（NAT 是例外——讲座 15）。</p></li>
   </ol>
@@ -1017,7 +1017,7 @@ while data > 0:
     <tr><td>TTL</td><td>TTL</td><td>Hop Limit（功能相同）</td></tr>
     <tr><td>Protocol 字段</td><td>Protocol</td><td>下一个首部</td></tr>
     <tr><td>报头校验和</td><td>有，每个路由器都要重新计算</td><td><b>没有</b>——校验交给链路层和传输层来做 → 路由器更快</td></tr>
-    <tr><td>分片</td><td>路由器和源端都可以分片</td><td>只有<b>源端</b>；路由器不分片（ICMPv6 “Packet Too Big”）</td></tr>
+    <tr><td>分片</td><td>路由器和源端都可以分片</td><td>仅由<b>源端</b>完成；路由器不分片（ICMPv6 “Packet Too Big”）</td></tr>
     <tr><td>流标签</td><td>无</td><td>Flow Label（20 位）——标记同一数据流的数据包</td></tr>
     <tr><td>自动配置</td><td>DHCP</td><td>SLAAC（自行配置）或 DHCPv6</td></tr>
     <tr><td>广播（broadcast）</td><td>有</td><td>没有——使用组播（multicast）和任播（anycast）</td></tr>
@@ -1109,7 +1109,7 @@ else:
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-terminal:</span><b>tracert</b>Internet“很慢”吗？<code>tracert kun.uz</code> 会显示延迟是在哪一跳上增大的。</div>
-    <div><span class="e">:ik-telefon:</span><b>移动运营商</b>在许多移动网络中，手机已经分配到 IPv6 地址——可以在设置中查看。</div>
+    <div><span class="e">:ik-telefon:</span><b>移动运营商</b>许多移动网络已经给手机分配IPv6地址——到设置里查一查。</div>
     <div><span class="e">:ik-oyin:</span><b>网络游戏</b>通过 DSCP 字段可以给游戏和语音流量以优先级——“ping”会降低。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
@@ -1160,7 +1160,7 @@ else:
     <li>手工解码你所分到的 IPv4 报头（hex）的每个字段并制成表格；手工（或用你自己编写的 Python 程序）验证校验和。</li>
     <li>解答你所分到的分片题：给出所有分片的 Total Length、Offset 和 MF。</li>
     <li>写出你所分到的 IPv6 地址的简写形式和完整形式。</li>
-    <li>在你的计算机上获取 <code>ipconfig /all</code>（或 <code>ip addr</code>）和 <code>tracert</code> 的结果：就你的 IPv4/IPv6 地址、网关和跳数写一段简短说明。</li>
+    <li>在你自己的电脑上获取<code>ipconfig /all</code>（或<code>ip addr</code>）和<code>tracert</code>的结果：简要说明你的IPv4/IPv6地址、网关和跳数（hop）。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["报头：4500 0054 a1b2 4000 4001 0000 c0a8 0a05 0808 0808。分片：3200 字节，MTU 1500。IPv6：2001:0db8:0001:0000:0000:0000:0000:00ff",
@@ -1177,7 +1177,7 @@ else:
    "报头：4500 005c beef 4000 4006 0000 c0a8 0002 0a00 00fe。分片：2000 字节，MTU 600。IPv6：2001:0000:0000:0000:0000:0000:0000:0000"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>报头已完整且正确地解码，校验和已计算</td><td>2</td></tr>
     <tr><td>分片表正确（Length、Offset、MF）</td><td>1</td></tr>
     <tr><td>IPv6 地址已按规则缩写和展开</td><td>1</td></tr>
@@ -1192,7 +1192,7 @@ else:
     <div><b>Best effort</b>无连接、无保证；可靠性是 TCP 的工作。</div>
     <div><b>编址</b>网络部分 + 主机部分；与掩码做 AND → 本地或网关。</div>
     <div><b>Hop-by-hop</b>每个路由器只选择下一步；TTL 防止出现环路。</div>
-    <div><b>报头</b>20 字节：Version、IHL、Length、ID/Flags/Offset、TTL、Protocol、Checksum、Src、Dst。</div>
+    <div><b>首部</b>20字节：Version、IHL、Length、ID/Flags/Offset、TTL、Protocol、Checksum、Src、Dst。</div>
     <div><b>校验和</b>16 位反码求和，只针对报头，每个路由器都要更新。</div>
     <div><b>分片</b>数据分成 8 的倍数大小的片，offset ×8，重组——只在目的端进行。</div>
     <div><b>IPv6</b>128 位，固定 40 字节报头，没有校验和，路由器不分片。</div>

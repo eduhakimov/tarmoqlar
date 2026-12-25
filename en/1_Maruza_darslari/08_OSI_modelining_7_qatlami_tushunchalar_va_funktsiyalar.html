@@ -658,11 +658,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Lecture 8</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ A seven-layer envelope</span>
+    <span class="chip">⚡ A seven-storey envelope</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>list the 7 layers of the OSI model in order and explain the job of each</li><li>know the name of each layer’s data unit (PDU) — bit, frame, packet, segment, data</li><li>place protocols and devices (Ethernet, IP, TCP, HTTP, hub, switch, router) on the matching layer</li><li>distinguish vertical (service) and horizontal (protocol) communication between layers</li><li>describe the processes of encapsulation and decapsulation at the level of headers</li><li>analyse a network fault layer by layer “from the bottom up”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The physical, data link, network, transport, session, presentation and application layers of the OSI model and their functions</li><li>Interaction between layers, and the processes of encapsulation and decapsulation</li></ol></div></div><div class="pyto"><p>I am a packet. Each layer puts its own “clothing” on me: transport — a jacket with a port number, network — a coat with an IP address, data link — a raincoat with a MAC address. At the receiver they are taken off in reverse order. In the animation you will see this with your own eyes!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>list the 7 layers of the OSI model in order and explain the job of each</li><li>know the name of each layer’s data unit (PDU) — bit, frame, packet, segment, data</li><li>place protocols and devices (Ethernet, IP, TCP, HTTP, hub, switch, router) on the matching layer</li><li>distinguish vertical (service) and horizontal (protocol) communication between layers</li><li>describe the processes of encapsulation and decapsulation at the level of headers</li><li>analyse a network fault layer by layer “from the bottom up”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The physical, data link, network, transport, session, presentation and application layers of the OSI model and their functions</li><li>Interaction between layers, and the processes of encapsulation and decapsulation</li></ol></div></div><div class="pyto"><p>I am a packet. Each layer puts its own “clothing” on me: transport — a jacket with a port number, network — a coat with an IP address, data link — a raincoat with a MAC address. At the receiver they are taken off in reverse order. In the animation you will see this with your own eyes!</p></div></section>
 <div class="hook"><b class="q">Why do the phones, routers and servers of different companies “understand” each other?</b><p>Your phone is a Samsung, your router a TP-Link, and the Telegram server is on another continent, on another company’s equipment. They never “agreed” with one another. Yet the message arrives. The secret is in <b>a common set of rules</b>: the work in a network is divided into layers, and each layer does its job according to a standard. In 1984 ISO (the International Organization for Standardization) announced this idea as the <b>OSI</b> (Open Systems Interconnection) reference model. Today every network engineer describes a problem as “this is a Layer 2 problem” or “something is broken at Layer 3”.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -684,7 +684,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The seven layers" data-sub="Topic 8.1">
+<section class="sec" data-toc="Seven layers" data-sub="Topic 8.1">
   <h2>The physical, data link, network, transport, session, presentation and application layers of the OSI model and their functions</h2>
   <p class="lead-p">Splitting a complex job into pieces is the golden rule of engineering. Think of the post: you write a letter, put it in an envelope and write the address; the postman does not read what is inside, he only looks at the address; the lorry driver does not even know the address — he just carries the sack from city A to city B. Everyone knows their own job and does not meddle in anyone else’s. The OSI model is just like that.</p>
 
@@ -722,7 +722,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="tabs">
     <div class="tab" data-label="1 · Fizik">
       <p><b>Job:</b> to turn bits (0 and 1) into a physical signal and carry it over the medium. Voltage levels, light pulses, radio frequency, connector shape, number of pins, cable length, speed (bit/s) — all are defined at this layer.</p>
-      <p><b>Examples:</b> UTP cable, optical fiber, RJ-45 (Lecture 7), 1000BASE-T, Wi-Fi radio, <b>hub</b> and <b>repeater</b> — they do not know addresses; they simply amplify the incoming signal and spread it to everyone.</p>
+      <p><b>Examples:</b> UTP cable, optical fibre, RJ-45 (Lecture 7), 1000BASE-T, Wi-Fi radio, <b>hub</b> and <b>repeater</b>: they know nothing about addresses, they simply amplify the incoming signal and send it to everyone.</p>
       <p><b>PDU:</b> bit.</p>
     </div>
     <div class="tab" data-label="2 · Kanal">
@@ -735,20 +735,20 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <p><b>Examples:</b> IPv4, IPv6, ICMP (ping), <b>router</b>. <b>PDU:</b> packet. You will study this layer in depth in Lecture 11 and Practical classes 10–15.</p>
     </div>
     <div class="tab" data-label="4 · Transport">
-      <p><b>Job:</b> end-to-end delivery between two <b>programs</b> (processes). Splitting large data into pieces (segmentation), identifying the program by <b>port numbers</b>, and, when needed, acknowledgement, retransmission, restoring order and flow control.</p>
-      <p><b>Examples:</b> TCP (reliable, connection-oriented), UDP (fast, connectionless). <b>PDU:</b> segment (TCP) or datagram (UDP). Details — in Lecture 12.</p>
+      <p><b>Function:</b> end-to-end delivery between two <b>programs</b> (processes). Splitting large data into pieces (segmentation), identifying the program by <b>port numbers</b> and, when needed, acknowledgement, retransmission, restoring order and flow control.</p>
+      <p><b>Examples:</b> TCP (reliable, connection-oriented), UDP (fast, connectionless). <b>PDU:</b> segment (TCP) or datagram (UDP). More details in Lecture 12.</p>
     </div>
     <div class="tab" data-label="5 · Seans">
       <p><b>Job:</b> to <b>open, maintain and close</b> a communication session between two programs; the order of the dialogue (who speaks when); and, in a long transfer, to set “checkpoints” — if it breaks, to continue from the last point rather than from the start.</p>
-      <p><b>Examples:</b> NetBIOS sessions, RPC, session management in a video conference. In the modern Internet an application usually does these jobs itself.</p>
+      <p><b>Examples:</b> NetBIOS sessions, RPC, session control in videoconferencing. In today’s Internet these tasks are often handled by the application itself.</p>
     </div>
     <div class="tab" data-label="6 · Taqdimot">
       <p><b>Job:</b> to bring data into a <b>common form</b> that both sides understand — the “interpreter”. Character encoding (ASCII, UTF-8), compression (JPEG, MP3, ZIP), encryption and decryption.</p>
-      <p><b>Examples:</b> the Uzbek letter “o‘” in UTF-8, JPEG pictures, MP4 video formats; TLS encryption is often explained as a job of this layer.</p>
+      <p><b>Examples:</b> the Uzbek letter “o‘” in UTF-8, the JPEG image and MP4 video formats; TLS encryption is often explained as a task of this layer.</p>
     </div>
     <div class="tab" data-label="7 · Amaliy">
-      <p><b>Job:</b> to provide network services to user programs. Note: the application layer is <b>not the browser itself</b> but the <b>protocols</b> the browser uses.</p>
-      <p><b>Examples:</b> HTTP/HTTPS (web), DNS (name → IP), SMTP/IMAP (mail), FTP (files), DHCP (getting an address). <b>PDU:</b> data (a message).</p>
+      <p><b>Function:</b> providing network services to user programs. Note: the application layer is <b>not the browser itself</b> but the <b>protocols</b> the browser uses.</p>
+      <p><b>Examples:</b> HTTP/HTTPS (web), DNS (name → IP), SMTP/IMAP (mail), FTP (files), DHCP (obtaining an address). <b>PDU:</b> data (message).</p>
     </div>
   </div>
 
@@ -763,7 +763,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>1</td><td>Physical</td><td>How do bits become a signal?</td><td>—</td><td>bit</td><td>hub, cable, repeater</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">Did you know?</span><p>OSI is a <b>reference</b> model: it describes “how it should be”. In practice the Internet runs on the <b>TCP/IP</b> stack, in which the upper three layers (5–7) are merged into a single application layer. We will compare the two models in the next lecture, Lecture 9. Even so, engineers use exactly the OSI numbers when they say “L2 switch”, “L3 switch”, “L7 load balancer”.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>OSI is a <b>reference</b> model: it describes how things “should be”. In practice the Internet runs on the <b>TCP/IP</b> stack, where the top three layers (5–7) are merged into a single application layer. We will compare the two models in the next lecture, Lecture 9. Even so, when engineers say “L2 switch”, “L3 switch” or “L7 load balancer”, they use exactly the OSI numbers.</p></div>
 
   <div class="w-match" data-title="Which layer is the protocol or device on?"><script type="application/json">
   [["HTTP","7 · Application"],["UTF-8 encoding, JPEG compression","6 · Presentation"],["Opening a session and a checkpoint","5 · Session"],["TCP, port 443","4 · Transport"],["IP address, router","3 · Network"],["MAC address, switch","2 · Data link"],["Voltage, RJ-45, hub","1 · Physical"]]
@@ -833,7 +833,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>Two directions of communication: vertical and horizontal</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">↕ Vertical: service (interface)</h4><p style="margin:0">Inside one device, layer N <b>uses the service</b> of layer (N−1) and <b>provides a service</b> to layer (N+1). The boundary between them is the service access point (SAP). For example, the browser tells TCP “deliver this data reliably to port 443” — it does not care how TCP does it.</p></div>
+    <div class="card"><h4 style="margin-top:0">↕ Vertical: service (interface)</h4><p style="margin:0">Inside one device, layer N <b>uses the service</b> of layer (N−1) and <b>provides a service</b> to layer (N+1). The boundary between them is the service access point (SAP). For example, the browser tells TCP “deliver this data reliably to port 443” and does not care how it is done.</p></div>
     <div class="card"><h4 style="margin-top:0">↔ Horizontal: protocol (peers)</h4><p style="margin:0"><b>The same layers</b> on different devices “talk” to each other through a protocol. A header added by the sender’s TCP part is read only by the receiver’s TCP part. This communication is virtual: in reality the data goes down, travels over the cable, and goes up again.</p></div>
   </div>
   <figure class="fig">
@@ -869,7 +869,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <li><div class="st-title">1. Bits</div><p>The physical layer turns the frame into a stream of bits and a signal, and sends it onto the medium.</p></li>
   </ol>
 
-  <p>Now let us watch it live. Type your message and press <b>Next step</b> (or switch on automatic play). The left column is the sender, the right column the receiver. On the “tape” in the middle, watch how the PDU grows and then shrinks.</p>
+  <p>Now let us watch it live. Type your message and press the <b>Next step</b> button (or turn on automatic playback). The left column is the sender, the right column is the receiver. Watch on the “tape” in the middle how the PDU grows and then shrinks.</p>
   <div class="card" id="m08-enc">
     <style>
       #m08-enc .m08-wrap{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:stretch}
@@ -889,7 +889,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       #m08-enc input[type=text]{flex:1;min-width:160px;padding:8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .95rem var(--f-body)}
     </style>
     <h4 style="margin-top:0">:ik-quti: Animation of encapsulation and decapsulation</h4>
-    <div class="row" style="margin-bottom:10px"><input type="text" class="m08-msg" value="Salom, Aziz!" maxlength="40" aria-label="Message text"><button class="btn sm m08-new" type="button">↺ From the start</button></div>
+    <div class="row" style="margin-bottom:10px"><input type="text" class="m08-msg" value="Salom, Aziz!" maxlength="40" aria-label="Message text"><button class="btn sm m08-new" type="button">↺ Start over</button></div>
     <div class="m08-wrap">
       <div class="m08-st m08-A"></div>
       <div class="m08-mid">
@@ -1019,7 +1019,7 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>In reality</th></tr></thead><tbody>
-    <tr><td>Numbering the layers from top to bottom (application — 1)</td><td>Numbering goes <b>from the bottom</b>: physical — 1, application — 7.</td></tr>
+    <tr><td>Numbering the layers from top to bottom (application — 1)</td><td>Numbering goes <b>from the bottom</b>: physical is 1, application is 7.</td></tr>
     <tr><td>“The application layer is Chrome, Telegram”</td><td>The application layer is the protocols that programs use (HTTP, DNS...).</td></tr>
     <tr><td>“A router forwards a frame by MAC address”</td><td>A router forwards by IP (Layer 3); by MAC — a switch.</td></tr>
     <tr><td>“The destination MAC in a frame is the MAC address of the final server”</td><td>Only within one segment: usually it is the MAC address of the next router (the gateway).</td></tr>
@@ -1120,7 +1120,7 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
     <div><b>7 layers</b>Physical, Data Link, Network, Transport, Session, Presentation, Application — from the bottom up.</div>
     <div><b>Each layer — one question</b>Signal? To whom in the segment? To which network? To which program? Session? Format? Service?</div>
     <div><b>PDU</b>Bit, frame, packet, segment, data.</div>
-    <div><b>Addresses</b>MAC — 2, IP — 3, port — 4.</div>
+    <div><b>Addresses</b>MAC: 2, IP: 3, port: 4.</div>
     <div><b>Devices</b>Hub — 1, switch — 2, router — 3.</div>
     <div><b>Two kinds of communication</b>Vertical — service, horizontal — protocol (virtual).</div>
     <div><b>Encapsulation</b>Going down, headers are added; the data link layer also adds the FCS.</div>

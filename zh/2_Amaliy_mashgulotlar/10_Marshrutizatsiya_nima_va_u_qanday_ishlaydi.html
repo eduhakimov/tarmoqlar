@@ -662,7 +662,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>区分路由（选择路径）与转发（传送数据包）这两个概念</li><li>逐步说明路由器如何处理每个数据包（TTL、查表、ARP、新帧）</li><li>读懂路由表中的 C、L、S、O、R 表项，以及管理距离和度量值</li><li>用最长前缀匹配（LPM）规则找出出站路由</li><li>解释默认路由（0.0.0.0/0）和“gateway of last resort”的作用</li><li>根据 show ip route、ping、traceroute 的输出判断路由问题（无路由、环路）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>什么是路由以及它如何工作</li></ol></div></div><div class="pyto"><p>我知道自己的地址，却不知道路。每台路由器都看十字路口的路标：“去 172.16 方向——向右，其余全部——直行”。今天你要学会读懂这些路标。小心：如果两个路口互相指向对方，我就会一圈又一圈地打转，直到“殒命”！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分路由（选择路径）与转发（传送数据包）这两个概念</li><li>逐步说明路由器如何处理每个数据包（TTL、查表、ARP、新帧）</li><li>读懂路由表中的 C、L、S、O、R 表项，以及管理距离和度量值</li><li>用最长前缀匹配（LPM）规则找出出站路由</li><li>解释默认路由（0.0.0.0/0）和“gateway of last resort”的作用</li><li>根据 show ip route、ping、traceroute 的输出判断路由问题（无路由、环路）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>什么是路由以及它如何工作</li></ol></div></div><div class="pyto"><p>我知道自己的地址，却不知道路。每台路由器都看十字路口的路标：“去 172.16 方向——向右，其余全部——直行”。今天你要学会读懂这些路标。小心：如果两个路口互相指向对方，我就会一圈又一圈地打转，直到“殒命”！</p></div></section>
 <div class="hook"><b class="q">从安集延发往撒马尔罕服务器的数据包是怎么知道路的？</b><p>Yandex Go 的司机会事先把整条路线输入导航。而数据包身上根本没有地图——只有一个地址。在每个路口，一位“指路人”——<b>路由器</b>——把它向前推进一步：“去下一台路由器”。下一台再推进一步……整个互联网就建立在这些“一步一步”的决定之上。今天我们从内部看看这些决定是怎么做出的。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -721,12 +721,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h3>最长前缀规则</h3>
   <p>表中有多条表项同时匹配一个地址是很自然的：正如我们在第 9 次课所见，汇总路由和精确路由并存。规则很简单：<b>最具体（前缀最长）的表项胜出</b>。这就像邮政地址：“乌兹别克斯坦”→“安集延州”→“安集延市大学街 129 号”——最具体的信息起决定作用。</p>
   <div class="table-wrap"><div class="cap">表 10.2 示例路由表（R1）与三个地址</div>
-  <table><thead><tr><th>条目</th><th>下一跳（Next hop）</th><th>10.1.2.77</th><th>10.1.9.1</th><th>8.8.8.8</th></tr></thead><tbody>
+  <table><thead><tr><th>记录</th><th>下一跳（Next hop）</th><th>10.1.2.77</th><th>10.1.9.1</th><th>8.8.8.8</th></tr></thead><tbody>
     <tr><td>10.0.0.0/8</td><td>R2</td><td>匹配</td><td>匹配</td><td>—</td></tr>
     <tr><td>10.1.0.0/16</td><td>R3</td><td>匹配</td><td><b>匹配 ✓</b></td><td>—</td></tr>
     <tr><td>10.1.2.0/24</td><td>R4</td><td><b>匹配 ✓</b></td><td>—</td><td>—</td></tr>
     <tr><td>0.0.0.0/0</td><td>ISP</td><td>匹配</td><td>匹配</td><td><b>匹配 ✓</b></td></tr>
-    <tr><td colspan="2"><b>结果</b></td><td>R4 (/24)</td><td>R3 (/16)</td><td>ISP (/0)</td></tr>
+    <tr><td colspan="2"><b>返回结果</b></td><td>R4 (/24)</td><td>R3 (/16)</td><td>ISP (/0)</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">注意</span><p>LPM <b>先于管理距离</b>起作用。AD 和度量值只用于在前缀相同的表项（例如都是 /16）之间做选择：如果 RIP 给出一条 /24、OSPF 给出一条 /16，而地址也匹配这条 /24，那么即使 RIP 的 AD 更大，也会选择 RIP 的 /24。</p></div>
 
@@ -746,7 +746,7 @@ default via 192.168.1.1 dev wlan0 proto dhcp metric 600
   <p>可以看到，普通计算机也有路由表：自己的网络是“On-link”（直接到达），其余一切都通过 0.0.0.0 发往网关。</p>
 
   <h3>示例题：数据包的完整路径</h3>
-  <p><b>条件：</b>安集延的 PC-A（192.168.1.10）访问撒马尔罕的服务器（172.16.30.10）。拓扑见下面的模拟器。请写出每台路由器上的决策。</p>
+  <p><b>题目：</b>安集延的PC-A（192.168.1.10）访问撒马尔罕的服务器（172.16.30.10）。拓扑见下面的模拟器。写出每台路由器上的决策。</p>
   <ol class="steps">
     <li><div class="st-title">PC-A</div><p>172.16.30.10 不在它自己的 /24 网络中 → 交给默认网关 192.168.1.1（R1）。</p></li>
     <li><div class="st-title">R1</div><p>匹配的表项：只有 0.0.0.0/0（10.20.0.0/16 不匹配）→ 下一跳 10.0.12.2（R2），Gi0/1。TTL 64 → 63。</p></li>
@@ -1163,7 +1163,7 @@ for _ in range(q):
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"路由表中有 0.0.0.0/0、172.16.0.0/12 和 172.16.8.0/21。对于 172.16.12.5 会选择哪一条？","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","都不会变"],"a":0,"e":"/21 块覆盖 8.0–15.255，并且是最长前缀。"},
    {"q":"同一前缀同时来自 OSPF（110）和静态路由（1）。哪一条会进入路由表？","o":["静态路由","OSPF","两者平均分担","度量值更大的那个"],"a":0,"e":"管理距离越小——可信度越高。"},
    {"q":"路由器在转发数据包前会修改 IP 头部中的什么？","o":["把 TTL 减 1（并更新校验和）","源 IP","目的 IP","端口号"],"a":0,"e":"没有 NAT 时，地址不会改变。"},
@@ -1210,7 +1210,7 @@ for _ in range(q):
    "tracert yandex.uz；拓扑：4 台路由器串联，第一台和最后一台带局域网，并故意设置环路场景。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>路由表正确（C、L、S、默认路由）</td><td>2</td></tr>
     <tr><td>route print / tracert 的结果解释正确</td><td>1</td></tr>
     <tr><td>Python 模拟程序可运行，至少检查了 4 个地址</td><td>1</td></tr>

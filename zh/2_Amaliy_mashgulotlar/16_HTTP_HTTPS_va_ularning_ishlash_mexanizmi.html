@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP、HTTPS及其工作机制", "lead": "每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）", "你能区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）", "你能把 URL 拆分成各个部分，并识别端口、路径和查询参数", "你能解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用", "你能读懂 curl -v 和 netstat 的输出并分析连接", "你能编写解析和构造 HTTP 消息的 Python 程序"], "plan": ["HTTP、HTTPS及其工作机制"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP、HTTPS及其工作机制", "lead": "每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。", "duration": "2 个学时（80 分钟）", "goals": ["读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）", "区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）", "把 URL 拆分成各个部分，并识别端口、路径和查询参数", "解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用", "读懂 curl -v 和 netstat 的输出并分析连接", "编写解析和构造 HTTP 消息的 Python 程序"], "plan": ["HTTP、HTTPS及其工作机制"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -662,12 +662,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </div>
   <div class="num">16</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）</li><li>你能区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）</li><li>你能把 URL 拆分成各个部分，并识别端口、路径和查询参数</li><li>你能解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用</li><li>你能读懂 curl -v 和 netstat 的输出并分析连接</li><li>你能编写解析和构造 HTTP 消息的 Python 程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>HTTP、HTTPS及其工作机制</li></ol></div></div><div class="pyto"><p>HTTP 是文本协议：请求和响应肉眼就能读懂。因此学习它的最佳方式就是亲自编写和分析消息。在每个任务中，请注意各行末尾的空行：它表示头部结束 :ik-quti:</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）</li><li>区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）</li><li>把 URL 拆分成各个部分，并识别端口、路径和查询参数</li><li>解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用</li><li>读懂 curl -v 和 netstat 的输出并分析连接</li><li>编写解析和构造 HTTP 消息的 Python 程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>HTTP、HTTPS及其工作机制</li></ol></div></div><div class="pyto"><p>HTTP 是文本协议：请求和响应肉眼就能读懂。因此学习它的最佳方式就是亲自编写和分析消息。在每个任务中，请注意各行末尾的空行：它表示头部结束 :ik-quti:</p></div></section>
 <div class="hook"><b class="q">为什么在以 http:// 打开的网站上输入密码有风险，而 https:// 没有？</b><p>在普通 HTTP 中，你的请求——密码、银行卡号、消息——以<b>明文</b>形式在网络上传输。在咖啡馆的开放 Wi-Fi 中，坐在你旁边的人可以用 Wireshark 逐字读出来。而在 HTTPS 中，同样的文本经 TLS 加密，只会到达真正的服务器。今天我们来揭开两者的“内部世界”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"HTTP（HyperText Transfer Protocol）","d":"网页浏览器与服务器之间的请求–响应协议。应用层，默认 TCP 80 端口。本身是无状态的（stateless）。"},
    {"t":"HTTPS","d":"TLS 加密通道内的 HTTP。默认 TCP 443 端口。提供机密性、完整性和服务器的真实性。"},
@@ -683,7 +683,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>HTTP 消息是纯文本。每一行以 <code>\r\n</code>（CRLF）结尾，头部之后是<b>空行</b>，然后（如果有）是<b>正文</b>（body）。</p>
+  <p>HTTP报文是纯文本。每一行以<code>\r\n</code>（CRLF）结束，首部之后是一个<b>空行</b>，再往后（如果有）是<b>主体</b>（body）。</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-yuborish: 请求（request）</h4><pre class="code">GET /katalog?q=telefon HTTP/1.1
 Host: uzum.uz
@@ -727,7 +727,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   <ol class="steps">
     <li><div class="st-title">把 URL 拆成各个部分</div><p><code>https://hemis.adu.uz:443/dashboard?semestr=3#baholar</code>：协议 <code>https</code>，主机 <code>hemis.adu.uz</code>，端口 <code>443</code>（未指定时——按协议为 80/443），路径 <code>/dashboard</code>，查询参数 <code>semestr=3</code>，片段 <code>#baholar</code>——<b>不会发送给服务器</b>，只在浏览器中使用。</p></li>
     <li><div class="st-title">DNS 和 TCP</div><p>浏览器先把主机名解析为 IP（第 15 讲），然后向该 IP 的 443 端口建立 TCP 连接（三次握手——第 12 讲），如果是 HTTPS——再进行 TLS 握手。</p></li>
-    <li><div class="st-title">请求行和头部</div><p><code>GET /dashboard?semestr=3 HTTP/1.1</code>，然后是 <code>Host: hemis.adu.uz</code>、<code>Cookie: …</code> 和一个空行。</p></li>
+    <li><div class="st-title">请求行和头部</div><p><code>GET /dashboard?semestr=3 HTTP/1.1</code>，然后是<code>Host: hemis.adu.uz</code>、<code>Cookie: …</code>和一个空行。</p></li>
     <li><div class="st-title">读懂响应</div><p>状态码 → 头部（Content-Type、Content-Length、Set-Cookie）→ 正文。</p></li>
   </ol>
   <p>在下面的“HTTP 构造器”中选择方法、路径和头部，查看原始请求文本和教学服务器的响应。服务器上有 <code>/</code>、<code>/talabalar</code> 和 <code>/login</code> 路径；<code>/login</code> 只接受 POST，而 <code>/profil</code> 需要 cookie。</p>
@@ -774,7 +774,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
       else if(p==='/eski-sahifa'){ code=301; txt='Moved Permanently'; hdr.push('Location: /'); ex='页面已永久移动。浏览器和搜索引擎会记住 301。'; }
       else if(p==='/yoq'){ code=404; txt='Not Found'; b='页面未找到'; ex='服务器上没有这样的资源——客户端错误（4xx）。'; }
       else if(p==='/login'){
-        if(m!=='POST'){ code=405; txt='Method Not Allowed'; hdr.push('Allow: POST'); b='只有 POST'; ex='/login 只接受 POST。Allow 头指明允许使用的方法。'; }
+        if(m!=='POST'){ code=405; txt='Method Not Allowed'; hdr.push('Allow: POST'); b='只接受 POST'; ex='/login 只接受 POST。Allow 头指明允许使用的方法。'; }
         else if(!bd){ code=400; txt='Bad Request'; b='需要 login 和 parol'; ex='已发送 POST，但正文中没有数据。'; }
         else { code=200; txt='OK'; hdr.push('Set-Cookie: sessiya=a8f3; HttpOnly; Secure; SameSite=Lax'); b='欢迎，aziz！'; ex='登录成功。服务器通过 Set-Cookie 发放了会话标识——现在勾选“Cookie”并打开 /profil。'; }
       }
@@ -819,7 +819,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
 &lt;
 &lt;!doctype html&gt; …</pre></div>
   <ol class="steps">
-    <li><div class="st-title">TCP 连接</div><p><code>Trying …:443</code> 和 <code>Connected</code>——已收到 DNS 应答，TCP 连接已建立。</p></li>
+    <li><div class="st-title">TCP连接</div><p><code>Trying …:443</code> 和 <code>Connected</code>——已收到 DNS 应答，TCP 连接已建立。</p></li>
     <li><div class="st-title">TLS</div><p>Client hello / Server hello，协商出的版本（TLSv1.3）和密码套件（AES-256-GCM）。证书：属于谁（subject）、谁签发（issuer）。</p></li>
     <li><div class="st-title">请求和响应</div><p><code>&gt;</code>行——请求，末尾的空行 <code>&gt;</code>——头部结束。<code>&lt;</code>行——响应头部。Cache-Control——浏览器可以缓存这个响应多久（以秒计）。</p></li>
   </ol>
@@ -831,7 +831,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   <p>左列——你的地址和<b>随机（临时）端口</b>，右列——服务器和 443 端口。ESTABLISHED——连接活动，TIME_WAIT——已关闭但还要等待一段时间，SYN_SENT——已请求 TCP 连接但尚无应答（可能是服务器或防火墙出问题的迹象）。</p>
 
   <h3>示范任务 3. HTTPS 和 TLS 1.3 握手</h3>
-  <div class="callout def"><span class="ct">定义</span><p><strong>HTTPS</strong>——在受 <b>TLS</b> 保护的通道内传输 HTTP 消息的方式。TLS 提供三样东西：<b>机密性</b>（加密——外部无法读取）、<b>完整性</b>（途中被篡改会被发现）和<b>认证</b>（通过证书确认服务器的真实性）。HTTP 消息的结构不变——只是它们在加密的“信封”内传输。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>HTTPS</strong>是让HTTP报文在<b>TLS</b>保护的通道中传输的方式。TLS提供三样东西：<b>机密性</b>（加密——外部无法读取）、<b>完整性</b>（途中被篡改会被发现）和<b>身份认证</b>（通过证书确认服务器真实可信）。HTTP报文的结构不变——只是装在加密的“信封”里传送。</p></div>
   <p>在 TLS 1.3 中，握手一次往返（1-RTT）即可完成（TLS 1.2 需要两次）。点击每个阶段，观察发送了什么、什么被加密了。</p>
   <div class="card" id="a16-tls">
     <style>
@@ -870,7 +870,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
   })();
   </script>
   <div class="table-wrap"><div class="cap">表 16.2. HTTP 各版本概览</div>
-  <table><thead><tr><th>版本</th><th>传输层</th><th>主要特点</th></tr></thead><tbody>
+  <table><thead><tr><th>版本</th><th>传输</th><th>主要特点</th></tr></thead><tbody>
     <tr><td>HTTP/1.1</td><td>TCP</td><td>基于文本；连接复用（keep-alive）；同一连接上的请求依次进行</td></tr>
     <tr><td>HTTP/2</td><td>TCP（实际上与 TLS 一起使用）</td><td>二进制帧；同一连接上多个并行流（多路复用）；头部压缩</td></tr>
     <tr><td>HTTP/3</td><td>QUIC（基于 UDP）</td><td>内置 TLS 1.3；连接更快；丢包时其他流不会停顿</td></tr>
@@ -1074,7 +1074,7 @@ print(host, yol)
       <li>其他路径 → <code>404 Not Found</code>，«Sahifa topilmadi»。</li>
     </ul>
     <p>输出：状态行、<code>Content-Length: N</code>（UTF-8 字节数）、空行、正文。<span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="迷你 Web 服务器" data-stdin="GET /talaba?id=2 HTTP/1.1\nHost: demo.adu.uz\n" data-rows="22">
+    <div class="w-py" id="py-9" data-title="迷你Web服务器" data-stdin="GET /talaba?id=2 HTTP/1.1\nHost: demo.adu.uz\n" data-rows="22">
     <script type="text/plain" class="kod">
 from urllib.parse import urlsplit, parse_qs
 qator = input().split()
@@ -1142,7 +1142,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"HTTP 请求的第一行包含什么？","o":["方法、路径、版本","版本、状态码、原因短语","Host、端口、路径","方法、Host、Cookie"],"a":0,"e":"版本 + 状态码 + 原因短语——这是响应的状态行。"},
    {"q":"服务器认出了用户，但不允许访问该页面。哪个状态码合适？","o":["403 Forbidden","401 Unauthorized","404 Not Found","500 Internal Server Error"],"a":0,"e":"401——未认证，403——无权限。"},
    {"q":"在 TLS 1.3 握手中，哪些消息尚未加密？","o":["ClientHello 和 ServerHello","Certificate 和 Finished","HTTP 请求","全部都已加密"],"a":0,"e":"密钥协商发生在 Hello 消息中；此后的一切都已加密。"},
@@ -1172,7 +1172,7 @@ else:
   ["adu.uz 首页：F12 → Network——请求总数、3 个最大的资源及其 Content-Type。","curl -v http://... 和 https://...：检查重定向（301/302）链和 HSTS 头部。","在浏览器中打开证书（锁形图标），写出网站 → 中间 CA → 根 CA 的证书链及有效期。","状态码收集：在真实网站上找到 200、301、304、404、405，并配截图说明。","Python：用 http.server 模块启动本地服务器，从日志中分析浏览器的请求。","Python：用 urllib.request 下载页面并输出响应头部的程序。","Cookie 分析：把某个网站的 Set-Cookie 头部及其属性（HttpOnly、Secure、SameSite、Max-Age）写入表格。","HTTP/1.1、HTTP/2 和 HTTP/3：在 F12 → Network 中显示“Protocol”列，比较 5 个网站。","Wireshark：用 http 过滤器捕获一个普通 HTTP 请求，并与同一网站的 HTTPS 流量比较（能看到什么？）。","从 netstat -an 的结果中筛选 443 和 80 端口的连接，并分析其状态。","REST API：用 curl 向公开 API（例如天气或汇率）发送 GET 请求，并解释 JSON 响应。","识别钓鱼网站指南：检查 URL、证书和域名特征（10 条规则）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>请求/响应已完整拼装（截图或代码）</td><td>2</td></tr>
     <tr><td>方法、状态码和头部解读正确</td><td>1</td></tr>
     <tr><td>已分析 HTTPS/TLS 方面（证书、重定向、HSTS）</td><td>1</td></tr>
@@ -1185,8 +1185,8 @@ else:
   <div class="takeaways">
     <div><b>HTTP</b>文本形式的请求–响应协议，TCP 80，无状态。</div>
     <div><b>结构</b>起始行 → 头部 → 空行 → 正文。</div>
-    <div><b>方法</b>GET 获取，POST 提交，PUT 替换，DELETE 删除，HEAD 仅头部。</div>
-    <div><b>状态码</b>2xx 成功，3xx 重定向，4xx 客户端错误，5xx 服务器错误。</div>
+    <div><b>方法</b>GET获取，POST提交，PUT替换，DELETE删除，HEAD只取首部。</div>
+    <div><b>状态码</b>2xx成功，3xx重定向，4xx客户端错误，5xx服务器错误。</div>
     <div><b>Cookie</b>Set-Cookie → Cookie：无状态 HTTP 中的会话。</div>
     <div><b>HTTPS</b>HTTP + TLS，443：机密性、完整性、认证。</div>
     <div><b>TLS 1.3</b>1-RTT 握手；Hello 之后一切加密；验证证书链。</div>

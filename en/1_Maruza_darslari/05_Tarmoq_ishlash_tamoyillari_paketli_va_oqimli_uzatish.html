@@ -658,11 +658,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <span class="chip">:ik-kitob: <b>Lecture 5</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🚇 <b>Packet simulators</b></span>
-    <span class="chip">⚡ Split it up, put it together</span>
+    <span class="chip">⚡ Split it, send it, reassemble it</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the principles of packet transmission (packet switching) and stream transmission (circuit switching)</li><li>compare the two methods by resource use, delay, reliability and cost</li><li>describe the structure of a packet (header, payload, check part) and the idea of encapsulation</li><li>tell apart the roles of MAC, IP and port addresses in a packet</li><li>calculate transmission, propagation, queuing and processing delays</li><li>justify a suitable transmission method and protocol for traffic types (voice, video, file, web)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The principles of splitting data into packets and sending it across a network, and of stream transmission</li><li>How packets are formed, addressed, transmitted and received, and the features of transmission methods suited to different traffic types</li></ol></div></div><div class="pyto"><p>The “metro” picture of this lesson: packet transmission is a metro where every passenger chooses their own route; stream transmission is booking a whole carriage in advance. Run both modes in the simulator and compare the time and the “empty seats”.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the principles of packet transmission (packet switching) and stream transmission (circuit switching)</li><li>compare the two methods by resource use, delay, reliability and cost</li><li>describe the structure of a packet (header, payload, check part) and the idea of encapsulation</li><li>tell apart the roles of MAC, IP and port addresses in a packet</li><li>calculate transmission, propagation, queuing and processing delays</li><li>justify a suitable transmission method and protocol for traffic types (voice, video, file, web)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The principles of splitting data into packets and sending it across a network, and of stream transmission</li><li>How packets are formed, addressed, transmitted and received, and the features of transmission methods suited to different traffic types</li></ol></div></div><div class="pyto"><p>The “metro” picture of this lesson: packet transmission is a metro where every passenger chooses their own route; stream transmission is booking a whole carriage in advance. Run both modes in the simulator and compare the time and the “empty seats”.</p></div></section>
 <div class="hook"><b class="q">Why does a 2 GB video arrive in 3 minutes, yet a single lost packet does not spoil the whole file?</b><p>You sent a big video to a friend on Telegram. On the way the servers in Tashkent were busy, some cable dropped out for a second, and some pieces went around by another route. Even so, the video opens without errors. Meanwhile you are talking to another friend on a video call — and there a delayed piece is not sent again, because “the past second” is no longer needed. One network, two different requirements. Today we will uncover this secret.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -822,7 +822,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <tr><td>Connection setup</td><td>Mandatory, at the start of the session</td><td>Not required (or only logical, for example TCP)</td></tr>
     <tr><td>Resource</td><td>Reserved in advance, even while silent</td><td>As needed, shared with others</td></tr>
     <tr><td>Delay</td><td>Small and constant (almost no jitter)</td><td>Variable: depends on the queues</td></tr>
-    <tr><td>Order</td><td>Always preserved</td><td>May be broken — restored using sequence numbers</td></tr>
+    <tr><td>Procedure</td><td>Always preserved</td><td>May be broken — restored using sequence numbers</td></tr>
     <tr><td>Efficiency</td><td>Low (the channel is busy even when idle)</td><td>High (the line is never idle)</td></tr>
     <tr><td>Fault tolerance</td><td>If the path breaks — the session breaks</td><td>Packets find another path</td></tr>
     <tr><td>Overhead</td><td>Setup time</td><td>A header on every packet</td></tr>
@@ -908,7 +908,7 @@ print(f"Uzatish: {uzatish:.3f} ms")
 print(f"Tarqalish: {tarqalish:.3f} ms")
 print(f"Jami: {uzatish + tarqalish:.3f} ms")
   </script></div>
-  <p>Compare the tests: on a fast line (100 Mbit/s, 1 Gbit/s) the main delay is <b>distance</b>, on a slow line — <b>transmission</b>. Light cannot be sped up, which is why large services place their servers close to the user (CDN).</p>
+  <p>Compare the tests: on a fast link (100 Mbit/s, 1 Gbit/s) the main delay is <b>distance</b>, on a slow link it is <b>transmission</b>. You cannot speed up light, so large services place their servers close to users (CDN).</p>
 
   <h3>4. Reception: checking, ordering, assembling</h3>
   <ol class="steps">
@@ -984,7 +984,7 @@ else:
     <li>Real time — UDP and QoS; files and payments — TCP; streaming — buffer.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-telefon:</span><b>Call</b>The old phone line is a stream; a Telegram call is UDP packets.</div>
+    <div><span class="e">:ik-telefon:</span><b>A call</b>An old telephone line is a stream; a Telegram call is UDP packets.</div>
     <div><span class="e">:ik-video:</span><b>YouTube</b>Packets + buffer = a continuous “stream” for the user.</div>
     <div><span class="e">:ik-pul:</span><b>Payme</b>Small, but not a single byte may be lost — TCP + TLS.</div>
   </div>
@@ -1061,7 +1061,7 @@ else:
     <div><b>Packet transmission</b>Split, route independently, reassemble: efficient and resilient — the basis of the Internet.</div>
     <div><b>Packet structure</b>Header + payload (+ FCS); Ethernet MTU 1500 bytes.</div>
     <div><b>Encapsulation</b>Data → segment → packet → frame → bits; the reverse order on reception.</div>
-    <div><b>Addresses</b>MAC — the next hop, IP — the final device, port — the application.</div>
+    <div><b>Addresses</b>MAC: the next hop; IP: the final device; port: the application.</div>
     <div><b>Delay</b>Processing + queuing + L/R + d/s; distance cannot be sped up.</div>
     <div><b>Reception</b>FCS check, ordering, ACK and resending only the lost piece.</div>
     <div><b>Method for the traffic</b>Real time — UDP + QoS; files and payments — TCP (+TLS); streaming — buffer.</div>
