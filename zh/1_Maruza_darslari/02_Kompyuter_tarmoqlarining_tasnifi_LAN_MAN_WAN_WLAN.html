@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "net", "title": "计算机网络的分类：LAN、MAN、WAN、WLAN", "lead": "耳机连着手机，手机连着家里的 Wi-Fi，Wi-Fi 通过运营商连到城市网络，城市再通过海底电缆连到全世界。这一切都是网络，但它们的规模、速度、价格和所有者完全不同。本课通过模拟器和计算，带你学习如何按<b>覆盖范围</b>和<b>连接技术</b>对网络分类，以及 LAN、WLAN、MAN 和 WAN 的结构与区别。", "duration": "2 个学时（80 分钟）", "goals": ["说出网络分类的标准（覆盖范围、连接技术、所有权、传输方式）", "按距离和用途区分 PAN、LAN、CAN、MAN 和 WAN", "比较有线和无线 (WLAN) 连接技术的优缺点", "根据距离计算信号传播延迟，并解释为什么 WAN “更慢”", "在考虑比特与字节差异的前提下正确计算下载时间", "为给定情境选择合适的网络类型并说明理由"], "plan": ["按覆盖范围和连接技术对计算机网络分类的原则", "LAN、MAN、WAN 和 WLAN 网络的结构、应用领域、优点及相互区别"], "file": "02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "net", "title": "计算机网络的分类：LAN、MAN、WAN、WLAN", "lead": "耳机连着手机，手机连着家里的 Wi-Fi，Wi-Fi 通过运营商连到城市网络，城市再通过海底电缆连到全世界。这一切都是网络，但它们的规模、速度、价格和所有者完全不同。本课通过模拟器和计算，带你学习如何按<b>覆盖范围</b>和<b>连接技术</b>对网络分类，以及 LAN、WLAN、MAN 和 WAN 的结构与区别。", "duration": "2课时（80分钟）", "goals": ["说出网络分类的标准（覆盖范围、连接技术、所有权、传输方式）", "按距离和用途区分 PAN、LAN、CAN、MAN 和 WAN", "比较有线和无线 (WLAN) 连接技术的优缺点", "根据距离计算信号传播延迟，并解释为什么 WAN “更慢”", "在考虑比特与字节差异的前提下正确计算下载时间", "为给定情境选择合适的网络类型并说明理由"], "plan": ["按覆盖范围和连接技术对计算机网络分类的原则", "LAN、MAN、WAN 和 WLAN 网络的结构、应用领域、优点及相互区别"], "file": "02_Kompyuter_tarmoqlarining_tasnifi_LAN_MAN_WAN_WLAN.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -674,16 +674,16 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">点击卡片之前，先自己说出这个术语的含义。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"PAN (Personal Area Network)","d":"个人网络：围绕一个人几米范围内的区域。手机 + 耳机 + 智能手表 (Bluetooth)。"},
-   {"t":"LAN (Local Area Network)","d":"局域网：一个房间、一层楼或一栋楼。通常基于 Ethernet 电缆和交换机，属于单个组织。"},
-   {"t":"WLAN (Wireless LAN)","d":"无线局域网：通过无线电（Wi-Fi，IEEE 802.11）工作的 LAN。"},
-   {"t":"CAN (Campus Area Network)","d":"校园网：把同一区域内多栋建筑的 LAN 连接起来的网络（大学、工厂）。"},
-   {"t":"MAN (Metropolitan Area Network)","d":"城市规模的网络：几十公里。运营商遍布全城的光纤环网、城市摄像头网络。"},
-   {"t":"WAN (Wide Area Network)","d":"广域网：连接城市、国家和各大洲。最大的 WAN 就是 Internet。"},
-   {"t":"Ethernet (IEEE 802.3)","d":"有线 LAN 的主要标准：速率为 100 Mbit/s、1 Gbit/s、10 Gbit/s 及更高。"},
+   {"t":"个人区域网（PAN，Personal Area Network）","d":"个人网络：围绕一个人几米范围内的区域。手机 + 耳机 + 智能手表 (Bluetooth)。"},
+   {"t":"局域网（LAN，Local Area Network）","d":"局域网：一个房间、一层楼或一栋楼。通常基于 Ethernet 电缆和交换机，属于单个组织。"},
+   {"t":"无线局域网（WLAN，Wireless LAN）","d":"无线局域网：通过无线电（Wi-Fi，IEEE 802.11）工作的 LAN。"},
+   {"t":"校园网（CAN，Campus Area Network）","d":"校园网：把同一区域内多栋建筑的 LAN 连接起来的网络（大学、工厂）。"},
+   {"t":"城域网（MAN，Metropolitan Area Network）","d":"城市规模的网络：几十公里。运营商遍布全城的光纤环网、城市摄像头网络。"},
+   {"t":"广域网（WAN，Wide Area Network）","d":"广域网：连接城市、国家和各大洲。最大的 WAN 就是 Internet。"},
+   {"t":"以太网（Ethernet，IEEE 802.3）","d":"有线 LAN 的主要标准：速率为 100 Mbit/s、1 Gbit/s、10 Gbit/s 及更高。"},
    {"t":"带宽 (bandwidth)","d":"信道在单位时间内能传输的数据量：bit/s（Mbit/s、Gbit/s）。即“管道的宽度”。"},
    {"t":"延迟 (latency)","d":"数据从源端到达接收端所需的时间 (ms)。取决于距离、路由器和排队情况。"},
-   {"t":"RTT (Round-Trip Time)","d":"往返时间：从发出请求到收到应答的时间。ping 命令显示的正是 RTT。"}
+   {"t":"往返时间（RTT，Round-Trip Time）","d":"往返时间：从发出请求到收到应答的时间。ping 命令显示的正是 RTT。"}
   ]
   </script></div>
 </section>
@@ -805,7 +805,7 @@ km = int(input())
 # bir tomonga vaqt (s) = km / 200000
 # RTT (ms) = 2 * bir tomonga vaqt * 1000
   </script>
-  <script type="application/json" class="testlar">[{"in":"300","out":"RTT: 3.0 ms","nom":"Andijon–Toshkent"},{"in":"4500","out":"RTT: 45.0 ms","nom":"Toshkent–Frankfurt"},{"in":"15","out":"RTT: 0.1 ms","nom":"shahar ichida"},{"in":"10000","out":"RTT: 100.0 ms"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300","out":"RTT: 3.0 ms","nom":"安集延–塔什干"},{"in":"4500","out":"RTT: 45.0 ms","nom":"塔什干–法兰克福"},{"in":"15","out":"RTT: 0.1 ms","nom":"市内"},{"in":"10000","out":"RTT: 100.0 ms"}]</script>
   <script type="text/plain" class="yechim">
 km = int(input())
 bir_tomon = km / 200000
@@ -876,7 +876,7 @@ print(f"RTT: {rtt:.1f} ms")
     <tr><td>典型速率</td><td>1 Gbit/s 及以上</td><td>数百 Mbit/s（共享）</td><td>Gbit/s 级</td><td>差别很大</td></tr>
     <tr><td>延迟</td><td>&lt; 1 ms</td><td>1–10 ms</td><td>几 ms</td><td>几十到几百 ms</td></tr>
     <tr><td>所有者</td><td>单个机构</td><td>单个组织 / 家庭</td><td>运营商、城市</td><td>多个运营商</td></tr>
-    <tr><td>价格</td><td>便宜</td><td>便宜</td><td>高</td><td>最高（租用）</td></tr>
+    <tr><td>价格</td><td>便宜</td><td>便宜</td><td>昂贵</td><td>最高（租用）</td></tr>
     <tr><td>示例</td><td>计算机教室</td><td>宿舍 Wi-Fi</td><td>城市运营商</td><td>互联网</td></tr>
   </tbody></table></div>
 
@@ -938,7 +938,7 @@ print(f"RTT: {rtt:.1f} ms")
       w.querySelector('.m02-q').textContent=(i+1)+'. '+q[0];
       var e=w.querySelector('.m02-e'); e.textContent=''; e.className='m02-e';
       [].forEach.call(bx.children,function(b){ b.disabled=false; b.classList.remove('primary'); });
-      w.querySelector('.m02-s').textContent='得分：'+ball+' / '+Q.length;
+      w.querySelector('.m02-s').textContent='得分： '+ball+' / '+Q.length;
       w.querySelector('.m02-pr i').style.width=(i/Q.length*100)+'%';
       w.querySelector('.m02-n').disabled=true;
     }
@@ -947,7 +947,7 @@ print(f"RTT: {rtt:.1f} ms")
       [].forEach.call(bx.children,function(x){ x.disabled=true; if(x.textContent===q[1]) x.classList.add('primary'); });
       if(t===q[1]){ ball++; e.className='m02-e ok'; e.textContent='✓ 正确！'+q[2]; }
       else { e.className='m02-e no'; e.textContent='✗ 这是 '+q[1]+'. '+q[2]; }
-      w.querySelector('.m02-s').textContent='得分：'+ball+' / '+Q.length;
+      w.querySelector('.m02-s').textContent='得分： '+ball+' / '+Q.length;
       w.querySelector('.m02-n').disabled=false;
       if(i===Q.length-1){ w.querySelector('.m02-n').textContent='↺ 重来'; w.querySelector('.m02-pr i').style.width='100%';
         e.textContent+='  最终成绩：'+ball+' / '+Q.length+(ball>=10?' —— 太棒了！':' —— 请重读解释后再试一次。'); }
@@ -973,7 +973,7 @@ mb = int(input())
 mbit_s = int(input())
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100","out":"Vaqt: 80.0 s","nom":"film, 100 Mbit/s"},{"in":"500\n1000","out":"Vaqt: 4.0 s","nom":"gigabit LAN"},{"in":"25\n8","out":"Vaqt: 25.0 s"},{"in":"3\n20","out":"Vaqt: 1.2 s"},{"in":"700\n0","out":"Ulanish yo‘q","nom":"tezlik 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100","out":"Vaqt: 80.0 s","nom":"film, 100 Mbit/s"},{"in":"500\n1000","out":"Vaqt: 4.0 s","nom":"gigabit LAN"},{"in":"25\n8","out":"Vaqt: 25.0 s"},{"in":"3\n20","out":"Vaqt: 1.2 s"},{"in":"700\n0","out":"Ulanish yo‘q","nom":"速度为 0"}]</script>
   <script type="text/plain" class="yechim">
 mb = int(input())
 mbit_s = int(input())
@@ -1028,9 +1028,9 @@ else:
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 2 结业测试"><script type="application/json">
-  [{"q":"把网络划分为 LAN、MAN、WAN 是基于什么标准？","o":["覆盖范围","Topologiya","操作系统","计算机的价格"],"a":0,"e":"这是按地理规模进行的分类。"},
+  [{"q":"把网络划分为 LAN、MAN、WAN 是基于什么标准？","o":["覆盖范围","拓扑","操作系统","计算机的价格"],"a":0,"e":"这是按地理规模进行的分类。"},
    {"q":"连接大学多栋楼宇的网络叫什么？","o":["CAN（校园网）","PAN","WAN","WLAN"],"a":0,"e":"同一区域内的多栋楼宇——校园网。"},
-   {"q":"有线 LAN 的主要标准是哪一个？","o":["Ethernet (IEEE 802.3)","IEEE 802.11","Bluetooth","5G"],"a":0,"e":"802.11 是 Wi-Fi (WLAN)。"},
+   {"q":"有线 LAN 的主要标准是哪一个？","o":["以太网（Ethernet，IEEE 802.3）","IEEE 802.11","Bluetooth","5G"],"a":0,"e":"802.11 是 Wi-Fi (WLAN)。"},
    {"q":"Wi-Fi 属于哪一个标准系列？","o":["IEEE 802.11","IEEE 802.3","TCP/IP","ISO 9001"],"a":0,"e":"802.11 是无线局域网的标准。"},
    {"q":"最大的 WAN 是哪一个？","o":["互联网","运营商的城域网","大学校园","蓝牙网络"],"a":0,"e":"Internet 是网络的网络。"},
    {"q":"信号在光纤中单向传播 2000 公里大约需要多长时间？","o":["10 ms","1 ms","100 ms","1 s"],"a":0,"e":"2000 / 200 000 = 0.01 s = 10 ms。"},
@@ -1264,7 +1264,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1278,7 +1278,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1410,7 +1410,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

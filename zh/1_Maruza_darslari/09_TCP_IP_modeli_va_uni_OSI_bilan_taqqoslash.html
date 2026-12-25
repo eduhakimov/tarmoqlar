@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP模型及其与OSI的比较", "lead": "OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。", "duration": "2 个学时（80 分钟）", "goals": ["说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能", "解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上", "把 OSI 与 TCP/IP 的各层相互对应起来", "把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中", "按层拆分真实数据包的字节并读出报头字段", "有理有据地比较两种模型的优缺点"], "plan": ["TCP/IP 模型的各层及其在 Internet 网络中的实际意义", "TCP/IP 与 OSI 模型的层次、功能和协议的相互比较"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "net", "title": "TCP/IP模型及其与OSI的比较", "lead": "OSI 是教科书里的理想地图，而 TCP/IP 则是真实的城市街道。你正在阅读的这个页面、你的 Telegram 消息、你的 Payme 支付——全部都经由 TCP/IP 协议栈传输。在本课中，你将学习 TCP/IP 模型的各层，把它与 OSI 并排比较，并在类似 Wireshark 的“分析器”中逐字节拆开一个真实的数据包。", "duration": "2课时（80分钟）", "goals": ["说出 TCP/IP 模型的 4 个层（以及 5 层的教学版本）及其功能", "解释 TCP/IP 是如何产生的，以及 Internet 为什么恰恰运行在这个协议栈上", "把 OSI 与 TCP/IP 的各层相互对应起来", "把主要协议（HTTP、DNS、TCP、UDP、IP、ICMP、ARP、Ethernet）放到两种模型的相应层中", "按层拆分真实数据包的字节并读出报头字段", "有理有据地比较两种模型的优缺点"], "plan": ["TCP/IP 模型的各层及其在 Internet 网络中的实际意义", "TCP/IP 与 OSI 模型的层次、功能和协议的相互比较"], "file": "09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -795,7 +795,7 @@ print(portlar.get(port, "Noma’lum port"))
   (function(){
     var w=document.getElementById('m09-map'); if(!w) return;
     var O=[[7,'7 · 应用层','#E11D48'],[6,'6 · 表示层','#F97316'],[5,'5 · 会话层','#EAB308'],[4,'4 · 传输层','#22C55E'],[3,'3 · 网络层','#06B6D4'],[2,'2 · 数据链路层','#3B82F6'],[1,'1 · 物理层','#8B5CF6']];
-    var T4=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输',[4],'#22C55E'],['net','网际层',[3],'#06B6D4'],['link','网络接入层（Link）',[2,1],'#3B82F6']];
+    var T4=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输',[4],'#22C55E'],['net','互联网',[3],'#06B6D4'],['link','网络接入层（Link）',[2,1],'#3B82F6']];
     var T5=[['app','应用层',[7,6,5],'#E11D48'],['tr','传输',[4],'#22C55E'],['net','网络层',[3],'#06B6D4'],['link','链路层',[2],'#3B82F6'],['phy','物理层',[1],'#8B5CF6']];
     var P={'HTTP':[[7],'app','网页的请求与响应。基于 TCP（80 端口）。'],'HTTPS':[[7,6],'app','HTTP + TLS 加密（443 端口）。在 OSI 中，加密被解释为表示层的功能。'],'DNS':[[7],'app','把域名转换为 IP 地址，主要使用 UDP 53。'],'SMTP':[[7],'app','发送邮件，TCP 25。'],'DHCP':[[7],'app','自动分配 IP（讲座 14）。运行在 UDP 67/68 之上的应用层协议。'],'SSH':[[7],'app','加密的远程终端，TCP 22。'],'TLS':[[6,5],'app','加密与安全会话。在 TCP/IP 中，它是位于应用层与传输层之间的一个库。'],'UTF-8, JPEG':[[6],'app','编码与压缩格式——属于 OSI 的表示层；在 TCP/IP 中则位于应用程序内部。'],'RPC, NetBIOS':[[5],'app','会话管理——OSI 第 5 层，在 TCP/IP 中属于应用层。'],'TCP':[[4],'tr','可靠的、面向连接的传输。'],'UDP':[[4],'tr','快速的、无连接的传输。'],'IPv4 / IPv6':[[3],'net','逻辑编址与路由选择。'],'ICMP':[[3],'net','服务消息与错误消息（ping、traceroute）。虽然封装在 IP 内部传送，但属于第 3 层。'],'ARP':[[2,3],'link','把 IP 地址映射为 MAC 地址。在 OSI 中它处于第 2 层和第 3 层的交界处；RFC 1122 将其放在链路层。'],'Ethernet':[[2,1],'link','帧格式（第 2 层）以及线缆/信号标准（第 1 层）。'],'Wi-Fi 802.11':[[2,1],'link','通过无线电传输帧。'],'Switch':[[2],'link','按 MAC 地址转发帧的设备。'],'Router':[[3],'net','按 IP 地址对数据包进行路由的设备。'],'光纤、UTP':[[1],'link','物理介质（讲座 7）。']};
     var v=4,sel=null;
@@ -886,7 +886,7 @@ import ipaddress
 h = bytes.fromhex(input().strip())
 # h[8] - TTL, h[9] - protokol, h[12:16] - manba, h[16:20] - manzil
   </script>
-  <script type="application/json" class="testlar">[{"in":"4500004d1c4640004006205dc0a8010fcb007150","out":"Manba: 192.168.1.15\nManzil: 203.0.113.80\nTTL: 64\nProtokol: TCP","nom":"tahlilchidagi paket"},{"in":"4500003cabcd000080110000 0a00000508080808","out":"Manba: 10.0.0.5\nManzil: 8.8.8.8\nTTL: 128\nProtokol: UDP","nom":"DNS so‘rovi (bo‘sh joy bilan!)"},{"in":"4500005400014000010100 00c0a80164c0a80101","out":"Manba: 192.168.1.100\nManzil: 192.168.1.1\nTTL: 1\nProtokol: ICMP","nom":"traceroute paketi"},{"in":"4500002800004000402f0000ac100001ac100002","out":"Manba: 172.16.0.1\nManzil: 172.16.0.2\nTTL: 64\nProtokol: Boshqa","nom":"GRE (47)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4500004d1c4640004006205dc0a8010fcb007150","out":"Manba: 192.168.1.15\nManzil: 203.0.113.80\nTTL: 64\nProtokol: TCP","nom":"分析器中的数据包"},{"in":"4500003cabcd000080110000 0a00000508080808","out":"Manba: 10.0.0.5\nManzil: 8.8.8.8\nTTL: 128\nProtokol: UDP","nom":"DNS 查询（带空格！）"},{"in":"4500005400014000010100 00c0a80164c0a80101","out":"Manba: 192.168.1.100\nManzil: 192.168.1.1\nTTL: 1\nProtokol: ICMP","nom":"traceroute 数据包"},{"in":"4500002800004000402f0000ac100001ac100002","out":"Manba: 172.16.0.1\nManzil: 172.16.0.2\nTTL: 64\nProtokol: Boshqa","nom":"GRE (47)"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 h = bytes.fromhex(input().strip())
@@ -942,13 +942,13 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
   [{"q":"按照 RFC 1122，TCP/IP 模型由几个层组成？","o":["4","7","5","3"],"a":0,"e":"Link、Internet、Transport、Application。"},
-   {"q":"OSI 的会话层、表示层和应用层对应 TCP/IP 的哪一层？","o":["应用层","传输","网际层","网络接入层"],"a":0,"e":"这三种功能都合并在应用层中。"},
-   {"q":"IP 协议位于 TCP/IP 模型的哪一层？","o":["网际层","传输","应用层","网络接入层"],"a":0,"e":"网际层——对应 OSI 第 3 层。"},
+   {"q":"OSI 的会话层、表示层和应用层对应 TCP/IP 的哪一层？","o":["应用层","传输","互联网","网络接入层"],"a":0,"e":"这三种功能都合并在应用层中。"},
+   {"q":"IP 协议位于 TCP/IP 模型的哪一层？","o":["互联网","传输","应用层","网络接入层"],"a":0,"e":"网际层——对应 OSI 第 3 层。"},
    {"q":"ARPANET 是什么时候全面切换到 TCP/IP 的？","o":["1983 年 1 月 1 日","1969 年","1991 年","1974 年"],"a":0,"e":"“旗日”——1983 年 1 月 1 日。"},
    {"q":"下列哪种说法正确地表达了 OSI 与 TCP/IP 的区别？","o":["OSI——先有模型，后有协议；TCP/IP——先有协议，后有模型","两者由同一个组织同时创建","TCP/IP 的层数比 OSI 多","OSI 只适用于无线网络"],"a":0,"e":"因此 OSI 在理论上很严谨，而 TCP/IP 则很实用。"},
    {"q":"DNS 查询通常使用哪种传输层协议和端口？","o":["UDP, 53","TCP, 80","UDP, 67","TCP, 443"],"a":0,"e":"较大的响应也会使用 TCP 53。"},
-   {"q":"如果 Ethernet 报头中的“类型”字段为 0x0800，里面装的是什么？","o":["IPv4 数据包","IPv6 数据包","ARP xabari","直接是一个 TCP 段"],"a":0,"e":"0x0800 — IPv4，0x86DD — IPv6，0x0806 — ARP。"},
-   {"q":"如果 IPv4 报头中的“协议”字段为 17，数据包里装的是什么？","o":["UDP datagramma","TCP segment","ICMP xabari","HTTP 请求"],"a":0,"e":"1 — ICMP，6 — TCP，17 — UDP。"},
+   {"q":"如果 Ethernet 报头中的“类型”字段为 0x0800，里面装的是什么？","o":["IPv4 数据包","IPv6 数据包","ARP 报文","直接是一个 TCP 段"],"a":0,"e":"0x0800 — IPv4，0x86DD — IPv6，0x0806 — ARP。"},
+   {"q":"如果 IPv4 报头中的“协议”字段为 17，数据包里装的是什么？","o":["UDP 数据报","TCP segment","ICMP 报文","HTTP 请求"],"a":0,"e":"1 — ICMP，6 — TCP，17 — UDP。"},
    {"q":"在“沙漏”形状的 TCP/IP 协议栈中，哪个协议位于狭窄的瓶颈处？","o":["IP","TCP","HTTP","Ethernet"],"a":0,"e":"所有应用和所有物理网络都通过 IP 连接起来。"},
    {"q":"下列哪一项是 TCP/IP 的缺点？","o":["在模型层面没有区分物理层和链路层","其协议是收费的","在实际中不被使用","它只能与 7 个层一起工作"],"a":0,"e":"因此教材采用 5 层的混合版本。"}]
   </script></div>
@@ -1186,7 +1186,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1200,7 +1200,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1332,7 +1332,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

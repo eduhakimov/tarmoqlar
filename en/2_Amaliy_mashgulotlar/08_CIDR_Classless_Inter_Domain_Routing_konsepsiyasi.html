@@ -740,7 +740,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   <h3>Worked example 2. The interesting octet is the 3rd: 10.45.200.9/20</h3>
   <ol class="steps">
     <li><div class="st-title">Mask</div><p>20 = 8·2 + 4 → 255.255.<b>240</b>.0. The interesting octet is the 3rd octet.</p></li>
-    <li><div class="st-title">PSU</div><p>256 − 240 = <b>16</b>: in the 3rd octet the networks are 0, 16, 32, …, 192, 208, …</p></li>
+    <li><div class="st-title">Block</div><p>256 − 240 = <b>16</b>: in the 3rd octet the networks are 0, 16, 32, …, 192, 208, …</p></li>
     <li><div class="st-title">Network</div><p>The nearest multiple of 16 below 200 is 192 (16·12). The 4th octet is always 0 → <b>10.45.192.0</b>.</p></li>
     <li><div class="st-title">Broadcast</div><p>The next network is 10.45.208.0 → one before it: <b>10.45.207.255</b>. Hosts 10.45.192.1 … 10.45.207.254, in total 2<sup>12</sup> − 2 = <b>4094</b>.</p></li>
   </ol>
@@ -858,7 +858,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   [{"t":"Strict network notation","task":"<pre class=\"code\">import ipaddress\nprint(ipaddress.ip_network(\"192.168.10.77/26\"))</pre>","predict":{"q":"What happens?","o":["192.168.10.64/26","192.168.10.77/26","a ValueError","192.168.10.0/26"],"a":2},"result":"<b>ValueError</b>: 192.168.10.77/26 has host bits set","why":"<code>ip_network</code> is strict by default (strict=True): the host bits must be zero.","more":"Fix: <code>ip_network(\"192.168.10.77/26\", strict=False)</code> or <code>ip_interface(...)</code>.network."},
    {"t":"Hosts in 255.255.254.0","task":"<p>The mask is 255.255.254.0.</p>","predict":{"q":"How many host addresses are there?","o":["254","510","512","1022"],"a":1},"result":"<b>510</b>","why":"254 = 7 ones → /23. 2<sup>9</sup> − 2 = 510."},
    {"t":"Hosts in /31","task":"<pre class=\"code\">import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/31\")\nprint(list(n.hosts()))</pre>","predict":{"q":"What is the output?","o":["[] — empty","[IPv4Address('10.0.0.0'), IPv4Address('10.0.0.1')]","[IPv4Address('10.0.0.1')]","Error"],"a":1},"result":"Both addresses are hosts.","why":"According to RFC 3021, on a /31 point-to-point link the network and broadcast addresses are not used — both addresses are given to the routers. Python 3.8+ counts it this way."},
-   {"t":"A host ending in 0","task":"<p>The address: <code>172.20.33.0/22</code>.</p>","predict":{"q":"What is this address?","o":["Network address","An ordinary host address","Broadcast address","Invalid notation"],"a":1},"result":"An ordinary host. The network is 172.20.32.0, the broadcast is 172.20.35.255.","why":"In /22 the block in the 3rd octet equals 4: 33 → 32. 172.20.33.0 is inside the block."}]
+   {"t":"A host ending in 0","task":"<p>Address: <code>172.20.33.0/22</code>.</p>","predict":{"q":"What is this address?","o":["Network address","An ordinary host address","Broadcast address","Invalid notation"],"a":1},"result":"An ordinary host. The network is 172.20.32.0, the broadcast is 172.20.35.255.","why":"In /22 the block in the 3rd octet equals 4: 33 → 32. 172.20.33.0 is inside the block."}]
   </script></div>
   <div class="w-py" id="py-1" data-title="Lab: experimenting with ipaddress" data-desc="Try any addresses and prefixes you like." data-rows="10">
   <script type="text/plain" class="kod">
@@ -885,7 +885,7 @@ print("Birinchi/oxirgi xost:", xostlar[0], xostlar[-1])
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"24","out":"255.255.255.0"},{"in":"20","out":"255.255.240.0"},{"in":"27","out":"255.255.255.224"},{"in":"0","out":"0.0.0.0","nom":"standart marshrut /0"},{"in":"32","out":"255.255.255.255"}]</script>
+  <script type="application/json" class="testlar">[{"in":"24","out":"255.255.255.0"},{"in":"20","out":"255.255.240.0"},{"in":"27","out":"255.255.255.224"},{"in":"0","out":"0.0.0.0","nom":"default route /0"},{"in":"32","out":"255.255.255.255"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 m = (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF
@@ -896,7 +896,7 @@ print(".".join(str((m >> s) & 255) for s in (24, 16, 8, 0)))
   <script type="text/plain" class="kod">
 q = [int(x) for x in input().split(".")]
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.240.0","out":"/20"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska","nom":"uzluksiz emas"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.128","out":"/25"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.240.0","out":"/20"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska","nom":"not contiguous"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.128","out":"/25"}]</script>
   <script type="text/plain" class="yechim">
 q = [int(x) for x in input().split(".")]
 m = (q[0] << 24) | (q[1] << 16) | (q[2] << 8) | q[3]
@@ -911,7 +911,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"24","out":"Manzillar: 256, xostlar: 254"},{"in":"26","out":"Manzillar: 64, xostlar: 62"},{"in":"20","out":"Manzillar: 4096, xostlar: 4094"},{"in":"30","out":"Manzillar: 4, xostlar: 2"},{"in":"31","out":"Manzillar: 2, xostlar: 2","nom":"/31 istisno"},{"in":"32","out":"Manzillar: 1, xostlar: 1","nom":"/32 istisno"}]</script>
+  <script type="application/json" class="testlar">[{"in":"24","out":"Manzillar: 256, xostlar: 254"},{"in":"26","out":"Manzillar: 64, xostlar: 62"},{"in":"20","out":"Manzillar: 4096, xostlar: 4094"},{"in":"30","out":"Manzillar: 4, xostlar: 2"},{"in":"31","out":"Manzillar: 2, xostlar: 2","nom":"/31 exception"},{"in":"32","out":"Manzillar: 1, xostlar: 1","nom":"/32 exception"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 jami = 2 ** (32 - n)
@@ -929,7 +929,7 @@ print(f"Manzillar: {jami}, xostlar: {xost}")
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.77/26","out":"Tarmoq: 192.168.10.64\nBroadcast: 192.168.10.127\nBirinchi xost: 192.168.10.65\nOxirgi xost: 192.168.10.126"},{"in":"10.45.200.9/20","out":"Tarmoq: 10.45.192.0\nBroadcast: 10.45.207.255\nBirinchi xost: 10.45.192.1\nOxirgi xost: 10.45.207.254"},{"in":"172.16.5.130/25","out":"Tarmoq: 172.16.5.128\nBroadcast: 172.16.5.255\nBirinchi xost: 172.16.5.129\nOxirgi xost: 172.16.5.254"},{"in":"100.64.3.3/30","out":"Tarmoq: 100.64.3.0\nBroadcast: 100.64.3.3\nBirinchi xost: 100.64.3.1\nOxirgi xost: 100.64.3.2","nom":"IP o‘zi broadcast bo‘lib chiqdi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.77/26","out":"Tarmoq: 192.168.10.64\nBroadcast: 192.168.10.127\nBirinchi xost: 192.168.10.65\nOxirgi xost: 192.168.10.126"},{"in":"10.45.200.9/20","out":"Tarmoq: 10.45.192.0\nBroadcast: 10.45.207.255\nBirinchi xost: 10.45.192.1\nOxirgi xost: 10.45.207.254"},{"in":"172.16.5.130/25","out":"Tarmoq: 172.16.5.128\nBroadcast: 172.16.5.255\nBirinchi xost: 172.16.5.129\nOxirgi xost: 172.16.5.254"},{"in":"100.64.3.3/30","out":"Tarmoq: 100.64.3.0\nBroadcast: 100.64.3.3\nBirinchi xost: 100.64.3.1\nOxirgi xost: 100.64.3.2","nom":"the IP itself turned out to be broadcast"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
@@ -944,7 +944,7 @@ print("Oxirgi xost:", net.broadcast_address - 1)
   <script type="text/plain" class="kod">
 import ipaddress
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.16.0/20\n10.20.31.255","out":"Ha","nom":"blokning oxirgi manzili"},{"in":"10.20.16.0/20\n10.20.32.1","out":"Yo‘q"},{"in":"192.168.1.77/26\n192.168.1.100","out":"Ha","nom":"strict=False kerak"},{"in":"192.168.1.77/26\n192.168.1.130","out":"Yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.16.0/20\n10.20.31.255","out":"Ha","nom":"last address of the block"},{"in":"10.20.16.0/20\n10.20.32.1","out":"Yo‘q"},{"in":"192.168.1.77/26\n192.168.1.100","out":"Ha","nom":"strict=False is needed"},{"in":"192.168.1.77/26\n192.168.1.130","out":"Yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input().strip(), strict=False)
@@ -956,7 +956,7 @@ print("Ha" if ip in net else "Yo‘q")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50","out":"/26 (64 ta manzil)"},{"in":"2","out":"/30 (4 ta manzil)"},{"in":"500","out":"/23 (512 ta manzil)"},{"in":"254","out":"/24 (256 ta manzil)","nom":"aynan /24"},{"in":"255","out":"/23 (512 ta manzil)","nom":"bitta ortiq — 2 baravar blok"},{"in":"1000","out":"/22 (1024 ta manzil)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50","out":"/26 (64 ta manzil)"},{"in":"2","out":"/30 (4 ta manzil)"},{"in":"500","out":"/23 (512 ta manzil)"},{"in":"254","out":"/24 (256 ta manzil)","nom":"exactly /24"},{"in":"255","out":"/23 (512 ta manzil)","nom":"one extra — a block twice as large"},{"in":"1000","out":"/22 (1024 ta manzil)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 h = 0
@@ -1044,7 +1044,7 @@ for _ in range(k):
     nom, ipm, gw = input().split()
     # tekshiruvlarni yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nPC1 192.168.10.77/26 192.168.10.65\nPC2 192.168.10.130/26 192.168.10.65\nPC3 192.168.10.64/26 192.168.10.65\nPrinter 192.168.10.127/26 192.168.10.65\nNAS 192.168.10.65/26 192.168.10.65\nKamera 192.168.10.100/26 192.168.10.127","out":"PC1: OK\nPC2: shlyuz boshqa tarmoqda\nPC3: IP tarmoq manzili\nPrinter: IP broadcast manzili\nNAS: shlyuz IP bilan bir xil\nKamera: shlyuz yaroqsiz manzil","nom":"barcha 6 holat"},{"in":"3\nServer 10.45.200.9/20 10.45.192.1\nNoutbuk 10.45.207.255/20 10.45.192.1\nTelefon 10.45.193.0/20 10.45.192.1","out":"Server: OK\nNoutbuk: IP broadcast manzili\nTelefon: OK","nom":"/20 va .0 bilan tugagan xost"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nPC1 192.168.10.77/26 192.168.10.65\nPC2 192.168.10.130/26 192.168.10.65\nPC3 192.168.10.64/26 192.168.10.65\nPrinter 192.168.10.127/26 192.168.10.65\nNAS 192.168.10.65/26 192.168.10.65\nKamera 192.168.10.100/26 192.168.10.127","out":"PC1: OK\nPC2: shlyuz boshqa tarmoqda\nPC3: IP tarmoq manzili\nPrinter: IP broadcast manzili\nNAS: shlyuz IP bilan bir xil\nKamera: shlyuz yaroqsiz manzil","nom":"all 6 cases"},{"in":"3\nServer 10.45.200.9/20 10.45.192.1\nNoutbuk 10.45.207.255/20 10.45.192.1\nTelefon 10.45.193.0/20 10.45.192.1","out":"Server: OK\nNoutbuk: IP broadcast manzili\nTelefon: OK","nom":"/20 and a host ending in .0"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

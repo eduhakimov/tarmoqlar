@@ -805,7 +805,7 @@ km = int(input())
 # bir tomonga vaqt (s) = km / 200000
 # RTT (ms) = 2 * bir tomonga vaqt * 1000
   </script>
-  <script type="application/json" class="testlar">[{"in":"300","out":"RTT: 3.0 ms","nom":"Andijon–Toshkent"},{"in":"4500","out":"RTT: 45.0 ms","nom":"Toshkent–Frankfurt"},{"in":"15","out":"RTT: 0.1 ms","nom":"shahar ichida"},{"in":"10000","out":"RTT: 100.0 ms"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300","out":"RTT: 3.0 ms","nom":"Andijan–Tashkent"},{"in":"4500","out":"RTT: 45.0 ms","nom":"Tashkent–Frankfurt"},{"in":"15","out":"RTT: 0.1 ms","nom":"within a city"},{"in":"10000","out":"RTT: 100.0 ms"}]</script>
   <script type="text/plain" class="yechim">
 km = int(input())
 bir_tomon = km / 200000
@@ -871,7 +871,7 @@ print(f"RTT: {rtt:.1f} ms")
 
   <div class="table-wrap"><div class="cap">Table 2.2. Comparison of LAN, WLAN, MAN and WAN</div>
   <table><thead><tr><th>Feature</th><th>LAN</th><th>WLAN</th><th>MAN</th><th>WAN</th></tr></thead><tbody>
-    <tr><td>Region</td><td>room – building</td><td>room – building (radio coverage)</td><td>city (tens of km)</td><td>country, world</td></tr>
+    <tr><td>Area</td><td>room – building</td><td>room – building (radio coverage)</td><td>city (tens of km)</td><td>country, world</td></tr>
     <tr><td>Transmission medium</td><td>UTP, fiber</td><td>radio (2.4 / 5 / 6 GHz)</td><td>mostly fiber</td><td>fiber, satellite, mobile</td></tr>
     <tr><td>Typical speed</td><td>1 Gbit/s and higher</td><td>hundreds of Mbit/s (shared)</td><td>Gbit/s range</td><td>very varied</td></tr>
     <tr><td>Latency</td><td>&lt; 1 ms</td><td>1–10 ms</td><td>a few ms</td><td>tens to hundreds of ms</td></tr>
@@ -973,7 +973,7 @@ mb = int(input())
 mbit_s = int(input())
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100","out":"Vaqt: 80.0 s","nom":"film, 100 Mbit/s"},{"in":"500\n1000","out":"Vaqt: 4.0 s","nom":"gigabit LAN"},{"in":"25\n8","out":"Vaqt: 25.0 s"},{"in":"3\n20","out":"Vaqt: 1.2 s"},{"in":"700\n0","out":"Ulanish yo‘q","nom":"tezlik 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100","out":"Vaqt: 80.0 s","nom":"film, 100 Mbit/s"},{"in":"500\n1000","out":"Vaqt: 4.0 s","nom":"gigabit LAN"},{"in":"25\n8","out":"Vaqt: 25.0 s"},{"in":"3\n20","out":"Vaqt: 1.2 s"},{"in":"700\n0","out":"Ulanish yo‘q","nom":"speed 0"}]</script>
   <script type="text/plain" class="yechim">
 mb = int(input())
 mbit_s = int(input())
@@ -1028,7 +1028,7 @@ else:
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 2"><script type="application/json">
-  [{"q":"What criterion is the division of networks into LAN, MAN and WAN based on?","o":["Coverage area","Topologiya","Operating system","Price of the computers"],"a":0,"e":"This is a classification by geographic size."},
+  [{"q":"What criterion is the division of networks into LAN, MAN and WAN based on?","o":["Coverage area","Topology","Operating system","Price of the computers"],"a":0,"e":"This is a classification by geographic size."},
    {"q":"What is a network joining several buildings of a university called?","o":["CAN (campus network)","PAN","WAN","WLAN"],"a":0,"e":"Several buildings in one area — a campus network."},
    {"q":"Which is the main standard for wired LANs?","o":["Ethernet (IEEE 802.3)","IEEE 802.11","Bluetooth","5G"],"a":0,"e":"802.11 is Wi-Fi (WLAN)."},
    {"q":"Which family of standards does Wi-Fi belong to?","o":["IEEE 802.11","IEEE 802.3","TCP/IP","ISO 9001"],"a":0,"e":"802.11 is the standard for wireless local networks."},
@@ -1410,7 +1410,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

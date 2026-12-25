@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "net", "title": "CIDR（Classless Inter-Domain Routing）概念", "lead": "这是 CIDR 主题的<b>第 2 次课：复杂情形</b>。在第 8 次课（第 1 次课）中你学会了手工分析单个地址。现在你要扮演运营商的工程师：把几十个网络合并成一条路由<b>（聚合）</b>，用 <b>VLSM</b> 给不同规模的部门分配地址，从运营商的地址块中划出一部分给客户，并找出相互重叠的网络。所有这些都以可由 <code>ipaddress</code> 模块自动检查的题目形式完成。", "duration": "2 个学时（80 分钟）", "goals": ["手工用二进制把多个网络合并成一条汇总路由", "检查聚合条件（连续性、2 的幂、边界对齐）并识别过度覆盖", "用 VLSM 给不同规模的网络分配地址，并解释为什么必须从最大的开始", "模拟地址块在 IANA → RIR → 运营商 → 客户这一层级中的分配方式", "使用 ipaddress 模块的 collapse_addresses、subnets、supernet、address_exclude、overlaps 函数", "按下一跳压缩路由表，减少表项数量"], "plan": ["CIDR（Classless Inter-Domain Routing）概念"], "file": "09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "net", "title": "CIDR（Classless Inter-Domain Routing）概念", "lead": "这是 CIDR 主题的<b>第 2 次课：复杂情形</b>。在第 8 次课（第 1 次课）中你学会了手工分析单个地址。现在你要扮演运营商的工程师：把几十个网络合并成一条路由<b>（聚合）</b>，用 <b>VLSM</b> 给不同规模的部门分配地址，从运营商的地址块中划出一部分给客户，并找出相互重叠的网络。所有这些都以可由 <code>ipaddress</code> 模块自动检查的题目形式完成。", "duration": "2课时（80分钟）", "goals": ["手工用二进制把多个网络合并成一条汇总路由", "检查聚合条件（连续性、2 的幂、边界对齐）并识别过度覆盖", "用 VLSM 给不同规模的网络分配地址，并解释为什么必须从最大的开始", "模拟地址块在 IANA → RIR → 运营商 → 客户这一层级中的分配方式", "使用 ipaddress 模块的 collapse_addresses、subnets、supernet、address_exclude、overlaps 函数", "按下一跳压缩路由表，减少表项数量"], "plan": ["CIDR（Classless Inter-Domain Routing）概念"], "file": "09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -895,7 +895,7 @@ lo = min(int(n.network_address) for n in nets)
 hi = max(int(n.broadcast_address) for n in nets)
 # lo va hi ning umumiy bosh bitlari sonini toping
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24","out":"172.16.0.0/22","nom":"aniq agregatsiya"},{"in":"3\n10.1.4.0/24\n10.1.5.0/24\n10.1.6.0/24","out":"10.1.4.0/22","nom":"3 ta tarmoq"},{"in":"2\n192.168.1.0/24\n192.168.2.0/24","out":"192.168.0.0/22","nom":"tekislanmagan"},{"in":"2\n10.0.0.0/25\n10.0.0.128/25","out":"10.0.0.0/24"},{"in":"2\n198.18.4.0/22\n198.18.8.0/22","out":"198.18.0.0/20"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24","out":"172.16.0.0/22","nom":"精确聚合"},{"in":"3\n10.1.4.0/24\n10.1.5.0/24\n10.1.6.0/24","out":"10.1.4.0/22","nom":"3 个网络"},{"in":"2\n192.168.1.0/24\n192.168.2.0/24","out":"192.168.0.0/22","nom":"未对齐"},{"in":"2\n10.0.0.0/25\n10.0.0.128/25","out":"10.0.0.0/24"},{"in":"2\n198.18.4.0/22\n198.18.8.0/22","out":"198.18.0.0/20"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -913,7 +913,7 @@ print(ipaddress.ip_network((lo >> (32 - p) << (32 - p), p)))
 import ipaddress
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n10.1.4.0/24\n10.1.5.0/24\n10.1.6.0/24","out":"10.1.4.0/23\n10.1.6.0/24"},{"in":"3\n192.168.0.0/25\n192.168.0.128/25\n192.168.1.0/24","out":"192.168.0.0/23","nom":"ikki bosqichli birlashish"},{"in":"2\n10.0.0.0/16\n10.0.5.0/24","out":"10.0.0.0/16","nom":"ichma-ich"},{"in":"4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24","out":"172.16.0.0/22"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n10.1.4.0/24\n10.1.5.0/24\n10.1.6.0/24","out":"10.1.4.0/23\n10.1.6.0/24"},{"in":"3\n192.168.0.0/25\n192.168.0.128/25\n192.168.1.0/24","out":"192.168.0.0/23","nom":"两步合并"},{"in":"2\n10.0.0.0/16\n10.0.5.0/24","out":"10.0.0.0/16","nom":"嵌套"},{"in":"4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24","out":"172.16.0.0/22"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -929,7 +929,7 @@ jami = ipaddress.ip_network(input().strip())
 k = int(input())
 bosh = [jami]   # hali hech kimga tegishli bo‘lmagan bloklar
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.1.4.0/22\n3\n10.1.4.0/24\n10.1.5.0/24\n10.1.6.0/24","out":"Ortiqcha: 10.1.7.0/24"},{"in":"172.16.0.0/22\n4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24","out":"Aniq"},{"in":"192.168.0.0/22\n2\n192.168.1.0/24\n192.168.2.0/24","out":"Ortiqcha: 192.168.0.0/24, 192.168.3.0/24"},{"in":"10.0.0.0/24\n2\n10.0.0.0/26\n10.0.0.192/27","out":"Ortiqcha: 10.0.0.64/26, 10.0.0.128/26, 10.0.0.224/27","nom":"turli o‘lchamli qoldiq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.1.4.0/22\n3\n10.1.4.0/24\n10.1.5.0/24\n10.1.6.0/24","out":"Ortiqcha: 10.1.7.0/24"},{"in":"172.16.0.0/22\n4\n172.16.0.0/24\n172.16.1.0/24\n172.16.2.0/24\n172.16.3.0/24","out":"Aniq"},{"in":"192.168.0.0/22\n2\n192.168.1.0/24\n192.168.2.0/24","out":"Ortiqcha: 192.168.0.0/24, 192.168.3.0/24"},{"in":"10.0.0.0/24\n2\n10.0.0.0/26\n10.0.0.192/27","out":"Ortiqcha: 10.0.0.64/26, 10.0.0.128/26, 10.0.0.224/27","nom":"大小不一的剩余块"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 jami = ipaddress.ip_network(input().strip())
@@ -957,7 +957,7 @@ import ipaddress
 baza = ipaddress.ip_network(input().strip())
 talab = sorted(map(int, input().split()), reverse=True)
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n100 50 20 2","out":"100 xost -> 192.168.10.0/25 (sig‘im 126)\n50 xost -> 192.168.10.128/26 (sig‘im 62)\n20 xost -> 192.168.10.192/27 (sig‘im 30)\n2 xost -> 192.168.10.224/30 (sig‘im 2)"},{"in":"192.168.10.0/24\n20 100 2 50","out":"100 xost -> 192.168.10.0/25 (sig‘im 126)\n50 xost -> 192.168.10.128/26 (sig‘im 62)\n20 xost -> 192.168.10.192/27 (sig‘im 30)\n2 xost -> 192.168.10.224/30 (sig‘im 2)","nom":"aralash tartib"},{"in":"10.0.0.0/22\n300 200 60 10","out":"300 xost -> 10.0.0.0/23 (sig‘im 510)\n200 xost -> 10.0.2.0/24 (sig‘im 254)\n60 xost -> 10.0.3.0/26 (sig‘im 62)\n10 xost -> 10.0.3.64/28 (sig‘im 14)"},{"in":"192.168.1.0/26\n40 30","out":"Joy yetmadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n100 50 20 2","out":"100 xost -> 192.168.10.0/25 (sig‘im 126)\n50 xost -> 192.168.10.128/26 (sig‘im 62)\n20 xost -> 192.168.10.192/27 (sig‘im 30)\n2 xost -> 192.168.10.224/30 (sig‘im 2)"},{"in":"192.168.10.0/24\n20 100 2 50","out":"100 xost -> 192.168.10.0/25 (sig‘im 126)\n50 xost -> 192.168.10.128/26 (sig‘im 62)\n20 xost -> 192.168.10.192/27 (sig‘im 30)\n2 xost -> 192.168.10.224/30 (sig‘im 2)","nom":"顺序打乱"},{"in":"10.0.0.0/22\n300 200 60 10","out":"300 xost -> 10.0.0.0/23 (sig‘im 510)\n200 xost -> 10.0.2.0/24 (sig‘im 254)\n60 xost -> 10.0.3.0/26 (sig‘im 62)\n10 xost -> 10.0.3.64/28 (sig‘im 14)"},{"in":"192.168.1.0/26\n40 30","out":"Joy yetmadi"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 baza = ipaddress.ip_network(input().strip())
@@ -985,7 +985,7 @@ blok = ipaddress.ip_network(input().strip())
 sorovlar = list(map(int, input().split()))
 bosh = [blok]
   </script>
-  <script type="application/json" class="testlar">[{"in":"198.18.0.0/20\n22 23 24 24 26","out":"/22 -> 198.18.0.0/22\n/23 -> 198.18.4.0/23\n/24 -> 198.18.6.0/24\n/24 -> 198.18.7.0/24\n/26 -> 198.18.8.0/26\nBo‘sh: 198.18.8.64/26, 198.18.8.128/25, 198.18.9.0/24, 198.18.10.0/23, 198.18.12.0/22","nom":"namunaviy topshiriq 3"},{"in":"198.18.0.0/20\n24 22 21","out":"/24 -> 198.18.0.0/24\n/22 -> 198.18.4.0/22\n/21 -> 198.18.8.0/21\nBo‘sh: 198.18.1.0/24, 198.18.2.0/23","nom":"kichik so‘rov birinchi kelsa"},{"in":"198.18.0.0/22\n26 24 25 23","out":"/26 -> 198.18.0.0/26\n/24 -> 198.18.1.0/24\n/25 -> 198.18.0.128/25\n/23 -> 198.18.2.0/23\nBo‘sh: 198.18.0.64/26","nom":"teshikni to‘ldirish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"198.18.0.0/20\n22 23 24 24 26","out":"/22 -> 198.18.0.0/22\n/23 -> 198.18.4.0/23\n/24 -> 198.18.6.0/24\n/24 -> 198.18.7.0/24\n/26 -> 198.18.8.0/26\nBo‘sh: 198.18.8.64/26, 198.18.8.128/25, 198.18.9.0/24, 198.18.10.0/23, 198.18.12.0/22","nom":"示例任务 3"},{"in":"198.18.0.0/20\n24 22 21","out":"/24 -> 198.18.0.0/24\n/22 -> 198.18.4.0/22\n/21 -> 198.18.8.0/21\nBo‘sh: 198.18.1.0/24, 198.18.2.0/23","nom":"小需求先到时"},{"in":"198.18.0.0/22\n26 24 25 23","out":"/26 -> 198.18.0.0/26\n/24 -> 198.18.1.0/24\n/25 -> 198.18.0.128/25\n/23 -> 198.18.2.0/23\nBo‘sh: 198.18.0.64/26","nom":"填补空洞"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 blok = ipaddress.ip_network(input().strip())
@@ -1032,7 +1032,7 @@ import ipaddress
 k = int(input())
 guruh = {}   # next_hop -> [tarmoqlar]
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n172.16.0.0/24 10.0.0.1\n172.16.1.0/24 10.0.0.1\n172.16.2.0/24 10.0.0.1\n172.16.3.0/24 10.0.0.1","out":"172.16.0.0/22 via 10.0.0.1\nYozuvlar: 4 -> 1"},{"in":"5\n10.1.0.0/24 192.168.0.2\n10.1.1.0/24 192.168.0.2\n10.1.2.0/24 192.168.0.6\n10.1.3.0/24 192.168.0.2\n10.1.2.0/25 192.168.0.6","out":"10.1.0.0/23 via 192.168.0.2\n10.1.3.0/24 via 192.168.0.2\n10.1.2.0/24 via 192.168.0.6\nYozuvlar: 5 -> 3","nom":"ikki yo‘nalish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n172.16.0.0/24 10.0.0.1\n172.16.1.0/24 10.0.0.1\n172.16.2.0/24 10.0.0.1\n172.16.3.0/24 10.0.0.1","out":"172.16.0.0/22 via 10.0.0.1\nYozuvlar: 4 -> 1"},{"in":"5\n10.1.0.0/24 192.168.0.2\n10.1.1.0/24 192.168.0.2\n10.1.2.0/24 192.168.0.6\n10.1.3.0/24 192.168.0.2\n10.1.2.0/25 192.168.0.6","out":"10.1.0.0/23 via 192.168.0.2\n10.1.3.0/24 via 192.168.0.2\n10.1.2.0/24 via 192.168.0.6\nYozuvlar: 5 -> 3","nom":"两个方向"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1083,7 +1083,7 @@ for _ in range(k):
     nom, x = input().split()
     shaharlar.append((nom, int(x)))
     </script>
-    <script type="application/json" class="testlar">[{"in":"10.50.0.0/20\n4\nAndijon 1000\nNamangan 500\nFargona 900\nQoqon 200","out":"Andijon: 10.50.0.0/22\nNamangan: 10.50.8.0/23\nFargona: 10.50.4.0/22\nQoqon: 10.50.10.0/24\nAniq marshrutlar: 10.50.0.0/21, 10.50.8.0/23, 10.50.10.0/24\nBo‘sh manzillar: 1280","nom":"vodiy"},{"in":"172.20.0.0/22\n3\nTermiz 300\nNukus 400\nNavoiy 500","out":"Termiz: joy yetmadi\nNukus: 172.20.2.0/23\nNavoiy: 172.20.0.0/23\nAniq marshrutlar: 172.20.0.0/22\nBo‘sh manzillar: 0","nom":"joy yetmadi"},{"in":"100.80.0.0/16\n5\nToshkent 20000\nSamarqand 9000\nBuxoro 6000\nXiva 1000\nJizzax 3000","out":"Toshkent: 100.80.0.0/17\nSamarqand: 100.80.128.0/18\nBuxoro: 100.80.192.0/19\nXiva: 100.80.240.0/22\nJizzax: 100.80.224.0/20\nAniq marshrutlar: 100.80.0.0/17, 100.80.128.0/18, 100.80.192.0/19, 100.80.224.0/20, 100.80.240.0/22\nBo‘sh manzillar: 3072","nom":"CGNAT hovuzi (100.64.0.0/10 ichida)"}]</script>
+    <script type="application/json" class="testlar">[{"in":"10.50.0.0/20\n4\nAndijon 1000\nNamangan 500\nFargona 900\nQoqon 200","out":"Andijon: 10.50.0.0/22\nNamangan: 10.50.8.0/23\nFargona: 10.50.4.0/22\nQoqon: 10.50.10.0/24\nAniq marshrutlar: 10.50.0.0/21, 10.50.8.0/23, 10.50.10.0/24\nBo‘sh manzillar: 1280","nom":"vodiy"},{"in":"172.20.0.0/22\n3\nTermiz 300\nNukus 400\nNavoiy 500","out":"Termiz: joy yetmadi\nNukus: 172.20.2.0/23\nNavoiy: 172.20.0.0/23\nAniq marshrutlar: 172.20.0.0/22\nBo‘sh manzillar: 0","nom":"空间不足"},{"in":"100.80.0.0/16\n5\nToshkent 20000\nSamarqand 9000\nBuxoro 6000\nXiva 1000\nJizzax 3000","out":"Toshkent: 100.80.0.0/17\nSamarqand: 100.80.128.0/18\nBuxoro: 100.80.192.0/19\nXiva: 100.80.240.0/22\nJizzax: 100.80.224.0/20\nAniq marshrutlar: 100.80.0.0/17, 100.80.128.0/18, 100.80.192.0/19, 100.80.224.0/20, 100.80.240.0/22\nBo‘sh manzillar: 3072","nom":"CGNAT 地址池（在 100.64.0.0/10 内）"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 blok = ipaddress.ip_network(input().strip())
@@ -1349,7 +1349,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1363,7 +1363,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1495,7 +1495,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

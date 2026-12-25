@@ -672,10 +672,10 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"The OSI model","d":"A 7-layer reference model adopted by ISO in 1984 (ISO 7498). It splits network tasks into logical pieces."},
    {"t":"Layer","d":"A group of specific tasks. Each layer uses the service of the layer below and provides a service to the layer above."},
-   {"t":"Protokol","d":"The rules of conversation between two parties at the same layer: message format, order, reaction to errors."},
+   {"t":"Protocol","d":"The rules of conversation between two parties at the same layer: message format, order, reaction to errors."},
    {"t":"PDU (Protocol Data Unit)","d":"A layer’s data unit: bit (1), frame (2), packet (3), segment or datagram (4), data (5–7)."},
-   {"t":"Inkapsulyatsiya","d":"On the sender, as data goes down, each layer adds its own header, and the data link layer also adds a trailer."},
-   {"t":"Dekapsulyatsiya","d":"On the receiver, as data goes up, each layer reads its own header and removes it."},
+   {"t":"Encapsulation","d":"On the sender, as data goes down, each layer adds its own header, and the data link layer also adds a trailer."},
+   {"t":"Decapsulation","d":"On the receiver, as data goes up, each layer reads its own header and removes it."},
    {"t":"Header","d":"Service information at the start of a PDU: addresses, port numbers, sequence number, checksum, etc."},
    {"t":"MAC address","d":"The 48-bit physical address of a network card, for example <code>3C:52:82:1A:7F:09</code>. Used at Layer 2."},
    {"t":"Port number","d":"A 16-bit number identifying a specific program (service) on a computer: HTTPS — 443, DNS — 53. At Layer 4."},
@@ -915,7 +915,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       {s:'A',n:7,h:[],t:'<b>7 · Application.</b> The messenger puts the message into an HTTP request: “send this text to the server”. Right now it is pure <b>data</b>.'},
       {s:'A',n:6,h:[],t:'<b>6 · Presentation.</b> The text is encoded into UTF-8 bytes (the character “‘” takes 3 bytes!) and encrypted with TLS. Now only the receiver can read what is inside.',pre:1},
       {s:'A',n:5,h:[],t:'<b>5 · Session.</b> The data is sent within an open session. In the TCP/IP stack this job is done by the application and TLS — no separate header is added.',pre:1},
-      {s:'A',n:4,h:['tcp'],t:'<b>4 · Transport.</b> A TCP header (20 bytes) was added: source port 51234 (temporary), destination port 443 (HTTPS), sequence number. Now it is a <b>segment</b>.',pre:1},
+      {s:'A',n:4,h:['tcp'],t:'<b>4 · Transport.</b> A TCP header (20 bytes) was added: source port 51234 (ephemeral), destination port 443 (HTTPS), sequence number. It is now a <b>segment</b>.',pre:1},
       {s:'A',n:3,h:['ip','tcp'],t:'<b>3 · Network.</b> The IP header (20 bytes): source and destination IP addresses, TTL=64, protocol=6 (TCP). Now it is a <b>packet</b>. Routers look only at this header.',pre:1},
       {s:'A',n:2,h:['eth','ip','tcp'],f:1,t:'<b>2 · Data Link.</b> The Ethernet header (14 bytes: destination MAC — the <i>router’s</i> MAC address!, source MAC, type=IPv4) and, at the end, the FCS (4 bytes of CRC). Now it is a <b>frame</b>.',pre:1},
       {s:'A',n:1,h:['eth','ip','tcp'],f:1,bits:1,t:'<b>1 · Physical.</b> The frame turns into a stream of bits and goes onto the cable as voltage changes (or as a Wi-Fi radio signal).',pre:1},
@@ -997,7 +997,7 @@ print("Yetib kelgan xabar:", qism[-2])
 data = int(input())
 # kadr hajmini va qadoq ulushini hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000","out":"Kadr: 1058 bayt, qadoq: 5.48%"},{"in":"1460","out":"Kadr: 1518 bayt, qadoq: 3.82%","nom":"maksimal foydali yuk"},{"in":"100","out":"Kadr: 158 bayt, qadoq: 36.71%","nom":"kichik xabar"},{"in":"58","out":"Kadr: 116 bayt, qadoq: 50.00%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000","out":"Kadr: 1058 bayt, qadoq: 5.48%"},{"in":"1460","out":"Kadr: 1518 bayt, qadoq: 3.82%","nom":"maximum payload"},{"in":"100","out":"Kadr: 158 bayt, qadoq: 36.71%","nom":"small message"},{"in":"58","out":"Kadr: 116 bayt, qadoq: 50.00%"}]</script>
   <script type="text/plain" class="yechim">
 data = int(input())
 qadoq = 20 + 20 + 14 + 4
@@ -1054,15 +1054,15 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 8"><script type="application/json">
-  [{"q":"Which is the 4th layer of the OSI model?","o":["Transport","Tarmoq","Seans","Kanal"],"a":0,"e":"1 Physical, 2 Data Link, 3 Network, 4 Transport."},
+  [{"q":"Which is the 4th layer of the OSI model?","o":["Transport","Network","Session","Channel"],"a":0,"e":"1 Physical, 2 Data Link, 3 Network, 4 Transport."},
    {"q":"What is the PDU of the data link layer called?","o":["Frame","Packet","Segment","Bits"],"a":0,"e":"The frame is the Layer 2 unit."},
-   {"q":"Routing and IP addressing are the job of which layer?","o":["Tarmoq","Transport","Kanal","Amaliy"],"a":0,"e":"Layer 3 — network."},
-   {"q":"Character encoding, compression and encryption belong to which layer?","o":["Taqdimot","Seans","Amaliy","Fizik"],"a":0,"e":"Layer 6 — the “interpreter”."},
+   {"q":"Routing and IP addressing are the job of which layer?","o":["Network","Transport","Channel","Application"],"a":0,"e":"Layer 3 — network."},
+   {"q":"Character encoding, compression and encryption belong to which layer?","o":["Presentation","Session","Application","Physical"],"a":0,"e":"Layer 6 — the “interpreter”."},
    {"q":"Which device works at Layer 1?","o":["Hub","Switch","Router","Firewall"],"a":0,"e":"A hub spreads the signal to all ports and does not read addresses."},
-   {"q":"In encapsulation, which layer adds a trailer (FCS) to the end of the data?","o":["Kanal","Tarmoq","Transport","Fizik"],"a":0,"e":"The 4-byte CRC at the end of an Ethernet frame."},
+   {"q":"In encapsulation, which layer adds a trailer (FCS) to the end of the data?","o":["Channel","Network","Transport","Physical"],"a":0,"e":"The 4-byte CRC at the end of an Ethernet frame."},
    {"q":"On the receiving computer, to which layer does Layer 3 pass the packet?","o":["4 · Transport","2 · Data link","7 · Application","5 · Session"],"a":0,"e":"In decapsulation data goes up: 3 → 4."},
-   {"q":"What kind of communication is there between the TCP parts of two computers?","o":["Horizontal (protocol, virtual)","Vertical (service)","Fizik","There is no communication"],"a":0,"e":"Peer layers hold a virtual conversation by means of a protocol."},
-   {"q":"If a session breaks during a long transfer, continuing from the last checkpoint — the idea of which layer?","o":["Seans","Transport","Taqdimot","Tarmoq"],"a":0,"e":"The session layer manages the dialogue and sets checkpoints."},
+   {"q":"What kind of communication is there between the TCP parts of two computers?","o":["Horizontal (protocol, virtual)","Vertical (service)","Physical","There is no communication"],"a":0,"e":"Peer layers hold a virtual conversation by means of a protocol."},
+   {"q":"If a session breaks during a long transfer, continuing from the last checkpoint — the idea of which layer?","o":["Session","Transport","Presentation","Network"],"a":0,"e":"The session layer manages the dialogue and sets checkpoints."},
    {"q":"When a packet passes from one router to the next, which address usually changes?","o":["The MAC addresses (the Ethernet header)","The destination IP address","The destination port number","None of them"],"a":0,"e":"A new frame in each segment: the MACs change; the IP address does not (without NAT)."}]
   </script></div>
 </section>
@@ -1447,7 +1447,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -672,8 +672,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"FTP (File Transfer Protocol)","d":"The classic file transfer protocol over TCP (RFC 959). Two channels: control — port 21, data — a separate connection. The password travels in plain text."},
    {"t":"Control channel (control)","d":"A persistent TCP connection over which commands (USER, PASS, LIST, RETR…) and reply codes (220, 331, 230…) are exchanged; server port 21."},
    {"t":"Data channel (data)","d":"A separate TCP connection opened for each file or folder listing."},
-   {"t":"Active mode (active, PORT)","d":"The client announces its IP and port, and <b>the server</b> connects to the client from its own port 20."},
-   {"t":"Passive mode (passive, PASV)","d":"The server opens a port for data and announces it, and <b>the client</b> connects to the server. Convenient for clients behind NAT/firewall."},
+   {"t":"Active mode (active, PORT)","d":"The client states its IP and port, and the <b>server</b> connects to the client from its own port 20."},
+   {"t":"Passive mode (passive, PASV)","d":"The server opens a port for data and announces it, and the <b>client</b> connects to the server. Convenient for clients behind NAT/firewall."},
    {"t":"TFTP (Trivial FTP)","d":"A very simple protocol over UDP 69: no login, no folder listing, 512-byte blocks, each block confirmed with an ACK."},
    {"t":"SFTP (SSH File Transfer Protocol)","d":"A file transfer protocol that runs inside SSH (TCP 22): everything is encrypted, a single connection. It is not a version of FTP!"},
    {"t":"FTPS","d":"FTP + TLS (FTP over SSL/TLS). The two channels are kept, but they are encrypted. Do not confuse it with SFTP."}
@@ -850,7 +850,7 @@ sftp&gt; bye</pre></div>
   <h3>Test runs: first predict, then check</h3>
   <div class="w-trials" data-title="Predict the result"><script type="application/json">
   [{"t":"Port from a PASV reply","task":"<p>Server reply: <code>227 Entering Passive Mode (10,0,0,7,39,16)</code>.</p>","predict":{"q":"Which address will the client connect to?","o":["10.0.0.7:3916","10.0.0.7:10000","10.0.0.7:55","39.16.0.0:21"],"a":1},"result":"<code>10.0.0.7:10000</code>","why":"Port = p1 × 256 + p2 = 39 × 256 + 16 = 9984 + 16 = 10000.","more":"The first four numbers are the IP, the last two are the high and low bytes of the port."},
-   {"t":"TFTP bloklari","task":"<p>A file of exactly 1024 bytes is sent over TFTP.</p>","predict":{"q":"How many DATA packets are sent?","o":["2","3","1","1024"],"a":1},"result":"3 DATA packets (512 + 512 + 0 bytes)","why":"The receiver considers the file finished when a block smaller than 512 arrives. Both blocks are full (512), so a third, 0-byte block is needed.","more":"For a 1000-byte file there are 2 packets: 512 + 488."},
+   {"t":"TFTP blocks","task":"<p>A file of exactly 1024 bytes is sent over TFTP.</p>","predict":{"q":"How many DATA packets are sent?","o":["2","3","1","1024"],"a":1},"result":"3 DATA packets (512 + 512 + 0 bytes)","why":"The receiver considers the file finished when a block smaller than 512 arrives. Both blocks are full (512), so a third, 0-byte block is needed.","more":"For a 1000-byte file there are 2 packets: 512 + 488."},
    {"t":"The password in Wireshark","task":"<p>A student connected to the same server with the same password using FTP (21) and SFTP (22). Wireshark is running.</p>","predict":{"q":"In which case is the password visible in plain text?","o":["In both","Only in FTP","Only in SFTP","In neither"],"a":1},"result":"Only in FTP: <code>PASS adu2026</code>","why":"FTP commands are plain text. In SFTP everything is encrypted inside SSH.","more":"Use SFTP or FTPS instead of FTP."},
    {"t":"Windows ftp and NAT","task":"<p>From a home Windows computer a connection was made to a server on the Internet with the built-in <code>ftp</code> command, the login went through, and <code>ls</code> was issued.</p>","predict":{"q":"What is most likely to happen?","o":["The listing appears","ls hangs or a 425 error appears","The server returns 530","It switches to TFTP"],"a":1},"result":"“425 Can't open data connection” or a wait","why":"Windows ftp.exe supports only active mode; the server cannot connect to a computer behind NAT.","more":"Use a client with passive mode (FileZilla, WinSCP, curl)."}]
   </script></div>
@@ -876,7 +876,7 @@ print(m.get(kod[0], "Noto‘g‘ri kod") if len(kod) == 3 and kod.isdigit() else
   <script type="text/plain" class="kod">
 javob = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"227 Entering Passive Mode (198,51,100,20,195,85)","out":"198.51.100.20:50005"},{"in":"227 Entering Passive Mode (10,0,0,7,39,16)","out":"10.0.0.7:10000"},{"in":"227 Entering Passive Mode (192,168,10,20,0,21).","out":"192.168.10.20:21","nom":"oxirida nuqta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"227 Entering Passive Mode (198,51,100,20,195,85)","out":"198.51.100.20:50005"},{"in":"227 Entering Passive Mode (10,0,0,7,39,16)","out":"10.0.0.7:10000"},{"in":"227 Entering Passive Mode (192,168,10,20,0,21).","out":"192.168.10.20:21","nom":"period at the end"}]</script>
   <script type="text/plain" class="yechim">
 javob = input()
 ichi = javob[javob.index("(") + 1:javob.index(")")]
@@ -900,7 +900,7 @@ print("PORT " + ip.replace(".", ",") + f",{port // 256},{port % 256}")
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1300","out":"DATA: 3, ACK: 3, oxirgi blok: 276 bayt"},{"in":"1024","out":"DATA: 3, ACK: 3, oxirgi blok: 0 bayt","nom":"512 ga karrali"},{"in":"0","out":"DATA: 1, ACK: 1, oxirgi blok: 0 bayt","nom":"bo‘sh fayl"},{"in":"511","out":"DATA: 1, ACK: 1, oxirgi blok: 511 bayt"},{"in":"1432","out":"DATA: 3, ACK: 3, oxirgi blok: 408 bayt","nom":"router konfiguratsiyasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1300","out":"DATA: 3, ACK: 3, oxirgi blok: 276 bayt"},{"in":"1024","out":"DATA: 3, ACK: 3, oxirgi blok: 0 bayt","nom":"multiple of 512"},{"in":"0","out":"DATA: 1, ACK: 1, oxirgi blok: 0 bayt","nom":"empty file"},{"in":"511","out":"DATA: 1, ACK: 1, oxirgi blok: 511 bayt"},{"in":"1432","out":"DATA: 3, ACK: 3, oxirgi blok: 408 bayt","nom":"router configuration"}]</script>
   <script type="text/plain" class="yechim">
 hajm = int(input())
 n = hajm // 512 + 1
@@ -947,7 +947,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"9\n< 220 (vsFTPd 3.0.5)\n> USER aziz\n< 331 Please specify the password.\n> PASS adu2026\n< 230 Login successful.\n> RETR topologiya.pkt\n< 226 Transfer complete.\n> RETR yoq.txt\n< 550 Failed to open file.","out":"Login: muvaffaqiyatli\nYuklab olingan: topologiya.pkt\nXatolar: 1"},{"in":"5\n< 220 Salom\n> USER test\n< 331 Parol\n> PASS 123\n< 530 Login incorrect.","out":"Login: xato\nYuklab olingan: yo‘q\nXatolar: 1"},{"in":"8\n< 230 ok\n> RETR a.txt\n< 150 ochilmoqda\n< 226 ok\n> RETR b.txt\n< 425 no data\n> RETR c.txt\n< 226 ok","out":"Login: muvaffaqiyatli\nYuklab olingan: a.txt, c.txt\nXatolar: 1","nom":"150 oraliq javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"9\n< 220 (vsFTPd 3.0.5)\n> USER aziz\n< 331 Please specify the password.\n> PASS adu2026\n< 230 Login successful.\n> RETR topologiya.pkt\n< 226 Transfer complete.\n> RETR yoq.txt\n< 550 Failed to open file.","out":"Login: muvaffaqiyatli\nYuklab olingan: topologiya.pkt\nXatolar: 1"},{"in":"5\n< 220 Salom\n> USER test\n< 331 Parol\n> PASS 123\n< 530 Login incorrect.","out":"Login: xato\nYuklab olingan: yo‘q\nXatolar: 1"},{"in":"8\n< 230 ok\n> RETR a.txt\n< 150 ochilmoqda\n< 226 ok\n> RETR b.txt\n< 425 no data\n> RETR c.txt\n< 226 ok","out":"Login: muvaffaqiyatli\nYuklab olingan: a.txt, c.txt\nXatolar: 1","nom":"150 intermediate reply"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 login = False
@@ -1009,7 +1009,7 @@ n = int(input())
 print("220 Xush kelibsiz")
 # sessiya holati: user, kirildi, joriy papka
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nLIST\nUSER aziz\nPASS adu2026\nPWD\nCWD lab\nLIST\nRETR topologiya.pkt\nQUIT","out":"220 Xush kelibsiz\n530 Avval kiring\n331 Parol kerak\n230 Kirildi\n257 \"/\"\n250 OK\n226 hisobot.docx, topologiya.pkt\n226 topologiya.pkt yuborildi\n221 Xayr"},{"in":"9\nUSER aziz\nPASS 123\nUSER aziz\nPASS adu2026\nCWD rasm\nRETR topologiya.pkt\nCWD lab\nCWD ..\nLIST","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n331 Parol kerak\n230 Kirildi\n550 Papka yo‘q\n550 Fayl yo‘q\n250 OK\n250 OK\n226 lab, readme.txt","nom":"xato parol, .. bilan qaytish"},{"in":"6\nUSER aziz\nPASS adu2026\nCWD lab\nPWD\nMKD yangi\nQUIT","out":"220 Xush kelibsiz\n331 Parol kerak\n230 Kirildi\n250 OK\n257 \"/lab\"\n502 Buyruq qo‘llanmaydi\n221 Xayr"},{"in":"3\nUSER malika\nPASS adu2026\nPWD","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n530 Avval kiring","nom":"boshqa foydalanuvchi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nLIST\nUSER aziz\nPASS adu2026\nPWD\nCWD lab\nLIST\nRETR topologiya.pkt\nQUIT","out":"220 Xush kelibsiz\n530 Avval kiring\n331 Parol kerak\n230 Kirildi\n257 \"/\"\n250 OK\n226 hisobot.docx, topologiya.pkt\n226 topologiya.pkt yuborildi\n221 Xayr"},{"in":"9\nUSER aziz\nPASS 123\nUSER aziz\nPASS adu2026\nCWD rasm\nRETR topologiya.pkt\nCWD lab\nCWD ..\nLIST","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n331 Parol kerak\n230 Kirildi\n550 Papka yo‘q\n550 Fayl yo‘q\n250 OK\n250 OK\n226 lab, readme.txt","nom":"wrong password, going back with .."},{"in":"6\nUSER aziz\nPASS adu2026\nCWD lab\nPWD\nMKD yangi\nQUIT","out":"220 Xush kelibsiz\n331 Parol kerak\n230 Kirildi\n250 OK\n257 \"/lab\"\n502 Buyruq qo‘llanmaydi\n221 Xayr"},{"in":"3\nUSER malika\nPASS adu2026\nPWD","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n530 Avval kiring","nom":"another user"}]</script>
     <script type="text/plain" class="yechim">
 fs = {"/": ["lab", "readme.txt"], "/lab": ["topologiya.pkt", "hisobot.docx"]}
 papkalar = {"/lab"}
@@ -1065,7 +1065,7 @@ for _ in range(n):
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Which port is the control channel on in FTP?","o":["TCP 21","TCP 20","UDP 69","TCP 22"],"a":0,"e":"20 — the data channel in active mode, 69 — TFTP, 22 — SSH/SFTP."},
-   {"q":"Who opens the data connection in passive mode?","o":["Mijoz","Server","Router","DNS server"],"a":0,"e":"The server announces a port, the client connects — works behind NAT."},
+   {"q":"Who opens the data connection in passive mode?","o":["Client","Server","Router","DNS server"],"a":0,"e":"The server announces a port, the client connects — works behind NAT."},
    {"q":"<code>227 Entering Passive Mode (10,1,1,5,4,0)</code> — what is the port?","o":["1024","40","400","4000"],"a":0,"e":"4 × 256 + 0 = 1024."},
    {"q":"Which statement about TFTP is correct?","o":["UDP 69, 512-byte blocks, each confirmed with an ACK","TCP 21, with a login and password","Encrypted inside SSH","Gives a folder listing with LIST"],"a":0,"e":"TFTP is the simplest: no login and no listing."},
    {"q":"Which protocol is best for secure file exchange with a server?","o":["SFTP","FTP","TFTP","Telnet"],"a":0,"e":"SFTP — everything is encrypted through SSH."}]
@@ -1433,7 +1433,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

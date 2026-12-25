@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "net", "title": "CIDR（Classless Inter-Domain Routing）概念", "lead": "CIDR 这一主题共分两次课。这是<b>第 1 次课：基础与手工计算</b>。你将学会一眼读懂“/26”，在前缀与掩码之间互相转换，用纸和笔求出网络地址、广播地址和主机范围，再用 Python 的 <code>ipaddress</code> 模块检验结果。在下一次课，即第 9 次课（第 2 次课）中，我们将在此基础上学习路由合并（聚合）、VLSM 和运营商的地址分配。", "duration": "2 个学时（80 分钟）", "goals": ["说明有类别（A、B、C）与无类别（CIDR）编址的区别，以及引入 CIDR 的原因", "手工把 /n 前缀转换成十进制掩码，并把掩码转换回前缀", "用“块大小”方法在 1 分钟内求出任意 IP/n 的网络地址、广播地址、第一个和最后一个主机", "根据前缀计算地址数和主机数（包括 /31 和 /32 的情况）", "为所需的主机数选择最小的前缀", "用 ipaddress 模块（ip_interface、ip_network）自动完成计算"], "plan": ["CIDR（Classless Inter-Domain Routing）概念"], "file": "08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "net", "title": "CIDR（Classless Inter-Domain Routing）概念", "lead": "CIDR 这一主题共分两次课。这是<b>第 1 次课：基础与手工计算</b>。你将学会一眼读懂“/26”，在前缀与掩码之间互相转换，用纸和笔求出网络地址、广播地址和主机范围，再用 Python 的 <code>ipaddress</code> 模块检验结果。在下一次课，即第 9 次课（第 2 次课）中，我们将在此基础上学习路由合并（聚合）、VLSM 和运营商的地址分配。", "duration": "2课时（80分钟）", "goals": ["说明有类别（A、B、C）与无类别（CIDR）编址的区别，以及引入 CIDR 的原因", "手工把 /n 前缀转换成十进制掩码，并把掩码转换回前缀", "用“块大小”方法在 1 分钟内求出任意 IP/n 的网络地址、广播地址、第一个和最后一个主机", "根据前缀计算地址数和主机数（包括 /31 和 /32 的情况）", "为所需的主机数选择最小的前缀", "用 ipaddress 模块（ip_interface、ip_network）自动完成计算"], "plan": ["CIDR（Classless Inter-Domain Routing）概念"], "file": "08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -740,7 +740,7 @@ i.netmask                    # 255.255.255.192</pre></div>
   <h3>示例题 2：关键八位组是第 3 个：10.45.200.9/20</h3>
   <ol class="steps">
     <li><div class="st-title">掩码</div><p>20 = 8·2 + 4 → 255.255.<b>240</b>.0。关键八位组是第 3 个八位组。</p></li>
-    <li><div class="st-title">电源</div><p>256 − 240 = <b>16</b>：在第 3 个八位组中，网络为 0、16、32、…、192、208、…</p></li>
+    <li><div class="st-title">语句块</div><p>256 − 240 = <b>16</b>：在第 3 个八位组中，网络为 0、16、32、…、192、208、…</p></li>
     <li><div class="st-title">网络</div><p>200 以下最近的 16 的倍数是 192（16·12）。第 4 个八位组恒为 0 → <b>10.45.192.0</b>。</p></li>
     <li><div class="st-title">广播（broadcast）</div><p>下一个网络是 10.45.208.0 → 前一个地址：<b>10.45.207.255</b>。主机 10.45.192.1 … 10.45.207.254，共 2<sup>12</sup> − 2 = <b>4094</b> 台。</p></li>
   </ol>
@@ -846,7 +846,7 @@ i.netmask                    # 255.255.255.192</pre></div>
       var a=w.querySelector('.a08-n').value.trim(),b=w.querySelector('.a08-b').value.trim(),ok=a===S(net)&&b===S(bc);
       if(ok){st++;tot++;}else st=0;sc();
       var oc=(ip>>>(24-8*qi))&255;
-      w.querySelector('.a08-fb').textContent=(ok?'✓ 正确！':'✗ 还不对。')+(st>=5?' 连续 5 题——黑带！':'')+'\n解答：掩码 '+S(m)+'，关键八位组——第 '+(qi+1)+'个八位组（'+mo+'），块 = 256 − '+mo+' = '+blk+'.\n'+oc+' → '+(Math.floor(oc/blk)*blk)+' （取不超过它的最近的 '+blk+' 的倍数）。\n网络： '+S(net)+'   Broadcast: '+S(bc);
+      w.querySelector('.a08-fb').textContent=(ok?'✓ 正确！':'✗ 还没有。')+(st>=5?' 连续 5 题——黑带！':'')+'\n解答：掩码 '+S(m)+'，关键八位组——第 '+(qi+1)+'个八位组（'+mo+'），块 = 256 − '+mo+' = '+blk+'.\n'+oc+' → '+(Math.floor(oc/blk)*blk)+' （取不超过它的最近的 '+blk+' 的倍数）。\n网络： '+S(net)+'   Broadcast: '+S(bc);
     });
     w.querySelector('.a08-nw').addEventListener('click',nw);
     nw();sc();
@@ -885,7 +885,7 @@ print("Birinchi/oxirgi xost:", xostlar[0], xostlar[-1])
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"24","out":"255.255.255.0"},{"in":"20","out":"255.255.240.0"},{"in":"27","out":"255.255.255.224"},{"in":"0","out":"0.0.0.0","nom":"standart marshrut /0"},{"in":"32","out":"255.255.255.255"}]</script>
+  <script type="application/json" class="testlar">[{"in":"24","out":"255.255.255.0"},{"in":"20","out":"255.255.240.0"},{"in":"27","out":"255.255.255.224"},{"in":"0","out":"0.0.0.0","nom":"默认路由 /0"},{"in":"32","out":"255.255.255.255"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 m = (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF
@@ -896,7 +896,7 @@ print(".".join(str((m >> s) & 255) for s in (24, 16, 8, 0)))
   <script type="text/plain" class="kod">
 q = [int(x) for x in input().split(".")]
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.240.0","out":"/20"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska","nom":"uzluksiz emas"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.128","out":"/25"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.240.0","out":"/20"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska","nom":"不连续"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.128","out":"/25"}]</script>
   <script type="text/plain" class="yechim">
 q = [int(x) for x in input().split(".")]
 m = (q[0] << 24) | (q[1] << 16) | (q[2] << 8) | q[3]
@@ -911,7 +911,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"24","out":"Manzillar: 256, xostlar: 254"},{"in":"26","out":"Manzillar: 64, xostlar: 62"},{"in":"20","out":"Manzillar: 4096, xostlar: 4094"},{"in":"30","out":"Manzillar: 4, xostlar: 2"},{"in":"31","out":"Manzillar: 2, xostlar: 2","nom":"/31 istisno"},{"in":"32","out":"Manzillar: 1, xostlar: 1","nom":"/32 istisno"}]</script>
+  <script type="application/json" class="testlar">[{"in":"24","out":"Manzillar: 256, xostlar: 254"},{"in":"26","out":"Manzillar: 64, xostlar: 62"},{"in":"20","out":"Manzillar: 4096, xostlar: 4094"},{"in":"30","out":"Manzillar: 4, xostlar: 2"},{"in":"31","out":"Manzillar: 2, xostlar: 2","nom":"/31 例外"},{"in":"32","out":"Manzillar: 1, xostlar: 1","nom":"/32 例外"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 jami = 2 ** (32 - n)
@@ -929,7 +929,7 @@ print(f"Manzillar: {jami}, xostlar: {xost}")
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.77/26","out":"Tarmoq: 192.168.10.64\nBroadcast: 192.168.10.127\nBirinchi xost: 192.168.10.65\nOxirgi xost: 192.168.10.126"},{"in":"10.45.200.9/20","out":"Tarmoq: 10.45.192.0\nBroadcast: 10.45.207.255\nBirinchi xost: 10.45.192.1\nOxirgi xost: 10.45.207.254"},{"in":"172.16.5.130/25","out":"Tarmoq: 172.16.5.128\nBroadcast: 172.16.5.255\nBirinchi xost: 172.16.5.129\nOxirgi xost: 172.16.5.254"},{"in":"100.64.3.3/30","out":"Tarmoq: 100.64.3.0\nBroadcast: 100.64.3.3\nBirinchi xost: 100.64.3.1\nOxirgi xost: 100.64.3.2","nom":"IP o‘zi broadcast bo‘lib chiqdi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.77/26","out":"Tarmoq: 192.168.10.64\nBroadcast: 192.168.10.127\nBirinchi xost: 192.168.10.65\nOxirgi xost: 192.168.10.126"},{"in":"10.45.200.9/20","out":"Tarmoq: 10.45.192.0\nBroadcast: 10.45.207.255\nBirinchi xost: 10.45.192.1\nOxirgi xost: 10.45.207.254"},{"in":"172.16.5.130/25","out":"Tarmoq: 172.16.5.128\nBroadcast: 172.16.5.255\nBirinchi xost: 172.16.5.129\nOxirgi xost: 172.16.5.254"},{"in":"100.64.3.3/30","out":"Tarmoq: 100.64.3.0\nBroadcast: 100.64.3.3\nBirinchi xost: 100.64.3.1\nOxirgi xost: 100.64.3.2","nom":"该 IP 本身就是广播地址"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
@@ -944,7 +944,7 @@ print("Oxirgi xost:", net.broadcast_address - 1)
   <script type="text/plain" class="kod">
 import ipaddress
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.16.0/20\n10.20.31.255","out":"Ha","nom":"blokning oxirgi manzili"},{"in":"10.20.16.0/20\n10.20.32.1","out":"Yo‘q"},{"in":"192.168.1.77/26\n192.168.1.100","out":"Ha","nom":"strict=False kerak"},{"in":"192.168.1.77/26\n192.168.1.130","out":"Yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.16.0/20\n10.20.31.255","out":"Ha","nom":"地址块的最后一个地址"},{"in":"10.20.16.0/20\n10.20.32.1","out":"Yo‘q"},{"in":"192.168.1.77/26\n192.168.1.100","out":"Ha","nom":"需要 strict=False"},{"in":"192.168.1.77/26\n192.168.1.130","out":"Yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input().strip(), strict=False)
@@ -956,7 +956,7 @@ print("Ha" if ip in net else "Yo‘q")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50","out":"/26 (64 ta manzil)"},{"in":"2","out":"/30 (4 ta manzil)"},{"in":"500","out":"/23 (512 ta manzil)"},{"in":"254","out":"/24 (256 ta manzil)","nom":"aynan /24"},{"in":"255","out":"/23 (512 ta manzil)","nom":"bitta ortiq — 2 baravar blok"},{"in":"1000","out":"/22 (1024 ta manzil)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50","out":"/26 (64 ta manzil)"},{"in":"2","out":"/30 (4 ta manzil)"},{"in":"500","out":"/23 (512 ta manzil)"},{"in":"254","out":"/24 (256 ta manzil)","nom":"正好 /24"},{"in":"255","out":"/23 (512 ta manzil)","nom":"多一个——地址块翻倍"},{"in":"1000","out":"/22 (1024 ta manzil)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 h = 0
@@ -1044,7 +1044,7 @@ for _ in range(k):
     nom, ipm, gw = input().split()
     # tekshiruvlarni yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nPC1 192.168.10.77/26 192.168.10.65\nPC2 192.168.10.130/26 192.168.10.65\nPC3 192.168.10.64/26 192.168.10.65\nPrinter 192.168.10.127/26 192.168.10.65\nNAS 192.168.10.65/26 192.168.10.65\nKamera 192.168.10.100/26 192.168.10.127","out":"PC1: OK\nPC2: shlyuz boshqa tarmoqda\nPC3: IP tarmoq manzili\nPrinter: IP broadcast manzili\nNAS: shlyuz IP bilan bir xil\nKamera: shlyuz yaroqsiz manzil","nom":"barcha 6 holat"},{"in":"3\nServer 10.45.200.9/20 10.45.192.1\nNoutbuk 10.45.207.255/20 10.45.192.1\nTelefon 10.45.193.0/20 10.45.192.1","out":"Server: OK\nNoutbuk: IP broadcast manzili\nTelefon: OK","nom":"/20 va .0 bilan tugagan xost"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nPC1 192.168.10.77/26 192.168.10.65\nPC2 192.168.10.130/26 192.168.10.65\nPC3 192.168.10.64/26 192.168.10.65\nPrinter 192.168.10.127/26 192.168.10.65\nNAS 192.168.10.65/26 192.168.10.65\nKamera 192.168.10.100/26 192.168.10.127","out":"PC1: OK\nPC2: shlyuz boshqa tarmoqda\nPC3: IP tarmoq manzili\nPrinter: IP broadcast manzili\nNAS: shlyuz IP bilan bir xil\nKamera: shlyuz yaroqsiz manzil","nom":"全部 6 种情况"},{"in":"3\nServer 10.45.200.9/20 10.45.192.1\nNoutbuk 10.45.207.255/20 10.45.192.1\nTelefon 10.45.193.0/20 10.45.192.1","out":"Server: OK\nNoutbuk: IP broadcast manzili\nTelefon: OK","nom":"/20 与以 .0 结尾的主机"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1296,7 +1296,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1310,7 +1310,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

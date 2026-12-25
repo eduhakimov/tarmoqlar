@@ -886,7 +886,7 @@ import ipaddress
 h = bytes.fromhex(input().strip())
 # h[8] - TTL, h[9] - protokol, h[12:16] - manba, h[16:20] - manzil
   </script>
-  <script type="application/json" class="testlar">[{"in":"4500004d1c4640004006205dc0a8010fcb007150","out":"Manba: 192.168.1.15\nManzil: 203.0.113.80\nTTL: 64\nProtokol: TCP","nom":"tahlilchidagi paket"},{"in":"4500003cabcd000080110000 0a00000508080808","out":"Manba: 10.0.0.5\nManzil: 8.8.8.8\nTTL: 128\nProtokol: UDP","nom":"DNS so‘rovi (bo‘sh joy bilan!)"},{"in":"4500005400014000010100 00c0a80164c0a80101","out":"Manba: 192.168.1.100\nManzil: 192.168.1.1\nTTL: 1\nProtokol: ICMP","nom":"traceroute paketi"},{"in":"4500002800004000402f0000ac100001ac100002","out":"Manba: 172.16.0.1\nManzil: 172.16.0.2\nTTL: 64\nProtokol: Boshqa","nom":"GRE (47)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4500004d1c4640004006205dc0a8010fcb007150","out":"Manba: 192.168.1.15\nManzil: 203.0.113.80\nTTL: 64\nProtokol: TCP","nom":"packet in the analyser"},{"in":"4500003cabcd000080110000 0a00000508080808","out":"Manba: 10.0.0.5\nManzil: 8.8.8.8\nTTL: 128\nProtokol: UDP","nom":"DNS query (with a space!)"},{"in":"4500005400014000010100 00c0a80164c0a80101","out":"Manba: 192.168.1.100\nManzil: 192.168.1.1\nTTL: 1\nProtokol: ICMP","nom":"traceroute packet"},{"in":"4500002800004000402f0000ac100001ac100002","out":"Manba: 172.16.0.1\nManzil: 172.16.0.2\nTTL: 64\nProtokol: Boshqa","nom":"GRE (47)"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 h = bytes.fromhex(input().strip())
@@ -947,8 +947,8 @@ print("Protokol:", nomlar.get(h[9], "Boshqa"))
    {"q":"When did ARPANET switch completely to TCP/IP?","o":["1 January 1983","1969","1991","1974"],"a":0,"e":"The “Flag day” — 1 January 1983."},
    {"q":"Which statement correctly expresses the difference between OSI and TCP/IP?","o":["OSI — first the model, then the protocols; TCP/IP — first the protocols, then the model","Both were created at the same time by one organization","TCP/IP has more layers than OSI","OSI is only for wireless networks"],"a":0,"e":"That is why OSI is theoretically clean, while TCP/IP is practical."},
    {"q":"Which transport protocol and port do DNS queries usually use?","o":["UDP, 53","TCP, 80","UDP, 67","TCP, 443"],"a":0,"e":"TCP 53 is also used for large responses."},
-   {"q":"If the “Type” field in the Ethernet header is 0x0800, what is inside?","o":["IPv4 packet","IPv6 packet","ARP xabari","A TCP segment directly"],"a":0,"e":"0x0800 — IPv4, 0x86DD — IPv6, 0x0806 — ARP."},
-   {"q":"If the “Protocol” field in the IPv4 header is 17, what is inside the packet?","o":["UDP datagramma","TCP segment","ICMP xabari","An HTTP request"],"a":0,"e":"1 — ICMP, 6 — TCP, 17 — UDP."},
+   {"q":"If the “Type” field in the Ethernet header is 0x0800, what is inside?","o":["IPv4 packet","IPv6 packet","ARP message","A TCP segment directly"],"a":0,"e":"0x0800 — IPv4, 0x86DD — IPv6, 0x0806 — ARP."},
+   {"q":"If the “Protocol” field in the IPv4 header is 17, what is inside the packet?","o":["UDP datagram","TCP segment","ICMP message","An HTTP request"],"a":0,"e":"1 — ICMP, 6 — TCP, 17 — UDP."},
    {"q":"Which protocol sits in the narrow waist of the TCP/IP stack in the “hourglass” shape?","o":["IP","TCP","HTTP","Ethernet"],"a":0,"e":"All applications and all physical networks are connected through IP."},
    {"q":"Which is one of the weaknesses of TCP/IP?","o":["The physical and link layers are not distinguished at the model level","Its protocols are paid","It is not used in practice","It works with only 7 layers"],"a":0,"e":"That is why textbooks use the 5-layer hybrid variant."}]
   </script></div>
@@ -1332,7 +1332,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户端-服务器与对等架构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2 个学时（80 分钟）", "goals": ["解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户端-服务器与对等架构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2课时（80分钟）", "goals": ["解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -671,14 +671,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"客户机（client）","d":"<b>请求</b>服务的程序或设备：浏览器、Telegram 应用、银行应用。通信总是由客户机发起。"},
-   {"t":"Server","d":"<b>等待请求并作出响应</b>的程序（以及运行它的计算机）。始终开机，地址（IP/域名）固定不变。"},
+   {"t":"服务器","d":"<b>等待请求并作出响应</b>的程序（以及运行它的计算机）。始终开机，地址（IP/域名）固定不变。"},
    {"t":"请求–响应（request–response）","d":"客户机发送请求，服务器处理后返回响应。HTTP、DNS、SMTP 都按这种模式工作。"},
    {"t":"对等节点（peer）","d":"P2P 网络中地位平等的参与者：同时充当客户机和服务器。"},
    {"t":"P2P（Peer-to-Peer）","d":"对等节点之间无需中央服务器（或只需极少的服务器协助）就直接互相交换资源的体系结构。"},
-   {"t":"Socket","d":"网络通信的“门”：IP 地址 + 端口这一组合。例如 <code>93.184.216.34:443</code>。"},
+   {"t":"套接字（Socket）","d":"网络通信的“门”：IP 地址 + 端口这一组合。例如 <code>93.184.216.34:443</code>。"},
    {"t":"端口","d":"区分同一台计算机上不同服务的 16 位数字（0–65535）：HTTP — 80，HTTPS — 443，DNS — 53。"},
    {"t":"可扩展性（scalability）","d":"当用户数量增加时，系统仍能不降低质量地继续工作的能力。"},
-   {"t":"Tracker","d":"BitTorrent 中的辅助服务器，知道哪个对等节点拥有哪个文件。它本身不分发文件。"},
+   {"t":"追踪服务器（Tracker）","d":"BitTorrent 中的辅助服务器，知道哪个对等节点拥有哪个文件。它本身不分发文件。"},
    {"t":"做种者 / 下载者（Seeder / Leecher）","d":"做种者是拥有文件完整副本、只负责分发的对等节点；下载者是仍在下载（但同时在分发已收到的分块）的对等节点。"}
   ]
   </script></div>
@@ -843,7 +843,7 @@ while True:
       var h='<div class="m10-row m10-srv"><span>SRV</span>'; for(var k=0;k<K;k++) h+='<span class="m10-c"></span>'; h+='<span>8/8</span></div>';
       for(var i=0;i<N;i++){
         var c=0; h+='<div class="m10-row"><span>'+(rejim==='cs'?'M':'T')+(i+1)+'</span>';
-        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' yangi':(v?' on':''))+'"></span>'; }
+        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' 个新的':(v?' on':''))+'"></span>'; }
         h+='<span>'+c+'/8</span></div>';
       }
       grid.innerHTML=h; w.querySelector('.m10-t').textContent=t;
@@ -967,7 +967,7 @@ while True:
       g+='<text x="'+(W-R-4)+'" y="'+(T+12)+'" text-anchor="end" font-size="12" fill="#E11D48" font-weight="700">— 客户机/服务器</text><text x="'+(W-R-4)+'" y="'+(T+28)+'" text-anchor="end" font-size="12" fill="#0284C7" font-weight="700">— P2P</text>';
       w.querySelector('.m10-svg').innerHTML=g;
       var c=cs(Nn), p=p2p(Nn);
-      w.querySelector('.m10-out').textContent='N = '+Nn+':  D_cs = '+fmt(c)+'   D_P2P = '+fmt(p)+'   → P2P 快 '+(c/p).toFixed(1)+' 倍'+(u===0?'\n注意：u = 0：对等节点什么都不提供——P2P 变成了客户机/服务器！':'');
+      w.querySelector('.m10-out').textContent='N = '+Nn+':  D_cs = '+fmt(c)+'   D_P2P = '+fmt(p)+'   → P2P '+(c/p).toFixed(1)+' 倍快'+(u===0?'\n注意：u = 0：对等节点什么都不提供——P2P 变成了客户机/服务器！':'');
     }
     w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
   })();
@@ -983,7 +983,7 @@ u = float(input())
 N = int(input())
 # D_cs va D_p2p ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"kafedra videosi, 30 talaba"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 talaba — farq yo‘q"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0: P2P ham sekin"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"教研室视频，30 名学生"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 名学生——没有差别"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0：P2P 也很慢"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 名学生"}]</script>
   <script type="text/plain" class="yechim">
 F = float(input()) * 8      # MB -> Mbit
 us = float(input())
@@ -1018,7 +1018,7 @@ print(f"P2P: {d_p2p:.1f} s")
   <div class="w-trials" data-title="先预测，再计算"><script type="application/json">
   [{"t":"学生人数增加了 10 倍","task":"<p>在上面的图形模拟器中，把 N 从 10 增加到 100（其他取值保持默认）。</p>","predict":{"q":"客户机/服务器的分发时间会如何变化？","o":["几乎不变","大约增加 10 倍","减少为原来的一半","增加 100 倍"],"a":1},"result":"800 s → 8000 s","why":"D<sub>cs</sub> ≈ N·F/u<sub>s</sub>——与 N 呈线性关系。学生多 10 倍——服务器要发送多 10 倍的副本。"},
    {"t":"同样的情况在 P2P 中","task":"<p>现在看一下 P2P 曲线：N = 10 和 N = 100。</p>","predict":{"q":"P2P 的时间会如何变化？","o":["增加 10 倍","略有增加，但不会超过 F/u","降到零","不变，80 s"],"a":1},"result":"400 s → ≈727 s（极限 F/u = 800 s）","why":"在分式 N·F/(u<sub>s</sub>+N·u) 中，分子和分母都随 N 增长；当 N→∞ 时，它趋近于 F/u。"},
-   {"t":"“贪婪”的对等节点","task":"<p>把学生上传速度 u 降到 0。</p>","predict":{"q":"P2P 会变成什么？","o":["变成客户机/服务器（两条曲线重合）","变得更快","无法工作","什么也不变"],"a":0},"result":"两条线变得相同","why":"如果 u = 0，则 N·F/(u<sub>s</sub>+0) = N·F/u<sub>s</sub>——也就是说一切又由服务器来发送。P2P 的力量在于对等节点的贡献。","more":"所以 BitTorrent 用“tit-for-tat”来降低那些不肯提供的用户的速度。"}]
+   {"t":"“贪婪”的对等节点","task":"<p>把学生上传速度 u 降到 0。</p>","predict":{"q":"P2P 会变成什么？","o":["变成客户机/服务器（两条曲线重合）","变得更快","无法工作","什么都不改变"],"a":0},"result":"两条线变得相同","why":"如果 u = 0，则 N·F/(u<sub>s</sub>+0) = N·F/u<sub>s</sub>——也就是说一切又由服务器来发送。P2P 的力量在于对等节点的贡献。","more":"所以 BitTorrent 用“tit-for-tat”来降低那些不肯提供的用户的速度。"}]
   </script></div>
 
   <h3>寻找稀有分块（rarest first）</h3>
@@ -1031,7 +1031,7 @@ for _ in range(P):
     qator = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"4-bo‘lak hech kimda yo‘q — e’tiborsiz"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"teng holat — kichigi"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"hamma joyda teng"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"bo‘sh tengdosh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"第 4 块无人拥有——忽略"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"并列——取较小者"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"处处相同"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"空对等节点"}]</script>
   <script type="text/plain" class="yechim">
 K, P = map(int, input().split())
 sanoq = [0] * (K + 1)
@@ -1048,7 +1048,7 @@ print(f"Nodir bo‘lak: {eng} ({sanoq[eng]} ta tengdoshda)")
   </script></div>
 
   <div class="w-quiz" data-title="选择体系结构"><script type="application/json">
-  [{"q":"一所大学想建立在线考试系统：题目是保密的，成绩保存在统一的数据库中，每次作答都要记入日志。应采用哪种模型？","o":["Mijoz-server","Sof P2P","Gibrid P2P","体系结构无关紧要"],"a":0,"e":"需要集中控制、身份验证和统一账本——客户机/服务器。"},
+  [{"q":"一所大学想建立在线考试系统：题目是保密的，成绩保存在统一的数据库中，每次作答都要记入日志。应采用哪种模型？","o":["客户端—服务器","纯 P2P","混合 P2P","体系结构无关紧要"],"a":0,"e":"需要集中控制、身份验证和统一账本——客户机/服务器。"},
    {"q":"一家电影公司想在一天内把一部 50 GB 的电影送到数百万人手中，但服务器带宽有限。最便宜的办法是什么？","o":["P2P 或 CDN + P2P","一台强大的服务器","FTP server","电子邮件"],"a":0,"e":"向许多人分发同一个大文件时，P2P“自行扩展”（或者采用商业方案——CDN）。"},
    {"q":"P2P 网络中存在“单点故障”吗？","o":["纯 P2P 中通常没有；在混合 P2P 中，中央索引服务器可能就是这样一个点","总是有——就是 tracker","没有，因为 P2P 中根本没有服务器","有——就是最快的对等节点"],"a":0,"e":"在混合 P2P 中，如果 tracker 出了故障，新的对等节点就无法互相找到（除非有 DHT）。"}]
   </script></div>
@@ -1077,7 +1077,7 @@ for i in range(n):
     else:
         print("404 Not found")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT ham taqiqlangan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT 也被禁止"}]</script>
   <script type="text/plain" class="yechim">
 resurslar = {"/": "Bosh sahifa", "/baho": "86 ball"}
 n = int(input())
@@ -1118,7 +1118,7 @@ for i in range(n):
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
-  [{"q":"在客户机/服务器体系结构中，由谁发起通信？","o":["Mijoz","Server","路由器","两者同时"],"a":0,"e":"服务器等待，客户机发送请求。"},
+  [{"q":"在客户机/服务器体系结构中，由谁发起通信？","o":["客户端","服务器","路由器","两者同时"],"a":0,"e":"服务器等待，客户机发送请求。"},
    {"q":"什么是套接字？","o":["IP 地址与端口的组合","插入线缆的插口","服务器的操作系统","数据包报头"],"a":0,"e":"例如 192.168.1.10:51834。"},
    {"q":"HTTPS 服务的标准端口是多少？","o":["443","80","53","22"],"a":0,"e":"80 — HTTP，53 — DNS，22 — SSH。"},
    {"q":"P2P 网络中的对等节点承担什么功能？","o":["同时是客户机和服务器","只是客户机","只是服务器","只是路由器"],"a":0,"e":"对等节点既获取资源，也提供资源。"},
@@ -1366,7 +1366,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1380,7 +1380,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1512,7 +1512,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

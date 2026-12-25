@@ -699,7 +699,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [{"s":"Если к одной сети есть два статических маршрута с AD=1 и AD=200, в таблице виден маршрут с AD=1.","a":true,"e":"Меньшая AD — больше доверия. Маршрут с AD=200 ждёт в запасе."},
    {"s":"Маршрут 10.0.0.0/8 с AD=1 побеждает маршрут 10.1.1.0/24 с AD=120, потому что AD меньше.","a":false,"e":"Префиксы разные — оба будут в таблице, и для 10.1.1.x выбирается самый длинный префикс (/24)."},
    {"s":"AD статического маршрута можно указать в конце команды.","a":true,"e":"<code>ip route 172.16.0.0 255.255.252.0 10.0.13.2 200</code>"},
-   {"s":"Плавающий маршрут автоматически замечает и обрыв удалённого канала.","a":false,"e":"Он замечает только потерю пути к <b>собственному</b> интерфейсу или next-hop. Обнаружение удалённого обрыва — задача динамических протоколов."}]
+   {"s":"Плавающий маршрут автоматически замечает и обрыв удалённого канала.","a":false,"e":"Замечает только пропадание <b>своего</b> интерфейса или пути к next-hop. Обнаружение удалённого обрыва — задача динамических протоколов."}]
   </script></div>
 </section>
 
@@ -1035,7 +1035,7 @@ tarmoqlar = [ipaddress.ip_network(x) for x in input().split()]
 nh = input().strip()
 s = min(tarmoqlar, key=lambda t: t.prefixlen)
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.16.0.0/24 172.16.1.0/24 172.16.2.0/24 172.16.3.0/24\n10.0.12.2","out":"Umumlashgan: 172.16.0.0/22\nOrtiqcha manzillar: 0\nip route 172.16.0.0 255.255.252.0 10.0.12.2","nom":"ideal holat"},{"in":"10.1.1.0/24 10.1.2.0/24\n10.0.13.2","out":"Umumlashgan: 10.1.0.0/22\nOrtiqcha manzillar: 512\nip route 10.1.0.0 255.255.252.0 10.0.13.2","nom":"chegara noqulay — ortiqcha bloklar"},{"in":"192.168.4.0/24 192.168.5.0/24 192.168.6.0/23\n10.0.24.1","out":"Umumlashgan: 192.168.4.0/22\nOrtiqcha manzillar: 0\nip route 192.168.4.0 255.255.252.0 10.0.24.1","nom":"aralash prefikslar"},{"in":"192.168.10.0/24\n10.0.12.2","out":"Umumlashgan: 192.168.10.0/24\nOrtiqcha manzillar: 0\nip route 192.168.10.0 255.255.255.0 10.0.12.2","nom":"bitta tarmoq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.16.0.0/24 172.16.1.0/24 172.16.2.0/24 172.16.3.0/24\n10.0.12.2","out":"Umumlashgan: 172.16.0.0/22\nOrtiqcha manzillar: 0\nip route 172.16.0.0 255.255.252.0 10.0.12.2","nom":"идеальный случай"},{"in":"10.1.1.0/24 10.1.2.0/24\n10.0.13.2","out":"Umumlashgan: 10.1.0.0/22\nOrtiqcha manzillar: 512\nip route 10.1.0.0 255.255.252.0 10.0.13.2","nom":"неудобная граница — лишние блоки"},{"in":"192.168.4.0/24 192.168.5.0/24 192.168.6.0/23\n10.0.24.1","out":"Umumlashgan: 192.168.4.0/22\nOrtiqcha manzillar: 0\nip route 192.168.4.0 255.255.252.0 10.0.24.1","nom":"разные префиксы вперемешку"},{"in":"192.168.10.0/24\n10.0.12.2","out":"Umumlashgan: 192.168.10.0/24\nOrtiqcha manzillar: 0\nip route 192.168.10.0 255.255.255.0 10.0.12.2","nom":"одна ветвь"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1068,7 +1068,7 @@ while True:
     marshrutlar[p].append((ad, nh, holat))
 # har prefiks uchun qarorni chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.16.0.0/22 10.0.12.2 1 up\n172.16.0.0/22 10.0.13.2 200 up\n192.168.20.0/24 10.0.12.2 1 down\n192.168.20.0/24 10.0.13.2 10 up\n0.0.0.0/0 10.0.12.2 1 down","out":"172.16.0.0/22 -> 10.0.12.2 (AD 1)\n192.168.20.0/24 -> 10.0.13.2 (AD 10)\n0.0.0.0/0 -> marshrut yo‘q"},{"in":"10.5.0.0/16 10.0.12.2 1 up\n10.5.0.0/16 10.0.13.2 1 up\n10.6.0.0/16 10.0.12.2 120 up\n10.6.0.0/16 10.0.13.2 110 up","out":"10.5.0.0/16 -> 10.0.12.2, 10.0.13.2 (AD 1, teng yuklama)\n10.6.0.0/16 -> 10.0.13.2 (AD 110)","nom":"ECMP va OSPF/RIP"},{"in":"8.8.8.0/24 1.1.1.1 255 up","out":"8.8.8.0/24 -> marshrut yo‘q","nom":"AD 255 — ishonilmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.16.0.0/22 10.0.12.2 1 up\n172.16.0.0/22 10.0.13.2 200 up\n192.168.20.0/24 10.0.12.2 1 down\n192.168.20.0/24 10.0.13.2 10 up\n0.0.0.0/0 10.0.12.2 1 down","out":"172.16.0.0/22 -> 10.0.12.2 (AD 1)\n192.168.20.0/24 -> 10.0.13.2 (AD 10)\n0.0.0.0/0 -> marshrut yo‘q"},{"in":"10.5.0.0/16 10.0.12.2 1 up\n10.5.0.0/16 10.0.13.2 1 up\n10.6.0.0/16 10.0.12.2 120 up\n10.6.0.0/16 10.0.13.2 110 up","out":"10.5.0.0/16 -> 10.0.12.2, 10.0.13.2 (AD 1, teng yuklama)\n10.6.0.0/16 -> 10.0.13.2 (AD 110)","nom":"ECMP va OSPF/RIP"},{"in":"8.8.8.0/24 1.1.1.1 255 up","out":"8.8.8.0/24 -> marshrut yo‘q","nom":"AD 255 — не доверяется"}]</script>
   <script type="text/plain" class="yechim">
 marshrutlar = {}
 tartib = []
@@ -1124,7 +1124,7 @@ while True:
     zanjir = [ip]
     # lpm() ni takror chaqirib zanjirni quring
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n10.0.12.0/30 g0/1\n172.16.0.0/16 10.0.12.2\n192.168.50.0/24 172.16.5.1\n192.168.50.7\n8.8.8.8","out":"192.168.50.7 -> 172.16.5.1 -> 10.0.12.2 -> g0/1\n8.8.8.8 -> ? (hal qilinmadi)"},{"in":"2\n10.0.13.0/30 g0/2\n0.0.0.0/0 10.0.13.2\n1.2.3.4\n10.0.13.2","out":"1.2.3.4 -> 10.0.13.2 -> g0/2\n10.0.13.2 -> g0/2","nom":"standart marshrut"},{"in":"2\n10.9.0.0/16 10.8.0.1\n10.8.0.0/16 10.9.0.1\n10.9.1.1","out":"10.9.1.1 -> 10.8.0.1 -> 10.9.0.1 -> 10.8.0.1 -> 10.9.0.1 -> 10.8.0.1 (rekursiya halqasi)","nom":"halqa"},{"in":"2\n10.0.12.0/30 g0/1\n172.16.0.0/16 10.0.99.1\n172.16.0.5","out":"172.16.0.5 -> 10.0.99.1 -> ? (hal qilinmadi)","nom":"next-hop’ga yo‘l yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n10.0.12.0/30 g0/1\n172.16.0.0/16 10.0.12.2\n192.168.50.0/24 172.16.5.1\n192.168.50.7\n8.8.8.8","out":"192.168.50.7 -> 172.16.5.1 -> 10.0.12.2 -> g0/1\n8.8.8.8 -> ? (hal qilinmadi)"},{"in":"2\n10.0.13.0/30 g0/2\n0.0.0.0/0 10.0.13.2\n1.2.3.4\n10.0.13.2","out":"1.2.3.4 -> 10.0.13.2 -> g0/2\n10.0.13.2 -> g0/2","nom":"маршрут по умолчанию"},{"in":"2\n10.9.0.0/16 10.8.0.1\n10.8.0.0/16 10.9.0.1\n10.9.1.1","out":"10.9.1.1 -> 10.8.0.1 -> 10.9.0.1 -> 10.8.0.1 -> 10.9.0.1 -> 10.8.0.1 (rekursiya halqasi)","nom":"кольцо"},{"in":"2\n10.0.12.0/30 g0/1\n172.16.0.0/16 10.0.99.1\n172.16.0.5","out":"172.16.0.5 -> 10.0.99.1 -> ? (hal qilinmadi)","nom":"нет пути до next-hop"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1180,7 +1180,7 @@ for _ in range(n):
     jadval.setdefault(r, []).append((ipaddress.ip_network(p), k))
 # so‘rovlarni o‘qing va yo‘lni kuzating
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\nR1 172.16.0.0/22 R2\nR2 172.16.0.0/24 R4\nR4 172.16.0.0/22 LOCAL\nR2 192.168.10.0/24 R4\nR4 192.168.10.0/24 R3\nR3 0.0.0.0/0 R4\nR1 192.168.10.0/24 LOCAL\nR1 172.16.0.9\nR1 172.16.1.10\nR2 192.168.10.10","out":"R1 -> R2 -> R4: yetkazildi\nR1 -> R2: TASHLANDI (R2 da marshrut yo‘q)\nR2 -> R4 -> R3 -> R4: HALQA","nom":"bugungi buzuq tarmoq"},{"in":"3\nA 0.0.0.0/0 B\nB 0.0.0.0/0 A\nB 10.0.0.0/8 LOCAL\nA 8.8.8.8\nA 10.1.1.1","out":"A -> B -> A: HALQA\nA -> B: yetkazildi","nom":"standart marshrut ping-pongi"},{"in":"1\nR1 10.0.0.0/8 LOCAL\nR2 10.0.0.1","out":"R2: TASHLANDI (R2 da marshrut yo‘q)","nom":"bo‘sh router"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\nR1 172.16.0.0/22 R2\nR2 172.16.0.0/24 R4\nR4 172.16.0.0/22 LOCAL\nR2 192.168.10.0/24 R4\nR4 192.168.10.0/24 R3\nR3 0.0.0.0/0 R4\nR1 192.168.10.0/24 LOCAL\nR1 172.16.0.9\nR1 172.16.1.10\nR2 192.168.10.10","out":"R1 -> R2 -> R4: yetkazildi\nR1 -> R2: TASHLANDI (R2 da marshrut yo‘q)\nR2 -> R4 -> R3 -> R4: HALQA","nom":"сегодняшняя сломанная сеть"},{"in":"3\nA 0.0.0.0/0 B\nB 0.0.0.0/0 A\nB 10.0.0.0/8 LOCAL\nA 8.8.8.8\nA 10.1.1.1","out":"A -> B -> A: HALQA\nA -> B: yetkazildi","nom":"пинг-понг маршрутов по умолчанию"},{"in":"1\nR1 10.0.0.0/8 LOCAL\nR2 10.0.0.1","out":"R2: TASHLANDI (R2 da marshrut yo‘q)","nom":"пустой маршрутизатор"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1234,7 +1234,7 @@ while True:
         break
     m.append((ipaddress.ip_network(p), nh))
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.16.0.0/22 10.0.12.2\n172.16.1.0/24 10.0.12.2\n172.16.2.0/24 10.0.13.2\n192.168.10.0/24 10.0.12.2","out":"Ortiqcha: 172.16.1.0/24 (172.16.0.0/22 qamrab oladi)"},{"in":"0.0.0.0/0 10.0.12.2\n10.0.0.0/8 10.0.13.2\n10.1.0.0/16 10.0.12.2\n192.168.1.0/24 10.0.12.2","out":"Ortiqcha: 192.168.1.0/24 (0.0.0.0/0 qamrab oladi)","nom":"oraliqdagi boshqa yo‘nalish"},{"in":"10.0.0.0/8 1.1.1.1\n10.2.0.0/16 2.2.2.2","out":"Ortiqcha marshrut yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.16.0.0/22 10.0.12.2\n172.16.1.0/24 10.0.12.2\n172.16.2.0/24 10.0.13.2\n192.168.10.0/24 10.0.12.2","out":"Ortiqcha: 172.16.1.0/24 (172.16.0.0/22 qamrab oladi)"},{"in":"0.0.0.0/0 10.0.12.2\n10.0.0.0/8 10.0.13.2\n10.1.0.0/16 10.0.12.2\n192.168.1.0/24 10.0.12.2","out":"Ortiqcha: 192.168.1.0/24 (0.0.0.0/0 qamrab oladi)","nom":"другое направление по пути"},{"in":"10.0.0.0/8 1.1.1.1\n10.2.0.0/16 2.2.2.2","out":"Ortiqcha marshrut yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1265,7 +1265,7 @@ asosiy_nh, asosiy_ad = input().split()
 zaxira_nh, zaxira_ad = input().split()
 hodisalar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.0.12.2 1\n10.0.13.2 200\ndown up down","out":"down: 10.0.13.2 (AD 200)\nup: 10.0.12.2 (AD 1)\ndown: 10.0.13.2 (AD 200)"},{"in":"10.0.12.2 1\n10.0.13.2 1\ndown","out":"Xato: zaxira AD asosiydan katta bo‘lishi kerak","nom":"teng AD — bu zaxira emas"},{"in":"10.0.24.1 1\n10.0.34.1 10\nup up","out":"up: 10.0.24.1 (AD 1)\nup: 10.0.24.1 (AD 1)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.0.12.2 1\n10.0.13.2 200\ndown up down","out":"down: 10.0.13.2 (AD 200)\nup: 10.0.12.2 (AD 1)\ndown: 10.0.13.2 (AD 200)"},{"in":"10.0.12.2 1\n10.0.13.2 1\ndown","out":"Xato: zaxira AD asosiydan katta bo‘lishi kerak","nom":"равный AD — это не резерв"},{"in":"10.0.24.1 1\n10.0.34.1 10\nup up","out":"up: 10.0.24.1 (AD 1)\nup: 10.0.24.1 (AD 1)"}]</script>
   <script type="text/plain" class="yechim">
 asosiy_nh, asosiy_ad = input().split()
 zaxira_nh, zaxira_ad = input().split()
@@ -1335,7 +1335,7 @@ A, ip_a, B, ip_b = input().split()
 # 1) yol(router, ip) funksiyasini yozing: (matn, muvaffaqiyat) qaytarsin
 # 2) borish, qaytish, ping natijasini chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nR1 192.168.10.0/24 LOCAL\nR1 172.16.0.0/22 R2\nR2 172.16.0.0/22 R4\nR2 192.168.10.0/24 R1\nR4 172.16.0.0/22 LOCAL\nR4 192.168.10.0/24 R3\nR3 192.168.10.0/24 R1\nR3 172.16.0.0/22 R4\nR1 192.168.10.10 R4 172.16.1.10","out":"Borish: R1 -> R2 -> R4: yetkazildi\nQaytish: R4 -> R3 -> R1: yetkazildi\nPing: muvaffaqiyatli","nom":"assimetrik, lekin ishlaydi"},{"in":"5\nR1 192.168.10.0/24 LOCAL\nR1 172.16.0.0/22 R2\nR2 172.16.0.0/22 R4\nR4 172.16.0.0/22 LOCAL\nR4 0.0.0.0/0 R2\nR1 192.168.10.10 R4 172.16.1.10","out":"Borish: R1 -> R2 -> R4: yetkazildi\nQaytish: R4 -> R2: TASHLANDI (R2 da marshrut yo‘q)\nPing: muvaffaqiyatsiz","nom":"qaytish yo‘li yo‘q"},{"in":"4\nR1 192.168.10.0/24 LOCAL\nR1 0.0.0.0/0 R2\nR2 0.0.0.0/0 R1\nR4 172.16.0.0/22 LOCAL\nR1 192.168.10.10 R4 172.16.1.10","out":"Borish: R1 -> R2 -> R1: HALQA\nQaytish: tekshirilmadi\nPing: muvaffaqiyatsiz","nom":"halqa"},{"in":"4\nX 10.1.0.0/16 LOCAL\nX 10.2.0.0/16 Y\nY 10.2.0.0/16 LOCAL\nY 10.1.0.0/16 X\nX 10.1.5.5 Y 10.2.7.7","out":"Borish: X -> Y: yetkazildi\nQaytish: Y -> X: yetkazildi\nPing: muvaffaqiyatli","nom":"ikki router"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nR1 192.168.10.0/24 LOCAL\nR1 172.16.0.0/22 R2\nR2 172.16.0.0/22 R4\nR2 192.168.10.0/24 R1\nR4 172.16.0.0/22 LOCAL\nR4 192.168.10.0/24 R3\nR3 192.168.10.0/24 R1\nR3 172.16.0.0/22 R4\nR1 192.168.10.10 R4 172.16.1.10","out":"Borish: R1 -> R2 -> R4: yetkazildi\nQaytish: R4 -> R3 -> R1: yetkazildi\nPing: muvaffaqiyatli","nom":"асимметрично, но работает"},{"in":"5\nR1 192.168.10.0/24 LOCAL\nR1 172.16.0.0/22 R2\nR2 172.16.0.0/22 R4\nR4 172.16.0.0/22 LOCAL\nR4 0.0.0.0/0 R2\nR1 192.168.10.10 R4 172.16.1.10","out":"Borish: R1 -> R2 -> R4: yetkazildi\nQaytish: R4 -> R2: TASHLANDI (R2 da marshrut yo‘q)\nPing: muvaffaqiyatsiz","nom":"нет обратного пути"},{"in":"4\nR1 192.168.10.0/24 LOCAL\nR1 0.0.0.0/0 R2\nR2 0.0.0.0/0 R1\nR4 172.16.0.0/22 LOCAL\nR1 192.168.10.10 R4 172.16.1.10","out":"Borish: R1 -> R2 -> R1: HALQA\nQaytish: tekshirilmadi\nPing: muvaffaqiyatsiz","nom":"кольцо"},{"in":"4\nX 10.1.0.0/16 LOCAL\nX 10.2.0.0/16 Y\nY 10.2.0.0/16 LOCAL\nY 10.1.0.0/16 X\nX 10.1.5.5 Y 10.2.7.7","out":"Borish: X -> Y: yetkazildi\nQaytish: Y -> X: yetkazildi\nPing: muvaffaqiyatli","nom":"два маршрутизатора"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1384,11 +1384,11 @@ print("Ping:", "muvaffaqiyatli" if ok and ok2 else "muvaffaqiyatsiz")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Для одного и того же префикса настроены статические маршруты с AD=1 (via A) и AD=10 (via B), оба рабочие. Что будет в таблице?","o":["Только via A","Только via B","Оба, нагрузка делится поровну","Ни один"],"a":0,"e":"Побеждает меньшая AD; via B — плавающий резерв."},
+  [{"q":"Для одного и того же префикса настроены статические маршруты с AD=1 (via A) и AD=10 (via B), оба рабочие. Что будет в таблице?","o":["Только via A","Только via B","Оба, нагрузка делится поровну","Ни один из них"],"a":0,"e":"Побеждает меньшая AD; via B — плавающий резерв."},
    {"q":"Какова маска маршрута, суммирующего 172.16.0.0/24 … 172.16.3.0/24?","o":["255.255.252.0","255.255.255.0","255.255.248.0","255.255.0.0"],"a":0,"e":"/22."},
    {"q":"В результате traceroute 10.0.24.2 и 10.0.34.1 повторяются по очереди. Что это?","o":["Петля маршрутизации","Нормальная работа","Ошибка DNS","Кабель оборван"],"a":0,"e":"Пакет ходит по кругу между двумя маршрутизаторами."},
    {"q":"Каково главное ограничение плавающего статического маршрута?","o":["Он замечает только потерю локального интерфейса или next-hop, но не удалённый обрыв","AD изменить нельзя","Работает только с IPv6","Занимает много памяти маршрутизатора"],"a":0,"e":"Удалённые обрывы замечают динамические протоколы."},
-   {"q":"Запросы PC1 → SRV доходят, а ответы нет. Что проверите в первую очередь?","o":["Маршрут к 192.168.10.0 на маршрутизаторах со стороны SRV","Маршрут по умолчанию R1","IP-адрес PC1","DNS server"],"a":0,"e":"Обратный путь."}]
+   {"q":"Запросы PC1 → SRV доходят, а ответы нет. Что проверите в первую очередь?","o":["Маршрут к 192.168.10.0 на маршрутизаторах со стороны SRV","Маршрут по умолчанию R1","IP-адрес PC1","DNS-сервер"],"a":0,"e":"Обратный путь."}]
   </script></div>
 </section>
 
@@ -1771,7 +1771,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

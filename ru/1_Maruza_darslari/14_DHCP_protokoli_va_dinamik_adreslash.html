@@ -670,15 +670,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"DHCP (Dynamic Host Configuration Protocol)","d":"Протокол, автоматически раздающий IP-адреса и другие настройки устройствам сети (RFC 2131). UDP: сервер — порт 67, клиент — порт 68."},
+   {"t":"Протокол динамической настройки узла (DHCP, Dynamic Host Configuration Protocol)","d":"Протокол, автоматически раздающий IP-адреса и другие настройки устройствам сети (RFC 2131). UDP: сервер — порт 67, клиент — порт 68."},
    {"t":"Динамическая адресация","d":"IP-адрес выдаётся устройству не вручную, а временно (в аренду) сервером."},
    {"t":"Пул адресов (pool, scope)","d":"Диапазон IP-адресов, которые может раздавать DHCP-сервер, например 192.168.1.100 – 192.168.1.199."},
    {"t":"Аренда (lease)","d":"IP-адрес выдаётся клиенту на определённый срок. До истечения срока клиент должен его продлить."},
    {"t":"DORA","d":"Четыре сообщения DHCP: Discover, Offer, Request, Acknowledge (ACK)."},
    {"t":"Таймеры T1 и T2","d":"T1 (по умолчанию 50% аренды) — время начала продления; T2 (87,5%) — время запроса продления у любого сервера."},
-   {"t":"Rezervatsiya","d":"Всегда выдавать один и тот же IP определённому MAC-адресу (для принтера, сервера)."},
-   {"t":"DHCP opsiyalari","d":"Настройки, выдаваемые помимо IP: маска, шлюз (option 3), DNS-сервер (option 6), срок аренды (option 51) и другие."},
-   {"t":"DHCP relay agent","d":"Функция маршрутизатора, пересылающая broadcast-сообщение клиента в виде unicast DHCP-серверу в другой сети (в Cisco: <code>ip helper-address</code>)."},
+   {"t":"Резервирование","d":"Всегда выдавать один и тот же IP определённому MAC-адресу (для принтера, сервера)."},
+   {"t":"Опции DHCP","d":"Настройки, выдаваемые помимо IP: маска, шлюз (option 3), DNS-сервер (option 6), срок аренды (option 51) и другие."},
+   {"t":"DHCP-ретранслятор (DHCP relay agent)","d":"Функция маршрутизатора, пересылающая broadcast-сообщение клиента в виде unicast DHCP-серверу в другой сети (в Cisco: <code>ip helper-address</code>)."},
    {"t":"APIPA","d":"Адрес из диапазона 169.254.0.0/16, который Windows назначает себе, если DHCP-сервер не найден. С таким адресом выйти в Интернет нельзя."}
   ]
   </script></div>
@@ -699,7 +699,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="table-wrap"><div class="cap">Таблица 14.1. Сравнение ручного и автоматического назначения</div>
   <table><thead><tr><th>Критерий</th><th>Статическая (вручную)</th><th>Динамическая (DHCP)</th></tr></thead><tbody>
     <tr><td>Настройка</td><td>На каждом устройстве отдельно</td><td>Один раз — на сервере</td></tr>
-    <tr><td>Вероятность ошибки</td><td>Высокая (конфликт IP, ошибка маски)</td><td>Низкая</td></tr>
+    <tr><td>Вероятность ошибки</td><td>Высокая (конфликт IP, ошибка маски)</td><td>Низкий</td></tr>
     <tr><td>Неизменность адреса</td><td>Постоянное</td><td>Может меняться (при резервировании — постоянный)</td></tr>
     <tr><td>Где используется</td><td>Серверы, маршрутизаторы, сетевые принтеры</td><td>Устройства пользователей, гостевой Wi-Fi</td></tr>
     <tr><td>Использование адресов</td><td>Занятый адрес остаётся закреплённым, даже если простаивает</td><td>После окончания аренды адрес выдаётся другому</td></tr>
@@ -923,7 +923,7 @@ print(len(pul), "ta manzil:", pul)
   <script type="text/plain" class="kod">
 L = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"86400","out":"T1 = 43200 s, T2 = 75600 s","nom":"1 kun"},{"in":"3600","out":"T1 = 1800 s, T2 = 3150 s"},{"in":"691200","out":"T1 = 345600 s, T2 = 604800 s","nom":"8 kun (Windows Server)"},{"in":"100","out":"T1 = 50 s, T2 = 87 s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"86400","out":"T1 = 43200 s, T2 = 75600 s","nom":"1 день"},{"in":"3600","out":"T1 = 1800 s, T2 = 3150 s"},{"in":"691200","out":"T1 = 345600 s, T2 = 604800 s","nom":"8 дней (Windows Server)"},{"in":"100","out":"T1 = 50 s, T2 = 87 s"}]</script>
   <script type="text/plain" class="yechim">
 L = int(input())
 print(f"T1 = {L // 2} s, T2 = {L * 7 // 8} s")
@@ -934,7 +934,7 @@ print(f"T1 = {L // 2} s, T2 = {L * 7 // 8} s")
 L = int(input())
 t = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"86400\n100","out":"BOUND"},{"in":"86400\n43200","out":"RENEWING","nom":"aynan T1"},{"in":"86400\n75599","out":"RENEWING"},{"in":"86400\n75600","out":"REBINDING","nom":"aynan T2"},{"in":"86400\n86400","out":"EXPIRED","nom":"aynan L"},{"in":"3600\n9999","out":"EXPIRED"}]</script>
+  <script type="application/json" class="testlar">[{"in":"86400\n100","out":"BOUND"},{"in":"86400\n43200","out":"RENEWING","nom":"ровно T1"},{"in":"86400\n75599","out":"RENEWING"},{"in":"86400\n75600","out":"REBINDING","nom":"ровно T2"},{"in":"86400\n86400","out":"EXPIRED","nom":"ровно L"},{"in":"3600\n9999","out":"EXPIRED"}]</script>
   <script type="text/plain" class="yechim">
 L = int(input())
 t = int(input())
@@ -955,7 +955,7 @@ a = ipaddress.ip_address(input())
 b = ipaddress.ip_address(input())
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.199\n2\n192.168.1.150\n192.168.1.151","out":"Bo‘sh: 98"},{"in":"10.0.0.1\n10.0.0.254\n0","out":"Bo‘sh: 254"},{"in":"172.16.0.10\n172.16.1.9\n3\n172.16.0.10\n172.16.0.255\n172.16.1.0","out":"Bo‘sh: 253","nom":"oktet chegarasidan o‘tadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.199\n2\n192.168.1.150\n192.168.1.151","out":"Bo‘sh: 98"},{"in":"10.0.0.1\n10.0.0.254\n0","out":"Bo‘sh: 254"},{"in":"172.16.0.10\n172.16.1.9\n3\n172.16.0.10\n172.16.0.255\n172.16.1.0","out":"Bo‘sh: 253","nom":"переходит границу октета"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.ip_address(input())
@@ -976,7 +976,7 @@ band = set()
 for _ in range(m):
     band.add(ipaddress.ip_address(input()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.100\n192.168.1.101","out":"OFFER: 192.168.1.102"},{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.101\n192.168.1.103","out":"OFFER: 192.168.1.100","nom":"birinchisi bo‘sh"},{"in":"10.0.0.1\n10.0.0.2\n2\n10.0.0.2\n10.0.0.1","out":"NAK: pul tugadi"},{"in":"10.0.0.250\n10.0.1.5\n6\n10.0.0.250\n10.0.0.251\n10.0.0.252\n10.0.0.253\n10.0.0.254\n10.0.0.255","out":"OFFER: 10.0.1.0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.100\n192.168.1.101","out":"OFFER: 192.168.1.102"},{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.101\n192.168.1.103","out":"OFFER: 192.168.1.100","nom":"первый свободен"},{"in":"10.0.0.1\n10.0.0.2\n2\n10.0.0.2\n10.0.0.1","out":"NAK: pul tugadi"},{"in":"10.0.0.250\n10.0.1.5\n6\n10.0.0.250\n10.0.0.251\n10.0.0.252\n10.0.0.253\n10.0.0.254\n10.0.0.255","out":"OFFER: 10.0.1.0"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 bosh = ipaddress.ip_address(input())
@@ -1000,7 +1000,7 @@ else:
 import ipaddress
 ip = ipaddress.ip_address(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"169.254.37.12","out":"APIPA: DHCP server topilmadi"},{"in":"192.168.1.105","out":"Normal manzil"},{"in":"0.0.0.0","out":"Manzil yo‘q (release qilingan)"},{"in":"169.253.1.1","out":"Normal manzil","nom":"169.253 — APIPA emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"169.254.37.12","out":"APIPA: DHCP server topilmadi"},{"in":"192.168.1.105","out":"Normal manzil"},{"in":"0.0.0.0","out":"Manzil yo‘q (release qilingan)"},{"in":"169.253.1.1","out":"Normal manzil","nom":"169.253 — не APIPA"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = ipaddress.ip_address(input())
@@ -1023,7 +1023,7 @@ oxir = ipaddress.ip_address(input())
 n = int(input())
 ijara = {}   # MAC -> IP
     </script>
-    <script type="application/json" class="testlar">[{"in":"10.0.0.10\n10.0.0.11\n5\nDISCOVER aa\nDISCOVER bb\nDISCOVER cc\nRELEASE aa\nDISCOVER cc","out":"aa → 10.0.0.10\nbb → 10.0.0.11\ncc → NAK\naa bo‘shatdi 10.0.0.10\ncc → 10.0.0.10"},{"in":"192.168.1.100\n192.168.1.110\n4\nDISCOVER x1\nDISCOVER x1\nRELEASE zz\nDISCOVER x2","out":"x1 → 192.168.1.100\nx1 → 192.168.1.100\nx2 → 192.168.1.101","nom":"takroriy DISCOVER, noma’lum RELEASE"}]</script>
+    <script type="application/json" class="testlar">[{"in":"10.0.0.10\n10.0.0.11\n5\nDISCOVER aa\nDISCOVER bb\nDISCOVER cc\nRELEASE aa\nDISCOVER cc","out":"aa → 10.0.0.10\nbb → 10.0.0.11\ncc → NAK\naa bo‘shatdi 10.0.0.10\ncc → 10.0.0.10"},{"in":"192.168.1.100\n192.168.1.110\n4\nDISCOVER x1\nDISCOVER x1\nRELEASE zz\nDISCOVER x2","out":"x1 → 192.168.1.100\nx1 → 192.168.1.100\nx2 → 192.168.1.101","nom":"повторный DISCOVER, неизвестный RELEASE"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 bosh = ipaddress.ip_address(input())
@@ -1095,7 +1095,7 @@ for _ in range(n):
    {"q":"Компьютер получил адрес 169.254.12.7. Что это означает?","o":["DHCP-сервер не ответил (APIPA)","DHCP-сервер выдал резервирование","Компьютер подключён к Интернету","Ошибка DNS"],"a":0,"e":"APIPA — 169.254.0.0/16, только для локальной связи."},
    {"q":"DHCP-сервер находится в другой сети. Что нужно, чтобы клиенты получали адреса?","o":["Relay agent на маршрутизаторе (ip helper-address)","Статический DNS на каждом клиенте","Отключение VLAN на коммутаторе","Изменение порта сервера на 80"],"a":0,"e":"Relay пересылает broadcast серверу как unicast."},
    {"q":"Какая опция DHCP выдаёт шлюз по умолчанию?","o":["Option 3 (Router)","Option 6","Option 51","Option 53"],"a":0,"e":"6 — DNS, 51 — срок аренды, 53 — тип сообщения."},
-   {"q":"Как называется выдача принтеру постоянного адреса через DHCP?","o":["Rezervatsiya","Исключение","APIPA","Relay"],"a":0,"e":"Резервирование — постоянный адрес, привязанный к MAC."}]
+   {"q":"Как называется выдача принтеру постоянного адреса через DHCP?","o":["Резервирование","Исключение","APIPA","Relay"],"a":0,"e":"Резервирование — постоянный адрес, привязанный к MAC."}]
   </script></div>
 </section>
 
@@ -1468,7 +1468,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

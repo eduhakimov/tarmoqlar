@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "网络身份验证与授权", "lead": "为什么大学 Wi-Fi 要登录，而访客网络不用？为什么银行应用明明知道密码，还要等短信验证码？在本课程的最后一次实践课上，我们来搭建 AAA 系统，管理<b>谁在进入</b>网络（身份认证）、<b>能做什么</b>（授权）以及<b>做了什么</b>（审计）：RADIUS 与 TACACS+、802.1X、加盐哈希和一次性验证码——最后是贯穿整门课程的 capstone 综合审计。", "duration": "2 个学时（80 分钟）", "goals": ["区分标识、身份认证、授权和审计（AAA）这几个阶段", "解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码", "论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希", "从端口、加密和功能方面比较 RADIUS 与 TACACS+", "逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程", "在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录", "综合课程中学到的全部内容，对校园网络进行自动审计"], "plan": ["网络身份验证与授权"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "网络身份验证与授权", "lead": "为什么大学 Wi-Fi 要登录，而访客网络不用？为什么银行应用明明知道密码，还要等短信验证码？在本课程的最后一次实践课上，我们来搭建 AAA 系统，管理<b>谁在进入</b>网络（身份认证）、<b>能做什么</b>（授权）以及<b>做了什么</b>（审计）：RADIUS 与 TACACS+、802.1X、加盐哈希和一次性验证码——最后是贯穿整门课程的 capstone 综合审计。", "duration": "2课时（80分钟）", "goals": ["区分标识、身份认证、授权和审计（AAA）这几个阶段", "解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码", "论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希", "从端口、加密和功能方面比较 RADIUS 与 TACACS+", "逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程", "在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录", "综合课程中学到的全部内容，对校园网络进行自动审计"], "plan": ["网络身份验证与授权"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -669,7 +669,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"Identifikatsiya","d":"用户自报身份：登录名、卡号、证书中的姓名。此时还没有证明任何东西。"},
+   {"t":"身份管理","d":"用户自报身份：登录名、卡号、证书中的姓名。此时还没有证明任何东西。"},
    {"t":"身份认证（authentication）","d":"证明所声称的身份：“我确实是 Malika”。可以是密码、验证码、证书、指纹。英文：authentication。"},
    {"t":"授权（authorization）","d":"确定通过身份认证的用户被允许做什么：进入哪个 VLAN、执行哪些命令、访问哪些文件。"},
    {"t":"审计（accounting）","d":"记录谁在什么时候、持续多久、产生多少流量做了什么。用于调查、计费和审计。"},
@@ -904,7 +904,7 @@ interface GigabitEthernet1/0/5
     ];}
     var SC={
       ok:base('aziz').concat(okEnd('aziz',20,'talaba')),
-      t:base('malika').concat(okEnd('malika',10,'教师')),
+      t:base('malika').concat(okEnd('malika',10,'o‘qituvchi')),
       bad:base('aziz').concat([
         [2,1,'Access-Reject','bad','密码证明不匹配。服务器拒绝了请求，并把这次尝试写入日志（用于监控 brute-force）。'],
         [1,0,'EAP-Failure','bad','端口保持关闭。许多交换机在连续几次失败后会让端口暂时“冷却”（quiet period）。',{port:'unauthorized',c:''}]
@@ -977,7 +977,7 @@ for n in range(5):
 LUGAT = ["qwerty123456", "password1234", "123456789012", "admin1234567", "andijon2026!"]
 p = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Yetishmaydi: kamida 12 belgi, maxsus belgi"},{"in":"Choynak-Olma-Metro-42","out":"Parol siyosatga mos"},{"in":"Andijon2026!","out":"Yetishmaydi: mashhur parol emas","nom":"lug‘atda bor"},{"in":"salom","out":"Yetishmaydi: kamida 12 belgi, katta harf, raqam, maxsus belgi"},{"in":"QWERTY123456","out":"Yetishmaydi: kichik harf, maxsus belgi, mashhur parol emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Yetishmaydi: kamida 12 belgi, maxsus belgi"},{"in":"Choynak-Olma-Metro-42","out":"Parol siyosatga mos"},{"in":"Andijon2026!","out":"Yetishmaydi: mashhur parol emas","nom":"词典中有"},{"in":"salom","out":"Yetishmaydi: kamida 12 belgi, katta harf, raqam, maxsus belgi"},{"in":"QWERTY123456","out":"Yetishmaydi: kichik harf, maxsus belgi, mashhur parol emas"}]</script>
   <script type="text/plain" class="yechim">
 LUGAT = ["qwerty123456", "password1234", "123456789012", "admin1234567", "andijon2026!"]
 p = input()
@@ -1004,7 +1004,7 @@ BAZA = {
 login = input().strip()
 parol = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"Kirish ruxsat etildi"},{"in":"aziz\nandijon#2026","out":"Parol noto‘g‘ri","nom":"harf kattaligi"},{"in":"malika\nTarmoq!Kuch9","out":"Kirish ruxsat etildi"},{"in":"bobur\n12345","out":"Foydalanuvchi topilmadi"},{"in":"mehmon\nqwerty","out":"Kirish ruxsat etildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"Kirish ruxsat etildi"},{"in":"aziz\nandijon#2026","out":"Parol noto‘g‘ri","nom":"字母大小写"},{"in":"malika\nTarmoq!Kuch9","out":"Kirish ruxsat etildi"},{"in":"bobur\n12345","out":"Foydalanuvchi topilmadi"},{"in":"mehmon\nqwerty","out":"Kirish ruxsat etildi"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib, hmac
 BAZA = {
@@ -1078,7 +1078,7 @@ n = int(input())
 xato = {}     # login -> ketma-ket xatolar soni
 blok = {}     # login -> blok tugaydigan vaqt
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\n10 aziz FAIL\n20 aziz FAIL\n25 aziz OK\n30 aziz FAIL\n40 aziz FAIL\n50 aziz FAIL\n100 aziz OK\n350 aziz OK","out":"10 aziz: XATO (1/3)\n20 aziz: XATO (2/3)\n25 aziz: KIRDI\n30 aziz: XATO (1/3)\n40 aziz: XATO (2/3)\n50 aziz: BLOKLANDI (300 s)\n100 aziz: BLOKLANGAN (qoldi 250 s)\n350 aziz: KIRDI"},{"in":"6\n1 a FAIL\n2 b FAIL\n3 a FAIL\n4 a FAIL\n5 b OK\n6 a FAIL","out":"1 a: XATO (1/3)\n2 b: XATO (1/3)\n3 a: XATO (2/3)\n4 a: BLOKLANDI (300 s)\n5 b: KIRDI\n6 a: BLOKLANGAN (qoldi 298 s)","nom":"ikki foydalanuvchi alohida"},{"in":"4\n0 x FAIL\n1 x FAIL\n2 x FAIL\n302 x FAIL","out":"0 x: XATO (1/3)\n1 x: XATO (2/3)\n2 x: BLOKLANDI (300 s)\n302 x: XATO (1/3)","nom":"blok aynan tugaganda"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\n10 aziz FAIL\n20 aziz FAIL\n25 aziz OK\n30 aziz FAIL\n40 aziz FAIL\n50 aziz FAIL\n100 aziz OK\n350 aziz OK","out":"10 aziz: XATO (1/3)\n20 aziz: XATO (2/3)\n25 aziz: KIRDI\n30 aziz: XATO (1/3)\n40 aziz: XATO (2/3)\n50 aziz: BLOKLANDI (300 s)\n100 aziz: BLOKLANGAN (qoldi 250 s)\n350 aziz: KIRDI"},{"in":"6\n1 a FAIL\n2 b FAIL\n3 a FAIL\n4 a FAIL\n5 b OK\n6 a FAIL","out":"1 a: XATO (1/3)\n2 b: XATO (1/3)\n3 a: XATO (2/3)\n4 a: BLOKLANDI (300 s)\n5 b: KIRDI\n6 a: BLOKLANGAN (qoldi 298 s)","nom":"两个用户分开统计"},{"in":"4\n0 x FAIL\n1 x FAIL\n2 x FAIL\n302 x FAIL","out":"0 x: XATO (1/3)\n1 x: XATO (2/3)\n2 x: BLOKLANDI (300 s)\n302 x: XATO (1/3)","nom":"正好在封锁结束时"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 xato = {}
@@ -1179,7 +1179,7 @@ if h == saqlangan:
 else:
     print("Login yoki parol noto‘g‘ri")
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"OK"},{"in":"aziz\nandijon","out":"Login yoki parol noto‘g‘ri"},{"in":"bobur\nAndijon#2026","out":"Login yoki parol noto‘g‘ri","nom":"noma’lum login"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"OK"},{"in":"aziz\nandijon","out":"Login yoki parol noto‘g‘ri"},{"in":"bobur\nAndijon#2026","out":"Login yoki parol noto‘g‘ri","nom":"未知登录名"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 BAZA = {"aziz": ("x7Qp", "df729a6e260314a0e9b926dfc602b7194cf886386f04cfb3770abc4efa0c1d71")}
@@ -1225,7 +1225,7 @@ def hotp(kalit, n):
 
 n = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508","out":"Access-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Reject: bobur (foydalanuvchi yo‘q)\nAccess-Accept: mehmon (rol=mehmon, VLAN=30)\nAccess-Reject: malika (parol xato)\nAccept: 4, Reject: 3"},{"in":"3\naziz Andijon#2026 338314\naziz Andijon#2026 287082\naziz Andijon#2026 755224","out":"Access-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccept: 1, Reject: 2","nom":"oynadan tashqari va eski kod"},{"in":"2\nmalika Tarmoq!Kuch9 762508\nmalika Tarmoq!Kuch9 815279","out":"Access-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccept: 2, Reject: 0","nom":"c+2 va keyingi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508","out":"Access-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Reject: bobur (foydalanuvchi yo‘q)\nAccess-Accept: mehmon (rol=mehmon, VLAN=30)\nAccess-Reject: malika (parol xato)\nAccept: 4, Reject: 3"},{"in":"3\naziz Andijon#2026 338314\naziz Andijon#2026 287082\naziz Andijon#2026 755224","out":"Access-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccept: 1, Reject: 2","nom":"超出时间窗口与旧验证码"},{"in":"2\nmalika Tarmoq!Kuch9 762508\nmalika Tarmoq!Kuch9 815279","out":"Access-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccept: 2, Reject: 0","nom":"c+2 及下一个"}]</script>
     <script type="text/plain" class="yechim">
 import hashlib, hmac, struct
 USERS = {
@@ -1319,7 +1319,7 @@ for _ in range(n):
     i = ipaddress.ip_interface(ip)     # i.ip, i.network
     x = xizmat.split(",")
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nR1 10.10.0.1/24 10.10.0.1 ssh\nSW1 10.10.20.5/24 10.10.20.1 ssh,snmp-public\nSRV 10.10.30.10/24 10.10.31.1 https,ssh\nCAM 10.10.40.255/24 10.10.40.1 http,telnet\nVPN 203.0.113.2/30 203.0.113.1 pptp,https","out":"R1: OK\nSW1: SNMP community public\nSRV: Shlyuz boshqa subnetda\nCAM: IP tarmoq/broadcast manzili; Telnet (SSH ishlating); HTTP (HTTPS qo‘shing)\nVPN: PPTP (IKEv2/WireGuard)\nMoslik: 1/5"},{"in":"3\nPC1 192.168.4.0/22 192.168.4.1 https\nPC2 192.168.7.254/22 192.168.4.1 ftp,http,https\nP2P 10.0.0.0/31 10.0.0.1 ssh","out":"PC1: IP tarmoq/broadcast manzili\nPC2: FTP (SFTP ishlating)\nP2P: OK\nMoslik: 1/3","nom":"/22 va /31"},{"in":"1\nAP 172.16.5.10/23 172.16.4.1 https,ssh","out":"AP: OK\nMoslik: 1/1","nom":"/23 shlyuzi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nR1 10.10.0.1/24 10.10.0.1 ssh\nSW1 10.10.20.5/24 10.10.20.1 ssh,snmp-public\nSRV 10.10.30.10/24 10.10.31.1 https,ssh\nCAM 10.10.40.255/24 10.10.40.1 http,telnet\nVPN 203.0.113.2/30 203.0.113.1 pptp,https","out":"R1: OK\nSW1: SNMP community public\nSRV: Shlyuz boshqa subnetda\nCAM: IP tarmoq/broadcast manzili; Telnet (SSH ishlating); HTTP (HTTPS qo‘shing)\nVPN: PPTP (IKEv2/WireGuard)\nMoslik: 1/5"},{"in":"3\nPC1 192.168.4.0/22 192.168.4.1 https\nPC2 192.168.7.254/22 192.168.4.1 ftp,http,https\nP2P 10.0.0.0/31 10.0.0.1 ssh","out":"PC1: IP tarmoq/broadcast manzili\nPC2: FTP (SFTP ishlating)\nP2P: OK\nMoslik: 1/3","nom":"/22 va /31"},{"in":"1\nAP 172.16.5.10/23 172.16.4.1 https,ssh","out":"AP: OK\nMoslik: 1/1","nom":"/23 的网关"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1366,10 +1366,10 @@ print(f"Moslik: {ok}/{n}")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-match" data-title="概念——示例"><script type="application/json">
-  [["Autentifikatsiya","验证密码和手机上的验证码"],["Avtorizatsiya","给教师分配 VLAN 10 并授予录入成绩的权限"],["Hisobdorlik","记录了 09:02–10:47 的会话和 312 MB 的流量"],["Supplicant","Noutbukdagi 802.1X mijozi"],["Authenticator","交换机或 Wi-Fi 接入点"],["TACACS+","TCP 49，每条命令单独授权"]]
+  [["身份认证","验证密码和手机上的验证码"],["授权","给教师分配 VLAN 10 并授予录入成绩的权限"],["可问责性","记录了 09:02–10:47 的会话和 312 MB 的流量"],["Supplicant","笔记本上的 802.1X 客户端"],["Authenticator","交换机或 Wi-Fi 接入点"],["TACACS+","TCP 49，每条命令单独授权"]]
   </script></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"下面哪一组才是真正的双因素认证？","o":["密码 + 认证器应用中的验证码","密码 + 密保问题","PIN 码 + 密码","登录名 + 密码"],"a":0,"e":"密码是“你知道的”，应用中的验证码是“你拥有的”（手机）。其余几组都是同一类型的因素。"},
+  [{"q":"下面哪一组才是真正的双因素认证？","o":["密码 + 认证器应用中的验证码","密码 + 密保问题","PIN 码 + 密码","用户名 + 密码"],"a":0,"e":"密码是“你知道的”，应用中的验证码是“你拥有的”（手机）。其余几组都是同一类型的因素。"},
    {"q":"RADIUS accounting 通常使用哪个端口？","o":["UDP 1813","UDP 1812","TCP 49","UDP 500"],"a":0,"e":"1812 是认证，1813 是 accounting；TCP 49 是 TACACS+。"},
    {"q":"保存密码时为什么需要盐（salt）？","o":["让相同的密码得到不同的哈希，使现成的彩虹表失效","为了先加密密码，之后再解密","为了缩短哈希","为了提醒用户密码"],"a":0,"e":"盐迫使攻击者对每个密码单独计算。"},
    {"q":"在 802.1X 中，交换机的角色叫什么？","o":["Authenticator","Supplicant","认证服务器","域控制器"],"a":0,"e":"交换机是中间人：EAPOL ↔ RADIUS，负责打开或关闭端口。"},
@@ -1606,7 +1606,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1620,7 +1620,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1752,7 +1752,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

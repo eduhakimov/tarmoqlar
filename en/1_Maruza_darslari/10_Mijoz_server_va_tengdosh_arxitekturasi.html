@@ -843,7 +843,7 @@ while True:
       var h='<div class="m10-row m10-srv"><span>SRV</span>'; for(var k=0;k<K;k++) h+='<span class="m10-c"></span>'; h+='<span>8/8</span></div>';
       for(var i=0;i<N;i++){
         var c=0; h+='<div class="m10-row"><span>'+(rejim==='cs'?'M':'T')+(i+1)+'</span>';
-        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' yangi':(v?' on':''))+'"></span>'; }
+        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' new':(v?' on':''))+'"></span>'; }
         h+='<span>'+c+'/8</span></div>';
       }
       grid.innerHTML=h; w.querySelector('.m10-t').textContent=t;
@@ -983,7 +983,7 @@ u = float(input())
 N = int(input())
 # D_cs va D_p2p ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"kafedra videosi, 30 talaba"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 talaba — farq yo‘q"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0: P2P ham sekin"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"department video, 30 students"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 student — no difference"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0: P2P is slow too"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 students"}]</script>
   <script type="text/plain" class="yechim">
 F = float(input()) * 8      # MB -> Mbit
 us = float(input())
@@ -1031,7 +1031,7 @@ for _ in range(P):
     qator = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"4-bo‘lak hech kimda yo‘q — e’tiborsiz"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"teng holat — kichigi"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"hamma joyda teng"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"bo‘sh tengdosh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"nobody has piece 4 — ignore"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"tie — the smaller one"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"equal everywhere"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"peer with nothing"}]</script>
   <script type="text/plain" class="yechim">
 K, P = map(int, input().split())
 sanoq = [0] * (K + 1)
@@ -1048,7 +1048,7 @@ print(f"Nodir bo‘lak: {eng} ({sanoq[eng]} ta tengdoshda)")
   </script></div>
 
   <div class="w-quiz" data-title="Choose the architecture"><script type="application/json">
-  [{"q":"A university wants to build an online exam system: the questions are confidential, the results are in a single database, and every attempt must be logged. Which model?","o":["Mijoz-server","Sof P2P","Gibrid P2P","The architecture does not matter"],"a":0,"e":"Central control, authentication and a single ledger are needed — client-server."},
+  [{"q":"A university wants to build an online exam system: the questions are confidential, the results are in a single database, and every attempt must be logged. Which model?","o":["Client–server","Pure P2P","Hybrid P2P","The architecture does not matter"],"a":0,"e":"Central control, authentication and a single ledger are needed — client-server."},
    {"q":"A film studio wants to deliver a 50 GB film to millions of people in one day, but its server bandwidth is limited. What is the cheapest way?","o":["P2P or CDN + P2P","One powerful server","FTP server","E-mail"],"a":0,"e":"When distributing the same large file to many people, P2P “scales by itself” (or a commercial solution — a CDN)."},
    {"q":"Is there a “single point of failure” in a P2P network?","o":["Usually not in pure P2P; in a hybrid, the central index server can be such a point","There always is — it is the tracker","No, because there are no servers at all in P2P","There is — it is the fastest peer"],"a":0,"e":"In hybrid P2P, if the tracker goes down, new peers cannot find one another (unless there is DHT)."}]
   </script></div>
@@ -1077,7 +1077,7 @@ for i in range(n):
     else:
         print("404 Not found")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT ham taqiqlangan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT is forbidden too"}]</script>
   <script type="text/plain" class="yechim">
 resurslar = {"/": "Bosh sahifa", "/baho": "86 ball"}
 n = int(input())
@@ -1118,7 +1118,7 @@ for i in range(n):
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 10"><script type="application/json">
-  [{"q":"Who starts the communication in the client-server architecture?","o":["Mijoz","Server","Router","Both at the same time"],"a":0,"e":"The server waits, the client sends the request."},
+  [{"q":"Who starts the communication in the client-server architecture?","o":["Client","Server","Router","Both at the same time"],"a":0,"e":"The server waits, the client sends the request."},
    {"q":"What is a socket?","o":["An IP address and port pair","The jack a cable plugs into","The server’s operating system","A packet header"],"a":0,"e":"For example, 192.168.1.10:51834."},
    {"q":"What is the standard port of the HTTPS service?","o":["443","80","53","22"],"a":0,"e":"80 — HTTP, 53 — DNS, 22 — SSH."},
    {"q":"What function does a peer in a P2P network perform?","o":["Both a client and a server at the same time","Only a client","Only a server","Only a router"],"a":0,"e":"A peer receives and gives resources."},
@@ -1512,7 +1512,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "DHCP协议与动态寻址", "lead": "你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 <b>DHCP</b> 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，了解 IP 地址的“租约”是如何续订的，并弄清为什么计算机有时会得到 169.254.x.x 这样的怪地址。", "duration": "2 个学时（80 分钟）", "goals": ["解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口", "说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）", "描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）", "计算租期以及 T1（续订）和 T2（重新绑定）计时器", "读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）", "解释为什么需要 DHCP relay agent", "用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模"], "plan": ["DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理", "DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "DHCP协议与动态寻址", "lead": "你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 <b>DHCP</b> 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，了解 IP 地址的“租约”是如何续订的，并弄清为什么计算机有时会得到 169.254.x.x 这样的怪地址。", "duration": "2课时（80分钟）", "goals": ["解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口", "说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）", "描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）", "计算租期以及 T1（续订）和 T2（重新绑定）计时器", "读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）", "解释为什么需要 DHCP relay agent", "用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模"], "plan": ["DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理", "DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -670,15 +670,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"DHCP (Dynamic Host Configuration Protocol)","d":"自动向网络中的设备分发 IP 地址及其他设置的协议 (RFC 2131)。UDP：服务器——67 端口，客户端——68 端口。"},
+   {"t":"动态主机配置协议（DHCP，Dynamic Host Configuration Protocol）","d":"自动向网络中的设备分发 IP 地址及其他设置的协议 (RFC 2131)。UDP：服务器——67 端口，客户端——68 端口。"},
    {"t":"动态编址","d":"IP 地址不是手动设置的，而是由服务器临时（以租约方式）分配给设备。"},
    {"t":"地址池 (pool, scope)","d":"DHCP 服务器可以分发的 IP 地址范围，例如 192.168.1.100 – 192.168.1.199。"},
    {"t":"租约 (lease)","d":"IP 地址在一段时间内分配给客户端。期限届满之前，客户端必须续约。"},
    {"t":"DORA","d":"DHCP 的四条消息：Discover、Offer、Request、Acknowledge (ACK)。"},
    {"t":"T1 和 T2 定时器","d":"T1（默认为租期的 50%）——开始续订的时间；T2（87.5%）——向任意服务器请求续租的时间。"},
-   {"t":"Rezervatsiya","d":"始终为特定的 MAC 地址分配相同的 IP（用于打印机、服务器）。"},
-   {"t":"DHCP opsiyalari","d":"除 IP 之外分发的设置：掩码、网关（option 3）、DNS 服务器（option 6）、租期（option 51）等。"},
-   {"t":"DHCP relay agent","d":"路由器的一项功能：把客户端的广播消息以单播方式转发给另一网络中的 DHCP 服务器（Cisco 中为 <code>ip helper-address</code>）。"},
+   {"t":"地址保留","d":"始终为特定的 MAC 地址分配相同的 IP（用于打印机、服务器）。"},
+   {"t":"DHCP 选项","d":"除 IP 之外分发的设置：掩码、网关（option 3）、DNS 服务器（option 6）、租期（option 51）等。"},
+   {"t":"DHCP 中继代理（DHCP relay agent）","d":"路由器的一项功能：把客户端的广播消息以单播方式转发给另一网络中的 DHCP 服务器（Cisco 中为 <code>ip helper-address</code>）。"},
    {"t":"APIPA","d":"找不到 DHCP 服务器时，Windows 从 169.254.0.0/16 范围内给自己分配的地址。用这样的地址无法上互联网。"}
   ]
   </script></div>
@@ -923,7 +923,7 @@ print(len(pul), "ta manzil:", pul)
   <script type="text/plain" class="kod">
 L = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"86400","out":"T1 = 43200 s, T2 = 75600 s","nom":"1 kun"},{"in":"3600","out":"T1 = 1800 s, T2 = 3150 s"},{"in":"691200","out":"T1 = 345600 s, T2 = 604800 s","nom":"8 kun (Windows Server)"},{"in":"100","out":"T1 = 50 s, T2 = 87 s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"86400","out":"T1 = 43200 s, T2 = 75600 s","nom":"1 天"},{"in":"3600","out":"T1 = 1800 s, T2 = 3150 s"},{"in":"691200","out":"T1 = 345600 s, T2 = 604800 s","nom":"8 天（Windows Server）"},{"in":"100","out":"T1 = 50 s, T2 = 87 s"}]</script>
   <script type="text/plain" class="yechim">
 L = int(input())
 print(f"T1 = {L // 2} s, T2 = {L * 7 // 8} s")
@@ -934,7 +934,7 @@ print(f"T1 = {L // 2} s, T2 = {L * 7 // 8} s")
 L = int(input())
 t = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"86400\n100","out":"BOUND"},{"in":"86400\n43200","out":"RENEWING","nom":"aynan T1"},{"in":"86400\n75599","out":"RENEWING"},{"in":"86400\n75600","out":"REBINDING","nom":"aynan T2"},{"in":"86400\n86400","out":"EXPIRED","nom":"aynan L"},{"in":"3600\n9999","out":"EXPIRED"}]</script>
+  <script type="application/json" class="testlar">[{"in":"86400\n100","out":"BOUND"},{"in":"86400\n43200","out":"RENEWING","nom":"正好 T1"},{"in":"86400\n75599","out":"RENEWING"},{"in":"86400\n75600","out":"REBINDING","nom":"正好 T2"},{"in":"86400\n86400","out":"EXPIRED","nom":"正好 L"},{"in":"3600\n9999","out":"EXPIRED"}]</script>
   <script type="text/plain" class="yechim">
 L = int(input())
 t = int(input())
@@ -955,7 +955,7 @@ a = ipaddress.ip_address(input())
 b = ipaddress.ip_address(input())
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.199\n2\n192.168.1.150\n192.168.1.151","out":"Bo‘sh: 98"},{"in":"10.0.0.1\n10.0.0.254\n0","out":"Bo‘sh: 254"},{"in":"172.16.0.10\n172.16.1.9\n3\n172.16.0.10\n172.16.0.255\n172.16.1.0","out":"Bo‘sh: 253","nom":"oktet chegarasidan o‘tadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.199\n2\n192.168.1.150\n192.168.1.151","out":"Bo‘sh: 98"},{"in":"10.0.0.1\n10.0.0.254\n0","out":"Bo‘sh: 254"},{"in":"172.16.0.10\n172.16.1.9\n3\n172.16.0.10\n172.16.0.255\n172.16.1.0","out":"Bo‘sh: 253","nom":"跨越字节段边界"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.ip_address(input())
@@ -976,7 +976,7 @@ band = set()
 for _ in range(m):
     band.add(ipaddress.ip_address(input()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.100\n192.168.1.101","out":"OFFER: 192.168.1.102"},{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.101\n192.168.1.103","out":"OFFER: 192.168.1.100","nom":"birinchisi bo‘sh"},{"in":"10.0.0.1\n10.0.0.2\n2\n10.0.0.2\n10.0.0.1","out":"NAK: pul tugadi"},{"in":"10.0.0.250\n10.0.1.5\n6\n10.0.0.250\n10.0.0.251\n10.0.0.252\n10.0.0.253\n10.0.0.254\n10.0.0.255","out":"OFFER: 10.0.1.0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.100\n192.168.1.101","out":"OFFER: 192.168.1.102"},{"in":"192.168.1.100\n192.168.1.103\n2\n192.168.1.101\n192.168.1.103","out":"OFFER: 192.168.1.100","nom":"第一个空闲"},{"in":"10.0.0.1\n10.0.0.2\n2\n10.0.0.2\n10.0.0.1","out":"NAK: pul tugadi"},{"in":"10.0.0.250\n10.0.1.5\n6\n10.0.0.250\n10.0.0.251\n10.0.0.252\n10.0.0.253\n10.0.0.254\n10.0.0.255","out":"OFFER: 10.0.1.0"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 bosh = ipaddress.ip_address(input())
@@ -1000,7 +1000,7 @@ else:
 import ipaddress
 ip = ipaddress.ip_address(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"169.254.37.12","out":"APIPA: DHCP server topilmadi"},{"in":"192.168.1.105","out":"Normal manzil"},{"in":"0.0.0.0","out":"Manzil yo‘q (release qilingan)"},{"in":"169.253.1.1","out":"Normal manzil","nom":"169.253 — APIPA emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"169.254.37.12","out":"APIPA: DHCP server topilmadi"},{"in":"192.168.1.105","out":"Normal manzil"},{"in":"0.0.0.0","out":"Manzil yo‘q (release qilingan)"},{"in":"169.253.1.1","out":"Normal manzil","nom":"169.253 不是 APIPA"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = ipaddress.ip_address(input())
@@ -1023,7 +1023,7 @@ oxir = ipaddress.ip_address(input())
 n = int(input())
 ijara = {}   # MAC -> IP
     </script>
-    <script type="application/json" class="testlar">[{"in":"10.0.0.10\n10.0.0.11\n5\nDISCOVER aa\nDISCOVER bb\nDISCOVER cc\nRELEASE aa\nDISCOVER cc","out":"aa → 10.0.0.10\nbb → 10.0.0.11\ncc → NAK\naa bo‘shatdi 10.0.0.10\ncc → 10.0.0.10"},{"in":"192.168.1.100\n192.168.1.110\n4\nDISCOVER x1\nDISCOVER x1\nRELEASE zz\nDISCOVER x2","out":"x1 → 192.168.1.100\nx1 → 192.168.1.100\nx2 → 192.168.1.101","nom":"takroriy DISCOVER, noma’lum RELEASE"}]</script>
+    <script type="application/json" class="testlar">[{"in":"10.0.0.10\n10.0.0.11\n5\nDISCOVER aa\nDISCOVER bb\nDISCOVER cc\nRELEASE aa\nDISCOVER cc","out":"aa → 10.0.0.10\nbb → 10.0.0.11\ncc → NAK\naa bo‘shatdi 10.0.0.10\ncc → 10.0.0.10"},{"in":"192.168.1.100\n192.168.1.110\n4\nDISCOVER x1\nDISCOVER x1\nRELEASE zz\nDISCOVER x2","out":"x1 → 192.168.1.100\nx1 → 192.168.1.100\nx2 → 192.168.1.101","nom":"重复的 DISCOVER，未知的 RELEASE"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 bosh = ipaddress.ip_address(input())
@@ -1095,7 +1095,7 @@ for _ in range(n):
    {"q":"一台计算机得到了地址 169.254.12.7。这意味着什么？","o":["DHCP 服务器没有应答 (APIPA)","DHCP 服务器给了一个预留地址","计算机已连上互联网","DNS 错误"],"a":0,"e":"APIPA——169.254.0.0/16，仅用于本地通信。"},
    {"q":"DHCP 服务器在另一个网络中。客户端要获得地址需要什么？","o":["路由器上的 relay agent（ip helper-address）","每个客户端上设置静态 DNS","在交换机上关闭 VLAN","把服务器端口改成 80"],"a":0,"e":"Relay 把广播以单播方式转发给服务器。"},
    {"q":"哪个 DHCP 选项提供默认网关？","o":["Option 3 (Router)","Option 6","Option 51","Option 53"],"a":0,"e":"6——DNS，51——租期，53——消息类型。"},
-   {"q":"通过 DHCP 给打印机分配固定地址叫什么？","o":["Rezervatsiya","排除","APIPA","Relay"],"a":0,"e":"预留是与 MAC 绑定的固定地址。"}]
+   {"q":"通过 DHCP 给打印机分配固定地址叫什么？","o":["地址保留","排除","APIPA","Relay"],"a":0,"e":"预留是与 MAC 绑定的固定地址。"}]
   </script></div>
 </section>
 
@@ -1322,7 +1322,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1336,7 +1336,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1468,7 +1468,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

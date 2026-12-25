@@ -787,7 +787,7 @@ Link_R2 2</textarea>
         used+=blk; waste+=blk-2-r.h; if(gap>0) waste+=0; cur=start+blk;
       });
       var free=end-cur;
-      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: Some requirements did not fit.</span> ':':ik-ok: All requirements were placed. ')+'Allocated to blocks: <b>'+used+'</b> / '+size+' addresses; waste inside the blocks: <b>'+waste+'</b>; free at the end: <b>'+free+'</b> addresses'+(free>0?' (first free address '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' The grey striped pieces are addresses skipped by “alignment” because the order was broken.':'');
+      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: Some requirements did not fit.</span> ':':ik-ok: All requirements were placed. ')+'Allocated to blocks: <b>'+used+'</b> / '+size+' addresses; waste inside the blocks: <b>'+waste+'</b>; free at the end: <b>'+free+'</b> address'+(free>0?' (first free address '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' The grey striped pieces are addresses skipped by “alignment” because the order was broken.':'');
     }
     w.querySelector('.a04-go').addEventListener('click',run);
     w.querySelector('.a04-sort').addEventListener('change',run);
@@ -940,7 +940,7 @@ Request timed out.</pre></div>
   [{"t":"Case 1: ping does not even reach the gateway","task":"<p>IP 10.20.2.170, mask 255.255.255.224, gateway 10.20.2.129. According to the plan, the department is 10.20.2.128/26.</p>","predict":{"q":"What is the cause?","o":["The mask is wrong: with /27 the computer thinks it is in 10.20.2.160/27, while the gateway stays in another subnet","The gateway address in the plan is wrong","The cable is cut","There is no DNS server"],"a":0},"result":"The mask should be /26 (255.255.255.192)","why":"If we calculate 170 with /27 (block 32): subnet 160–191. The gateway .129 is in 128–159. The computer thinks the gateway is “in another network” and cannot reach it.","more":"“Destination host unreachable” — the reply was returned by the computer itself (10.20.2.170): it did not know where to send the packet."},
    {"t":"Case 2: Windows does not accept the address","task":"<p>IP 10.20.2.223/27, gateway 10.20.2.193.</p>","predict":{"q":"Why “invalid”?","o":["10.20.2.223 is the broadcast address of the 10.20.2.192/27 subnet","The gateway is wrong","The /27 mask does not exist","IP in use"],"a":0},"result":"A broadcast address cannot be given to a host","why":"192 + 32 − 1 = 223 — broadcast. Valid hosts for the dean’s office: .194 – .222 (.193 is the gateway).","more":"The router also answers such an address with “Bad mask … for address” — try it in the console."},
    {"t":"Case 3: ping to another department does not go through","task":"<p>A computer in the computer lab, 10.20.2.77/25, is pinging 10.20.2.150 in the department. Both have correct settings, and the interfaces on the router are up.</p>","predict":{"q":"The most likely cause?","o":["A subnetting error — the addresses are in the same subnet","A firewall on the receiving computer blocks ICMP, or the computer is off","The two addresses are identical","The /25 mask does not work"],"a":1},"result":"Subnetting is correct — the problem is elsewhere","why":"10.20.2.77 is in 10.20.2.0/25, 10.20.2.150 is in 10.20.2.128/26: different subnets, and the packet correctly goes out via the gateway. “Request timed out” means no reply came: most often the Windows firewall or the device is off.","more":"Order: first ping your own gateway, then the gateway on the other side, then the device itself — this is how you find “by splitting” where the problem is."},
-   {"t":"Case 4: an error in the router console","task":"<p>On R1 the administrator typed <code>ip address 10.20.2.200 255.255.255.128</code> on G0/2 (G0/1 already has the department gateway 10.20.2.129/26).</p>","predict":{"q":"What does the router say?","o":["Accepts it","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Says nothing, but it does not work"],"a":1},"result":"An overlap error","why":"/25 with 10.20.2.200 → 10.20.2.128/25 (128–255) — this block contains the department’s subnet 10.20.2.128/26 (G0/1), meaning they overlap. A router does not assign one subnet to two interfaces.","more":"Try it in the console: first give G0/1 10.20.2.129/26, then enter this wrong command on G0/2."}]
+   {"t":"Case 4: an error in the router console","task":"<p>On R1 the administrator typed <code>ip address 10.20.2.200 255.255.255.128</code> on G0/2 (G0/1 already has the department gateway 10.20.2.129/26).</p>","predict":{"q":"What does the router say?","o":["It accepts them","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Says nothing, but it does not work"],"a":1},"result":"An overlap error","why":"/25 with 10.20.2.200 → 10.20.2.128/25 (128–255) — this block contains the department’s subnet 10.20.2.128/26 (G0/1), meaning they overlap. A router does not assign one subnet to two interfaces.","more":"Try it in the console: first give G0/1 10.20.2.129/26, then enter this wrong command on G0/2."}]
   </script></div>
 </section>
 
@@ -952,7 +952,7 @@ Request timed out.</pre></div>
   <script type="text/plain" class="kod">
 talablar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"chegaralar"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"boundaries"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
   <script type="text/plain" class="yechim">
 talablar = list(map(int, input().split()))
 natija = []
@@ -974,7 +974,7 @@ for i in range(n):
     nom, h = input().split()
     talablar.append((nom, int(h)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"universitet rejasi"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"tartibsiz kiritish"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"teng talablar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"university plan"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"unordered input"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"equal requirements"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 asos = ipaddress.ip_network(input().strip())
@@ -1010,7 +1010,7 @@ import ipaddress
 a = ipaddress.ip_network(input().strip(), strict=False)
 b = ipaddress.ip_network(input().strip(), strict=False)
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"biri ikkinchisi ichida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"one inside the other"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.ip_network(input().strip(), strict=False)
@@ -1024,7 +1024,7 @@ import ipaddress
 xost = ipaddress.ip_interface(input().strip())
 shlyuz = ipaddress.ip_address(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"1-holat"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"2-holat"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"Case 1"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"Case 2"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 xost = ipaddress.ip_interface(input().strip())
@@ -1069,7 +1069,7 @@ blok = ipaddress.ip_network(input().strip())
 k = int(input())
 p = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"/29 da faqat 2 ta /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"a /29 holds only two /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 blok = ipaddress.ip_network(input().strip())
@@ -1147,7 +1147,7 @@ for nom, H in t:
     print(f"{nom}: {ipaddress.ip_network((cur, 32 - h))}")
     cur += 2 ** h + 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62 — /26 chegarasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62 — /26 boundary"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 asos = ipaddress.ip_network(input().strip())
@@ -1598,7 +1598,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

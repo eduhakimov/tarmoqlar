@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/11_Statik_marshrutizatsiya_va_konfiguratsiya.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "net", "title": "静态路由与配置", "lead": "这是静态路由的<b>第 1 次课（基础）</b>。你将亲手在连接安集延、纳曼干和费尔干纳三个分支机构的三台路由器上输入 <code>ip route</code> 命令，学会阅读路由表，并用 Python 编程实现“最长前缀”规则。复杂情形——备份路由、路由汇总和故障排查——在实践课 12（第 2 次课）中。", "duration": "2 个学时（80 分钟）", "goals": ["读懂路由表中的 C、L、S、S* 条目，并解释每一种的含义", "判断每台路由器上哪些网络是“直连”的，哪些需要静态路由", "在 Cisco IOS 中正确书写 <code>ip route</code> 命令，分别使用下一跳和出接口", "理解“回程路由”问题，并用 ping 检查双向连通性", "用默认路由（0.0.0.0/0）简化配置", "用 Python 的 <code>ipaddress</code> 模块编写最长前缀匹配（longest prefix match）查找"], "plan": ["静态路由与配置"], "file": "11_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "net", "title": "静态路由与配置", "lead": "这是静态路由的<b>第 1 次课（基础）</b>。你将亲手在连接安集延、纳曼干和费尔干纳三个分支机构的三台路由器上输入 <code>ip route</code> 命令，学会阅读路由表，并用 Python 编程实现“最长前缀”规则。复杂情形——备份路由、路由汇总和故障排查——在实践课 12（第 2 次课）中。", "duration": "2课时（80分钟）", "goals": ["读懂路由表中的 C、L、S、S* 条目，并解释每一种的含义", "判断每台路由器上哪些网络是“直连”的，哪些需要静态路由", "在 Cisco IOS 中正确书写 <code>ip route</code> 命令，分别使用下一跳和出接口", "理解“回程路由”问题，并用 ping 检查双向连通性", "用默认路由（0.0.0.0/0）简化配置", "用 Python 的 <code>ipaddress</code> 模块编写最长前缀匹配（longest prefix match）查找"], "plan": ["静态路由与配置"], "file": "11_Statik_marshrutizatsiya_va_konfiguratsiya.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -673,7 +673,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"路由表","d":"路由器内存中的列表：网络/前缀 → 下一跳或出接口。用 <code>show ip route</code> 查看。"},
    {"t":"直连网络（C）","d":"路由器接口所在的网络。接口启用后会自动加入路由表——不需要静态路由。"},
    {"t":"下一跳（Next-hop）","d":"数据包要转交给的相邻路由器的 IP 地址。它必须位于直连网络中。"},
-   {"t":"出接口","d":"数据包离开的端口，例如 <code>GigabitEthernet0/1</code>。在点对点链路上可以用它代替下一跳。"},
+   {"t":"出接口","d":"转发数据包所用的出接口，例如 <code>GigabitEthernet0/1</code>。在点对点链路上可以用它代替下一跳。"},
    {"t":"默认路由（default route）","d":"<code>0.0.0.0/0</code>——“其余一切”的路由。在路由表中标记为 S*；即“最后选择的网关”。"},
    {"t":"最长前缀规则（LPM）","d":"如果有多条表项匹配某个地址，则选择前缀最长（最具体）的一条：/24 优先于 /16，/16 优先于 /0。"},
    {"t":"回程路由（return route）","d":"为回复数据包准备的反方向路由。忘记配置它是静态路由中最常见的错误。"}
@@ -1024,10 +1024,10 @@ R3(config)# ip route 0.0.0.0 0.0.0.0 10.0.23.1      <span class="tc"># R3：所�
   <div class="callout warn"><span class="ct">注意</span><p>如果两台相邻路由器把默认路由互相指向对方（R1 → R2，R2 → R1），发往未知地址的数据包就会在它们之间“打乒乓球”，直到 TTL 耗尽——这就是<b>路由环路</b>。因此默认路由通常只用在边缘路由器上，指向“通往互联网”的方向。查找环路是实践课 12 的主题。</p></div>
 
   <div class="w-trials" data-title="先在控制台中预测，再检查"><script type="application/json">
-  [{"t":"只配置了 R1","task":"<p>点击“恢复初始状态”。只在 R1 上输入 <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code>，然后点击“PC1 → ping 192.168.3.10”。</p>","predict":{"q":"结果如何？","o":["!!!!!——通了","U.U.U——R2 上没有路由","..... —— 没有收到应答","R1 报错"],"a":1},"result":"U.U.U，提示：R2 上没有 192.168.3.10 的路由","why":"R1 把数据包交给了 R2，而 R2 的路由表中没有 192.168.3.0——数据包被丢弃，并向源端返回 ICMP“unreachable”（U）。"},
+  [{"t":"只配置了 R1","task":"<p>点击“恢复初始状态”。只在 R1 上输入 <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code>，然后点击“PC1 → ping 192.168.3.10”。</p>","predict":{"q":"结果是什么？","o":["!!!!!——通了","U.U.U——R2 上没有路由","..... —— 没有收到应答","R1 报错"],"a":1},"result":"U.U.U，提示：R2 上没有 192.168.3.10 的路由","why":"R1 把数据包交给了 R2，而 R2 的路由表中没有 192.168.3.0——数据包被丢弃，并向源端返回 ICMP“unreachable”（U）。"},
    {"t":"单向路径","task":"<p>现在在 R2 上添加 <code>ip route 192.168.3.0 255.255.255.0 10.0.23.2</code>，然后再次 ping。</p>","predict":{"q":"结果如何？","o":["!!!!!","U.U.U","..... —— 请求已到达，但没有应答返回","R3 关机"],"a":2},"result":".....  —— 数据包已到达，但没有应答返回","why":"PC3 发出了回复，但 R3 不知道 192.168.1.0。双向连通还需要反向路由。"},
-   {"t":"下一跳是自己的地址","task":"<p>在 R1 上输入：<code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"路由器会说什么？","o":["接受","%Invalid next hop address (it's this router)","%Inconsistent address and mask","出现环路"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 是 R1 自己的接口。下一跳始终是<b>相邻</b>路由器的地址。"},
-   {"t":"使用主机地址的路由","task":"<p>在 R1 上输入：<code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"会发生什么？","o":["接受","%Inconsistent address and mask","只会出现 PC3 的路由","路由器会重启"],"a":1},"result":"%Inconsistent address and mask","why":"使用 /24 掩码时，网络地址应为 192.168.3.0；这里主机位不为零。若只需要到单台主机的路由，则用 /32（255.255.255.255）掩码书写。"}]
+   {"t":"下一跳是自己的地址","task":"<p>在 R1 上输入：<code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"路由器会说什么？","o":["接受输入","%Invalid next hop address (it's this router)","%Inconsistent address and mask","出现环路"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 是 R1 自己的接口。下一跳始终是<b>相邻</b>路由器的地址。"},
+   {"t":"使用主机地址的路由","task":"<p>在 R1 上输入：<code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"会发生什么？","o":["接受输入","%Inconsistent address and mask","只会出现 PC3 的路由","路由器会重启"],"a":1},"result":"%Inconsistent address and mask","why":"使用 /24 掩码时，网络地址应为 192.168.3.0；这里主机位不为零。若只需要到单台主机的路由，则用 /32（255.255.255.255）掩码书写。"}]
   </script></div>
 
   <h3>用 Python 写路由器的“大脑”：最长前缀匹配查找</h3>
@@ -1058,7 +1058,7 @@ while True:
     ip = ipaddress.ip_address(s)
     # mos yozuvlardan prefixlen eng kattasini toping
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8","out":"10.1.5.77 -> 10.0.14.2 (10.1.5.0/24)\n10.1.200.1 -> 10.0.13.2 (10.1.0.0/16)\n8.8.8.8 -> 10.0.99.1 (0.0.0.0/0)","nom":"standart marshrut bilan"},{"in":"2\n192.168.1.0/24 10.0.12.2\n192.168.0.0/16 10.0.13.2\n192.168.1.255\n192.169.0.1","out":"192.168.1.255 -> 10.0.12.2 (192.168.1.0/24)\n192.169.0.1 -> marshrut yo‘q, paket tashlandi","nom":"standart marshrutsiz"},{"in":"3\n172.16.0.0/12 1.1.1.1\n172.16.4.0/22 2.2.2.2\n172.16.4.0/24 3.3.3.3\n172.16.7.200\n172.16.4.1\n172.31.0.1","out":"172.16.7.200 -> 2.2.2.2 (172.16.4.0/22)\n172.16.4.1 -> 3.3.3.3 (172.16.4.0/24)\n172.31.0.1 -> 1.1.1.1 (172.16.0.0/12)","nom":"ichma-ich prefikslar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8","out":"10.1.5.77 -> 10.0.14.2 (10.1.5.0/24)\n10.1.200.1 -> 10.0.13.2 (10.1.0.0/16)\n8.8.8.8 -> 10.0.99.1 (0.0.0.0/0)","nom":"带默认路由"},{"in":"2\n192.168.1.0/24 10.0.12.2\n192.168.0.0/16 10.0.13.2\n192.168.1.255\n192.169.0.1","out":"192.168.1.255 -> 10.0.12.2 (192.168.1.0/24)\n192.169.0.1 -> marshrut yo‘q, paket tashlandi","nom":"没有默认路由"},{"in":"3\n172.16.0.0/12 1.1.1.1\n172.16.4.0/22 2.2.2.2\n172.16.4.0/24 3.3.3.3\n172.16.7.200\n172.16.4.1\n172.31.0.1","out":"172.16.7.200 -> 2.2.2.2 (172.16.4.0/22)\n172.16.4.1 -> 3.3.3.3 (172.16.4.0/24)\n172.31.0.1 -> 1.1.1.1 (172.16.0.0/12)","nom":"嵌套前缀"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1124,7 +1124,7 @@ while True:
         break
     t = ipaddress.ip_network(p, strict=False)
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2","out":"ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 10.0.23.0 255.255.255.252 10.0.12.2\nXato: tarmoq manzili 192.168.3.0 bo‘lishi kerak"},{"in":"0.0.0.0/0 10.0.23.1\n172.16.5.0/22 10.0.13.2","out":"ip route 0.0.0.0 0.0.0.0 10.0.23.1\nXato: tarmoq manzili 172.16.4.0 bo‘lishi kerak","nom":"standart marshrut va /22"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2","out":"ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 10.0.23.0 255.255.255.252 10.0.12.2\nXato: tarmoq manzili 192.168.3.0 bo‘lishi kerak"},{"in":"0.0.0.0/0 10.0.23.1\n172.16.5.0/22 10.0.13.2","out":"ip route 0.0.0.0 0.0.0.0 10.0.23.1\nXato: tarmoq manzili 172.16.4.0 bo‘lishi kerak","nom":"默认路由与 /22"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1145,7 +1145,7 @@ while True:
 ulangan = input().split()
 hammasi = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.2.0/24 192.168.3.0/24 10.0.23.0/30 (3 ta)","nom":"R1"},{"in":"192.168.2.0/24 10.0.12.0/30 10.0.23.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.1.0/24 192.168.3.0/24 (2 ta)","nom":"R2"},{"in":"10.0.0.0/30 192.168.5.0/24\n192.168.5.0/24 10.0.0.0/30","out":"Statik marshrut kerak emas","nom":"hammasi ulangan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.2.0/24 192.168.3.0/24 10.0.23.0/30 (3 ta)","nom":"R1"},{"in":"192.168.2.0/24 10.0.12.0/30 10.0.23.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.1.0/24 192.168.3.0/24 (2 ta)","nom":"R2"},{"in":"10.0.0.0/30 192.168.5.0/24\n192.168.5.0/24 10.0.0.0/30","out":"Statik marshrut kerak emas","nom":"全部已连接"}]</script>
   <script type="text/plain" class="yechim">
 ulangan = input().split()
 hammasi = input().split()
@@ -1199,7 +1199,7 @@ while True:
 k = int(input())
 # jami tarmoqlar: k ta LAN + (k-1) ta kanal
   </script>
-  <script type="application/json" class="testlar">[{"in":"3","out":"Faqat aniq marshrutlar: 8\nChekkalarda standart marshrut bilan: 4","nom":"bugungi topologiya"},{"in":"2","out":"Faqat aniq marshrutlar: 2\nChekkalarda standart marshrut bilan: 2"},{"in":"10","out":"Faqat aniq marshrutlar: 162\nChekkalarda standart marshrut bilan: 130","nom":"10 ta filial"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3","out":"Faqat aniq marshrutlar: 8\nChekkalarda standart marshrut bilan: 4","nom":"当前的拓扑"},{"in":"2","out":"Faqat aniq marshrutlar: 2\nChekkalarda standart marshrut bilan: 2"},{"in":"10","out":"Faqat aniq marshrutlar: 162\nChekkalarda standart marshrut bilan: 130","nom":"10 个分支机构"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 jami_tarmoq = k + (k - 1)
@@ -1298,7 +1298,7 @@ for i in range(1, k + 1):
     print(f"R{i}:")
     # LAN’lar, keyin kanallar
     </script>
-    <script type="application/json" class="testlar">[{"in":"2","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1","nom":"2 ta filial"},{"in":"3","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 10.0.1.0 255.255.255.252 10.0.2.1","nom":"3 ta filial"},{"in":"4","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 192.168.4.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nip route 10.0.3.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nip route 192.168.4.0 255.255.255.0 10.0.2.2\nip route 10.0.3.0 255.255.255.252 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 192.168.4.0 255.255.255.0 10.0.3.2\nip route 10.0.1.0 255.255.255.252 10.0.2.1\nR4:\nip route 192.168.1.0 255.255.255.0 10.0.3.1\nip route 192.168.2.0 255.255.255.0 10.0.3.1\nip route 192.168.3.0 255.255.255.0 10.0.3.1\nip route 10.0.1.0 255.255.255.252 10.0.3.1\nip route 10.0.2.0 255.255.255.252 10.0.3.1","nom":"4 ta filial"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1","nom":"2 个分支机构"},{"in":"3","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 10.0.1.0 255.255.255.252 10.0.2.1","nom":"3 个分支机构"},{"in":"4","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 192.168.4.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nip route 10.0.3.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nip route 192.168.4.0 255.255.255.0 10.0.2.2\nip route 10.0.3.0 255.255.255.252 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 192.168.4.0 255.255.255.0 10.0.3.2\nip route 10.0.1.0 255.255.255.252 10.0.2.1\nR4:\nip route 192.168.1.0 255.255.255.0 10.0.3.1\nip route 192.168.2.0 255.255.255.0 10.0.3.1\nip route 192.168.3.0 255.255.255.0 10.0.3.1\nip route 10.0.1.0 255.255.255.252 10.0.3.1\nip route 10.0.2.0 255.255.255.252 10.0.3.1","nom":"4 个分支机构"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 for i in range(1, k + 1):
@@ -1324,7 +1324,7 @@ for i in range(1, k + 1):
    {"q":"从 PC1 到 PC3 的 ping 结果是“.....”，而 traceroute 能到达 PC3。最可能的原因是什么？","o":["目的端一侧的路由器没有回程路由","R1 上没有路由","PC3 已关机","线缆断了"],"a":0,"e":"请求到达了——说明去程路径存在；回复没有返回——说明没有回程路径。"},
    {"q":"对于地址 10.1.5.9，会选择哪条表项：10.0.0.0/8、10.1.0.0/16、10.1.5.0/24、0.0.0.0/0？","o":["10.1.5.0/24","10.0.0.0/8","0.0.0.0/0","10.1.0.0/16"],"a":0,"e":"全部匹配；最长前缀是 /24。"},
    {"q":"对于边缘（stub）路由器，最合适的方案是什么？","o":["一条默认路由：ip route 0.0.0.0 0.0.0.0 <qo‘shni>","为每个网络单独配置一条路由","完全不配置路由","两条方向相反的默认路由"],"a":0,"e":"出口只有一个——所有流量都走那边。"},
-   {"q":"在命令 <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> 中，10.0.12.2 是什么？","o":["下一跳——相邻路由器朝向我们的接口","一台计算机的地址","R1 自己的地址","DNS server"],"a":0,"e":"下一跳位于直连网络中。"}]
+   {"q":"在命令 <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> 中，10.0.12.2 是什么？","o":["下一跳——相邻路由器朝向我们的接口","一台计算机的地址","R1 自己的地址","DNS 服务器"],"a":0,"e":"下一跳位于直连网络中。"}]
   </script></div>
 </section>
 
@@ -1561,7 +1561,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1575,7 +1575,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1707,7 +1707,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

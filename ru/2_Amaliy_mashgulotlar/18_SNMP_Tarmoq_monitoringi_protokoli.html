@@ -671,11 +671,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"SNMP","d":"Simple Network Management Protocol — протокол наблюдения и управления сетевыми устройствами. Прикладной уровень, UDP: агент — порт 161, менеджер, принимающий trap, — порт 162."},
    {"t":"Менеджер (NMS)","d":"Система мониторинга: запрашивает данные у устройств, принимает trap, выводит графики и оповещения."},
-   {"t":"Agent","d":"Программа внутри устройства (маршрутизатора, коммутатора, принтера, сервера): отвечает на запросы и отправляет trap."},
-   {"t":"MIB (Management Information Base)","d":"«Словарь» объектов, которые можно получить от устройства: описаны имя, OID, тип и смысл каждого объекта."},
-   {"t":"OID (Object Identifier)","d":"Числовой адрес объекта в дереве, например <code>1.3.6.1.2.1.1.3.0</code> — sysUpTime."},
-   {"t":"Trap","d":"Сообщение о событии, которое агент сам (без запроса) отправляет менеджеру: linkDown, coldStart и т. д. Подтверждение не ожидается."},
-   {"t":"Community string","d":"«Пароль» в SNMPv1/v2c: обычно <code>public</code> (чтение) и <code>private</code> (запись). Передаётся открытым текстом!"},
+   {"t":"Агент (Agent)","d":"Программа внутри устройства (маршрутизатора, коммутатора, принтера, сервера): отвечает на запросы и отправляет trap."},
+   {"t":"База управляющей информации (MIB, Management Information Base)","d":"«Словарь» объектов, которые можно получить от устройства: описаны имя, OID, тип и смысл каждого объекта."},
+   {"t":"Идентификатор объекта (OID, Object Identifier)","d":"Числовой адрес объекта в дереве, например <code>1.3.6.1.2.1.1.3.0</code> — sysUpTime."},
+   {"t":"Трап (Trap)","d":"Сообщение о событии, которое агент сам (без запроса) отправляет менеджеру: linkDown, coldStart и т. д. Подтверждение не ожидается."},
+   {"t":"Строка сообщества (Community string)","d":"«Пароль» в SNMPv1/v2c: обычно <code>public</code> (чтение) и <code>private</code> (запись). Передаётся открытым текстом!"},
    {"t":"Счётчик (counter)","d":"Число, которое только растёт (например, ifInOctets — принятые байты). Достигнув максимума, начинается заново с 0 (wrap)."}
   ]
   </script></div>
@@ -879,7 +879,7 @@ nomlar = {"1.3.6.1.2.1.1.1": "sysDescr", "1.3.6.1.2.1.1.3": "sysUpTime", "1.3.6.
           "1.3.6.1.2.1.2.2.1.2": "ifDescr", "1.3.6.1.2.1.2.2.1.8": "ifOperStatus",
           "1.3.6.1.2.1.2.2.1.10": "ifInOctets", "1.3.6.1.2.1.2.2.1.16": "ifOutOctets", "1.3.6.1.4.1": "enterprises"}
   </script>
-  <script type="application/json" class="testlar">[{"in":"1.3.6.1.2.1.2.2.1.10.3","out":"ifInOctets.3"},{"in":".1.3.6.1.2.1.1.5.0","out":"sysName.0","nom":"boshida nuqta"},{"in":"1.3.6.1.2.1.2.2.1.16.12","out":"ifOutOctets.12"},{"in":"1.3.6.1.2.1.2.2.1.1.3","out":"1.3.6.1.2.1.2.2.1.1.3","nom":"1.1 — 10 emas!"},{"in":"1.3.6.1.4.1.9.2.1.58.0","out":"enterprises.9.2.1.58.0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1.3.6.1.2.1.2.2.1.10.3","out":"ifInOctets.3"},{"in":".1.3.6.1.2.1.1.5.0","out":"sysName.0","nom":"точка в начале"},{"in":"1.3.6.1.2.1.2.2.1.16.12","out":"ifOutOctets.12"},{"in":"1.3.6.1.2.1.2.2.1.1.3","out":"1.3.6.1.2.1.2.2.1.1.3","nom":"1.1 — это не 10!"},{"in":"1.3.6.1.4.1.9.2.1.58.0","out":"enterprises.9.2.1.58.0"}]</script>
   <script type="text/plain" class="yechim">
 oid = input().strip().lstrip(".")
 nomlar = {"1.3.6.1.2.1.1.1": "sysDescr", "1.3.6.1.2.1.1.3": "sysUpTime", "1.3.6.1.2.1.1.5": "sysName",
@@ -896,7 +896,7 @@ print(nomlar[eng] + oid[len(eng):] if eng else oid)
   <script type="text/plain" class="kod">
 t = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"93784512","out":"10 kun, 20:30:45"},{"in":"0","out":"0 kun, 00:00:00"},{"in":"8640000","out":"1 kun, 00:00:00"},{"in":"359999","out":"0 kun, 00:59:59"},{"in":"4294967295","out":"497 kun, 02:27:52","nom":"maksimal qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"93784512","out":"10 kun, 20:30:45"},{"in":"0","out":"0 kun, 00:00:00"},{"in":"8640000","out":"1 kun, 00:00:00"},{"in":"359999","out":"0 kun, 00:59:59"},{"in":"4294967295","out":"497 kun, 02:27:52","nom":"максимальное значение"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input()) // 100
 kun, t = divmod(t, 86400)
@@ -928,7 +928,7 @@ print(f"Tezlik: {bps / 1e6:.2f} Mbit/s, yuklama: {bps / speed * 100:.2f}%")
 n = int(input())
 nom, holat = {}, {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nIF-MIB::ifDescr.1 = STRING: Gi0/1\nIF-MIB::ifDescr.2 = STRING: Gi0/2\nIF-MIB::ifDescr.3 = STRING: Gi0/3\nIF-MIB::ifOperStatus.1 = INTEGER: up(1)\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)","out":"2 Gi0/2: down\nIshlamayotgan: 1/3"},{"in":"6\nIF-MIB::ifOperStatus.10 = INTEGER: down(2)\nIF-MIB::ifDescr.10 = STRING: Fa0/10\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifDescr.2 = STRING: Fa0/2\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)\nIF-MIB::ifDescr.3 = STRING: Fa0/3","out":"2 Fa0/2: down\n10 Fa0/10: down\nIshlamayotgan: 2/3","nom":"raqamli tartib (2, keyin 10)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nIF-MIB::ifDescr.1 = STRING: Gi0/1\nIF-MIB::ifDescr.2 = STRING: Gi0/2\nIF-MIB::ifDescr.3 = STRING: Gi0/3\nIF-MIB::ifOperStatus.1 = INTEGER: up(1)\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)","out":"2 Gi0/2: down\nIshlamayotgan: 1/3"},{"in":"6\nIF-MIB::ifOperStatus.10 = INTEGER: down(2)\nIF-MIB::ifDescr.10 = STRING: Fa0/10\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifDescr.2 = STRING: Fa0/2\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)\nIF-MIB::ifDescr.3 = STRING: Fa0/3","out":"2 Fa0/2: down\n10 Fa0/10: down\nIshlamayotgan: 2/3","nom":"числовой порядок (2, затем 10)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 nom, holat = {}, {}
@@ -953,7 +953,7 @@ n = int(input())
 oidlar = [input().strip() for _ in range(n)]
 q = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n1.3.6.1.2.1.2.2.1.10.10\n1.3.6.1.2.1.2.2.1.10.2\n1.3.6.1.2.1.2.2.1.16.1\n1.3.6.1.2.1.2.2.1.10.1\n1.3.6.1.2.1.2.2.1.10.2","out":"1.3.6.1.2.1.2.2.1.10.10","nom":"2 dan keyin 10"},{"in":"3\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.3.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1","out":"1.3.6.1.2.1.1.1.0","nom":"oraliq tugundan birinchi barg"},{"in":"2\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1.5.0","out":"endOfMibView"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n1.3.6.1.2.1.2.2.1.10.10\n1.3.6.1.2.1.2.2.1.10.2\n1.3.6.1.2.1.2.2.1.16.1\n1.3.6.1.2.1.2.2.1.10.1\n1.3.6.1.2.1.2.2.1.10.2","out":"1.3.6.1.2.1.2.2.1.10.10","nom":"после 2 идёт 10"},{"in":"3\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.3.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1","out":"1.3.6.1.2.1.1.1.0","nom":"первый лист от промежуточного узла"},{"in":"2\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1.5.0","out":"endOfMibView"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 oidlar = [input().strip() for _ in range(n)]
@@ -969,7 +969,7 @@ print(min(katta, key=k) if katta else "endOfMibView")
 chegara = int(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"80\n7\n85\n90\n70\n81\n82\n95\n99","out":"ALERT: o‘lchov 6"},{"in":"80\n3\n80\n80\n80","out":"Normal","nom":"teng — oshmagan"},{"in":"50\n7\n60\n60\n60\n60\n60\n60\n10","out":"ALERT: o‘lchov 3\nALERT: o‘lchov 6","nom":"hisob nolga tushadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"80\n7\n85\n90\n70\n81\n82\n95\n99","out":"ALERT: o‘lchov 6"},{"in":"80\n3\n80\n80\n80","out":"Normal","nom":"равно — не превышено"},{"in":"50\n7\n60\n60\n60\n60\n60\n60\n10","out":"ALERT: o‘lchov 3\nALERT: o‘lchov 6","nom":"счётчик обнуляется"}]</script>
   <script type="text/plain" class="yechim">
 chegara = int(input())
 n = int(input())
@@ -1053,7 +1053,7 @@ for _ in range(n):
     mib[oid] = (tur, qiymat)
 ildiz = input().strip()
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n1.3.6.1.2.1.1.5.0 STRING KAFEDRA-SW1\n1.3.6.1.2.1.2.1.0 INTEGER 3\n1.3.6.1.2.1.1.1.0 STRING Cisco IOS C2960\n1.3.6.1.2.1.1.3.0 Timeticks 93784512\n1.3.6.1.2.1.1.6.0 STRING 3-bino, 214-xona\n1.3.6.1.4.1.9.1.0 INTEGER 7\n1.3.6.1.2.1.1","out":".1.3.6.1.2.1.1.1.0 = STRING: Cisco IOS C2960\n.1.3.6.1.2.1.1.3.0 = Timeticks: 93784512\n.1.3.6.1.2.1.1.5.0 = STRING: KAFEDRA-SW1\n.1.3.6.1.2.1.1.6.0 = STRING: 3-bino, 214-xona\nSo‘rovlar: 5"},{"in":"4\n1.3.6.1.2.1.2.2.1.8.10 INTEGER down(2)\n1.3.6.1.2.1.2.2.1.8.2 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.10.1 Counter32 555\n1.3.6.1.2.1.2.2.1.8.1 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.8","out":".1.3.6.1.2.1.2.2.1.8.1 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.2 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.10 = INTEGER: down(2)\nSo‘rovlar: 4","nom":"raqamli tartib, 8.x va 10.x"},{"in":"2\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.1.5.0 STRING B\n1.3.6.1.2.1.1.5","out":".1.3.6.1.2.1.1.5.0 = STRING: B\nSo‘rovlar: 2","nom":"oxirgi obyekt — endOfMibView"},{"in":"1\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.25","out":"So‘rovlar: 1","nom":"bo‘sh subdaraxt"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n1.3.6.1.2.1.1.5.0 STRING KAFEDRA-SW1\n1.3.6.1.2.1.2.1.0 INTEGER 3\n1.3.6.1.2.1.1.1.0 STRING Cisco IOS C2960\n1.3.6.1.2.1.1.3.0 Timeticks 93784512\n1.3.6.1.2.1.1.6.0 STRING 3-bino, 214-xona\n1.3.6.1.4.1.9.1.0 INTEGER 7\n1.3.6.1.2.1.1","out":".1.3.6.1.2.1.1.1.0 = STRING: Cisco IOS C2960\n.1.3.6.1.2.1.1.3.0 = Timeticks: 93784512\n.1.3.6.1.2.1.1.5.0 = STRING: KAFEDRA-SW1\n.1.3.6.1.2.1.1.6.0 = STRING: 3-bino, 214-xona\nSo‘rovlar: 5"},{"in":"4\n1.3.6.1.2.1.2.2.1.8.10 INTEGER down(2)\n1.3.6.1.2.1.2.2.1.8.2 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.10.1 Counter32 555\n1.3.6.1.2.1.2.2.1.8.1 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.8","out":".1.3.6.1.2.1.2.2.1.8.1 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.2 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.10 = INTEGER: down(2)\nSo‘rovlar: 4","nom":"числовой порядок, 8.x и 10.x"},{"in":"2\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.1.5.0 STRING B\n1.3.6.1.2.1.1.5","out":".1.3.6.1.2.1.1.5.0 = STRING: B\nSo‘rovlar: 2","nom":"последний объект — endOfMibView"},{"in":"1\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.25","out":"So‘rovlar: 1","nom":"пустое поддерево"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 mib = {}
@@ -1089,7 +1089,7 @@ print("So‘rovlar:", sorov)
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"На какой порт менеджера отправляются trap?","o":["UDP 162","UDP 161","TCP 161","TCP 22"],"a":0,"e":"Запросы — на порт 161 агента, trap — на порт 162 менеджера."},
    {"q":"В каком OID находятся стандартные объекты управления (mib-2)?","o":["1.3.6.1.2.1","1.3.6.1.4.1","1.3.6.1.6","1.2.840"],"a":0,"e":"1.3.6.1.4.1 — enterprises (производители)."},
-   {"q":"На какой операции основан snmpwalk?","o":["GetNext (и GetBulk в v2c)","Set","Trap","Inform"],"a":0,"e":"Walk — это последовательные запросы «дай следующий»."},
+   {"q":"На какой операции основан snmpwalk?","o":["GetNext (и GetBulk в v2c)","Set","Трап (Trap)","Inform"],"a":0,"e":"Walk — это последовательные запросы «дай следующий»."},
    {"q":"Какая версия SNMP использует шифрование?","o":["SNMPv3 (authPriv)","SNMPv1","SNMPv2c","Никакая"],"a":0,"e":"v1/v2c — community открытым текстом."},
    {"q":"ifInOctets вырос на 37 500 000 за 300 с. Средняя скорость?","o":["1 Мбит/с","125 кбит/с","37,5 Мбит/с","300 Мбит/с"],"a":0,"e":"37 500 000 × 8 / 300 = 1 000 000 бит/с."}]
   </script></div>
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

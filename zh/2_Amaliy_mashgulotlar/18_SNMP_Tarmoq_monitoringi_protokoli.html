@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/18_SNMP_Tarmoq_monitoringi_protokoli.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "net", "title": "SNMP——网络监控协议", "lead": "大学网络里有数百台交换机、路由器、打印机和服务器。管理员怎么知道哪个端口“断了”、哪条链路负载达到了 90%、哪台打印机缺纸了？他不会逐台设备去查看——他通过 <b>SNMP</b> 来询问，设备自己也会发出“信号”。今天你将了解 SNMP 的架构、MIB 和 OID 树，学会读懂 snmpwalk 的结果，并用 Python 编写计算链路负载的监控程序。", "duration": "2 个学时（80 分钟）", "goals": ["说明 SNMP 的架构（管理者、代理、MIB）以及 UDP 161/162 端口的作用", "区分 SNMP 的各种操作（Get、GetNext、GetBulk、Set、Response、Trap、Inform）", "读懂 OID 树，并找到 1.3.6.1.2.1（mib-2）下的主要对象（sysDescr、sysUpTime、ifTable）", "从安全性角度比较 SNMPv1、v2c 和 v3", "读懂 snmpget/snmpwalk 的结果，并判断接口的状态和负载", "编写 Python 程序，根据计数器的值计算链路负载，并沿着 OID “遍历”"], "plan": ["SNMP——网络监控协议"], "file": "18_SNMP_Tarmoq_monitoringi_protokoli.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "net", "title": "SNMP——网络监控协议", "lead": "大学网络里有数百台交换机、路由器、打印机和服务器。管理员怎么知道哪个端口“断了”、哪条链路负载达到了 90%、哪台打印机缺纸了？他不会逐台设备去查看——他通过 <b>SNMP</b> 来询问，设备自己也会发出“信号”。今天你将了解 SNMP 的架构、MIB 和 OID 树，学会读懂 snmpwalk 的结果，并用 Python 编写计算链路负载的监控程序。", "duration": "2课时（80分钟）", "goals": ["说明 SNMP 的架构（管理者、代理、MIB）以及 UDP 161/162 端口的作用", "区分 SNMP 的各种操作（Get、GetNext、GetBulk、Set、Response、Trap、Inform）", "读懂 OID 树，并找到 1.3.6.1.2.1（mib-2）下的主要对象（sysDescr、sysUpTime、ifTable）", "从安全性角度比较 SNMPv1、v2c 和 v3", "读懂 snmpget/snmpwalk 的结果，并判断接口的状态和负载", "编写 Python 程序，根据计数器的值计算链路负载，并沿着 OID “遍历”"], "plan": ["SNMP——网络监控协议"], "file": "18_SNMP_Tarmoq_monitoringi_protokoli.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -671,11 +671,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"SNMP","d":"Simple Network Management Protocol（简单网络管理协议）——用于监视和管理网络设备的协议。应用层，基于 UDP：代理使用 161 端口，接收 trap 的管理者使用 162 端口。"},
    {"t":"管理者（NMS）","d":"监控系统：向设备请求数据、接收 trap，并生成图表和告警。"},
-   {"t":"Agent","d":"设备（路由器、交换机、打印机、服务器）内部的程序：响应请求并发送 trap。"},
-   {"t":"MIB (Management Information Base)","d":"可从设备获取的对象的“字典”：描述了每个对象的名称、OID、类型和含义。"},
-   {"t":"OID (Object Identifier)","d":"对象在树中的数字地址，例如 <code>1.3.6.1.2.1.1.3.0</code>——sysUpTime。"},
-   {"t":"Trap","d":"代理主动（无需请求）发送给管理者的事件消息：linkDown、coldStart 等。不期待确认。"},
-   {"t":"Community string","d":"SNMPv1/v2c 中的“密码”：通常为 <code>public</code>（只读）和 <code>private</code>（读写）。以明文传输！"},
+   {"t":"代理（Agent）","d":"设备（路由器、交换机、打印机、服务器）内部的程序：响应请求并发送 trap。"},
+   {"t":"管理信息库（MIB，Management Information Base）","d":"可从设备获取的对象的“字典”：描述了每个对象的名称、OID、类型和含义。"},
+   {"t":"对象标识符（OID，Object Identifier）","d":"对象在树中的数字地址，例如 <code>1.3.6.1.2.1.1.3.0</code>——sysUpTime。"},
+   {"t":"陷阱消息（Trap）","d":"代理主动（无需请求）发送给管理者的事件消息：linkDown、coldStart 等。不期待确认。"},
+   {"t":"团体字符串（Community string）","d":"SNMPv1/v2c 中的“密码”：通常为 <code>public</code>（只读）和 <code>private</code>（读写）。以明文传输！"},
    {"t":"计数器（counter）","d":"只会不断增大的数（例如 ifInOctets——已接收的字节数）。达到最大值后会从 0 重新开始（wrap，回绕）。"}
   ]
   </script></div>
@@ -879,7 +879,7 @@ nomlar = {"1.3.6.1.2.1.1.1": "sysDescr", "1.3.6.1.2.1.1.3": "sysUpTime", "1.3.6.
           "1.3.6.1.2.1.2.2.1.2": "ifDescr", "1.3.6.1.2.1.2.2.1.8": "ifOperStatus",
           "1.3.6.1.2.1.2.2.1.10": "ifInOctets", "1.3.6.1.2.1.2.2.1.16": "ifOutOctets", "1.3.6.1.4.1": "enterprises"}
   </script>
-  <script type="application/json" class="testlar">[{"in":"1.3.6.1.2.1.2.2.1.10.3","out":"ifInOctets.3"},{"in":".1.3.6.1.2.1.1.5.0","out":"sysName.0","nom":"boshida nuqta"},{"in":"1.3.6.1.2.1.2.2.1.16.12","out":"ifOutOctets.12"},{"in":"1.3.6.1.2.1.2.2.1.1.3","out":"1.3.6.1.2.1.2.2.1.1.3","nom":"1.1 — 10 emas!"},{"in":"1.3.6.1.4.1.9.2.1.58.0","out":"enterprises.9.2.1.58.0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1.3.6.1.2.1.2.2.1.10.3","out":"ifInOctets.3"},{"in":".1.3.6.1.2.1.1.5.0","out":"sysName.0","nom":"开头有点号"},{"in":"1.3.6.1.2.1.2.2.1.16.12","out":"ifOutOctets.12"},{"in":"1.3.6.1.2.1.2.2.1.1.3","out":"1.3.6.1.2.1.2.2.1.1.3","nom":"1.1 不是 10！"},{"in":"1.3.6.1.4.1.9.2.1.58.0","out":"enterprises.9.2.1.58.0"}]</script>
   <script type="text/plain" class="yechim">
 oid = input().strip().lstrip(".")
 nomlar = {"1.3.6.1.2.1.1.1": "sysDescr", "1.3.6.1.2.1.1.3": "sysUpTime", "1.3.6.1.2.1.1.5": "sysName",
@@ -896,7 +896,7 @@ print(nomlar[eng] + oid[len(eng):] if eng else oid)
   <script type="text/plain" class="kod">
 t = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"93784512","out":"10 kun, 20:30:45"},{"in":"0","out":"0 kun, 00:00:00"},{"in":"8640000","out":"1 kun, 00:00:00"},{"in":"359999","out":"0 kun, 00:59:59"},{"in":"4294967295","out":"497 kun, 02:27:52","nom":"maksimal qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"93784512","out":"10 kun, 20:30:45"},{"in":"0","out":"0 kun, 00:00:00"},{"in":"8640000","out":"1 kun, 00:00:00"},{"in":"359999","out":"0 kun, 00:59:59"},{"in":"4294967295","out":"497 kun, 02:27:52","nom":"最大值"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input()) // 100
 kun, t = divmod(t, 86400)
@@ -928,7 +928,7 @@ print(f"Tezlik: {bps / 1e6:.2f} Mbit/s, yuklama: {bps / speed * 100:.2f}%")
 n = int(input())
 nom, holat = {}, {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nIF-MIB::ifDescr.1 = STRING: Gi0/1\nIF-MIB::ifDescr.2 = STRING: Gi0/2\nIF-MIB::ifDescr.3 = STRING: Gi0/3\nIF-MIB::ifOperStatus.1 = INTEGER: up(1)\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)","out":"2 Gi0/2: down\nIshlamayotgan: 1/3"},{"in":"6\nIF-MIB::ifOperStatus.10 = INTEGER: down(2)\nIF-MIB::ifDescr.10 = STRING: Fa0/10\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifDescr.2 = STRING: Fa0/2\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)\nIF-MIB::ifDescr.3 = STRING: Fa0/3","out":"2 Fa0/2: down\n10 Fa0/10: down\nIshlamayotgan: 2/3","nom":"raqamli tartib (2, keyin 10)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nIF-MIB::ifDescr.1 = STRING: Gi0/1\nIF-MIB::ifDescr.2 = STRING: Gi0/2\nIF-MIB::ifDescr.3 = STRING: Gi0/3\nIF-MIB::ifOperStatus.1 = INTEGER: up(1)\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)","out":"2 Gi0/2: down\nIshlamayotgan: 1/3"},{"in":"6\nIF-MIB::ifOperStatus.10 = INTEGER: down(2)\nIF-MIB::ifDescr.10 = STRING: Fa0/10\nIF-MIB::ifOperStatus.2 = INTEGER: down(2)\nIF-MIB::ifDescr.2 = STRING: Fa0/2\nIF-MIB::ifOperStatus.3 = INTEGER: up(1)\nIF-MIB::ifDescr.3 = STRING: Fa0/3","out":"2 Fa0/2: down\n10 Fa0/10: down\nIshlamayotgan: 2/3","nom":"数值顺序（先 2，后 10）"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 nom, holat = {}, {}
@@ -953,7 +953,7 @@ n = int(input())
 oidlar = [input().strip() for _ in range(n)]
 q = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n1.3.6.1.2.1.2.2.1.10.10\n1.3.6.1.2.1.2.2.1.10.2\n1.3.6.1.2.1.2.2.1.16.1\n1.3.6.1.2.1.2.2.1.10.1\n1.3.6.1.2.1.2.2.1.10.2","out":"1.3.6.1.2.1.2.2.1.10.10","nom":"2 dan keyin 10"},{"in":"3\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.3.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1","out":"1.3.6.1.2.1.1.1.0","nom":"oraliq tugundan birinchi barg"},{"in":"2\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1.5.0","out":"endOfMibView"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n1.3.6.1.2.1.2.2.1.10.10\n1.3.6.1.2.1.2.2.1.10.2\n1.3.6.1.2.1.2.2.1.16.1\n1.3.6.1.2.1.2.2.1.10.1\n1.3.6.1.2.1.2.2.1.10.2","out":"1.3.6.1.2.1.2.2.1.10.10","nom":"2 之后是 10"},{"in":"3\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.3.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1","out":"1.3.6.1.2.1.1.1.0","nom":"中间节点下的第一个叶子"},{"in":"2\n1.3.6.1.2.1.1.1.0\n1.3.6.1.2.1.1.5.0\n1.3.6.1.2.1.1.5.0","out":"endOfMibView"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 oidlar = [input().strip() for _ in range(n)]
@@ -969,7 +969,7 @@ print(min(katta, key=k) if katta else "endOfMibView")
 chegara = int(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"80\n7\n85\n90\n70\n81\n82\n95\n99","out":"ALERT: o‘lchov 6"},{"in":"80\n3\n80\n80\n80","out":"Normal","nom":"teng — oshmagan"},{"in":"50\n7\n60\n60\n60\n60\n60\n60\n10","out":"ALERT: o‘lchov 3\nALERT: o‘lchov 6","nom":"hisob nolga tushadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"80\n7\n85\n90\n70\n81\n82\n95\n99","out":"ALERT: o‘lchov 6"},{"in":"80\n3\n80\n80\n80","out":"Normal","nom":"相等——未超过"},{"in":"50\n7\n60\n60\n60\n60\n60\n60\n10","out":"ALERT: o‘lchov 3\nALERT: o‘lchov 6","nom":"计数器归零"}]</script>
   <script type="text/plain" class="yechim">
 chegara = int(input())
 n = int(input())
@@ -1053,7 +1053,7 @@ for _ in range(n):
     mib[oid] = (tur, qiymat)
 ildiz = input().strip()
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n1.3.6.1.2.1.1.5.0 STRING KAFEDRA-SW1\n1.3.6.1.2.1.2.1.0 INTEGER 3\n1.3.6.1.2.1.1.1.0 STRING Cisco IOS C2960\n1.3.6.1.2.1.1.3.0 Timeticks 93784512\n1.3.6.1.2.1.1.6.0 STRING 3-bino, 214-xona\n1.3.6.1.4.1.9.1.0 INTEGER 7\n1.3.6.1.2.1.1","out":".1.3.6.1.2.1.1.1.0 = STRING: Cisco IOS C2960\n.1.3.6.1.2.1.1.3.0 = Timeticks: 93784512\n.1.3.6.1.2.1.1.5.0 = STRING: KAFEDRA-SW1\n.1.3.6.1.2.1.1.6.0 = STRING: 3-bino, 214-xona\nSo‘rovlar: 5"},{"in":"4\n1.3.6.1.2.1.2.2.1.8.10 INTEGER down(2)\n1.3.6.1.2.1.2.2.1.8.2 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.10.1 Counter32 555\n1.3.6.1.2.1.2.2.1.8.1 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.8","out":".1.3.6.1.2.1.2.2.1.8.1 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.2 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.10 = INTEGER: down(2)\nSo‘rovlar: 4","nom":"raqamli tartib, 8.x va 10.x"},{"in":"2\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.1.5.0 STRING B\n1.3.6.1.2.1.1.5","out":".1.3.6.1.2.1.1.5.0 = STRING: B\nSo‘rovlar: 2","nom":"oxirgi obyekt — endOfMibView"},{"in":"1\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.25","out":"So‘rovlar: 1","nom":"bo‘sh subdaraxt"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n1.3.6.1.2.1.1.5.0 STRING KAFEDRA-SW1\n1.3.6.1.2.1.2.1.0 INTEGER 3\n1.3.6.1.2.1.1.1.0 STRING Cisco IOS C2960\n1.3.6.1.2.1.1.3.0 Timeticks 93784512\n1.3.6.1.2.1.1.6.0 STRING 3-bino, 214-xona\n1.3.6.1.4.1.9.1.0 INTEGER 7\n1.3.6.1.2.1.1","out":".1.3.6.1.2.1.1.1.0 = STRING: Cisco IOS C2960\n.1.3.6.1.2.1.1.3.0 = Timeticks: 93784512\n.1.3.6.1.2.1.1.5.0 = STRING: KAFEDRA-SW1\n.1.3.6.1.2.1.1.6.0 = STRING: 3-bino, 214-xona\nSo‘rovlar: 5"},{"in":"4\n1.3.6.1.2.1.2.2.1.8.10 INTEGER down(2)\n1.3.6.1.2.1.2.2.1.8.2 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.10.1 Counter32 555\n1.3.6.1.2.1.2.2.1.8.1 INTEGER up(1)\n1.3.6.1.2.1.2.2.1.8","out":".1.3.6.1.2.1.2.2.1.8.1 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.2 = INTEGER: up(1)\n.1.3.6.1.2.1.2.2.1.8.10 = INTEGER: down(2)\nSo‘rovlar: 4","nom":"数值顺序，8.x 与 10.x"},{"in":"2\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.1.5.0 STRING B\n1.3.6.1.2.1.1.5","out":".1.3.6.1.2.1.1.5.0 = STRING: B\nSo‘rovlar: 2","nom":"最后一个对象——endOfMibView"},{"in":"1\n1.3.6.1.2.1.1.1.0 STRING A\n1.3.6.1.2.1.25","out":"So‘rovlar: 1","nom":"空子树"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 mib = {}
@@ -1089,7 +1089,7 @@ print("So‘rovlar:", sorov)
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"trap 发送到管理者的哪个端口？","o":["UDP 162","UDP 161","TCP 161","TCP 22"],"a":0,"e":"请求发往代理的 161 端口，trap 发往管理者的 162 端口。"},
    {"q":"标准管理对象（mib-2）位于哪个 OID 之下？","o":["1.3.6.1.2.1","1.3.6.1.4.1","1.3.6.1.6","1.2.840"],"a":0,"e":"1.3.6.1.4.1——enterprises（各厂商）。"},
-   {"q":"snmpwalk 基于哪种操作？","o":["GetNext（在 v2c 中还有 GetBulk）","Set","Trap","Inform"],"a":0,"e":"walk 就是一连串“给我下一个”的请求。"},
+   {"q":"snmpwalk 基于哪种操作？","o":["GetNext（在 v2c 中还有 GetBulk）","Set","陷阱消息（Trap）","Inform"],"a":0,"e":"walk 就是一连串“给我下一个”的请求。"},
    {"q":"哪个 SNMP 版本使用加密？","o":["SNMPv3（authPriv）","SNMPv1","SNMPv2c","都不使用"],"a":0,"e":"v1/v2c——community 是明文的。"},
    {"q":"ifInOctets 在 300 秒内增加了 37,500,000。平均速率是多少？","o":["1 Mbit/s","125 kbit/s","37.5 Mbit/s","300 Mbit/s"],"a":0,"e":"37,500,000 × 8 / 300 = 1,000,000 bit/s。"}]
   </script></div>
@@ -1310,7 +1310,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1324,7 +1324,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 1 次课（基础）</b>。在实践课 11–12 中你手工写下每一条路径；现在路由器之间“对话”，自己绘制地图。今天你将在模拟器中看到三种协议的思想：<b>RIP</b>——相信从邻居那里听来的消息的“传闻”式方法（Bellman–Ford），<b>OSPF</b>——掌握整张地图并计算最便宜路径的方法（Dijkstra），<b>BGP</b>——自治系统之间的“外交”。这两种算法你将自己用 Python 编写。复杂情形在实践课 14 中。", "duration": "2 个学时（80 分钟）", "goals": ["解释静态路由与动态路由的区别，以及动态协议的类型（distance vector、link-state、path vector）", "手工演算 RIP 的工作原理（跳数度量、30 秒更新、15 跳上限）以及 Bellman–Ford 更新", "逐步解释 OSPF 的链路状态思想、cost 度量和 Dijkstra 算法", "解释 BGP 在自治系统（AS）之间的作用，以及通过 AS_PATH 防止环路的机制", "通过计算说明为什么在同一网络中 RIP 和 OSPF 会选择不同的路径", "用 Python 编写 Bellman–Ford 和 Dijkstra 算法并通过测试"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 1 次课（基础）</b>。在实践课 11–12 中你手工写下每一条路径；现在路由器之间“对话”，自己绘制地图。今天你将在模拟器中看到三种协议的思想：<b>RIP</b>——相信从邻居那里听来的消息的“传闻”式方法（Bellman–Ford），<b>OSPF</b>——掌握整张地图并计算最便宜路径的方法（Dijkstra），<b>BGP</b>——自治系统之间的“外交”。这两种算法你将自己用 Python 编写。复杂情形在实践课 14 中。", "duration": "2课时（80分钟）", "goals": ["解释静态路由与动态路由的区别，以及动态协议的类型（distance vector、link-state、path vector）", "手工演算 RIP 的工作原理（跳数度量、30 秒更新、15 跳上限）以及 Bellman–Ford 更新", "逐步解释 OSPF 的链路状态思想、cost 度量和 Dijkstra 算法", "解释 BGP 在自治系统（AS）之间的作用，以及通过 AS_PATH 防止环路的机制", "通过计算说明为什么在同一网络中 RIP 和 OSPF 会选择不同的路径", "用 Python 编写 Bellman–Ford 和 Dijkstra 算法并通过测试"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -670,11 +670,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"动态路由","d":"路由器通过路由协议交换信息，自动生成路由表，并在网络变化时更新。"},
-   {"t":"Metrika","d":"路径的“代价”。在 RIP 中是跳数，在 OSPF 中是 cost（与链路速率成反比），在 BGP 中是策略和 AS_PATH。"},
+   {"t":"度量值","d":"路径的“代价”。在 RIP 中是跳数，在 OSPF 中是 cost（与链路速率成反比），在 BGP 中是策略和 AS_PATH。"},
    {"t":"Distance vector（距离矢量）","d":"路由器从邻居那里收到“哪个网络有多远”的列表，并算出自己的（Bellman–Ford）。例如：RIP。"},
    {"t":"Link-state（链路状态）","d":"每台路由器向所有人通告自己的链路；大家得到同样的地图，各自计算最短路径（Dijkstra）。例如：OSPF。"},
    {"t":"Path vector（路径矢量）","d":"随路由一起传递的还有它经过的自治系统列表（AS_PATH）。例如：BGP。"},
-   {"t":"Konvergensiya","d":"变化之后，所有路由器的路由表重新相互一致，进入稳定状态。越快越好。"},
+   {"t":"收敛","d":"变化之后，所有路由器的路由表重新相互一致，进入稳定状态。越快越好。"},
    {"t":"自治系统（AS）","d":"由同一组织（运营商、大学、公司）管理的一组网络；有自己的编号（ASN）。"},
    {"t":"IGP 和 EGP","d":"IGP——AS 内部的协议（RIP、OSPF、EIGRP）；EGP——AS 之间的协议（实际上就是 BGP）。"}
   ]
@@ -845,7 +845,7 @@ R1# show ip route rip                         <span class="tc"># R 192.168.3.0/2
         g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="22" fill="'+f+'" stroke="#0F172A" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" font-size="15" font-weight="700" text-anchor="middle" fill="'+tc+'">'+n+'</text>';
         g+='<text x="'+p[0]+'" y="'+(p[1]+40)+'" font-size="12" text-anchor="middle" fill="currentColor">'+(dist[n]===Infinity?'∞':dist[n])+'</text>'; });
       w.querySelector('.a13-ssvg').innerHTML=g;
-      var t='<tr><th>节点</th><th>距离</th><th>前驱</th><th>路径</th><th>状态</th></tr>';
+      var t='<tr><th>节点</th><th>距离</th><th>前一节点</th><th>路径</th><th>状态</th></tr>';
       NS.forEach(function(n){ var y=[],x=n; while(x){ y.unshift(x); x=prev[x]; } t+='<tr><td>'+n+'</td><td>'+(dist[n]===Infinity?'∞':dist[n])+'</td><td>'+(prev[n]||'-')+'</td><td>'+(dist[n]<Infinity?y.join(' → '):'-')+'</td><td>'+(done[n]?'doimiy':'vaqtinchalik')+'</td></tr>'; });
       w.querySelector('.a13-tab').innerHTML=t; w.querySelector('.a13-log').textContent=log;
     }
@@ -883,8 +883,8 @@ R1# show ip route ospf                                     <span class="tc"># O 
   </script></div>
 
   <div class="w-trials" data-title="在模拟器中预测"><script type="application/json">
-  [{"t":"RIP konvergensiyasi","task":"<p>在 RIP 模拟器中点击“直到收敛”。</p>","predict":{"q":"需要几个回合才稳定？","o":["1","3","6","10"],"a":1},"result":"3 raund","why":"最远的一对节点（例如 N 和 B）之间的最短路径是 3 跳；信息每回合传播一跳。"},
-   {"t":"OSPF ildizi S","task":"<p>在 Dijkstra 模拟器中把 S 设为根，并执行到结束。</p>","predict":{"q":"S → A 的最便宜路径？","o":["S → F → A（cost 101）","S → T → F → A（cost 3）","S → T → A（cost 101）","S → T → N → A（cost 21）"],"a":1},"result":"S → T → F → A，cost 3","why":"三条 1G 链路（1 + 1 + 1）比两条慢速链路便宜得多。"},
+  [{"t":"RIP konvergensiyasi","task":"<p>在 RIP 模拟器中点击“直到收敛”。</p>","predict":{"q":"需要几个回合才稳定？","o":["1","3","6","10"],"a":1},"result":"3 轮","why":"最远的一对节点（例如 N 和 B）之间的最短路径是 3 跳；信息每回合传播一跳。"},
+   {"t":"OSPF 根节点 S","task":"<p>在 Dijkstra 模拟器中把 S 设为根，并执行到结束。</p>","predict":{"q":"S → A 的最便宜路径？","o":["S → F → A（cost 101）","S → T → F → A（cost 3）","S → T → A（cost 101）","S → T → N → A（cost 21）"],"a":1},"result":"S → T → F → A，cost 3","why":"三条 1G 链路（1 + 1 + 1）比两条慢速链路便宜得多。"},
    {"t":"跳数相等","task":"<p>看一下 RIP 路由表中 A → S 的表项。</p>","predict":{"q":"从 A 到 S 有几跳？","o":["1","2","3","4"],"a":1},"result":"2 跳（经由 F 或 T）","why":"A–F–S 和 A–T–S 都是 2 跳。模拟器按字母顺序显示第一个（F）；真实的 RIP 可以把等价路径一起保留以实现负载分担。"}]
   </script></div>
 </section>
@@ -898,7 +898,7 @@ R1# show ip route ospf                                     <span class="tc"># O 
 ref = int(input())
 tezliklar = [int(x) for x in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n10 100 1000","out":"10 Mbit/s -> cost 10\n100 Mbit/s -> cost 1\n1000 Mbit/s -> cost 1","nom":"Cisco sukut (100)"},{"in":"10000\n10 100 1000 10000","out":"10 Mbit/s -> cost 1000\n100 Mbit/s -> cost 100\n1000 Mbit/s -> cost 10\n10000 Mbit/s -> cost 1","nom":"10G mos yozuv"},{"in":"1000\n2 45","out":"2 Mbit/s -> cost 500\n45 Mbit/s -> cost 22","nom":"butun qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n10 100 1000","out":"10 Mbit/s -> cost 10\n100 Mbit/s -> cost 1\n1000 Mbit/s -> cost 1","nom":"Cisco 默认值（100）"},{"in":"10000\n10 100 1000 10000","out":"10 Mbit/s -> cost 1000\n100 Mbit/s -> cost 100\n1000 Mbit/s -> cost 10\n10000 Mbit/s -> cost 1","nom":"10G 参考带宽"},{"in":"1000\n2 45","out":"2 Mbit/s -> cost 500\n45 Mbit/s -> cost 22","nom":"整数部分"}]</script>
   <script type="text/plain" class="yechim">
 ref = int(input())
 tezliklar = [int(x) for x in input().split()]
@@ -923,7 +923,7 @@ while True:
         break
     yollar.append(q)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nA T 100\nA F 1\nF T 1\nA T\nA F T","out":"A-T: 1 hop, cost 100\nA-F-T: 2 hop, cost 2\nRIP tanlaydi: A-T\nOSPF tanlaydi: A-F-T"},{"in":"4\nX Y 10\nY Z 10\nX W 1\nW Z 1\nX Y Z\nX W Z","out":"X-Y-Z: 2 hop, cost 20\nX-W-Z: 2 hop, cost 2\nRIP tanlaydi: X-Y-Z\nOSPF tanlaydi: X-W-Z","nom":"teng hop"},{"in":"2\nP Q 5\nQ R 5\nP Q R","out":"P-Q-R: 2 hop, cost 10\nRIP tanlaydi: P-Q-R\nOSPF tanlaydi: P-Q-R","nom":"yagona yo‘l"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nA T 100\nA F 1\nF T 1\nA T\nA F T","out":"A-T: 1 hop, cost 100\nA-F-T: 2 hop, cost 2\nRIP tanlaydi: A-T\nOSPF tanlaydi: A-F-T"},{"in":"4\nX Y 10\nY Z 10\nX W 1\nW Z 1\nX Y Z\nX W Z","out":"X-Y-Z: 2 hop, cost 20\nX-W-Z: 2 hop, cost 2\nRIP tanlaydi: X-Y-Z\nOSPF tanlaydi: X-W-Z","nom":"跳数相同"},{"in":"2\nP Q 5\nQ R 5\nP Q R","out":"P-Q-R: 2 hop, cost 10\nRIP tanlaydi: P-Q-R\nOSPF tanlaydi: P-Q-R","nom":"唯一路径"}]</script>
   <script type="text/plain" class="yechim">
 m = int(input())
 narx = {}
@@ -970,7 +970,7 @@ while True:
         tartib.append(prefiks)
     # halqa tekshiruvi va saqlash
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n203.0.113.0/24 200 300 500\n203.0.113.0/24 400 500\n198.51.100.0/24 200 100 600\n198.51.100.0/24 400 600 700 800","out":"203.0.113.0/24: 400 500 (uzunlik 2)\n198.51.100.0/24: 400 600 700 800 (uzunlik 4)\nRad etilgan e’lonlar: 1"},{"in":"300\n10.0.0.0/8 200 300\n10.0.0.0/8 100 200 300 400","out":"10.0.0.0/8: yo‘l yo‘q\nRad etilgan e’lonlar: 2","nom":"hammasi halqa"},{"in":"65001\n192.0.2.0/24 64512 64513\n192.0.2.0/24 64600 64700","out":"192.0.2.0/24: 64512 64513 (uzunlik 2)\nRad etilgan e’lonlar: 0","nom":"teng uzunlik — birinchisi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n203.0.113.0/24 200 300 500\n203.0.113.0/24 400 500\n198.51.100.0/24 200 100 600\n198.51.100.0/24 400 600 700 800","out":"203.0.113.0/24: 400 500 (uzunlik 2)\n198.51.100.0/24: 400 600 700 800 (uzunlik 4)\nRad etilgan e’lonlar: 1"},{"in":"300\n10.0.0.0/8 200 300\n10.0.0.0/8 100 200 300 400","out":"10.0.0.0/8: yo‘l yo‘q\nRad etilgan e’lonlar: 2","nom":"全部成环"},{"in":"65001\n192.0.2.0/24 64512 64513\n192.0.2.0/24 64600 64700","out":"192.0.2.0/24: 64512 64513 (uzunlik 2)\nRad etilgan e’lonlar: 0","nom":"长度相等时取第一个"}]</script>
   <script type="text/plain" class="yechim">
 mening = input().strip()
 elonlar = {}
@@ -1016,7 +1016,7 @@ for _ in range(m):
 jadval = {x: (0, None)}
 # 1) qo‘shnilarning o‘zi; 2) vektorlar orqali — Bellman–Ford
   </script>
-  <script type="application/json" class="testlar">[{"in":"X\n2\nB 1\nC 4\n4\nB Y 6\nB Z 2\nC Y 1\nC Z 5","out":"B: 1 via B\nC: 4 via C\nX: 0 (o‘zi)\nY: 5 via C\nZ: 3 via B","nom":"darsdagi misol"},{"in":"A\n2\nB 1\nC 1\n2\nB C 1\nC B 1","out":"A: 0 (o‘zi)\nB: 1 via B\nC: 1 via C","nom":"qo‘shnilar o‘zaro"},{"in":"R\n2\nP 5\nQ 1\n3\nQ P 1\nP D 1\nQ D 9","out":"D: 6 via P\nP: 2 via Q\nQ: 1 via Q\nR: 0 (o‘zi)","nom":"qo‘shniga aylanma yo‘l arzon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"X\n2\nB 1\nC 4\n4\nB Y 6\nB Z 2\nC Y 1\nC Z 5","out":"B: 1 via B\nC: 4 via C\nX: 0 (o‘zi)\nY: 5 via C\nZ: 3 via B","nom":"课堂示例"},{"in":"A\n2\nB 1\nC 1\n2\nB C 1\nC B 1","out":"A: 0 (o‘zi)\nB: 1 via B\nC: 1 via C","nom":"邻居互连"},{"in":"R\n2\nP 5\nQ 1\n3\nQ P 1\nP D 1\nQ D 9","out":"D: 6 via P\nP: 2 via Q\nQ: 1 via Q\nR: 0 (o‘zi)","nom":"经邻居绕行代价更低"}]</script>
   <script type="text/plain" class="yechim">
 x = input().strip()
 k = int(input())
@@ -1062,7 +1062,7 @@ jadval = {r: {r: (0, None)} for r in qoshni}
 raund = 0
 # while True: yangi jadvallarni hisoblang; o‘zgarmasa — to‘xtang
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nA B\nB C\nC D\nA","out":"Konvergensiya: 3 raund\nB: 1 hop via B\nC: 2 hop via B\nD: 3 hop via B","nom":"zanjir"},{"in":"8\nA T\nA F\nF T\nA N\nN T\nT S\nF S\nS B\nA","out":"Konvergensiya: 3 raund\nB: 3 hop via F\nF: 1 hop via F\nN: 1 hop via N\nS: 2 hop via F\nT: 1 hop via T","nom":"darsdagi magistral"},{"in":"3\nX Y\nY Z\nZ X\nY","out":"Konvergensiya: 1 raund\nX: 1 hop via X\nZ: 1 hop via Z","nom":"uchburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nA B\nB C\nC D\nA","out":"Konvergensiya: 3 raund\nB: 1 hop via B\nC: 2 hop via B\nD: 3 hop via B","nom":"链状"},{"in":"8\nA T\nA F\nF T\nA N\nN T\nT S\nF S\nS B\nA","out":"Konvergensiya: 3 raund\nB: 3 hop via F\nF: 1 hop via F\nN: 1 hop via N\nS: 2 hop via F\nT: 1 hop via T","nom":"课中的主干网"},{"in":"3\nX Y\nY Z\nZ X\nY","out":"Konvergensiya: 1 raund\nX: 1 hop via X\nZ: 1 hop via Z","nom":"三角形"}]</script>
   <script type="text/plain" class="yechim">
 m = int(input())
 qoshni = {}
@@ -1111,7 +1111,7 @@ eng = {}                       # tugun -> (cost, yo‘l)
 navbat = [(0, [s])]
 # while navbat: ... heapq.heappop / heappush
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: cost 13, yo‘l A -> F -> T -> S -> B\nF: cost 1, yo‘l A -> F\nN: cost 10, yo‘l A -> N\nS: cost 3, yo‘l A -> F -> T -> S\nT: cost 2, yo‘l A -> F -> T","nom":"darsdagi magistral"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: cost 5, yo‘l X -> Y\nZ: cost 10, yo‘l X -> Y -> Z"},{"in":"3\nP Q 1\nQ R 2\nS T 1\nP","out":"Q: cost 1, yo‘l P -> Q\nR: cost 3, yo‘l P -> Q -> R\nS: yetib bo‘lmaydi\nT: yetib bo‘lmaydi","nom":"bog‘lanmagan qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: cost 13, yo‘l A -> F -> T -> S -> B\nF: cost 1, yo‘l A -> F\nN: cost 10, yo‘l A -> N\nS: cost 3, yo‘l A -> F -> T -> S\nT: cost 2, yo‘l A -> F -> T","nom":"课中的主干网"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: cost 5, yo‘l X -> Y\nZ: cost 10, yo‘l X -> Y -> Z"},{"in":"3\nP Q 1\nQ R 2\nS T 1\nP","out":"Q: cost 1, yo‘l P -> Q\nR: cost 3, yo‘l P -> Q -> R\nS: yetib bo‘lmaydi\nT: yetib bo‘lmaydi","nom":"不连通部分"}]</script>
   <script type="text/plain" class="yechim">
 import heapq
 
@@ -1192,7 +1192,7 @@ def yechish(vazn):
     # natija: {tugun: (masofa, birinchi_qo‘shni)}
     pass
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: RIP -> F (3 hop) | OSPF -> F (cost 13)\nF: RIP -> F (1 hop) | OSPF -> F (cost 1)\nN: RIP -> N (1 hop) | OSPF -> N (cost 10)\nS: RIP -> F (2 hop) | OSPF -> F (cost 3)\nT: RIP -> T (1 hop) | OSPF -> F (cost 2) *","nom":"magistral, ildiz A"},{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nS","out":"A: RIP -> F (2 hop) | OSPF -> T (cost 3) *\nB: RIP -> B (1 hop) | OSPF -> B (cost 10)\nF: RIP -> F (1 hop) | OSPF -> T (cost 2) *\nN: RIP -> T (2 hop) | OSPF -> T (cost 11)\nT: RIP -> T (1 hop) | OSPF -> T (cost 1)","nom":"magistral, ildiz S"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: RIP -> Y (1 hop) | OSPF -> Y (cost 5)\nZ: RIP -> Z (1 hop) | OSPF -> Y (cost 10) *","nom":"uchburchak"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: RIP -> F (3 hop) | OSPF -> F (cost 13)\nF: RIP -> F (1 hop) | OSPF -> F (cost 1)\nN: RIP -> N (1 hop) | OSPF -> N (cost 10)\nS: RIP -> F (2 hop) | OSPF -> F (cost 3)\nT: RIP -> T (1 hop) | OSPF -> F (cost 2) *","nom":"主干网，根为 A"},{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nS","out":"A: RIP -> F (2 hop) | OSPF -> T (cost 3) *\nB: RIP -> B (1 hop) | OSPF -> B (cost 10)\nF: RIP -> F (1 hop) | OSPF -> T (cost 2) *\nN: RIP -> T (2 hop) | OSPF -> T (cost 11)\nT: RIP -> T (1 hop) | OSPF -> T (cost 1)","nom":"主干网，根为 S"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: RIP -> Y (1 hop) | OSPF -> Y (cost 5)\nZ: RIP -> Z (1 hop) | OSPF -> Y (cost 10) *","nom":"三角形"}]</script>
     <script type="text/plain" class="yechim">
 import heapq
 
@@ -1474,7 +1474,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1488,7 +1488,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1620,7 +1620,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

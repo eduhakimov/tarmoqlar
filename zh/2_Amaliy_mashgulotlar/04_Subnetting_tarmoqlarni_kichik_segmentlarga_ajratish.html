@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "在实践课 3 中我们把网络划分成了 <b>相等</b> 的几份。但现实中各部门的大小并不相等：图书馆 Wi-Fi 需要 300 个地址，而路由器之间的链路只需要 2 个。这是 <b>子网划分的第 2 次课</b>：不同大小的子网（<b>VLSM</b>）、大学楼宇的真实地址规划、点对点链路（/30、/31）、在 Cisco 风格的路由器控制台中配置接口，以及排查掩码错误、网关错误、子网重叠等故障。", "duration": "2 个学时（80 分钟）", "goals": ["解释 FLSM 和 VLSM 的区别，并通过计算说明 VLSM 如何节省地址", "按照“从最大的开始”的规则，根据需求清单制定 VLSM 规划", "为点对点链路使用 /30 和 /31 子网", "按 VLSM 规划为路由器接口配置地址，并读懂 show ip interface brief 和 show ip route 的输出", "发现这些错误：掩码错误、网关在另一个子网、把网络/广播地址分给主机、子网重叠", "用 Python 程序自动完成 VLSM 的规划和检查"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "在实践课 3 中我们把网络划分成了 <b>相等</b> 的几份。但现实中各部门的大小并不相等：图书馆 Wi-Fi 需要 300 个地址，而路由器之间的链路只需要 2 个。这是 <b>子网划分的第 2 次课</b>：不同大小的子网（<b>VLSM</b>）、大学楼宇的真实地址规划、点对点链路（/30、/31）、在 Cisco 风格的路由器控制台中配置接口，以及排查掩码错误、网关错误、子网重叠等故障。", "duration": "2课时（80分钟）", "goals": ["解释 FLSM 和 VLSM 的区别，并通过计算说明 VLSM 如何节省地址", "按照“从最大的开始”的规则，根据需求清单制定 VLSM 规划", "为点对点链路使用 /30 和 /31 子网", "按 VLSM 规划为路由器接口配置地址，并读懂 show ip interface brief 和 show ip route 的输出", "发现这些错误：掩码错误、网关在另一个子网、把网络/广播地址分给主机、子网重叠", "用 Python 程序自动完成 VLSM 的规划和检查"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -787,7 +787,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         used+=blk; waste+=blk-2-r.h; if(gap>0) waste+=0; cur=start+blk;
       });
       var free=end-cur;
-      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: 部分需求放不下。</span> ':':ik-ok: 所有需求都已放置。')+'已分配给各块：<b>'+used+'</b> / '+size+' 个地址；块内浪费：<b>'+waste+'</b>；末尾空闲：<b>'+free+'</b> 个地址'+(free>0?'（第一个空闲地址 '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' 灰色条纹部分是因为顺序被打乱而在“对齐”时被跳过的地址。':'');
+      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: 部分需求放不下。</span> ':':ik-ok: 所有需求都已放置。')+'已分配给各块：<b>'+used+'</b> / '+size+' 个地址；块内浪费：<b>'+waste+'</b>；末尾空闲：<b>'+free+'</b> 地址'+(free>0?'（第一个空闲地址 '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' 灰色条纹部分是因为顺序被打乱而在“对齐”时被跳过的地址。':'');
     }
     w.querySelector('.a04-go').addEventListener('click',run);
     w.querySelector('.a04-sort').addEventListener('change',run);
@@ -911,7 +911,7 @@ ADU-R1(config-if)# exit</pre></div>
         if(!e.length) ok++;
         li+='<li>'+(e.length?':ik-xato: ':':ik-ok: ')+'<b>'+NAMES[k]+'</b> — '+(e.length?e.join('; '):'配置正确')+'</li>'; });
       c.style.display='block';
-      c.innerHTML='<b>结果：'+ok+' / 4</b><ul style="margin:6px 0 0">'+li+'</ul>'+(ok===4?'<p style="margin:6px 0 0">:ik-tabrik: 太棒了！现在执行 <code>show ip route</code>——检查 4 个“C”（connected）网络是否与表 4.2 完全一致。</p>':'');
+      c.innerHTML='<b>结果： '+ok+' / 4</b><ul style="margin:6px 0 0">'+li+'</ul>'+(ok===4?'<p style="margin:6px 0 0">:ik-tabrik: 太棒了！现在执行 <code>show ip route</code>——检查 4 个“C”（connected）网络是否与表 4.2 完全一致。</p>':'');
     });
     reset();
   })();
@@ -940,7 +940,7 @@ Request timed out.</pre></div>
   [{"t":"情形 1：ping 连网关都不通","task":"<p>IP 10.20.2.170，掩码 255.255.255.224，网关 10.20.2.129。按规划，教研室的网络是 10.20.2.128/26。</p>","predict":{"q":"原因是什么？","o":["掩码错误：用 /27 时计算机认为自己在 10.20.2.160/27，而网关却在另一个子网","规划中的网关地址有误","线缆断了","没有 DNS 服务器"],"a":0},"result":"掩码应该是 /26（255.255.255.192）","why":"如果按 /27（块大小 32）计算 170：子网为 160–191。网关 .129 位于 128–159。计算机认为网关“在另一个网络里”，因此够不到它。","more":"“Destination host unreachable”——这条回复是计算机自己（10.20.2.170）返回的：它不知道该把数据包发往哪里。"},
    {"t":"情形 2：Windows 不接受这个地址","task":"<p>IP 10.20.2.223/27，网关 10.20.2.193。</p>","predict":{"q":"为什么是“invalid”？","o":["10.20.2.223 是子网 10.20.2.192/27 的广播地址","网关错误","不存在 /27 掩码","IP 已被占用"],"a":0},"result":"不能把广播地址分给主机","why":"192 + 32 − 1 = 223——广播地址。教务处可用的主机：.194 – .222（.193 是网关）。","more":"路由器对这样的地址同样会回应“Bad mask … for address”——可以在控制台中试一试。"},
    {"t":"情形 3：ping 不通另一个部门","task":"<p>机房里的计算机 10.20.2.77/25 在 ping 教研室里的 10.20.2.150。两者的设置都正确，路由器上的接口也都是 up。</p>","predict":{"q":"最可能的原因是什么？","o":["子网划分错误——两个地址在同一个子网","接收方计算机上的防火墙（firewall）阻止了 ICMP，或者计算机已关机","两个地址相同","/25 掩码无法工作"],"a":1},"result":"子网划分是正确的——问题出在别处","why":"10.20.2.77 在 10.20.2.0/25 中，10.20.2.150 在 10.20.2.128/26 中：是不同的子网，数据包正确地经网关发出。“Request timed out”表示没有收到回复：最常见的原因是 Windows 防火墙或设备已关机。","more":"顺序：先 ping 自己的网关，再 ping 对方的网关，最后 ping 设备本身——这样用“分段排查”的办法就能找到问题出在哪里。"},
-   {"t":"情形 4：路由器控制台中的错误","task":"<p>管理员在 R1 的 G0/2 上输入了 <code>ip address 10.20.2.200 255.255.255.128</code>（G0/1 上已经有教研室的网关 10.20.2.129/26）。</p>","predict":{"q":"路由器会说什么？","o":["接受","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","不报任何信息，但无法工作"],"a":1},"result":"重叠错误","why":"/25 与 10.20.2.200 → 10.20.2.128/25（128–255）——该块包含教研室的子网 10.20.2.128/26（G0/1），即二者重叠。路由器不会把同一个子网分给两个接口。","more":"在控制台中试一试：先给 G0/1 配 10.20.2.129/26，然后在 G0/2 上输入这条错误的命令。"}]
+   {"t":"情形 4：路由器控制台中的错误","task":"<p>管理员在 R1 的 G0/2 上输入了 <code>ip address 10.20.2.200 255.255.255.128</code>（G0/1 上已经有教研室的网关 10.20.2.129/26）。</p>","predict":{"q":"路由器会说什么？","o":["接受输入","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","不报任何信息，但无法工作"],"a":1},"result":"重叠错误","why":"/25 与 10.20.2.200 → 10.20.2.128/25（128–255）——该块包含教研室的子网 10.20.2.128/26（G0/1），即二者重叠。路由器不会把同一个子网分给两个接口。","more":"在控制台中试一试：先给 G0/1 配 10.20.2.129/26，然后在 G0/2 上输入这条错误的命令。"}]
   </script></div>
 </section>
 
@@ -952,7 +952,7 @@ Request timed out.</pre></div>
   <script type="text/plain" class="kod">
 talablar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"chegaralar"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"边界值"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
   <script type="text/plain" class="yechim">
 talablar = list(map(int, input().split()))
 natija = []
@@ -974,7 +974,7 @@ for i in range(n):
     nom, h = input().split()
     talablar.append((nom, int(h)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"universitet rejasi"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"tartibsiz kiritish"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"teng talablar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"大学的规划"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"乱序输入"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"需求相同"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 asos = ipaddress.ip_network(input().strip())
@@ -1010,7 +1010,7 @@ import ipaddress
 a = ipaddress.ip_network(input().strip(), strict=False)
 b = ipaddress.ip_network(input().strip(), strict=False)
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"biri ikkinchisi ichida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"一个包含在另一个内"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.ip_network(input().strip(), strict=False)
@@ -1024,7 +1024,7 @@ import ipaddress
 xost = ipaddress.ip_interface(input().strip())
 shlyuz = ipaddress.ip_address(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"1-holat"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"2-holat"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"情形 1"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"情形 2"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 xost = ipaddress.ip_interface(input().strip())
@@ -1069,7 +1069,7 @@ blok = ipaddress.ip_network(input().strip())
 k = int(input())
 p = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"/29 da faqat 2 ta /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"/29 中只有 2 个 /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 blok = ipaddress.ip_network(input().strip())
@@ -1147,7 +1147,7 @@ for nom, H in t:
     print(f"{nom}: {ipaddress.ip_network((cur, 32 - h))}")
     cur += 2 ** h + 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62 — /26 chegarasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62——/26 的上限"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 asos = ipaddress.ip_network(input().strip())
@@ -1452,7 +1452,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1466,7 +1466,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1598,7 +1598,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

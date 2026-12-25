@@ -671,8 +671,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Транспортный уровень","d":"Доставляет данные от <b>процесса</b> (приложения) на одном компьютере к процессу на другом компьютере. Основные протоколы — TCP и UDP."},
-   {"t":"TCP (Transmission Control Protocol)","d":"Ориентированный на соединение, надёжный протокол потока байтов, сохраняющий порядок."},
-   {"t":"UDP (User Datagram Protocol)","d":"Датаграммный протокол без установления соединения, без гарантии надёжности, с минимальным заголовком (8 байт)."},
+   {"t":"Протокол управления передачей (TCP, Transmission Control Protocol)","d":"Ориентированный на соединение, надёжный протокол потока байтов, сохраняющий порядок."},
+   {"t":"Протокол пользовательских датаграмм (UDP, User Datagram Protocol)","d":"Датаграммный протокол без установления соединения, без гарантии надёжности, с минимальным заголовком (8 байт)."},
    {"t":"Сегмент / датаграмма","d":"Единица данных TCP — сегмент, UDP — датаграмма. И то и другое помещается внутрь IP-пакета."},
    {"t":"Трёхэтапное рукопожатие (3-way handshake)","d":"Установление TCP-соединения: SYN → SYN-ACK → ACK."},
    {"t":"Порядковый номер (seq)","d":"Номер первого байта сегмента в потоке. Начальное значение (ISN) выбирается случайно."},
@@ -806,7 +806,7 @@ uzunliklar = [int(x) for x in input().split()]
 seq = isn + 1
 # har segment uchun qatorni chiqaring va seq ni yangilang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100 200 50","out":"Segment 1: seq=1001 len=100 -> ACK=1101\nSegment 2: seq=1101 len=200 -> ACK=1301\nSegment 3: seq=1301 len=50 -> ACK=1351"},{"in":"0\n1460 1460","out":"Segment 1: seq=1 len=1460 -> ACK=1461\nSegment 2: seq=1461 len=1460 -> ACK=2921","nom":"ISN=0, to‘liq segmentlar"},{"in":"4294967000\n100","out":"Segment 1: seq=4294967001 len=100 -> ACK=4294967101","nom":"katta ISN"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100 200 50","out":"Segment 1: seq=1001 len=100 -> ACK=1101\nSegment 2: seq=1101 len=200 -> ACK=1301\nSegment 3: seq=1301 len=50 -> ACK=1351"},{"in":"0\n1460 1460","out":"Segment 1: seq=1 len=1460 -> ACK=1461\nSegment 2: seq=1461 len=1460 -> ACK=2921","nom":"ISN=0, полные сегменты"},{"in":"4294967000\n100","out":"Segment 1: seq=4294967001 len=100 -> ACK=4294967101","nom":"большой ISN"}]</script>
   <script type="text/plain" class="yechim">
 isn = int(input())
 uzunliklar = [int(x) for x in input().split()]
@@ -899,7 +899,7 @@ for _ in range(n):
     segmentlar.append((int(s), matn))
 # UDP va TCP natijasini chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n7 _qalay\n1 Salom\n13 ?\n6 ,","out":"UDP: _qalaySalom?,\nTCP: Salom,_qalay?"},{"in":"3\n1 Ali\n4 _va\n7 _Vali","out":"UDP: Ali_va_Vali\nTCP: Ali_va_Vali","nom":"tartib buzilmagan"},{"in":"5\n50 E\n10 A\n40 D\n20 B\n30 C","out":"UDP: EADBC\nTCP: ABCDE"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n7 _qalay\n1 Salom\n13 ?\n6 ,","out":"UDP: _qalaySalom?,\nTCP: Salom,_qalay?"},{"in":"3\n1 Ali\n4 _va\n7 _Vali","out":"UDP: Ali_va_Vali\nTCP: Ali_va_Vali","nom":"порядок не нарушен"},{"in":"5\n50 E\n10 A\n40 D\n20 B\n30 C","out":"UDP: EADBC\nTCP: ABCDE"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 segmentlar = []
@@ -945,7 +945,7 @@ yoqolgan = [] if qator == ["-"] else [int(x) for x in qator]
 # UDP: har paket bir marta yuboriladi; yo‘qolganlar (har xil raqamlar) yetmaydi
 # TCP: har yo‘qotish — bitta qo‘shimcha yuborish
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n3 7 7","out":"UDP: yetdi 8/10, yuborildi 10\nTCP: yetdi 10/10, yuborildi 13"},{"in":"5\n-","out":"UDP: yetdi 5/5, yuborildi 5\nTCP: yetdi 5/5, yuborildi 5","nom":"yo‘qotishsiz"},{"in":"4\n1 2 3 4 4 4","out":"UDP: yetdi 0/4, yuborildi 4\nTCP: yetdi 4/4, yuborildi 10","nom":"juda yomon kanal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n3 7 7","out":"UDP: yetdi 8/10, yuborildi 10\nTCP: yetdi 10/10, yuborildi 13"},{"in":"5\n-","out":"UDP: yetdi 5/5, yuborildi 5\nTCP: yetdi 5/5, yuborildi 5","nom":"без потерь"},{"in":"4\n1 2 3 4 4 4","out":"UDP: yetdi 0/4, yuborildi 4\nTCP: yetdi 4/4, yuborildi 10","nom":"очень плохой канал"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 qator = input().split()
@@ -962,7 +962,7 @@ oyna = int(input())
 rtt_ms = float(input())
 fayl_mb = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"65535\n100\n100","out":"Tezlik: 5.24 Mbit/s\nVaqt: 152.6 s","nom":"Andijon–Yevropa, oyna 64 KB"},{"in":"65535\n10\n100","out":"Tezlik: 52.43 Mbit/s\nVaqt: 15.3 s","nom":"Toshkent ichida"},{"in":"1048576\n100\n100","out":"Tezlik: 83.89 Mbit/s\nVaqt: 9.5 s","nom":"window scaling bilan 1 MB oyna"}]</script>
+  <script type="application/json" class="testlar">[{"in":"65535\n100\n100","out":"Tezlik: 5.24 Mbit/s\nVaqt: 152.6 s","nom":"Андижан–Европа, окно 64 КБ"},{"in":"65535\n10\n100","out":"Tezlik: 52.43 Mbit/s\nVaqt: 15.3 s","nom":"внутри Ташкента"},{"in":"1048576\n100\n100","out":"Tezlik: 83.89 Mbit/s\nVaqt: 9.5 s","nom":"окно 1 МБ с window scaling"}]</script>
   <script type="text/plain" class="yechim">
 oyna = int(input())
 rtt_ms = float(input())
@@ -988,7 +988,7 @@ for i in range(1, k + 1):
     print(f"RTT {i}: cwnd={cwnd}")
     # cwnd ni yangilang
   </script>
-  <script type="application/json" class="testlar">[{"in":"16\n8","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=16\nRTT 6: cwnd=17\nRTT 7: cwnd=18\nRTT 8: cwnd=19"},{"in":"10\n6","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=10\nRTT 6: cwnd=11","nom":"ssthresh 2 ning darajasi emas"},{"in":"1\n3","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=3","nom":"darhol AIMD"}]</script>
+  <script type="application/json" class="testlar">[{"in":"16\n8","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=16\nRTT 6: cwnd=17\nRTT 7: cwnd=18\nRTT 8: cwnd=19"},{"in":"10\n6","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=10\nRTT 6: cwnd=11","nom":"ssthresh не является степенью 2"},{"in":"1\n3","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=3","nom":"сразу AIMD"}]</script>
   <script type="text/plain" class="yechim">
 ssthresh = int(input())
 k = int(input())
@@ -1081,11 +1081,11 @@ for L in uz:
    {"q":"Клиент отправил SYN с ISN = 300. Каково значение ack в SYN-ACK сервера?","o":["301","300","299","0"],"a":0,"e":"SYN занимает один номер: ack = ISN + 1."},
    {"q":"Каков номер подтверждения для сегмента с seq = 5001, len = 500?","o":["5501","5500","5001","501"],"a":0,"e":"ack = seq + len — следующий ожидаемый байт."},
    {"q":"Каков размер заголовка UDP?","o":["8 байт","20 байт","40 байт","4 байта"],"a":0,"e":"4 поля по 16 бит."},
-   {"q":"Какая служба обычно использует UDP?","o":["DNS-запросы","SSH","SMTP","HTTPS (HTTP/1.1)"],"a":0,"e":"Короткий запрос-ответ, соединение излишне."},
+   {"q":"Какая служба обычно использует UDP?","o":["Запросы DNS","SSH","SMTP","HTTPS (HTTP/1.1)"],"a":0,"e":"Короткий запрос-ответ, соединение излишне."},
    {"q":"Какова цель управления потоком (flow control)?","o":["Не переполнить буфер получателя","Не перегружать маршрутизаторы","Шифрование пакетов","Распределение портов"],"a":0,"e":"Через rwnd; для сети — управление перегрузкой."},
    {"q":"Что происходит в Go-Back-N, если потерян один сегмент?","o":["Потерянный сегмент и последующие сегменты окна отправляются повторно","Повторно отправляется только потерянный","Соединение разрывается","Ничего — потеря игнорируется"],"a":0,"e":"Потому что получатель отбрасывает пришедшие не по порядку."},
    {"q":"Окно 65 535 байт, RTT 100 мс. Какова примерная максимальная скорость TCP?","o":["≈ 5,2 Мбит/с","≈ 65 Мбит/с","≈ 0,65 Мбит/с","≈ 524 Мбит/с"],"a":0,"e":"65535·8 / 0,1 ≈ 5,24·10<sup>6</sup> бит/с."},
-   {"q":"Почему онлайн-игры предпочитают UDP?","o":["Малая задержка важнее, чем повторная отправка устаревших данных","UDP shifrlangan","UDP всегда доставляет","TCP в играх запрещён"],"a":0,"e":"В приложениях реального времени задержка — главный критерий."}]
+   {"q":"Почему онлайн-игры предпочитают UDP?","o":["Малая задержка важнее, чем повторная отправка устаревших данных","UDP зашифрован","UDP всегда доставляет","TCP в играх запрещён"],"a":0,"e":"В приложениях реального времени задержка — главный критерий."}]
   </script></div>
 </section>
 
@@ -1470,7 +1470,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

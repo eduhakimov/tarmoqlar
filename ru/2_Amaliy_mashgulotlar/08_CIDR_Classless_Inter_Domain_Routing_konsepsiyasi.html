@@ -885,7 +885,7 @@ print("Birinchi/oxirgi xost:", xostlar[0], xostlar[-1])
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"24","out":"255.255.255.0"},{"in":"20","out":"255.255.240.0"},{"in":"27","out":"255.255.255.224"},{"in":"0","out":"0.0.0.0","nom":"standart marshrut /0"},{"in":"32","out":"255.255.255.255"}]</script>
+  <script type="application/json" class="testlar">[{"in":"24","out":"255.255.255.0"},{"in":"20","out":"255.255.240.0"},{"in":"27","out":"255.255.255.224"},{"in":"0","out":"0.0.0.0","nom":"маршрут по умолчанию /0"},{"in":"32","out":"255.255.255.255"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 m = (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF
@@ -896,7 +896,7 @@ print(".".join(str((m >> s) & 255) for s in (24, 16, 8, 0)))
   <script type="text/plain" class="kod">
 q = [int(x) for x in input().split(".")]
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.240.0","out":"/20"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska","nom":"uzluksiz emas"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.128","out":"/25"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.240.0","out":"/20"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska","nom":"не непрерывная"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.128","out":"/25"}]</script>
   <script type="text/plain" class="yechim">
 q = [int(x) for x in input().split(".")]
 m = (q[0] << 24) | (q[1] << 16) | (q[2] << 8) | q[3]
@@ -911,7 +911,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"24","out":"Manzillar: 256, xostlar: 254"},{"in":"26","out":"Manzillar: 64, xostlar: 62"},{"in":"20","out":"Manzillar: 4096, xostlar: 4094"},{"in":"30","out":"Manzillar: 4, xostlar: 2"},{"in":"31","out":"Manzillar: 2, xostlar: 2","nom":"/31 istisno"},{"in":"32","out":"Manzillar: 1, xostlar: 1","nom":"/32 istisno"}]</script>
+  <script type="application/json" class="testlar">[{"in":"24","out":"Manzillar: 256, xostlar: 254"},{"in":"26","out":"Manzillar: 64, xostlar: 62"},{"in":"20","out":"Manzillar: 4096, xostlar: 4094"},{"in":"30","out":"Manzillar: 4, xostlar: 2"},{"in":"31","out":"Manzillar: 2, xostlar: 2","nom":"исключение /31"},{"in":"32","out":"Manzillar: 1, xostlar: 1","nom":"исключение /32"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 jami = 2 ** (32 - n)
@@ -929,7 +929,7 @@ print(f"Manzillar: {jami}, xostlar: {xost}")
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.77/26","out":"Tarmoq: 192.168.10.64\nBroadcast: 192.168.10.127\nBirinchi xost: 192.168.10.65\nOxirgi xost: 192.168.10.126"},{"in":"10.45.200.9/20","out":"Tarmoq: 10.45.192.0\nBroadcast: 10.45.207.255\nBirinchi xost: 10.45.192.1\nOxirgi xost: 10.45.207.254"},{"in":"172.16.5.130/25","out":"Tarmoq: 172.16.5.128\nBroadcast: 172.16.5.255\nBirinchi xost: 172.16.5.129\nOxirgi xost: 172.16.5.254"},{"in":"100.64.3.3/30","out":"Tarmoq: 100.64.3.0\nBroadcast: 100.64.3.3\nBirinchi xost: 100.64.3.1\nOxirgi xost: 100.64.3.2","nom":"IP o‘zi broadcast bo‘lib chiqdi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.77/26","out":"Tarmoq: 192.168.10.64\nBroadcast: 192.168.10.127\nBirinchi xost: 192.168.10.65\nOxirgi xost: 192.168.10.126"},{"in":"10.45.200.9/20","out":"Tarmoq: 10.45.192.0\nBroadcast: 10.45.207.255\nBirinchi xost: 10.45.192.1\nOxirgi xost: 10.45.207.254"},{"in":"172.16.5.130/25","out":"Tarmoq: 172.16.5.128\nBroadcast: 172.16.5.255\nBirinchi xost: 172.16.5.129\nOxirgi xost: 172.16.5.254"},{"in":"100.64.3.3/30","out":"Tarmoq: 100.64.3.0\nBroadcast: 100.64.3.3\nBirinchi xost: 100.64.3.1\nOxirgi xost: 100.64.3.2","nom":"сам IP оказался broadcast"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 i = ipaddress.ip_interface(input().strip())
@@ -944,7 +944,7 @@ print("Oxirgi xost:", net.broadcast_address - 1)
   <script type="text/plain" class="kod">
 import ipaddress
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.16.0/20\n10.20.31.255","out":"Ha","nom":"blokning oxirgi manzili"},{"in":"10.20.16.0/20\n10.20.32.1","out":"Yo‘q"},{"in":"192.168.1.77/26\n192.168.1.100","out":"Ha","nom":"strict=False kerak"},{"in":"192.168.1.77/26\n192.168.1.130","out":"Yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.16.0/20\n10.20.31.255","out":"Ha","nom":"последний адрес блока"},{"in":"10.20.16.0/20\n10.20.32.1","out":"Yo‘q"},{"in":"192.168.1.77/26\n192.168.1.100","out":"Ha","nom":"нужен strict=False"},{"in":"192.168.1.77/26\n192.168.1.130","out":"Yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input().strip(), strict=False)
@@ -956,7 +956,7 @@ print("Ha" if ip in net else "Yo‘q")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50","out":"/26 (64 ta manzil)"},{"in":"2","out":"/30 (4 ta manzil)"},{"in":"500","out":"/23 (512 ta manzil)"},{"in":"254","out":"/24 (256 ta manzil)","nom":"aynan /24"},{"in":"255","out":"/23 (512 ta manzil)","nom":"bitta ortiq — 2 baravar blok"},{"in":"1000","out":"/22 (1024 ta manzil)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50","out":"/26 (64 ta manzil)"},{"in":"2","out":"/30 (4 ta manzil)"},{"in":"500","out":"/23 (512 ta manzil)"},{"in":"254","out":"/24 (256 ta manzil)","nom":"ровно /24"},{"in":"255","out":"/23 (512 ta manzil)","nom":"на один больше — блок в 2 раза больше"},{"in":"1000","out":"/22 (1024 ta manzil)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 h = 0
@@ -1044,7 +1044,7 @@ for _ in range(k):
     nom, ipm, gw = input().split()
     # tekshiruvlarni yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nPC1 192.168.10.77/26 192.168.10.65\nPC2 192.168.10.130/26 192.168.10.65\nPC3 192.168.10.64/26 192.168.10.65\nPrinter 192.168.10.127/26 192.168.10.65\nNAS 192.168.10.65/26 192.168.10.65\nKamera 192.168.10.100/26 192.168.10.127","out":"PC1: OK\nPC2: shlyuz boshqa tarmoqda\nPC3: IP tarmoq manzili\nPrinter: IP broadcast manzili\nNAS: shlyuz IP bilan bir xil\nKamera: shlyuz yaroqsiz manzil","nom":"barcha 6 holat"},{"in":"3\nServer 10.45.200.9/20 10.45.192.1\nNoutbuk 10.45.207.255/20 10.45.192.1\nTelefon 10.45.193.0/20 10.45.192.1","out":"Server: OK\nNoutbuk: IP broadcast manzili\nTelefon: OK","nom":"/20 va .0 bilan tugagan xost"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nPC1 192.168.10.77/26 192.168.10.65\nPC2 192.168.10.130/26 192.168.10.65\nPC3 192.168.10.64/26 192.168.10.65\nPrinter 192.168.10.127/26 192.168.10.65\nNAS 192.168.10.65/26 192.168.10.65\nKamera 192.168.10.100/26 192.168.10.127","out":"PC1: OK\nPC2: shlyuz boshqa tarmoqda\nPC3: IP tarmoq manzili\nPrinter: IP broadcast manzili\nNAS: shlyuz IP bilan bir xil\nKamera: shlyuz yaroqsiz manzil","nom":"все 6 случаев"},{"in":"3\nServer 10.45.200.9/20 10.45.192.1\nNoutbuk 10.45.207.255/20 10.45.192.1\nTelefon 10.45.193.0/20 10.45.192.1","out":"Server: OK\nNoutbuk: IP broadcast manzili\nTelefon: OK","nom":"/20 и хост, оканчивающийся на .0"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

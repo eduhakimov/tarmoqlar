@@ -670,7 +670,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Routing table","d":"A table in which a router (or computer) stores “which way to go to reach which network”. Each line is one route."},
-   {"t":"Prefiks","d":"Address and mask: <code>10.1.1.0/24</code>. The prefix length is the number of 1s in the mask."},
+   {"t":"Prefix","d":"Address and mask: <code>10.1.1.0/24</code>. The prefix length is the number of 1s in the mask."},
    {"t":"Longest prefix match (LPM)","d":"If several routes match, the one with the longest (most specific) prefix is chosen."},
    {"t":"Next-hop","d":"The IP address of the neighboring router to which the packet is passed (<code>via 192.168.12.2</code>)."},
    {"t":"Administrative distance (AD)","d":"The level of trust in the route source: lower is more trusted. C = 0, S = 1, eBGP = 20, OSPF = 110, RIP = 120."},
@@ -862,7 +862,7 @@ else:
   <script type="text/plain" class="kod">
 maska = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.0.0","out":"/16"},{"in":"0.0.0.0","out":"/0","nom":"standart marshrut"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.0.0","out":"/16"},{"in":"0.0.0.0","out":"/0","nom":"default route"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska"}]</script>
   <script type="text/plain" class="yechim">
 maska = input()
 b = "".join(f"{int(x):08b}" for x in maska.split("."))
@@ -876,7 +876,7 @@ else:
   <script type="text/plain" class="kod">
 q = input().replace(",", " ").split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"O 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1","out":"Kod: O | Tarmoq: 10.1.0.0/16 | AD: 110 | Metrika: 20 | Next-hop: 10.0.0.2"},{"in":"S 10.2.0.0/16 [1/0] via 10.0.0.2","out":"Kod: S | Tarmoq: 10.2.0.0/16 | AD: 1 | Metrika: 0 | Next-hop: 10.0.0.2","nom":"statik, qisqa qator"},{"in":"S* 0.0.0.0/0 [1/0] via 203.0.113.1","out":"Kod: S* | Tarmoq: 0.0.0.0/0 | AD: 1 | Metrika: 0 | Next-hop: 203.0.113.1"},{"in":"R 10.3.0.0/16 [120/2] via 10.0.0.6, 00:00:17, Serial0/0/1","out":"Kod: R | Tarmoq: 10.3.0.0/16 | AD: 120 | Metrika: 2 | Next-hop: 10.0.0.6"}]</script>
+  <script type="application/json" class="testlar">[{"in":"O 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1","out":"Kod: O | Tarmoq: 10.1.0.0/16 | AD: 110 | Metrika: 20 | Next-hop: 10.0.0.2"},{"in":"S 10.2.0.0/16 [1/0] via 10.0.0.2","out":"Kod: S | Tarmoq: 10.2.0.0/16 | AD: 1 | Metrika: 0 | Next-hop: 10.0.0.2","nom":"static, short line"},{"in":"S* 0.0.0.0/0 [1/0] via 203.0.113.1","out":"Kod: S* | Tarmoq: 0.0.0.0/0 | AD: 1 | Metrika: 0 | Next-hop: 203.0.113.1"},{"in":"R 10.3.0.0/16 [120/2] via 10.0.0.6, 00:00:17, Serial0/0/1","out":"Kod: R | Tarmoq: 10.3.0.0/16 | AD: 120 | Metrika: 2 | Next-hop: 10.0.0.6"}]</script>
   <script type="text/plain" class="yechim">
 q = input().replace(",", " ").split()
 kod, tarmoq = q[0], q[1]
@@ -890,7 +890,7 @@ print(f"Kod: {kod} | Tarmoq: {tarmoq} | AD: {ad} | Metrika: {metrika} | Next-hop
 import ipaddress
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.5.77","out":"10.1.5.0/24 → 10.0.0.3"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.9.9","out":"10.1.0.0/16 → 10.0.0.2"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n8.8.8.8","out":"0.0.0.0/0 → 203.0.113.1","nom":"standart marshrut"},{"in":"2\n192.168.1.0/24 10.0.0.1\n172.16.0.0/12 10.0.0.2\n8.8.8.8","out":"Marshrut yo‘q"},{"in":"3\n172.16.0.0/12 A\n172.16.4.0/22 B\n172.16.4.128/25 C\n172.16.7.200","out":"172.16.4.0/22 → B","nom":"/22 ichida, /25 dan tashqarida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.5.77","out":"10.1.5.0/24 → 10.0.0.3"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.9.9","out":"10.1.0.0/16 → 10.0.0.2"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n8.8.8.8","out":"0.0.0.0/0 → 203.0.113.1","nom":"default route"},{"in":"2\n192.168.1.0/24 10.0.0.1\n172.16.0.0/12 10.0.0.2\n8.8.8.8","out":"Marshrut yo‘q"},{"in":"3\n172.16.0.0/12 A\n172.16.4.0/22 B\n172.16.4.128/25 C\n172.16.7.200","out":"172.16.4.0/22 → B","nom":"inside /22, outside /25"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -911,7 +911,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nRIP 120 2 10.0.0.6\nOSPF 110 30 10.0.0.2\nOSPF 110 20 10.0.0.10","out":"OSPF via 10.0.0.10 [110/20]"},{"in":"2\nOSPF 110 5 10.0.0.2\nStatic 1 0 10.0.0.9","out":"Static via 10.0.0.9 [1/0]"},{"in":"2\nFloatingStatic 115 0 10.9.9.9\nOSPF 110 900 10.0.0.2","out":"OSPF via 10.0.0.2 [110/900]","nom":"floating static zaxirada"},{"in":"2\nRIP 120 3 A\nRIP 120 3 B","out":"RIP via A [120/3]","nom":"to‘liq tenglik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nRIP 120 2 10.0.0.6\nOSPF 110 30 10.0.0.2\nOSPF 110 20 10.0.0.10","out":"OSPF via 10.0.0.10 [110/20]"},{"in":"2\nOSPF 110 5 10.0.0.2\nStatic 1 0 10.0.0.9","out":"Static via 10.0.0.9 [1/0]"},{"in":"2\nFloatingStatic 115 0 10.9.9.9\nOSPF 110 900 10.0.0.2","out":"OSPF via 10.0.0.2 [110/900]","nom":"floating static in reserve"},{"in":"2\nRIP 120 3 A\nRIP 120 3 B","out":"RIP via A [120/3]","nom":"complete tie"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 eng = None
@@ -929,7 +929,7 @@ print(f"{m} via {nh} [{ad}/{met}]")
 import ipaddress
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n8.8.8.8","out":"Gateway: 192.168.0.1, Interface: 192.168.0.20","nom":"metrika bo‘yicha"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n192.168.1.40","out":"Gateway: On-link, Interface: 192.168.1.105","nom":"On-link, metrika katta bo‘lsa ham"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n10.8.3.3","out":"Gateway: 10.8.0.1, Interface: 10.8.0.6","nom":"VPN"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n8.8.8.8","out":"Gateway: 192.168.0.1, Interface: 192.168.0.20","nom":"by metric"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n192.168.1.40","out":"Gateway: On-link, Interface: 192.168.1.105","nom":"On-link, even with a larger metric"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n10.8.3.3","out":"Gateway: 10.8.0.1, Interface: 10.8.0.6","nom":"VPN"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -952,7 +952,7 @@ print(f"Gateway: {eng[1]}, Interface: {eng[2]}")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\nC 10.0.0.0/30 is directly connected, Gi0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2\nO 10.1.5.0/24 [110/30] via 10.0.0.2\nL 10.0.0.1/32 is directly connected, Gi0/1","out":"C: 1\nL: 1\nO: 2\nS*: 1\nStandart marshrut: bor"},{"in":"3\nR 10.3.0.0/16 [120/2] via 10.0.0.6\nC 192.168.1.0/24 is directly connected, Gi0/0\nR 10.4.0.0/16 [120/3] via 10.0.0.6","out":"C: 1\nR: 2\nStandart marshrut: yo‘q"},{"in":"2\nO 0.0.0.0/0 [110/1] via 10.0.0.2\nC 10.0.0.0/30 is directly connected, Gi0/1","out":"C: 1\nO: 1\nStandart marshrut: bor","nom":"OSPF orqali kelgan standart marshrut"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\nC 10.0.0.0/30 is directly connected, Gi0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2\nO 10.1.5.0/24 [110/30] via 10.0.0.2\nL 10.0.0.1/32 is directly connected, Gi0/1","out":"C: 1\nL: 1\nO: 2\nS*: 1\nStandart marshrut: bor"},{"in":"3\nR 10.3.0.0/16 [120/2] via 10.0.0.6\nC 192.168.1.0/24 is directly connected, Gi0/0\nR 10.4.0.0/16 [120/3] via 10.0.0.6","out":"C: 1\nR: 2\nStandart marshrut: yo‘q"},{"in":"2\nO 0.0.0.0/0 [110/1] via 10.0.0.2\nC 10.0.0.0/30 is directly connected, Gi0/1","out":"C: 1\nO: 1\nStandart marshrut: bor","nom":"default route learned via OSPF"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {}
@@ -1023,7 +1023,7 @@ print(eng[0], "→", eng[1])
       <li>no matching route: <code>IP → tashlanadi</code>.</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
+    <div class="w-py" id="py-9" data-title="show ip route interpreter" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
     <script type="text/plain" class="kod">
 import ipaddress
 n = int(input())
@@ -1032,7 +1032,7 @@ for _ in range(n):
     q = input().replace(",", " ").split()
     # sarlavhalarni o‘tkazib yuboring, qolganlarini saqlang
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8","out":"10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)\n10.0.0.2 → bevosita, GigabitEthernet0/1 (C 10.0.0.0/30)\n8.8.8.8 → 203.0.113.1 (S* 0.0.0.0/0)"},{"in":"4\nGateway of last resort is not set\nC 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nR 172.16.0.0/16 [120/3] via 192.168.1.254, 00:00:09, GigabitEthernet0/0\n4\n192.168.1.1\n192.168.1.77\n172.16.200.1\n8.8.8.8","out":"192.168.1.1 → bevosita, GigabitEthernet0/0 (L 192.168.1.1/32)\n192.168.1.77 → bevosita, GigabitEthernet0/0 (C 192.168.1.0/24)\n172.16.200.1 → 192.168.1.254 (R 172.16.0.0/16)\n8.8.8.8 → tashlanadi","nom":"standart marshrutsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8","out":"10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)\n10.0.0.2 → bevosita, GigabitEthernet0/1 (C 10.0.0.0/30)\n8.8.8.8 → 203.0.113.1 (S* 0.0.0.0/0)"},{"in":"4\nGateway of last resort is not set\nC 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nR 172.16.0.0/16 [120/3] via 192.168.1.254, 00:00:09, GigabitEthernet0/0\n4\n192.168.1.1\n192.168.1.77\n172.16.200.1\n8.8.8.8","out":"192.168.1.1 → bevosita, GigabitEthernet0/0 (L 192.168.1.1/32)\n192.168.1.77 → bevosita, GigabitEthernet0/0 (C 192.168.1.0/24)\n172.16.200.1 → 192.168.1.254 (R 172.16.0.0/16)\n8.8.8.8 → tashlanadi","nom":"without a default route"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1063,7 +1063,7 @@ for _ in range(k):
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What does 20 mean in the line <code>O 10.1.0.0/16 [110/20] via 10.0.0.2</code>?","o":["The OSPF metric (cost)","Administrative distance","Hop count","Route age (seconds)"],"a":0,"e":"[AD/metrika]: 110 — AD, 20 — cost."},
+  [{"q":"What does 20 mean in the line <code>O 10.1.0.0/16 [110/20] via 10.0.0.2</code>?","o":["The OSPF metric (cost)","Administrative distance","Hop count","Route age (seconds)"],"a":0,"e":"[AD/metric]: 110 is the AD, 20 is the cost."},
    {"q":"For 10.5.5.5 the table has 0.0.0.0/0, 10.0.0.0/8 and 10.5.0.0/16. Which is chosen?","o":["10.5.0.0/16","10.0.0.0/8","0.0.0.0/0","The one with the smallest AD"],"a":0,"e":"All three match; the longest prefix is /16."},
    {"q":"The same 172.16.0.0/16 is known through a static route (AD 1) and RIP (AD 120). Which goes into the table?","o":["Static","RIP","Both (ECMP)","The one with the smaller metric"],"a":0,"e":"The prefix is the same — the smaller AD."},
    {"q":"What does “On-link” in route print mean?","o":["The destination is on this segment — sent directly","The route has been deleted","Via VPN","The gateway is unknown — the packet is dropped"],"a":0,"e":"No next-hop is needed — ARP finds the destination itself."},
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

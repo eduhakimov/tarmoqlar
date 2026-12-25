@@ -669,15 +669,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"VPN (Virtual Private Network)","d":"Логическая частная сеть, построенная поверх открытой сети (Интернета), шифрованная и аутентифицируемая. По-узбекски: virtual xususiy tarmoq."},
+   {"t":"Виртуальная частная сеть (VPN, Virtual Private Network)","d":"Логическая частная сеть, построенная поверх открытой сети (Интернета), шифрованная и аутентифицируемая. По-узбекски: virtual xususiy tarmoq."},
    {"t":"Туннель (tunnelling)","d":"Передача пакетов одного протокола внутри пакетов другого протокола. Снаружи виден только «внешний конверт»."},
-   {"t":"Inkapsulyatsiya","d":"Упаковка исходного (внутреннего) пакета путём добавления новых заголовков. Принимающий шлюз выполняет декапсуляцию — снимает заголовки."},
-   {"t":"Site-to-site VPN","d":"Туннель, постоянно соединяющий сети двух офисов. Его строит не пользователь, а два шлюза (маршрутизатор/межсетевой экран)."},
-   {"t":"Remote access VPN","d":"Отдельный пользователь (ноутбук, телефон) подключается к сети офиса через клиентское приложение."},
+   {"t":"Инкапсуляция","d":"Упаковка исходного (внутреннего) пакета путём добавления новых заголовков. Принимающий шлюз выполняет декапсуляцию — снимает заголовки."},
+   {"t":"VPN «сеть — сеть» (Site-to-site VPN)","d":"Туннель, постоянно соединяющий сети двух офисов. Его строит не пользователь, а два шлюза (маршрутизатор/межсетевой экран)."},
+   {"t":"VPN удалённого доступа (Remote access VPN)","d":"Отдельный пользователь (ноутбук, телефон) подключается к сети офиса через клиентское приложение."},
    {"t":"IPSec","d":"Набор протоколов, обеспечивающих защиту на уровне IP: IKE (согласование ключей), ESP (шифрование + целостность), AH (только целостность и аутентификация)."},
-   {"t":"SA (Security Association)","d":"Согласованные параметры защищённой связи в одном направлении: алгоритм, ключ, номер SPI, срок действия. Для двусторонней связи нужны 2 SA."},
+   {"t":"Ассоциация безопасности (SA, Security Association)","d":"Согласованные параметры защищённой связи в одном направлении: алгоритм, ключ, номер SPI, срок действия. Для двусторонней связи нужны 2 SA."},
    {"t":"Накладные расходы (overhead)","d":"Дополнительные байты, которые добавляет туннель: новый IP-заголовок, заголовок ESP, IV, выравнивание (padding), ICV и т. д."},
-   {"t":"Split tunneling","d":"Отправка в туннель только трафика, идущего на корпоративные адреса, а остального (YouTube, Instagram) — напрямую в Интернет."}
+   {"t":"Раздельное туннелирование (Split tunneling)","d":"Отправка в туннель только трафика, идущего на корпоративные адреса, а остального (YouTube, Instagram) — напрямую в Интернет."}
   ]
   </script></div>
 </section>
@@ -965,8 +965,8 @@ PPP adapter Ofis-VPN:
   <div class="w-trials" data-title="Предскажите результат"><script type="application/json">
   [{"t":"PPTP и межсетевой экран","task":"<p>В межсетевом экране открыт только <code>TCP 1723</code>. Пользователь пытается подключиться по PPTP.</p>","predict":{"q":"Что произойдёт?","o":["Всё работает","Канал управления открывается, но данные не проходят (обычно 'Error 619/806')","Подключение вообще не начинается","Работает только DNS"],"a":1},"result":"Подключение «зависает» или обрывается с ошибкой.","why":"Пакеты данных идут не по TCP, а по <b>GRE (IP-протокол 47)</b>. Если межсетевой экран не пропускает GRE, внутри туннеля ничего не движется.","more":"Поэтому для PPTP открывают «TCP 1723 + GRE» вместе. Для L2TP/IPSec — UDP 500, UDP 4500 и ESP."},
    {"t":"AH и NAT","task":"<p>Шлюз филиала находится за NAT провайдера. Администратор настроил IPSec только с <b>AH</b>.</p>","predict":{"q":"Будет ли туннель работать?","o":["Да, AH безразличен к NAT","Нет — NAT меняет IP-адрес, и проверка целостности AH нарушается","Да, но медленно","Только в IPv6"],"a":1},"result":"Пакеты <b>отбрасываются</b> получателем.","why":"AH подписывает и внешний IP-заголовок. После того как NAT заменяет исходный адрес, подпись не совпадает.","more":"Решение: ESP + NAT-T (UDP 4500). Современный IPSec почти всегда работает с ESP."},
-   {"t":"Проблема с MTU","task":"<p>Туннель поднят, <code>ping 10.2.0.10</code> работает, но страницы внутреннего веб-портала «зависают» и не открываются.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Ошибка DNS","Большие пакеты с накладными расходами туннеля превышают 1500 и отбрасываются (MTU/MSS)","Сервер выключен","Кабель оборван"],"a":1},"result":"Маленькие пакеты (ping) проходят, большие сегменты TCP — нет.","why":"ESP добавляет ~60–70 байт к внутреннему пакету в 1500 байт. Если установлен флаг DF и сообщения ICMP «Fragmentation needed» заблокированы, пакеты молча исчезают.","more":"Обычное решение: уменьшить MTU на интерфейсе туннеля и применить TCP MSS clamping (например, <code>ip tcp adjust-mss 1360</code>)."},
-   {"t":"Split tunneling","task":"<p>В настройке WireGuard <code>AllowedIPs = 10.2.0.0/16</code>. Пользователь открывает YouTube.</p>","predict":{"q":"Куда пойдёт трафик YouTube?","o":["Через туннель, через Интернет офиса","Напрямую через собственный Интернет пользователя","Вообще не работает","Обоими путями"],"a":1},"result":"Напрямую, без туннеля.","why":"В туннель направляются только адреса из AllowedIPs. Если написано <code>0.0.0.0/0</code> — «full tunnel», весь трафик идёт через офис.","more":"Split tunneling разгружает канал офиса, но интернет-трафик пользователя не проходит через корпоративные фильтры — это решается в политике безопасности."}]
+   {"t":"Проблема с MTU","task":"<p>Туннель поднят, <code>ping 10.2.0.10</code> работает, но страницы внутреннего веб-портала «зависают» и не открываются.</p>","predict":{"q":"Самая вероятная причина?","o":["Ошибка DNS","Большие пакеты с накладными расходами туннеля превышают 1500 и отбрасываются (MTU/MSS)","Сервер выключен","Кабель оборван"],"a":1},"result":"Маленькие пакеты (ping) проходят, большие сегменты TCP — нет.","why":"ESP добавляет ~60–70 байт к внутреннему пакету в 1500 байт. Если установлен флаг DF и сообщения ICMP «Fragmentation needed» заблокированы, пакеты молча исчезают.","more":"Обычное решение: уменьшить MTU на интерфейсе туннеля и применить TCP MSS clamping (например, <code>ip tcp adjust-mss 1360</code>)."},
+   {"t":"Раздельное туннелирование (Split tunneling)","task":"<p>В настройке WireGuard <code>AllowedIPs = 10.2.0.0/16</code>. Пользователь открывает YouTube.</p>","predict":{"q":"Куда пойдёт трафик YouTube?","o":["Через туннель, через Интернет офиса","Напрямую через собственный Интернет пользователя","Вообще не работает","Обоими путями"],"a":1},"result":"Напрямую, без туннеля.","why":"В туннель направляются только адреса из AllowedIPs. Если написано <code>0.0.0.0/0</code> — «full tunnel», весь трафик идёт через офис.","more":"Split tunneling разгружает канал офиса, но интернет-трафик пользователя не проходит через корпоративные фильтры — это решается в политике безопасности."}]
   </script></div>
 </section>
 
@@ -979,7 +979,7 @@ PPP adapter Ofis-VPN:
 nom = input().strip().lower()
 # pasport = {"pptp": "PPTP: TCP 1723 + GRE 47 | zaif", ...}
   </script>
-  <script type="application/json" class="testlar">[{"in":"PPTP","out":"PPTP: TCP 1723 + GRE 47 | zaif"},{"in":"l2tp","out":"L2TP: UDP 1701 | shifrsiz, IPSec bilan"},{"in":"  IPSec ","out":"IPSec: UDP 500/4500 + ESP 50 | ishonchli","nom":"bo‘shliq va aralash harf"},{"in":"WireGuard","out":"WireGuard: UDP 51820 | ishonchli"},{"in":"openvpn","out":"OpenVPN: UDP 1194 | ishonchli"},{"in":"sstp","out":"Noma’lum protokol"}]</script>
+  <script type="application/json" class="testlar">[{"in":"PPTP","out":"PPTP: TCP 1723 + GRE 47 | zaif"},{"in":"l2tp","out":"L2TP: UDP 1701 | shifrsiz, IPSec bilan"},{"in":"  IPSec ","out":"IPSec: UDP 500/4500 + ESP 50 | ishonchli","nom":"пробел и смешанный регистр"},{"in":"WireGuard","out":"WireGuard: UDP 51820 | ishonchli"},{"in":"openvpn","out":"OpenVPN: UDP 1194 | ishonchli"},{"in":"sstp","out":"Noma’lum protokol"}]</script>
   <script type="text/plain" class="yechim">
 nom = input().strip().lower()
 pasport = {
@@ -997,7 +997,7 @@ print(pasport.get(nom, "Noma’lum protokol"))
 P = int(input())
 natt = input().strip().lower() == "ha"
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\nyo‘q","out":"Jami: 1064 bayt\nSarf: 64 bayt"},{"in":"1000\nha","out":"Jami: 1072 bayt\nSarf: 72 bayt"},{"in":"100\nyo‘q","out":"Jami: 168 bayt\nSarf: 68 bayt"},{"in":"14\nyo‘q","out":"Jami: 72 bayt\nSarf: 58 bayt","nom":"P+2 aynan 16"},{"in":"1438\nha","out":"Jami: 1504 bayt\nSarf: 66 bayt"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\nyo‘q","out":"Jami: 1064 bayt\nSarf: 64 bayt"},{"in":"1000\nha","out":"Jami: 1072 bayt\nSarf: 72 bayt"},{"in":"100\nyo‘q","out":"Jami: 168 bayt\nSarf: 68 bayt"},{"in":"14\nyo‘q","out":"Jami: 72 bayt\nSarf: 58 bayt","nom":"P+2 ровно 16"},{"in":"1438\nha","out":"Jami: 1504 bayt\nSarf: 66 bayt"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 natt = input().strip().lower() == "ha"
@@ -1033,7 +1033,7 @@ import ipaddress
 n = int(input())
 tarmoqlar = [ipaddress.ip_network(input().strip()) for _ in range(n)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n10.2.0.0/16\n172.16.10.0/24\n3\n10.2.5.4\n8.8.8.8\n172.16.11.1","out":"10.2.5.4 -> TUNNEL\n8.8.8.8 -> DIRECT\n172.16.11.1 -> DIRECT"},{"in":"1\n10.0.0.0/8\n2\n10.255.255.254\n11.0.0.1","out":"10.255.255.254 -> TUNNEL\n11.0.0.1 -> DIRECT"},{"in":"3\n192.168.50.0/23\n10.2.0.0/16\n100.64.0.0/10\n4\n192.168.51.200\n100.127.0.1\n192.168.52.1\n10.2.255.255","out":"192.168.51.200 -> TUNNEL\n100.127.0.1 -> TUNNEL\n192.168.52.1 -> DIRECT\n10.2.255.255 -> TUNNEL","nom":"/23 va /10 chegaralari"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n10.2.0.0/16\n172.16.10.0/24\n3\n10.2.5.4\n8.8.8.8\n172.16.11.1","out":"10.2.5.4 -> TUNNEL\n8.8.8.8 -> DIRECT\n172.16.11.1 -> DIRECT"},{"in":"1\n10.0.0.0/8\n2\n10.255.255.254\n11.0.0.1","out":"10.255.255.254 -> TUNNEL\n11.0.0.1 -> DIRECT"},{"in":"3\n192.168.50.0/23\n10.2.0.0/16\n100.64.0.0/10\n4\n192.168.51.200\n100.127.0.1\n192.168.52.1\n10.2.255.255","out":"192.168.51.200 -> TUNNEL\n100.127.0.1 -> TUNNEL\n192.168.52.1 -> DIRECT\n10.2.255.255 -> TUNNEL","nom":"границы /23 и /10"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1053,7 +1053,7 @@ W = 8
 top = 0
 korilgan = set()
   </script>
-  <script type="application/json" class="testlar">[{"in":"9\n1 2 3 5 4 4 12 3 10","out":"1 QABUL\n2 QABUL\n3 QABUL\n5 QABUL\n4 QABUL\n4 TAKROR\n12 QABUL\n3 ESKI\n10 QABUL\nQabul: 7, rad: 2"},{"in":"5\n20 13 12 20 13","out":"20 QABUL\n13 QABUL\n12 ESKI\n20 TAKROR\n13 TAKROR\nQabul: 2, rad: 3","nom":"oyna chegarasi: 20−8 = 12"},{"in":"3\n1 1 1","out":"1 QABUL\n1 TAKROR\n1 TAKROR\nQabul: 1, rad: 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"9\n1 2 3 5 4 4 12 3 10","out":"1 QABUL\n2 QABUL\n3 QABUL\n5 QABUL\n4 QABUL\n4 TAKROR\n12 QABUL\n3 ESKI\n10 QABUL\nQabul: 7, rad: 2"},{"in":"5\n20 13 12 20 13","out":"20 QABUL\n13 QABUL\n12 ESKI\n20 TAKROR\n13 TAKROR\nQabul: 2, rad: 3","nom":"граница окна: 20−8 = 12"},{"in":"3\n1 1 1","out":"1 QABUL\n1 TAKROR\n1 TAKROR\nQabul: 1, rad: 2"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 seqlar = list(map(int, input().split()))
@@ -1088,7 +1088,7 @@ xabar = input()
 teg = input().strip()
 # hmac.new(kalit.encode(), xabar.encode(), hashlib.sha256).hexdigest()
   </script>
-  <script type="application/json" class="testlar">[{"in":"kafedra-kalit\nTo‘lov: 450000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: d7b41b815c9fda84\nBUTUN","nom":"asl xabar"},{"in":"kafedra-kalit\nTo‘lov: 950000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: 69d740747bc6e5a3\nO‘ZGARTIRILGAN","nom":"summa o‘zgartirilgan"},{"in":"abc\nsalom\n0000000000000000","out":"Hisoblangan: 78d3ca8ec50e4c7d\nO‘ZGARTIRILGAN","nom":"noto‘g‘ri teg"}]</script>
+  <script type="application/json" class="testlar">[{"in":"kafedra-kalit\nTo‘lov: 450000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: d7b41b815c9fda84\nBUTUN","nom":"исходное сообщение"},{"in":"kafedra-kalit\nTo‘lov: 950000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: 69d740747bc6e5a3\nO‘ZGARTIRILGAN","nom":"сумма изменена"},{"in":"abc\nsalom\n0000000000000000","out":"Hisoblangan: 78d3ca8ec50e4c7d\nO‘ZGARTIRILGAN","nom":"неверный тег"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -1103,7 +1103,7 @@ print("BUTUN" if hmac.compare_digest(h, teg) else "O‘ZGARTIRILGAN")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\naziz 08:30 10:15\nmalika 09:00 09:40\naziz 13:00 13:20\nbobur 07:55 12:05","out":"aziz: 125 daq\nbobur: 250 daq\nmalika: 40 daq\nEng uzun sessiya: bobur (250 daq)"},{"in":"3\nzarina 10:00 11:00\nanvar 12:00 13:00\nzarina 14:00 14:30","out":"anvar: 60 daq\nzarina: 90 daq\nEng uzun sessiya: zarina (60 daq)","nom":"teng sessiyalar"},{"in":"1\nadmin 00:00 23:59","out":"admin: 1439 daq\nEng uzun sessiya: admin (1439 daq)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\naziz 08:30 10:15\nmalika 09:00 09:40\naziz 13:00 13:20\nbobur 07:55 12:05","out":"aziz: 125 daq\nbobur: 250 daq\nmalika: 40 daq\nEng uzun sessiya: bobur (250 daq)"},{"in":"3\nzarina 10:00 11:00\nanvar 12:00 13:00\nzarina 14:00 14:30","out":"anvar: 60 daq\nzarina: 90 daq\nEng uzun sessiya: zarina (60 daq)","nom":"равные сессии"},{"in":"1\nadmin 00:00 23:59","out":"admin: 1439 daq\nEng uzun sessiya: admin (1439 daq)"}]</script>
   <script type="text/plain" class="yechim">
 def daq(t):
     h, m = map(int, t.split(":"))
@@ -1144,7 +1144,7 @@ if shifr % 16:
 jami = 20 + 8 + 16 + shifr
 print("Jami:", jami)
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000","out":"Jami: 1064"},{"in":"100","out":"Jami: 168"},{"in":"14","out":"Jami: 72","nom":"padding kerak emas"},{"in":"30","out":"Jami: 88"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000","out":"Jami: 1064"},{"in":"100","out":"Jami: 168"},{"in":"14","out":"Jami: 72","nom":"padding не нужен"},{"in":"30","out":"Jami: 88"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 shifr = P + 2
@@ -1179,7 +1179,7 @@ def oqi(satr):
 A = oqi(input())
 B = oqi(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256","out":"Tunnel UP","nom":"hammasi mos"},{"in":"enc=aes256;hash=sha256;dh=14;psk=Abc;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes128;hash=sha256;dh=5;psk=Abd;local=10.2.0.0/16;remote=10.1.0.0/16","out":"IKE xato: enc mos emas (aes256 / aes128)\nIKE xato: dh mos emas (14 / 5)\nIKE xato: psk mos emas\nTunnel DOWN","nom":"1-faza xatolari"},{"in":"enc=aes256;hash=sha1;dh=2;psk=K;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes256;hash=sha1;dh=2;psk=K;local=10.2.0.0/16;remote=10.1.0.0/24","out":"Proxy-ID mos emas\nTunnel DOWN\nOgohlantirish: DH guruhi zaif","nom":"proxy-ID + zaif DH"},{"in":"enc=3des;hash=sha256;dh=14;psk=K;local=192.168.1.0/24;remote=192.168.0.0/16\nenc=3des;hash=sha256;dh=14;psk=K;local=192.168.0.0/16;remote=192.168.1.0/24","out":"Subnetlar ustma-ust\nTunnel DOWN\nOgohlantirish: shifr eskirgan","nom":"ustma-ust subnet"}]</script>
+    <script type="application/json" class="testlar">[{"in":"enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256","out":"Tunnel UP","nom":"всё совпадает"},{"in":"enc=aes256;hash=sha256;dh=14;psk=Abc;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes128;hash=sha256;dh=5;psk=Abd;local=10.2.0.0/16;remote=10.1.0.0/16","out":"IKE xato: enc mos emas (aes256 / aes128)\nIKE xato: dh mos emas (14 / 5)\nIKE xato: psk mos emas\nTunnel DOWN","nom":"ошибки фазы 1"},{"in":"enc=aes256;hash=sha1;dh=2;psk=K;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes256;hash=sha1;dh=2;psk=K;local=10.2.0.0/16;remote=10.1.0.0/24","out":"Proxy-ID mos emas\nTunnel DOWN\nOgohlantirish: DH guruhi zaif","nom":"proxy-ID + слабый DH"},{"in":"enc=3des;hash=sha256;dh=14;psk=K;local=192.168.1.0/24;remote=192.168.0.0/16\nenc=3des;hash=sha256;dh=14;psk=K;local=192.168.0.0/16;remote=192.168.1.0/24","out":"Subnetlar ustma-ust\nTunnel DOWN\nOgohlantirish: shifr eskirgan","nom":"пересекающаяся подсеть"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1221,11 +1221,11 @@ if A["enc"] in ("des", "3des"):
   [["PPTP","TCP 1723 + GRE (IP 47)"],["L2TP","UDP 1701, собственного шифрования нет"],["IKE","UDP 500, за NAT — UDP 4500"],["ESP","IP-протокол 50: шифрование + целостность"],["AH","IP-протокол 51: только целостность, с NAT не работает"],["WireGuard","UDP 51820, ChaCha20-Poly1305"]]
   </script></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какое решение лучше всего подходит для постоянного соединения двух офисов?","o":["Site-to-site IPSec (туннельный режим)","PPTP для каждого сотрудника","L2TP shifrlashsiz","Только AH в транспортном режиме"],"a":0,"e":"Туннель site-to-site строят шлюзы, и на внутренних компьютерах ничего устанавливать не нужно."},
+  [{"q":"Какое решение лучше всего подходит для постоянного соединения двух офисов?","o":["Site-to-site IPSec (туннельный режим)","PPTP для каждого сотрудника","L2TP без шифрования","Только AH в транспортном режиме"],"a":0,"e":"Туннель site-to-site строят шлюзы, и на внутренних компьютерах ничего устанавливать не нужно."},
    {"q":"В туннельном режиме ESP внутренний пакет — 200 байт. Модель: 20+8+16+ceil16(P+2)+12. Сколько байт во внешнем пакете?","o":["264","256","248","272"],"a":0,"e":"P+2 = 202 → 208; 20+8+16+208+12 = 264."},
    {"q":"Почему L2TP почти всегда используется вместе с IPSec?","o":["L2TP сам не шифрует","L2TP работает только по IPv6","IPSec ускоряет L2TP","L2TP не может сам открыть порт"],"a":0,"e":"L2TP — только протокол туннелирования. Конфиденциальность обеспечивает IPSec ESP."},
    {"q":"Туннель поднят, ping проходит, но большие файлы не загружаются. Что проверите в первую очередь?","o":["Настройка MTU и TCP MSS","Яркость монитора","Очистку кеша DNS","Цвет кабеля"],"a":0,"e":"Из-за накладных расходов туннеля большие пакеты могут превысить MTU и быть отброшены."},
-   {"q":"От чего защищает механизм anti-replay?","o":["Повторной отправки перехваченного пакета","Подбора пароля","Заражённого вирусом файла","DNS xatosidan"],"a":0,"e":"Порядковый номер ESP и окно отклоняют уже принятые или слишком старые пакеты."}]
+   {"q":"От чего защищает механизм anti-replay?","o":["Повторной отправки перехваченного пакета","Подбора пароля","Заражённого вирусом файла","Из-за ошибки DNS"],"a":0,"e":"Порядковый номер ESP и окно отклоняют уже принятые или слишком старые пакеты."}]
   </script></div>
 </section>
 
@@ -1604,7 +1604,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

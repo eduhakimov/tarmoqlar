@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "net", "title": "网络电缆与连接介质：双绞线、同轴电缆、光纤等", "lead": "无论 Wi-Fi 多么方便，互联网的“脊梁”仍然是线缆：接入你家路由器的光纤、办公室里的蓝色跳线、电视机后面的同轴电缆。本课你将“剖开”线缆看看里面有什么，虚拟压接一个 RJ-45 连接器，凭外观认出各种连接器，并学会为每种情况选择合适的传输介质。", "duration": "2 个学时（80 分钟）", "goals": ["说明双绞线、同轴电缆和光纤的分层结构及工作原理", "看懂 UTP、F/UTP、S/FTP 标记，并解释为什么需要屏蔽", "按速率、频率和距离比较 Cat5e、Cat6、Cat6a 和 Cat8 各类别", "识别 RJ-45、BNC、F、LC、SC、ST 连接器并说出各自的用途", "根据 T568A/T568B 接线方案区分直通线（straight）和交叉线（crossover）", "依据距离、速率、干扰和成本等标准，有理有据地选择传输介质"], "plan": ["双绞线、同轴电缆和光纤的结构及其数据传输特性", "线缆类别、连接器、传输距离与速率，以及介质的选择标准"], "file": "07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "net", "title": "网络电缆与连接介质：双绞线、同轴电缆、光纤等", "lead": "无论 Wi-Fi 多么方便，互联网的“脊梁”仍然是线缆：接入你家路由器的光纤、办公室里的蓝色跳线、电视机后面的同轴电缆。本课你将“剖开”线缆看看里面有什么，虚拟压接一个 RJ-45 连接器，凭外观认出各种连接器，并学会为每种情况选择合适的传输介质。", "duration": "2课时（80分钟）", "goals": ["说明双绞线、同轴电缆和光纤的分层结构及工作原理", "看懂 UTP、F/UTP、S/FTP 标记，并解释为什么需要屏蔽", "按速率、频率和距离比较 Cat5e、Cat6、Cat6a 和 Cat8 各类别", "识别 RJ-45、BNC、F、LC、SC、ST 连接器并说出各自的用途", "根据 T568A/T568B 接线方案区分直通线（straight）和交叉线（crossover）", "依据距离、速率、干扰和成本等标准，有理有据地选择传输介质"], "plan": ["双绞线、同轴电缆和光纤的结构及其数据传输特性", "线缆类别、连接器、传输距离与速率，以及介质的选择标准"], "file": "07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -883,7 +883,7 @@ for t in (10, 100, 1000, 10000):
     }
     w.querySelector('.m07-chk').addEventListener('click',function(){
       var c=g.querySelectorAll('.m07-c'),ok=0;
-      c.forEach(function(d){var v=d.querySelector('select').value,k=d.getAttribute('data-k');d.className='m07-c '+(v===k?'ok':'no');d.querySelector('.m07-h').textContent=v===k?'✓ '+H[k]:(v?'✕ 不是 '+N[v]+' 不是':'tanlanmagan');if(v===k)ok++;});
+      c.forEach(function(d){var v=d.querySelector('select').value,k=d.getAttribute('data-k');d.className='m07-c '+(v===k?'ok':'no');d.querySelector('.m07-h').textContent=v===k?'✓ '+H[k]:(v?'✕ 不是 '+N[v]+' 不对':'tanlanmagan');if(v===k)ok++;});
       w.querySelector('.m07-r').textContent=ok+' / '+c.length+(ok===c.length?' ——太棒了！你以后在机房里不会迷路了 :ik-tabrik:':' ——请再看看红色的卡片。');
     });
     w.querySelector('.m07-mix').addEventListener('click',draw);
@@ -894,14 +894,14 @@ for t in (10, 100, 1000, 10000):
   <h3>RJ-45 压接：T568A 与 T568B</h3>
   <p>RJ-45 有 8 个触点（卡扣朝下、触点朝向自己时，从左到右依次编号 1–8）。TIA/EIA-568 标准给出了两种线序排列方案：</p>
   <div class="table-wrap"><div class="cap">表 7.5 引脚顺序</div>
-  <table><thead><tr><th>引脚</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
+  <table><thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
     <tr><td><b>T568B</b></td><td>白橙</td><td>橙</td><td>白绿</td><td>蓝</td><td>白蓝</td><td>绿</td><td>白棕</td><td>棕</td></tr>
     <tr><td><b>T568A</b></td><td>白绿</td><td>绿</td><td>白橙</td><td>蓝</td><td>白蓝</td><td>橙</td><td>白棕</td><td>棕</td></tr>
   </tbody></table></div>
   <p>区别仅在于<b>橙对和绿对互换位置</b>。如果两端使用同一种方案（B–B 或 A–A），就是<b>直通线（straight-through）</b>：电脑 ↔ 交换机、路由器 ↔ 交换机。如果一端是 A、另一端是 B，就是<b>交叉线（crossover）</b>：过去用于电脑 ↔ 电脑或交换机 ↔ 交换机。如今大多数设备都有<b>Auto-MDI/X</b>——它们能自动识别线缆类型，所以实际上几乎到处都用 B–B 直通线。Fast Ethernet（100 Mbit/s）只使用 1、2、3、6 号引脚（2 对线），而 Gigabit Ethernet 使用全部 4 对线。</p>
 
   <div class="w-order" data-title="排出 T568B 的线序" data-desc="请按引脚 1 到引脚 8 的顺序排列。"><script type="application/json">
-  ["白橙","橙","oq-yashil","蓝","白蓝","yashil","oq-jigarrang","jigarrang"]
+  ["白橙","橙","白绿","蓝","白蓝","绿","白棕","棕"]
   </script></div>
 
   <p>现在拿起虚拟压线钳。点击上方“调色板”中的导线颜色——它会落入当前端的下一个空引脚。两端都排好后，点击<b>测试线缆</b>：测试仪就像真正的 LAN 测线仪一样，显示每个引脚连到了哪里。</p>
@@ -1029,7 +1029,7 @@ for t in (10, 100, 1000, 10000):
         else {r=s>=1?'Cat6 U/UTP（Cat5e 也可以）':'Cat5e U/UTP';why.push('100 m 以内、办公环境——普通 UTP 又便宜又方便');}
       }
       if(p&&d<=100&&e!=='tashqi') why.push('PoE：铜缆也能传输电力；对于 802.3bt 这类大功率 PoE，最好使用更粗（23 AWG）的 Cat6/6a');
-      ans.innerHTML='建议：<b>'+r+'</b><br><span style="color:var(--text-2)">原因：'+why.join('; ')+'.</span>';
+      ans.innerHTML='建议：<b>'+r+'</b><br><span style="color:var(--text-2)">原因： '+why.join('; ')+'.</span>';
     }
     w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',f);x.addEventListener('change',f);});
     f();
@@ -1052,7 +1052,7 @@ hajm = float(input())
 tezlik = float(input())
 # vaqtni hisoblang va chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"700\n100","out":"Vaqt: 56.00 s","nom":"film 700 MB, 100 Mbit/s"},{"in":"700\n1000","out":"Vaqt: 5.60 s","nom":"1 Gbit/s optika"},{"in":"1\n8","out":"Vaqt: 1.00 s"},{"in":"4096\n300","out":"Vaqt: 109.23 s","nom":"4 GB o‘yin, 300 Mbit/s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"700\n100","out":"Vaqt: 56.00 s","nom":"film 700 MB, 100 Mbit/s"},{"in":"700\n1000","out":"Vaqt: 5.60 s","nom":"1 Gbit/s 光纤"},{"in":"1\n8","out":"Vaqt: 1.00 s"},{"in":"4096\n300","out":"Vaqt: 109.23 s","nom":"4 GB 游戏，300 Mbit/s"}]</script>
   <script type="text/plain" class="yechim">
 hajm = float(input())
 tezlik = float(input())
@@ -1100,11 +1100,11 @@ print(f"Vaqt: {vaqt:.2f} s")
    {"q":"Gigabit Ethernet 使用双绞线的几对线？","o":["4 对","2 对","1 对","3 对"],"a":0,"e":"1000BASE-T 使用全部 4 对线；100BASE-TX 只用 2 对线（1、2、3、6 号引脚）。"},
    {"q":"能在 100 m 距离上传输 10 Gbit/s 的最低类别是哪一种？","o":["Cat6a","Cat5e","Cat6","Cat5"],"a":0,"e":"Cat6 可传 10G 约 55 m；Cat6a 可达完整的 100 m。"},
    {"q":"是什么现象使光不会从光纤的纤芯中逸出？","o":["全内反射","Interferensiya","Difraksiya","电磁感应"],"a":0,"e":"包层的折射率较低——光线在边界处被完全反射。"},
-   {"q":"运营商会为 40 km 的城际骨干线路选择哪种介质？","o":["单模光纤","多模光纤","Cat8 线缆","RG-6 koaksial"],"a":0,"e":"只有单模光纤能在没有放大器的情况下可靠地覆盖几十公里。"},
+   {"q":"运营商会为 40 km 的城际骨干线路选择哪种介质？","o":["单模光纤","多模光纤","Cat8 线缆","RG-6 同轴电缆"],"a":0,"e":"只有单模光纤能在没有放大器的情况下可靠地覆盖几十公里。"},
    {"q":"电视天线上的 RG-6 线缆的特性阻抗是多少？","o":["75 Ω","50 Ω","100 Ω","120 Ω"],"a":0,"e":"电视同轴电缆——75 Ω；50 Ω——RG-58（无线电、老式以太网）。UTP 的标称阻抗是 100 Ω。"},
    {"q":"线缆一端按 T568A 方案、另一端按 T568B 方案制作。这是哪种线缆？","o":["交叉线（crossover）","直通线（straight-through）","控制线（rollover）","非标准，无法工作"],"a":0,"e":"橙对和绿对互换位置——交叉线。"},
    {"q":"S/FTP 标记中的“F”表示什么？","o":["每对线都用金属箔屏蔽","线缆是光纤（fiber）","线缆是扁平的（flat）","线缆耐火"],"a":0,"e":"X/YTP：X——总屏蔽（S——编织网），Y——线对屏蔽（F——金属箔）。"},
-   {"q":"SFP 模块上最常见的是哪种光纤连接器？","o":["LC","ST","BNC","F-tipli"],"a":0,"e":"LC 体积小（1.25 mm 插芯），双工形式可配合 SFP 使用。"},
+   {"q":"SFP 模块上最常见的是哪种光纤连接器？","o":["LC","ST","BNC","F 型"],"a":0,"e":"LC 体积小（1.25 mm 插芯），双工形式可配合 SFP 使用。"},
    {"q":"关于信号在铜线和光纤中的传播速度，下列哪种说法正确？","o":["两者都约为 200 000 km/s——光纤的优势在于带宽和低衰减","光纤中 300 000 km/s，铜线中 1000 km/s","信号在铜线中更快","光纤中信号的速度是无限快的"],"a":0,"e":"两者都约为 0.65–0.7 c。光纤能提供更高的 bit/s 和更远的距离。"}]
   </script></div>
 </section>
@@ -1343,7 +1343,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1357,7 +1357,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1489,7 +1489,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

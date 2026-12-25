@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2 个学时（80 分钟）", "goals": ["解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "找出 OSPF 参考带宽问题并重新计算 cost", "用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2课时（80分钟）", "goals": ["解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "找出 OSPF 参考带宽问题并重新计算 cost", "用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -856,7 +856,7 @@ R1# show ip ospf interface brief                          <span class="tc"># 检
   [{"t":"LOCAL_PREF","task":"<p>在 BGP 模拟器中，只开启策略 1。</p>","predict":{"q":"AS 100 的流量会经过哪个邻居？","o":["AS 400（短路径）","AS 200（更长，但 LOCAL_PREF 更高）","无路径","两者相等"],"a":1},"result":"经由 AS 200，AS_PATH 200 300 500","why":"LOCAL_PREF 先于 AS_PATH 长度被检查：200 &gt; 100。"},
    {"t":"Prepending","task":"<p>只开启策略 2。</p>","predict":{"q":"AS 400 自己会选择哪条路径？","o":["500 500 500 500（直连）","200 300 500","无路径","100 200 300 500"],"a":1},"result":"AS 400：200 300 500","why":"直连路径按 AS_PATH“拉长”到 4，而经 AS 200 的路径为 3。AS 500 就这样把入站流量“推”向了 AS 300。"},
    {"t":"两处故障","task":"<p>开启开关 3 和 4。</p>","predict":{"q":"AS 100 会怎样？","o":["经由 AS 200 正常工作","无路径——AS 500 完全断开","经由 AS 400 正常工作","出现环路"],"a":1},"result":"所有 AS 中都“无路径”","why":"AS 500 的两条链路都中断；没有人通告它的前缀。没有环路——得益于 AS_PATH 检查。"},
-   {"t":"数到无穷","task":"<p>在数到无穷模拟器中，选择普通 RIP 模式，点击“运行到结束”。</p>","predict":{"q":"多少轮？","o":["3","7","15","16"],"a":2},"result":"15 raund","why":"度量值从 3、2、1 开始，每次增加 2，直到 16。使用水平分割——3 轮。"}]
+   {"t":"数到无穷","task":"<p>在数到无穷模拟器中，选择普通 RIP 模式，点击“运行到结束”。</p>","predict":{"q":"多少轮？","o":["3","7","15","16"],"a":2},"result":"15 轮","why":"度量值从 3、2、1 开始，每次增加 2，直到 16。使用水平分割——3 轮。"}]
   </script></div>
 </section>
 
@@ -873,7 +873,7 @@ nh = [i + 1 for i in range(1, n)]            # har birining next-hop raqami
 raund = 0
 # while any(d < 16 for d in dist): ...
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nsplit","out":"Raund 1: R1=3 R2=2 R3=inf\nRaund 2: R1=3 R2=inf R3=inf\nRaund 3: R1=inf R2=inf R3=inf\nJami: 3 raund"},{"in":"5\nsplit","out":"Raund 1: R1=4 R2=3 R3=2 R4=inf\nRaund 2: R1=4 R2=3 R3=inf R4=inf\nRaund 3: R1=4 R2=inf R3=inf R4=inf\nRaund 4: R1=inf R2=inf R3=inf R4=inf\nJami: 4 raund"},{"in":"3\noddiy","out":"Raund 1: R1=2 R2=3\nRaund 2: R1=4 R2=3\nRaund 3: R1=4 R2=5\nRaund 4: R1=6 R2=5\nRaund 5: R1=6 R2=7\nRaund 6: R1=8 R2=7\nRaund 7: R1=8 R2=9\nRaund 8: R1=10 R2=9\nRaund 9: R1=10 R2=11\nRaund 10: R1=12 R2=11\nRaund 11: R1=12 R2=13\nRaund 12: R1=14 R2=13\nRaund 13: R1=14 R2=15\nRaund 14: R1=inf R2=15\nRaund 15: R1=inf R2=inf\nJami: 15 raund","nom":"oddiy RIP — 16 gacha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nsplit","out":"Raund 1: R1=3 R2=2 R3=inf\nRaund 2: R1=3 R2=inf R3=inf\nRaund 3: R1=inf R2=inf R3=inf\nJami: 3 raund"},{"in":"5\nsplit","out":"Raund 1: R1=4 R2=3 R3=2 R4=inf\nRaund 2: R1=4 R2=3 R3=inf R4=inf\nRaund 3: R1=4 R2=inf R3=inf R4=inf\nRaund 4: R1=inf R2=inf R3=inf R4=inf\nJami: 4 raund"},{"in":"3\noddiy","out":"Raund 1: R1=2 R2=3\nRaund 2: R1=4 R2=3\nRaund 3: R1=4 R2=5\nRaund 4: R1=6 R2=5\nRaund 5: R1=6 R2=7\nRaund 6: R1=8 R2=7\nRaund 7: R1=8 R2=9\nRaund 8: R1=10 R2=9\nRaund 9: R1=10 R2=11\nRaund 10: R1=12 R2=11\nRaund 11: R1=12 R2=13\nRaund 12: R1=14 R2=13\nRaund 13: R1=14 R2=15\nRaund 14: R1=inf R2=15\nRaund 15: R1=inf R2=inf\nJami: 15 raund","nom":"普通 RIP——最多到 16"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 rejim = input().strip()
@@ -909,7 +909,7 @@ b = input().split()
 muammo = []
 # a[0] hudud, a[1] hello, a[2] dead, a[3] ip/prefiks, a[4] mtu, a[5] auth, a[6] rid
   </script>
-  <script type="application/json" class="testlar">[{"in":"0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2","out":"Qo‘shnichilik o‘rnatiladi: FULL"},{"in":"0 10 40 10.0.12.1/30 1500 md5 1.1.1.1\n1 5 40 10.0.12.2/24 1400 yoq 1.1.1.1","out":"Hudud mos emas (0 va 1)\nHello mos emas (10 va 5)\nSubnet mos emas (10.0.12.0/30 va 10.0.12.0/24)\nAutentifikatsiya mos emas\nMTU mos emas (1500 va 1400): EXSTART/EXCHANGE da qotadi\nRouter ID takrorlangan (1.1.1.1)","nom":"hammasi buzuq"},{"in":"0 10 40 192.168.1.1/24 1500 yoq 1.1.1.1\n0 10 30 192.168.2.1/24 1500 yoq 3.3.3.3","out":"Dead mos emas (40 va 30)\nSubnet mos emas (192.168.1.0/24 va 192.168.2.0/24)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0 10 40 10.0.12.1/30 1500 yoq 1.1.1.1\n0 10 40 10.0.12.2/30 1500 yoq 2.2.2.2","out":"Qo‘shnichilik o‘rnatiladi: FULL"},{"in":"0 10 40 10.0.12.1/30 1500 md5 1.1.1.1\n1 5 40 10.0.12.2/24 1400 yoq 1.1.1.1","out":"Hudud mos emas (0 va 1)\nHello mos emas (10 va 5)\nSubnet mos emas (10.0.12.0/30 va 10.0.12.0/24)\nAutentifikatsiya mos emas\nMTU mos emas (1500 va 1400): EXSTART/EXCHANGE da qotadi\nRouter ID takrorlangan (1.1.1.1)","nom":"全部损坏"},{"in":"0 10 40 192.168.1.1/24 1500 yoq 1.1.1.1\n0 10 30 192.168.2.1/24 1500 yoq 3.3.3.3","out":"Dead mos emas (40 va 30)\nSubnet mos emas (192.168.1.0/24 va 192.168.2.0/24)"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -958,7 +958,7 @@ def spf(kanallar):
     # natija: {tugun: (cost, birinchi_qo‘shni)}
     return {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA\nF T","out":"B: cost 13 via F -> cost 31 via N\nS: cost 3 via F -> cost 21 via N\nT: cost 2 via F -> cost 20 via N","nom":"F–T uzildi"},{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA\nA N","out":"N: cost 10 via N -> cost 12 via F","nom":"A–N uzildi: N ga aylanma yo‘l"},{"in":"3\nA B 1\nB C 1\nA C 5\nA\nA C","out":"O‘zgarish yo‘q","nom":"ishlatilmagan kanal uzildi"},{"in":"2\nA B 1\nB C 1\nA\nB C","out":"C: cost 2 via B -> yetib bo‘lmaydi","nom":"yagona yo‘l uzildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA\nF T","out":"B: cost 13 via F -> cost 31 via N\nS: cost 3 via F -> cost 21 via N\nT: cost 2 via F -> cost 20 via N","nom":"F–T 链路断开"},{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA\nA N","out":"N: cost 10 via N -> cost 12 via F","nom":"A–N 链路断开：绕行到 N"},{"in":"3\nA B 1\nB C 1\nA C 5\nA\nA C","out":"O‘zgarish yo‘q","nom":"未使用的链路断开"},{"in":"2\nA B 1\nB C 1\nA\nB C","out":"C: cost 2 via B -> yetib bo‘lmaydi","nom":"唯一路径断开"}]</script>
   <script type="text/plain" class="yechim">
 import heapq
 
@@ -1019,7 +1019,7 @@ while True:
     nomzodlar.append({"nom": q[0], "lp": int(q[1]), "yol": q[2].split(","), "origin": q[3],
                       "med": int(q[4]), "tur": q[5], "rid": ipaddress.ip_address(q[6])})
   </script>
-  <script type="application/json" class="testlar">[{"in":"A 100 200,300,500 i 0 ebgp 2.2.2.2\nB 100 400,500 i 0 ebgp 4.4.4.4","out":"Tanlandi: B (hal qiluvchi mezon: AS_PATH)"},{"in":"A 200 200,300,500 i 0 ebgp 2.2.2.2\nB 100 400,500 i 0 ebgp 4.4.4.4","out":"Tanlandi: A (hal qiluvchi mezon: LOCAL_PREF)"},{"in":"A 100 400,500 e 0 ebgp 2.2.2.2\nB 100 400,500 i 50 ebgp 4.4.4.4\nC 100 400,500 i 10 ibgp 3.3.3.3","out":"Tanlandi: C (hal qiluvchi mezon: MED)","nom":"ORIGIN keyin MED"},{"in":"A 100 400,500 i 0 ibgp 1.1.1.1\nB 100 300,500 i 0 ebgp 9.9.9.9","out":"Tanlandi: B (hal qiluvchi mezon: eBGP)"},{"in":"X 100 400 i 0 ebgp 10.0.0.2\nY 100 300 i 0 ebgp 10.0.0.10","out":"Tanlandi: X (hal qiluvchi mezon: RID)","nom":"RID — IP sifatida taqqoslanadi"},{"in":"Z 50 1,2,3,4 ? 99 ibgp 5.5.5.5","out":"Tanlandi: Z (hal qiluvchi mezon: yagona yo‘l)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"A 100 200,300,500 i 0 ebgp 2.2.2.2\nB 100 400,500 i 0 ebgp 4.4.4.4","out":"Tanlandi: B (hal qiluvchi mezon: AS_PATH)"},{"in":"A 200 200,300,500 i 0 ebgp 2.2.2.2\nB 100 400,500 i 0 ebgp 4.4.4.4","out":"Tanlandi: A (hal qiluvchi mezon: LOCAL_PREF)"},{"in":"A 100 400,500 e 0 ebgp 2.2.2.2\nB 100 400,500 i 50 ebgp 4.4.4.4\nC 100 400,500 i 10 ibgp 3.3.3.3","out":"Tanlandi: C (hal qiluvchi mezon: MED)","nom":"先 ORIGIN，后 MED"},{"in":"A 100 400,500 i 0 ibgp 1.1.1.1\nB 100 300,500 i 0 ebgp 9.9.9.9","out":"Tanlandi: B (hal qiluvchi mezon: eBGP)"},{"in":"X 100 400 i 0 ebgp 10.0.0.2\nY 100 300 i 0 ebgp 10.0.0.10","out":"Tanlandi: X (hal qiluvchi mezon: RID)","nom":"RID——按 IP 比较"},{"in":"Z 50 1,2,3,4 ? 99 ibgp 5.5.5.5","out":"Tanlandi: Z (hal qiluvchi mezon: yagona yo‘l)"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1066,7 +1066,7 @@ for _ in range(n):
     t = ipaddress.ip_network(p)
     # faqat kichikroq AD bo‘lsa yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nospf 10.1.0.0/16 10.0.12.2\nrip 10.1.0.0/16 10.0.13.2\nrip 10.1.5.0/24 10.0.13.2\nstatic 0.0.0.0/0 203.0.113.1\nebgp 8.8.8.0/24 198.51.100.1\n10.1.5.9\n10.1.9.9\n8.8.8.8\n1.1.1.1","out":"10.1.5.9 -> 10.1.5.0/24 via 10.0.13.2 [rip/120]\n10.1.9.9 -> 10.1.0.0/16 via 10.0.12.2 [ospf/110]\n8.8.8.8 -> 8.8.8.0/24 via 198.51.100.1 [ebgp/20]\n1.1.1.1 -> 0.0.0.0/0 via 203.0.113.1 [static/1]","nom":"AD + LPM birga"},{"in":"3\nibgp 172.16.0.0/22 10.9.9.9\neigrp 172.16.0.0/22 10.0.12.2\nconnected 172.16.1.0/24 g0/0\n172.16.1.20\n172.16.2.1\n192.168.0.1","out":"172.16.1.20 -> 172.16.1.0/24 via g0/0 [connected/0]\n172.16.2.1 -> 172.16.0.0/22 via 10.0.12.2 [eigrp/90]\n192.168.0.1 -> marshrut yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nospf 10.1.0.0/16 10.0.12.2\nrip 10.1.0.0/16 10.0.13.2\nrip 10.1.5.0/24 10.0.13.2\nstatic 0.0.0.0/0 203.0.113.1\nebgp 8.8.8.0/24 198.51.100.1\n10.1.5.9\n10.1.9.9\n8.8.8.8\n1.1.1.1","out":"10.1.5.9 -> 10.1.5.0/24 via 10.0.13.2 [rip/120]\n10.1.9.9 -> 10.1.0.0/16 via 10.0.12.2 [ospf/110]\n8.8.8.8 -> 8.8.8.0/24 via 198.51.100.1 [ebgp/20]\n1.1.1.1 -> 0.0.0.0/0 via 203.0.113.1 [static/1]","nom":"AD + LPM 一起"},{"in":"3\nibgp 172.16.0.0/22 10.9.9.9\neigrp 172.16.0.0/22 10.0.12.2\nconnected 172.16.1.0/24 g0/0\n172.16.1.20\n172.16.2.1\n192.168.0.1","out":"172.16.1.20 -> 172.16.1.0/24 via g0/0 [connected/0]\n172.16.2.1 -> 172.16.0.0/22 via 10.0.12.2 [eigrp/90]\n192.168.0.1 -> marshrut yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1108,7 +1108,7 @@ while True:
         break
     yollar.append((q[0], [int(x) for x in q[1:]]))
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\nOptika 10000 10000\nEski 100\nAralash 1000 1000 1000","out":"Optika: cost 2\nEski: cost 1\nAralash: cost 3\nOSPF tanlaydi: Eski","nom":"sukut 100 — sekin kanal yutdi!"},{"in":"100000\nOptika 10000 10000\nEski 100\nAralash 1000 1000 1000","out":"Optika: cost 20\nEski: cost 1000\nAralash: cost 300\nOSPF tanlaydi: Optika","nom":"mos yozuv 100G"},{"in":"100\nX 1000\nY 10000","out":"X: cost 1\nY: cost 1\nOSPF tanlaydi: teng: X, Y"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\nOptika 10000 10000\nEski 100\nAralash 1000 1000 1000","out":"Optika: cost 2\nEski: cost 1\nAralash: cost 3\nOSPF tanlaydi: Eski","nom":"默认值 100——慢链路胜出！"},{"in":"100000\nOptika 10000 10000\nEski 100\nAralash 1000 1000 1000","out":"Optika: cost 20\nEski: cost 1000\nAralash: cost 300\nOSPF tanlaydi: Optika","nom":"参考带宽 100G"},{"in":"100\nX 1000\nY 10000","out":"X: cost 1\nY: cost 1\nOSPF tanlaydi: teng: X, Y"}]</script>
   <script type="text/plain" class="yechim">
 ref = int(input())
 yollar = []
@@ -1193,7 +1193,7 @@ eng = {a: None for a in qoshni}
 eng[manba] = []
 # raundlar...
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n0","out":"AS 100: 400 500\nAS 200: 300 500\nAS 300: 500\nAS 400: 500","nom":"siyosatsiz"},{"in":"6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n1\nLP 100 200 200","out":"AS 100: 200 300 500\nAS 200: 300 500\nAS 300: 500\nAS 400: 500","nom":"LOCAL_PREF"},{"in":"6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n1\nPREPEND 500 400 3","out":"AS 100: 200 300 500\nAS 200: 300 500\nAS 300: 500\nAS 400: 200 300 500","nom":"prepending"},{"in":"2\n1 2\n3 4\n1\n0","out":"AS 2: 1\nAS 3: yo‘l yo‘q\nAS 4: yo‘l yo‘q","nom":"uzilgan orol"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n0","out":"AS 100: 400 500\nAS 200: 300 500\nAS 300: 500\nAS 400: 500","nom":"siyosatsiz"},{"in":"6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n1\nLP 100 200 200","out":"AS 100: 200 300 500\nAS 200: 300 500\nAS 300: 500\nAS 400: 500","nom":"LOCAL_PREF"},{"in":"6\n100 200\n100 400\n200 300\n200 400\n300 500\n400 500\n500\n1\nPREPEND 500 400 3","out":"AS 100: 200 300 500\nAS 200: 300 500\nAS 300: 500\nAS 400: 200 300 500","nom":"prepending"},{"in":"2\n1 2\n3 4\n1\n0","out":"AS 2: 1\nAS 3: yo‘l yo‘q\nAS 4: yo‘l yo‘q","nom":"孤立部分"}]</script>
     <script type="text/plain" class="yechim">
 m = int(input())
 qoshni = {}
@@ -1482,7 +1482,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1496,7 +1496,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1628,7 +1628,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

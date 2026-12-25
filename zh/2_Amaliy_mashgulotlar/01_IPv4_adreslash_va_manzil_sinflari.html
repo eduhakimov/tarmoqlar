@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/01_IPv4_adreslash_va_manzil_sinflari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "net", "title": "IPv4寻址与地址类别", "lead": "你的手机上写着“IP地址：192.168.1.105”。这四个数字并非随意的：它们实际上是<b>32个0和1</b>，里面藏着“哪个网络”和“哪台设备”的答案。在今天的实践课上，你将手工把IPv4地址转换成二进制，判断地址的类别和类型（私有、公网、特殊），然后用Python的<code>ipaddress</code>模块把这些工作自动化。", "duration": "2 个学时（80 分钟）", "goals": ["解释IPv4地址的结构（32位、4个八位组、网络部分和主机部分）", "手工和用Python把八位组从十进制转换为二进制，也能反过来转换", "根据第一个八位组判断A、B、C、D、E类以及默认掩码", "区分私有（RFC 1918）、公有、环回、APIPA以及其他特殊地址", "为分类地址计算网络地址、广播地址和主机数量", "读懂Windows的ipconfig输出，并分析自己电脑的地址"], "plan": ["IPv4寻址与地址类别"], "file": "01_IPv4_adreslash_va_manzil_sinflari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "net", "title": "IPv4寻址与地址类别", "lead": "你的手机上写着“IP地址：192.168.1.105”。这四个数字并非随意的：它们实际上是<b>32个0和1</b>，里面藏着“哪个网络”和“哪台设备”的答案。在今天的实践课上，你将手工把IPv4地址转换成二进制，判断地址的类别和类型（私有、公网、特殊），然后用Python的<code>ipaddress</code>模块把这些工作自动化。", "duration": "2课时（80分钟）", "goals": ["解释IPv4地址的结构（32位、4个八位组、网络部分和主机部分）", "手工和用Python把八位组从十进制转换为二进制，也能反过来转换", "根据第一个八位组判断A、B、C、D、E类以及默认掩码", "区分私有（RFC 1918）、公有、环回、APIPA以及其他特殊地址", "为分类地址计算网络地址、广播地址和主机数量", "读懂Windows的ipconfig输出，并分析自己电脑的地址"], "plan": ["IPv4寻址与地址类别"], "file": "01_IPv4_adreslash_va_manzil_sinflari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -675,7 +675,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"地址类别（class）","d":"1981年的分类系统：根据最前面的比特分为A、B、C类（普通）、D类（组播）、E类（实验）。"},
    {"t":"默认掩码（default mask）","d":"指示某一类别网络部分的掩码：A类——255.0.0.0（/8），B类——255.255.0.0（/16），C类——255.255.255.0（/24）。"},
    {"t":"私有地址（RFC 1918）","d":"为局域网保留、不在互联网上路由的地址：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。"},
-   {"t":"Loopback","d":"127.0.0.0/8——发送给设备自身的数据包。<code>ping 127.0.0.1</code>用于检查网络软件。"},
+   {"t":"环回（Loopback）","d":"127.0.0.0/8——发送给设备自身的数据包。<code>ping 127.0.0.1</code>用于检查网络软件。"},
    {"t":"APIPA","d":"169.254.0.0/16——找不到DHCP服务器时，Windows自动分配给自己的地址。这是“没有网络”的标志。"}
   ]
   </script></div>
@@ -897,7 +897,7 @@ Ethernet adapter VirtualBox Host-Only Network:
 n = int(input())
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"37","out":"00100101"},{"in":"192","out":"11000000"},{"in":"0","out":"00000000"},{"in":"255","out":"11111111"},{"in":"256","out":"Xato","nom":"256 — oktet emas"},{"in":"-1","out":"Xato"}]</script>
+  <script type="application/json" class="testlar">[{"in":"37","out":"00100101"},{"in":"192","out":"11000000"},{"in":"0","out":"00000000"},{"in":"255","out":"11111111"},{"in":"256","out":"Xato","nom":"256 不是合法字节段"},{"in":"-1","out":"Xato"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 if 0 <= n <= 255:
@@ -910,7 +910,7 @@ else:
   <script type="text/plain" class="kod">
 ip = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.37","out":"11000000.10101000.00001010.00100101"},{"in":"10.0.0.1","out":"00001010.00000000.00000000.00000001"},{"in":"255.255.255.0","out":"11111111.11111111.11111111.00000000","nom":"niqob"},{"in":"172.16.254.1","out":"10101100.00010000.11111110.00000001"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.37","out":"11000000.10101000.00001010.00100101"},{"in":"10.0.0.1","out":"00001010.00000000.00000000.00000001"},{"in":"255.255.255.0","out":"11111111.11111111.11111111.00000000","nom":"掩码"},{"in":"172.16.254.1","out":"10101100.00010000.11111110.00000001"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 print(".".join(format(int(o), "08b") for o in ip.split(".")))
@@ -931,7 +931,7 @@ print(".".join(str(int(b, 2)) for b in s.split(".")))
 ip = input()
 birinchi = int(ip.split(".")[0])
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.20.45.9","out":"B sinf"},{"in":"10.1.2.3","out":"A sinf"},{"in":"126.255.0.1","out":"A sinf","nom":"A chegarasi 126"},{"in":"127.0.0.1","out":"Loopback"},{"in":"128.0.0.1","out":"B sinf","nom":"B chegarasi 128"},{"in":"191.255.1.1","out":"B sinf"},{"in":"192.0.2.1","out":"C sinf"},{"in":"223.1.1.1","out":"C sinf"},{"in":"224.0.0.5","out":"D sinf (multicast)"},{"in":"240.0.0.1","out":"E sinf (tajriba)"},{"in":"0.0.0.0","out":"Maxsus"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.20.45.9","out":"B sinf"},{"in":"10.1.2.3","out":"A sinf"},{"in":"126.255.0.1","out":"A sinf","nom":"A 类边界 126"},{"in":"127.0.0.1","out":"Loopback"},{"in":"128.0.0.1","out":"B sinf","nom":"B 类边界 128"},{"in":"191.255.1.1","out":"B sinf"},{"in":"192.0.2.1","out":"C sinf"},{"in":"223.1.1.1","out":"C sinf"},{"in":"224.0.0.5","out":"D sinf (multicast)"},{"in":"240.0.0.1","out":"E sinf (tajriba)"},{"in":"0.0.0.0","out":"Maxsus"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 birinchi = int(ip.split(".")[0])
@@ -955,7 +955,7 @@ else:
   <script type="text/plain" class="kod">
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.1","out":"To‘g‘ri"},{"in":"192.168.1.256","out":"Noto‘g‘ri","nom":"256"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 ta oktet"},{"in":"10.0.0.0.1","out":"Noto‘g‘ri","nom":"5 ta oktet"},{"in":"8.8.8.8","out":"To‘g‘ri"},{"in":"10.0.0.01","out":"Noto‘g‘ri","nom":"boshida 0"},{"in":"abc.1.1.1","out":"Noto‘g‘ri"},{"in":"0.0.0.0","out":"To‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.1","out":"To‘g‘ri"},{"in":"192.168.1.256","out":"Noto‘g‘ri","nom":"256"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 个八位组"},{"in":"10.0.0.0.1","out":"Noto‘g‘ri","nom":"5 个字节段"},{"in":"8.8.8.8","out":"To‘g‘ri"},{"in":"10.0.0.01","out":"Noto‘g‘ri","nom":"开头是 0"},{"in":"abc.1.1.1","out":"Noto‘g‘ri"},{"in":"0.0.0.0","out":"To‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -971,7 +971,7 @@ except ValueError:
 ip = input()
 a, b, c, d = map(int, ip.split("."))
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.31.0.5","out":"Xususiy","nom":"172.31 — hali xususiy"},{"in":"172.32.0.5","out":"Umumiy","nom":"172.32 — endi umumiy"},{"in":"172.15.9.9","out":"Umumiy"},{"in":"10.200.1.1","out":"Xususiy"},{"in":"192.168.100.7","out":"Xususiy"},{"in":"192.169.1.1","out":"Umumiy"},{"in":"127.0.0.1","out":"Loopback"},{"in":"169.254.10.20","out":"APIPA"},{"in":"8.8.8.8","out":"Umumiy"},{"in":"239.1.1.1","out":"Multicast"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.31.0.5","out":"Xususiy","nom":"172.31——仍是私有地址"},{"in":"172.32.0.5","out":"Umumiy","nom":"172.32——已是公网地址"},{"in":"172.15.9.9","out":"Umumiy"},{"in":"10.200.1.1","out":"Xususiy"},{"in":"192.168.100.7","out":"Xususiy"},{"in":"192.169.1.1","out":"Umumiy"},{"in":"127.0.0.1","out":"Loopback"},{"in":"169.254.10.20","out":"APIPA"},{"in":"8.8.8.8","out":"Umumiy"},{"in":"239.1.1.1","out":"Multicast"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 a, b, c, d = map(int, ip.split("."))
@@ -1031,7 +1031,7 @@ else:
     print("Boshqa")
 print(format(birinchi, "b"))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.5.5.5","out":"Xususiy\n00001010"},{"in":"192.168.0.1","out":"Boshqa\n11000000"},{"in":"1.1.1.1","out":"Boshqa\n00000001","nom":"8 xona bo‘lishi shart"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.5.5.5","out":"Xususiy\n00001010"},{"in":"192.168.0.1","out":"Boshqa\n11000000"},{"in":"1.1.1.1","out":"Boshqa\n00000001","nom":"必须是 8 位"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 birinchi = int(ip.split(".")[0])
@@ -1334,7 +1334,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1348,7 +1348,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1480,7 +1480,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

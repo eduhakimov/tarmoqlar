@@ -676,7 +676,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Static IP","d":"An address written by the administrator by hand that never changes. For servers, printers, routers and IP cameras."},
    {"t":"Dynamic IP (DHCP)","d":"An address given automatically by a DHCP server (<i>Dynamic Host Configuration Protocol</i>). For laptops, phones and lab computers."},
    {"t":"Lease","d":"The validity period of an address given by DHCP (for example, 8 hours or 1 day). Before it ends, the client renews the lease."},
-   {"t":"ipconfig","d":"Windows command: <code>ipconfig</code> — brief, <code>/all</code> — full information, <code>/release</code> — give the address back, <code>/renew</code> — request a new address."},
+   {"t":"ipconfig","d":"Windows command: <code>ipconfig</code> — brief, <code>/all</code> — full information, <code>/release</code> — release the address, <code>/renew</code> — request a new address."},
    {"t":"IP conflict","d":"A situation where two devices on one network are given the same IP. Communication drops on both. It usually happens when a static IP is chosen wrongly."}
   ]
   </script></div>
@@ -786,9 +786,9 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
    DNS Servers . . . . . . . . . . . : 192.168.10.1</pre></div>
   <div class="w-quiz" data-title="Read ipconfig /all"><script type="application/json">
   [{"q":"According to the output above, how did the adapter get its address?","o":["Through DHCP (DHCP Enabled: Yes, Lease lines are present)","Written manually","via APIPA","via IPv6"],"a":0,"e":"“DHCP Enabled: Yes” and the lease times are the mark of a dynamic address. A static adapter has no Lease lines."},
-   {"q":"How long is the lease?","o":["1 day (24 hours)","8 hours","7 days","Cheksiz"],"a":0,"e":"Obtained 28 November 9:15, Expires 29 November 9:15 — exactly 24 hours."},
+   {"q":"How long is the lease?","o":["1 day (24 hours)","8 hours","7 days","Unlimited"],"a":0,"e":"Obtained 28 November 9:15, Expires 29 November 9:15 — exactly 24 hours."},
    {"q":"Which device acts as the DHCP server on this network?","o":["The gateway itself — router 192.168.10.1","A separate server 192.168.10.10","Provider","The computer itself"],"a":0,"e":"DHCP Server and Default Gateway are the same — on small networks the router is usually the DHCP server too."},
-   {"q":"What is the “Physical Address”?","o":["The MAC address of the network card","IP manzil","Computer name","The router address"],"a":0,"e":"A MAC is a 48-bit address written into the card at the factory. The DHCP server recognizes a client precisely by its MAC (we will use this for reservation in Practical class 6)."}]
+   {"q":"What is the “Physical Address”?","o":["The MAC address of the network card","IP address","Computer name","The router address"],"a":0,"e":"A MAC is a 48-bit address written into the card at the factory. The DHCP server recognizes a client precisely by its MAC (we will use this for reservation in Practical class 6)."}]
   </script></div>
 
   <h3>Lab: adapter window + terminal simulator</h3>
@@ -990,7 +990,7 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
     $('.a05-fill').addEventListener('click',function(){ w.querySelector('input[value=static]').checked=true; syncDis(); F[0].value='192.168.10.25'; F[1].value='255.255.255.0'; F[2].value='192.168.10.1'; F[3].value='8.8.8.8'; F[4].value='8.8.4.4'; });
     function note(cls,html){ msg.className='a05-msg on '+cls; msg.innerHTML=html; }
     $('.a05-apply').addEventListener('click',function(){
-      if(modeV()==='dhcp'){ var was=S.mode; S.mode='dhcp'; S.conflict=false; if(was==='static'){ S.lease=false; note('ok',':ik-ok: Automatic mode is on. Now type <code>ipconfig /renew</code> in the terminal (real Windows does this itself too).'); } else note('ok',':ik-ok: Automatic mode saved.'); return; }
+      if(modeV()==='dhcp'){ var was=S.mode; S.mode='dhcp'; S.conflict=false; if(was==='static'){ S.lease=false; note('ok',':ik-ok: Automatic mode is enabled. Now type <code>ipconfig /renew</code> in the terminal (real Windows also does this by itself).'); } else note('ok',':ik-ok: Automatic mode saved.'); return; }
       var ip=ip2n(F[0].value), m=ip2n(F[1].value), g=F[2].value.trim(), d1=F[3].value.trim(), d2=F[4].value.trim();
       if(ip===null){ note('bad','✕ The IP address is written incorrectly: it must be 4 numbers in the range 0–255, separated by dots.'); return; }
       if(!maskOk(m)){ note('bad','✕ <i>The subnet mask you entered is not valid.</i><br>The mask must consist of consecutive 1s from the left (255.255.255.0, 255.255.0.0 …).'); return; }
@@ -1020,7 +1020,7 @@ sudo nmcli con mod <span class="ts">"Wired connection 1"</span> ipv4.method auto
   <div class="w-trials" data-title="Predict the result"><script type="application/json">
   [{"t":"Assigning the network address","task":"<p>In the simulator write IP <code>192.168.10.0</code>, mask <code>255.255.255.0</code> and press OK.</p>","predict":{"q":"What happens?","o":["It is saved and works","Windows rejects it: all host-part bits are 0","It is saved, but only the Internet works","It automatically changes to .1"],"a":1},"result":"<i>The combination of IP address and subnet mask is invalid…</i>","why":"<code>.0</code> is the network’s own name (address). A computer is given only a host address in the range 1…254.","more":"Try <code>.255</code> too — it is the broadcast address."},
    {"t":"Internet without DNS","task":"<p>Static: <code>192.168.10.25 / 255.255.255.0 / 192.168.10.1</code>, the DNS fields <b>empty</b>. Then <code>ping 8.8.8.8</code> and <code>ping google.com</code>.</p>","predict":{"q":"Which one works?","o":["Both","Only ping 8.8.8.8","Only ping google.com","None of them"],"a":1},"result":"8.8.8.8 — there is a reply; google.com — <i>could not find host</i>","why":"The route by IP is ready (there is a gateway), but there is no DNS to turn the name into an IP.","more":"A user explains this as “no Internet”, when in fact only DNS is missing. Trying the site by IP in the browser is a quick diagnosis."},
-   {"t":"/renew on a static adapter","task":"<p>With the static setting saved, type <code>ipconfig /renew</code>.</p>","predict":{"q":"Result?","o":["A new IP is assigned","Error: the adapter is not in a suitable state","The computer restarts","The IP changes to .1"],"a":1},"result":"<i>The operation failed as no adapter is in the state permissible for this operation.</i>","why":"/release and /renew are only for DHCP adapters. A static address has no lease.","more":"First choose “Obtain automatically” in the IPv4 window."},
+   {"t":"/renew on a static adapter","task":"<p>With the static settings kept, type <code>ipconfig /renew</code>.</p>","predict":{"q":"Result?","o":["A new IP is assigned","Error: the adapter is not in a suitable state","The computer restarts","The IP changes to .1"],"a":1},"result":"<i>The operation failed as no adapter is in the state permissible for this operation.</i>","why":"/release and /renew are only for DHCP adapters. A static address has no lease.","more":"First choose “Obtain automatically” in the IPv4 window."},
    {"t":"Gateway on another network","task":"<p>Static: IP <code>192.168.10.25</code>, mask <code>255.255.255.0</code>, gateway <code>192.168.1.1</code>, DNS <code>8.8.8.8</code>. Then <code>ping 192.168.10.20</code> and <code>ping 8.8.8.8</code>.</p>","predict":{"q":"What is the result?","o":["The printer answers, 8.8.8.8 — General failure","Both work","Neither works","Only 8.8.8.8 works"],"a":0},"result":"Printer: Reply…; 8.8.8.8: <i>PING: transmit failed. General failure.</i>","why":"The printer is on your own network, so no gateway is needed. For an outside address the computer cannot even send an ARP request to the gateway: it is on another network.","more":"Windows saves such a setting with just a warning — finding the mistake is your job. This topic continues in Practical class 7 (the default gateway)."}]
   </script></div>
 </section>
@@ -1078,7 +1078,7 @@ except ValueError:
     togri_niqob = False
 # qolgan tekshiruvlarni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.25\n255.255.255.0\n192.168.10.1","out":"To‘g‘ri"},{"in":"192.168.10.25\n255.255.0.255\n192.168.10.1","out":"Xato: niqob noto‘g‘ri"},{"in":"192.168.10.0\n255.255.255.0\n192.168.10.1","out":"Xato: bu tarmoq manzili"},{"in":"192.168.10.255\n255.255.255.0\n192.168.10.1","out":"Xato: bu broadcast manzil"},{"in":"192.168.10.25\n255.255.255.0\n192.168.1.1","out":"Xato: shlyuz boshqa tarmoqda"},{"in":"172.16.5.10\n255.255.252.0\n172.16.4.0","out":"Xato: shlyuz manzili yaroqsiz","nom":"shlyuz = tarmoq manzili (/22)"},{"in":"10.0.0.1\n255.0.0.0\n10.0.0.1","out":"Xato: IP va shlyuz bir xil"},{"in":"172.16.5.10\n255.255.252.0\n172.16.4.1","out":"To‘g‘ri","nom":"/22 — shlyuz 4.1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.25\n255.255.255.0\n192.168.10.1","out":"To‘g‘ri"},{"in":"192.168.10.25\n255.255.0.255\n192.168.10.1","out":"Xato: niqob noto‘g‘ri"},{"in":"192.168.10.0\n255.255.255.0\n192.168.10.1","out":"Xato: bu tarmoq manzili"},{"in":"192.168.10.255\n255.255.255.0\n192.168.10.1","out":"Xato: bu broadcast manzil"},{"in":"192.168.10.25\n255.255.255.0\n192.168.1.1","out":"Xato: shlyuz boshqa tarmoqda"},{"in":"172.16.5.10\n255.255.252.0\n172.16.4.0","out":"Xato: shlyuz manzili yaroqsiz","nom":"gateway = network address (/22)"},{"in":"10.0.0.1\n255.0.0.0\n10.0.0.1","out":"Xato: IP va shlyuz bir xil"},{"in":"172.16.5.10\n255.255.252.0\n172.16.4.1","out":"To‘g‘ri","nom":"/22 — gateway 4.1"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip_s = input()
@@ -1115,7 +1115,7 @@ qatorlar = [input() for _ in range(4)]
 qiymat = [q.split(": ", 1)[1].strip() if ": " in q else "" for q in qatorlar]
 print(qiymat)   # avval nima ajratilganini ko‘ring, keyin bu qatorni o‘chiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"DHCP Enabled. . . . . . . . . . . : Yes\nIPv4 Address. . . . . . . . . . . : 192.168.10.137(Preferred)\nSubnet Mask . . . . . . . . . . . : 255.255.255.0\nDefault Gateway . . . . . . . . . : 192.168.10.1","out":"Rejim: DHCP\nTarmoq: 192.168.10.0/24\nShlyuz: 192.168.10.1"},{"in":"DHCP Enabled. . . . . . . . . . . : No\nIPv4 Address. . . . . . . . . . . : 10.5.17.200(Preferred)\nSubnet Mask . . . . . . . . . . . : 255.255.0.0\nDefault Gateway . . . . . . . . . : 10.5.0.1","out":"Rejim: statik\nTarmoq: 10.5.0.0/16\nShlyuz: 10.5.0.1"},{"in":"DHCP Enabled. . . . . . . . . . . : No\nIPv4 Address. . . . . . . . . . . : 172.16.3.150\nSubnet Mask . . . . . . . . . . . : 255.255.255.224\nDefault Gateway . . . . . . . . . :","out":"Rejim: statik\nTarmoq: 172.16.3.128/27\nShlyuz: yo‘q","nom":"shlyuzsiz, (Preferred) siz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"DHCP Enabled. . . . . . . . . . . : Yes\nIPv4 Address. . . . . . . . . . . : 192.168.10.137(Preferred)\nSubnet Mask . . . . . . . . . . . : 255.255.255.0\nDefault Gateway . . . . . . . . . : 192.168.10.1","out":"Rejim: DHCP\nTarmoq: 192.168.10.0/24\nShlyuz: 192.168.10.1"},{"in":"DHCP Enabled. . . . . . . . . . . : No\nIPv4 Address. . . . . . . . . . . : 10.5.17.200(Preferred)\nSubnet Mask . . . . . . . . . . . : 255.255.0.0\nDefault Gateway . . . . . . . . . : 10.5.0.1","out":"Rejim: statik\nTarmoq: 10.5.0.0/16\nShlyuz: 10.5.0.1"},{"in":"DHCP Enabled. . . . . . . . . . . : No\nIPv4 Address. . . . . . . . . . . : 172.16.3.150\nSubnet Mask . . . . . . . . . . . : 255.255.255.224\nDefault Gateway . . . . . . . . . :","out":"Rejim: statik\nTarmoq: 172.16.3.128/27\nShlyuz: yo‘q","nom":"no gateway, without (Preferred)"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 qatorlar = [input() for _ in range(4)]
@@ -1136,7 +1136,7 @@ for _ in range(n):
     nom, ip = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nrouter 192.168.10.1\nprinter 192.168.10.20\npc7 192.168.10.20\nserver 192.168.10.10\npc9 192.168.10.25","out":"Ziddiyat: 192.168.10.20 (printer, pc7)"},{"in":"3\na 10.0.0.1\nb 10.0.0.2\nc 10.0.0.3","out":"Ziddiyat yo‘q"},{"in":"6\npc1 10.1.1.5\npc2 10.1.1.9\npc3 10.1.1.5\nkam 10.1.1.9\npc5 10.1.1.5\nap 10.1.1.2","out":"Ziddiyat: 10.1.1.5 (pc1, pc3, pc5)\nZiddiyat: 10.1.1.9 (pc2, kam)","nom":"ikki ziddiyat, uchta egasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nrouter 192.168.10.1\nprinter 192.168.10.20\npc7 192.168.10.20\nserver 192.168.10.10\npc9 192.168.10.25","out":"Ziddiyat: 192.168.10.20 (printer, pc7)"},{"in":"3\na 10.0.0.1\nb 10.0.0.2\nc 10.0.0.3","out":"Ziddiyat yo‘q"},{"in":"6\npc1 10.1.1.5\npc2 10.1.1.9\npc3 10.1.1.5\nkam 10.1.1.9\npc5 10.1.1.5\nap 10.1.1.2","out":"Ziddiyat: 10.1.1.5 (pc1, pc3, pc5)\nZiddiyat: 10.1.1.9 (pc2, kam)","nom":"two conflicts, three owners"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 egalar = {}
@@ -1160,7 +1160,7 @@ k = int(input())
 birinchi = net.network_address + 1
 oxirgi = net.broadcast_address - 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n20","out":"Shlyuz: 192.168.10.1\nStatik: 192.168.10.2 - 192.168.10.21\nDHCP: 192.168.10.22 - 192.168.10.254\nDHCP sig‘imi: 233"},{"in":"172.16.3.128/26\n10","out":"Shlyuz: 172.16.3.129\nStatik: 172.16.3.130 - 172.16.3.139\nDHCP: 172.16.3.140 - 172.16.3.190\nDHCP sig‘imi: 51","nom":"/26"},{"in":"10.0.0.0/29\n4","out":"Shlyuz: 10.0.0.1\nStatik: 10.0.0.2 - 10.0.0.5\nDHCP: 10.0.0.6 - 10.0.0.6\nDHCP sig‘imi: 1","nom":"/29 — sig‘im 1"},{"in":"10.0.0.0/29\n5","out":"Xato: manzil yetmaydi","nom":"/29 — yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n20","out":"Shlyuz: 192.168.10.1\nStatik: 192.168.10.2 - 192.168.10.21\nDHCP: 192.168.10.22 - 192.168.10.254\nDHCP sig‘imi: 233"},{"in":"172.16.3.128/26\n10","out":"Shlyuz: 172.16.3.129\nStatik: 172.16.3.130 - 172.16.3.139\nDHCP: 172.16.3.140 - 172.16.3.190\nDHCP sig‘imi: 51","nom":"/26"},{"in":"10.0.0.0/29\n4","out":"Shlyuz: 10.0.0.1\nStatik: 10.0.0.2 - 10.0.0.5\nDHCP: 10.0.0.6 - 10.0.0.6\nDHCP sig‘imi: 1","nom":"/29 — capacity 1"},{"in":"10.0.0.0/29\n5","out":"Xato: manzil yetmaydi","nom":"/29 — not enough"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input())
@@ -1233,7 +1233,7 @@ s = int(input())
 gw = net.network_address + 1
 # skript qatorlarini yarating
     </script>
-    <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n3\n30","out":"PC01: netsh interface ip set address name=\"Ethernet\" static 192.168.10.30 255.255.255.0 192.168.10.1\nPC02: netsh interface ip set address name=\"Ethernet\" static 192.168.10.31 255.255.255.0 192.168.10.1\nPC03: netsh interface ip set address name=\"Ethernet\" static 192.168.10.32 255.255.255.0 192.168.10.1\nQaytarish: netsh interface ip set address name=\"Ethernet\" dhcp"},{"in":"172.16.3.128/26\n2\n61","out":"PC01: netsh interface ip set address name=\"Ethernet\" static 172.16.3.189 255.255.255.192 172.16.3.129\nPC02: netsh interface ip set address name=\"Ethernet\" static 172.16.3.190 255.255.255.192 172.16.3.129\nQaytarish: netsh interface ip set address name=\"Ethernet\" dhcp","nom":"/26 — oxirgi ikki manzil"},{"in":"172.16.3.128/26\n3\n62","out":"PC01: netsh interface ip set address name=\"Ethernet\" static 172.16.3.190 255.255.255.192 172.16.3.129\nXato: PC02 uchun manzil yo‘q","nom":"broadcast’ga yetib keldi"},{"in":"10.0.0.0/24\n2\n1","out":"Xato: PC01 uchun manzil yo‘q","nom":"shlyuz bilan to‘qnashuv"}]</script>
+    <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n3\n30","out":"PC01: netsh interface ip set address name=\"Ethernet\" static 192.168.10.30 255.255.255.0 192.168.10.1\nPC02: netsh interface ip set address name=\"Ethernet\" static 192.168.10.31 255.255.255.0 192.168.10.1\nPC03: netsh interface ip set address name=\"Ethernet\" static 192.168.10.32 255.255.255.0 192.168.10.1\nQaytarish: netsh interface ip set address name=\"Ethernet\" dhcp"},{"in":"172.16.3.128/26\n2\n61","out":"PC01: netsh interface ip set address name=\"Ethernet\" static 172.16.3.189 255.255.255.192 172.16.3.129\nPC02: netsh interface ip set address name=\"Ethernet\" static 172.16.3.190 255.255.255.192 172.16.3.129\nQaytarish: netsh interface ip set address name=\"Ethernet\" dhcp","nom":"/26 — last two addresses"},{"in":"172.16.3.128/26\n3\n62","out":"PC01: netsh interface ip set address name=\"Ethernet\" static 172.16.3.190 255.255.255.192 172.16.3.129\nXato: PC02 uchun manzil yo‘q","nom":"reached the broadcast"},{"in":"10.0.0.0/24\n2\n1","out":"Xato: PC01 uchun manzil yo‘q","nom":"conflict with the gateway"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input())
@@ -1257,9 +1257,9 @@ if not xato:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The computer gets a reply from <code>ping 192.168.10.20</code> (the printer in the same room), but <code>ping 8.8.8.8</code> gives General failure. What is the most likely cause?","o":["The gateway is not written or is on another network","DNS yozilmagan","IP ziddiyati","The cable is cut"],"a":0,"e":"Local communication works → the IP and mask are in place. Being unable to get outside is a gateway problem."},
-   {"q":"On the network <code>192.168.10.0/24</code> the DHCP pool is <code>.100–.199</code>. Which static address is most correct for a new printer?","o":["192.168.10.21","192.168.10.150","192.168.10.255","192.168.10.0"],"a":0,"e":".150 — hovuz ichida (kelajakda ziddiyat), .0 va .255 — tarmoq va broadcast."},
-   {"q":"In <code>ipconfig /all</code>, which line shows <b>most clearly</b> that the adapter got its address from DHCP?","o":["DHCP Enabled: Yes and the Lease Obtained/Expires lines","Physical Address","Link-local IPv6 Address","Subnet Mask"],"a":0,"e":"The Lease lines exist only for an address obtained through DHCP."},
+  [{"q":"The computer gets a reply to <code>ping 192.168.10.20</code> (a printer in the same room), but <code>ping 8.8.8.8</code> gives General failure. What is the most likely cause?","o":["The gateway is not written or is on another network","DNS not specified","IP conflict","The cable is cut"],"a":0,"e":"Local communication works → the IP and mask are in place. Being unable to get outside is a gateway problem."},
+   {"q":"On the network <code>192.168.10.0/24</code> the DHCP pool is <code>.100–.199</code>. Which static address is most correct for a new printer?","o":["192.168.10.21","192.168.10.150","192.168.10.255","192.168.10.0"],"a":0,"e":".150 is inside the pool (a conflict later), .0 and .255 are the network and broadcast addresses."},
+   {"q":"Which line in <code>ipconfig /all</code> shows <b>most precisely</b> that the adapter received its address from DHCP?","o":["DHCP Enabled: Yes and the Lease Obtained/Expires lines","Physical Address","Link-local IPv6 Address","Subnet Mask"],"a":0,"e":"The Lease lines exist only for an address obtained through DHCP."},
    {"q":"Which wrong setting does Windows <b>keep and save</b> (only warning)?","o":["Gateway on another network","IP = the network address","Mask 255.0.255.0","IP 300.1.1.1"],"a":0,"e":"Windows does not accept the others at all, while for a gateway error it saves with “Do you want to save?”."},
    {"q":"What is the most convenient tool for quickly making 30 computers static without a DHCP server?","o":["A netsh or PowerShell script","Through ncpa.cpl on each","ipconfig /renew","ping"],"a":0,"e":"One command line — one computer; a script writes them all without errors (Boss level)."}]
   </script></div>
@@ -1638,7 +1638,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

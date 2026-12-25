@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）", "lead": "在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被<b>封装</b>进隧道（封装/encapsulation）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何协商的，然后在模拟器中观察，并用 Python 验证。", "duration": "2 个学时（80 分钟）", "goals": ["区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型", "从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard", "计算封装后的数据包大小、开销（overhead）、MTU 和 MSS", "用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验", "比较两个 IPSec 网关的配置，找出隧道无法建立的原因"], "plan": ["VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）", "lead": "在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被<b>封装</b>进隧道（封装/encapsulation）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何协商的，然后在模拟器中观察，并用 Python 验证。", "duration": "2课时（80分钟）", "goals": ["区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型", "从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard", "计算封装后的数据包大小、开销（overhead）、MTU 和 MSS", "用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验", "比较两个 IPSec 网关的配置，找出隧道无法建立的原因"], "plan": ["VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -669,15 +669,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"VPN (Virtual Private Network)","d":"建立在开放网络（Internet）之上的逻辑专用网络，经过加密和身份验证。俄语：виртуальная частная сеть。"},
+   {"t":"虚拟专用网络（VPN，Virtual Private Network）","d":"建立在开放网络（Internet）之上的逻辑专用网络，经过加密和身份验证。俄语：виртуальная частная сеть。"},
    {"t":"隧道（tunnelling）","d":"把一种协议的数据包放在另一种协议的数据包内部传输。从外面只能看到“外层信封”。"},
-   {"t":"Inkapsulyatsiya","d":"通过添加新的报头来包裹原始（内层）数据包。接收端网关进行解封装——去掉这些报头。"},
-   {"t":"Site-to-site VPN","d":"永久连接两个办公室网络的隧道。它不是由用户建立的，而是由两个网关（路由器/防火墙）建立的。"},
-   {"t":"Remote access VPN","d":"单个用户（笔记本电脑、手机）通过客户端软件连接到办公室网络。"},
+   {"t":"封装","d":"通过添加新的报头来包裹原始（内层）数据包。接收端网关进行解封装——去掉这些报头。"},
+   {"t":"站点到站点 VPN（Site-to-site VPN）","d":"永久连接两个办公室网络的隧道。它不是由用户建立的，而是由两个网关（路由器/防火墙）建立的。"},
+   {"t":"远程访问 VPN（Remote access VPN）","d":"单个用户（笔记本电脑、手机）通过客户端软件连接到办公室网络。"},
    {"t":"IPSec","d":"在 IP 层提供保护的一套协议：IKE（密钥协商）、ESP（加密 + 完整性）、AH（仅提供完整性和身份验证）。"},
-   {"t":"SA (Security Association)","d":"单向受保护通信的协商参数：算法、密钥、SPI 编号、有效期。双向通信需要 2 个 SA。"},
+   {"t":"安全关联（SA，Security Association）","d":"单向受保护通信的协商参数：算法、密钥、SPI 编号、有效期。双向通信需要 2 个 SA。"},
    {"t":"开销（overhead）","d":"隧道增加的额外字节：新的 IP 报头、ESP 报头、IV、填充（padding）、ICV 等。"},
-   {"t":"Split tunneling","d":"只把发往公司地址的流量送入隧道，其余流量（YouTube、Instagram）直接走 Internet。"}
+   {"t":"分离隧道（Split tunneling）","d":"只把发往公司地址的流量送入隧道，其余流量（YouTube、Instagram）直接走 Internet。"}
   ]
   </script></div>
 </section>
@@ -966,7 +966,7 @@ PPP adapter Ofis-VPN:
   [{"t":"PPTP 与防火墙","task":"<p>防火墙中只开放了 <code>TCP 1723</code>。用户尝试用 PPTP 连接。</p>","predict":{"q":"会发生什么？","o":["一切正常","控制通道能建立，但数据无法通过（通常是“Error 619/806”）","连接根本无法开始","只有 DNS 可用"],"a":1},"result":"连接会“卡住”，或因出错而断开。","why":"数据包不是通过 TCP，而是通过 <b>GRE（IP 协议 47）</b>传输的。如果防火墙不放行 GRE，隧道内就不会有任何数据流动。","more":"因此，PPTP 需要同时开放“TCP 1723 + GRE”。L2TP/IPSec 则需要 UDP 500、UDP 4500 和 ESP。"},
    {"t":"AH 与 NAT","task":"<p>分部网关位于运营商的 NAT 之后。管理员只用 <b>AH</b> 配置了 IPSec。</p>","predict":{"q":"隧道能工作吗？","o":["能，AH 不受 NAT 影响","不能——NAT 会改变 IP 地址，使 AH 的完整性校验失败","能，但很慢","只在 IPv6 中"],"a":1},"result":"数据包在接收端被<b>丢弃</b>。","why":"AH 还会对外层 IP 报头签名。NAT 替换了源地址之后，签名就对不上了。","more":"解决办法：ESP + NAT-T（UDP 4500）。现代 IPSec 几乎总是使用 ESP。"},
    {"t":"MTU 问题","task":"<p>隧道已建立，<code>ping 10.2.0.10</code> 正常，但内部 Web 门户的页面会“卡住”，打不开。</p>","predict":{"q":"最可能的原因是什么？","o":["DNS 错误","大数据包加上隧道开销后超过 1500，被丢弃了（MTU/MSS）","服务器关机了","线缆断了"],"a":1},"result":"小数据包（ping）能通过，大的 TCP 段不能。","why":"ESP 会给 1500 字节的内层数据包增加约 60–70 字节。如果设置了 DF 标志，而 ICMP “Fragmentation needed” 消息又被阻止，数据包就会悄无声息地消失。","more":"常见的解决办法：减小隧道接口的 MTU，并使用 TCP MSS clamping（例如 <code>ip tcp adjust-mss 1360</code>）。"},
-   {"t":"Split tunneling","task":"<p>WireGuard 的配置为 <code>AllowedIPs = 10.2.0.0/16</code>。用户打开了 YouTube。</p>","predict":{"q":"YouTube 的流量会走哪里？","o":["通过隧道，经由办公室的 Internet","直接走用户自己的 Internet","完全无法使用","两条路都走"],"a":1},"result":"直接走，不经过隧道。","why":"只有 AllowedIPs 中的地址才会被路由进隧道。如果写成 <code>0.0.0.0/0</code>——就是“全隧道”（full tunnel），所有流量都经过办公室。","more":"Split tunneling 能减轻办公室链路的负担，但用户的 Internet 流量不会经过公司的过滤设备——这要在安全策略中决定。"}]
+   {"t":"分离隧道（Split tunneling）","task":"<p>WireGuard 的配置为 <code>AllowedIPs = 10.2.0.0/16</code>。用户打开了 YouTube。</p>","predict":{"q":"YouTube 的流量会走哪里？","o":["通过隧道，经由办公室的 Internet","直接走用户自己的 Internet","完全无法工作","两条路都走"],"a":1},"result":"直接走，不经过隧道。","why":"只有 AllowedIPs 中的地址才会被路由进隧道。如果写成 <code>0.0.0.0/0</code>——就是“全隧道”（full tunnel），所有流量都经过办公室。","more":"Split tunneling 能减轻办公室链路的负担，但用户的 Internet 流量不会经过公司的过滤设备——这要在安全策略中决定。"}]
   </script></div>
 </section>
 
@@ -979,7 +979,7 @@ PPP adapter Ofis-VPN:
 nom = input().strip().lower()
 # pasport = {"pptp": "PPTP: TCP 1723 + GRE 47 | zaif", ...}
   </script>
-  <script type="application/json" class="testlar">[{"in":"PPTP","out":"PPTP: TCP 1723 + GRE 47 | zaif"},{"in":"l2tp","out":"L2TP: UDP 1701 | shifrsiz, IPSec bilan"},{"in":"  IPSec ","out":"IPSec: UDP 500/4500 + ESP 50 | ishonchli","nom":"bo‘shliq va aralash harf"},{"in":"WireGuard","out":"WireGuard: UDP 51820 | ishonchli"},{"in":"openvpn","out":"OpenVPN: UDP 1194 | ishonchli"},{"in":"sstp","out":"Noma’lum protokol"}]</script>
+  <script type="application/json" class="testlar">[{"in":"PPTP","out":"PPTP: TCP 1723 + GRE 47 | zaif"},{"in":"l2tp","out":"L2TP: UDP 1701 | shifrsiz, IPSec bilan"},{"in":"  IPSec ","out":"IPSec: UDP 500/4500 + ESP 50 | ishonchli","nom":"空格与大小写混合"},{"in":"WireGuard","out":"WireGuard: UDP 51820 | ishonchli"},{"in":"openvpn","out":"OpenVPN: UDP 1194 | ishonchli"},{"in":"sstp","out":"Noma’lum protokol"}]</script>
   <script type="text/plain" class="yechim">
 nom = input().strip().lower()
 pasport = {
@@ -997,7 +997,7 @@ print(pasport.get(nom, "Noma’lum protokol"))
 P = int(input())
 natt = input().strip().lower() == "ha"
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\nyo‘q","out":"Jami: 1064 bayt\nSarf: 64 bayt"},{"in":"1000\nha","out":"Jami: 1072 bayt\nSarf: 72 bayt"},{"in":"100\nyo‘q","out":"Jami: 168 bayt\nSarf: 68 bayt"},{"in":"14\nyo‘q","out":"Jami: 72 bayt\nSarf: 58 bayt","nom":"P+2 aynan 16"},{"in":"1438\nha","out":"Jami: 1504 bayt\nSarf: 66 bayt"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\nyo‘q","out":"Jami: 1064 bayt\nSarf: 64 bayt"},{"in":"1000\nha","out":"Jami: 1072 bayt\nSarf: 72 bayt"},{"in":"100\nyo‘q","out":"Jami: 168 bayt\nSarf: 68 bayt"},{"in":"14\nyo‘q","out":"Jami: 72 bayt\nSarf: 58 bayt","nom":"P+2 正好为 16"},{"in":"1438\nha","out":"Jami: 1504 bayt\nSarf: 66 bayt"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 natt = input().strip().lower() == "ha"
@@ -1033,7 +1033,7 @@ import ipaddress
 n = int(input())
 tarmoqlar = [ipaddress.ip_network(input().strip()) for _ in range(n)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n10.2.0.0/16\n172.16.10.0/24\n3\n10.2.5.4\n8.8.8.8\n172.16.11.1","out":"10.2.5.4 -> TUNNEL\n8.8.8.8 -> DIRECT\n172.16.11.1 -> DIRECT"},{"in":"1\n10.0.0.0/8\n2\n10.255.255.254\n11.0.0.1","out":"10.255.255.254 -> TUNNEL\n11.0.0.1 -> DIRECT"},{"in":"3\n192.168.50.0/23\n10.2.0.0/16\n100.64.0.0/10\n4\n192.168.51.200\n100.127.0.1\n192.168.52.1\n10.2.255.255","out":"192.168.51.200 -> TUNNEL\n100.127.0.1 -> TUNNEL\n192.168.52.1 -> DIRECT\n10.2.255.255 -> TUNNEL","nom":"/23 va /10 chegaralari"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n10.2.0.0/16\n172.16.10.0/24\n3\n10.2.5.4\n8.8.8.8\n172.16.11.1","out":"10.2.5.4 -> TUNNEL\n8.8.8.8 -> DIRECT\n172.16.11.1 -> DIRECT"},{"in":"1\n10.0.0.0/8\n2\n10.255.255.254\n11.0.0.1","out":"10.255.255.254 -> TUNNEL\n11.0.0.1 -> DIRECT"},{"in":"3\n192.168.50.0/23\n10.2.0.0/16\n100.64.0.0/10\n4\n192.168.51.200\n100.127.0.1\n192.168.52.1\n10.2.255.255","out":"192.168.51.200 -> TUNNEL\n100.127.0.1 -> TUNNEL\n192.168.52.1 -> DIRECT\n10.2.255.255 -> TUNNEL","nom":"/23 与 /10 的边界"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1053,7 +1053,7 @@ W = 8
 top = 0
 korilgan = set()
   </script>
-  <script type="application/json" class="testlar">[{"in":"9\n1 2 3 5 4 4 12 3 10","out":"1 QABUL\n2 QABUL\n3 QABUL\n5 QABUL\n4 QABUL\n4 TAKROR\n12 QABUL\n3 ESKI\n10 QABUL\nQabul: 7, rad: 2"},{"in":"5\n20 13 12 20 13","out":"20 QABUL\n13 QABUL\n12 ESKI\n20 TAKROR\n13 TAKROR\nQabul: 2, rad: 3","nom":"oyna chegarasi: 20−8 = 12"},{"in":"3\n1 1 1","out":"1 QABUL\n1 TAKROR\n1 TAKROR\nQabul: 1, rad: 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"9\n1 2 3 5 4 4 12 3 10","out":"1 QABUL\n2 QABUL\n3 QABUL\n5 QABUL\n4 QABUL\n4 TAKROR\n12 QABUL\n3 ESKI\n10 QABUL\nQabul: 7, rad: 2"},{"in":"5\n20 13 12 20 13","out":"20 QABUL\n13 QABUL\n12 ESKI\n20 TAKROR\n13 TAKROR\nQabul: 2, rad: 3","nom":"窗口边界：20−8 = 12"},{"in":"3\n1 1 1","out":"1 QABUL\n1 TAKROR\n1 TAKROR\nQabul: 1, rad: 2"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 seqlar = list(map(int, input().split()))
@@ -1088,7 +1088,7 @@ xabar = input()
 teg = input().strip()
 # hmac.new(kalit.encode(), xabar.encode(), hashlib.sha256).hexdigest()
   </script>
-  <script type="application/json" class="testlar">[{"in":"kafedra-kalit\nTo‘lov: 450000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: d7b41b815c9fda84\nBUTUN","nom":"asl xabar"},{"in":"kafedra-kalit\nTo‘lov: 950000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: 69d740747bc6e5a3\nO‘ZGARTIRILGAN","nom":"summa o‘zgartirilgan"},{"in":"abc\nsalom\n0000000000000000","out":"Hisoblangan: 78d3ca8ec50e4c7d\nO‘ZGARTIRILGAN","nom":"noto‘g‘ri teg"}]</script>
+  <script type="application/json" class="testlar">[{"in":"kafedra-kalit\nTo‘lov: 450000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: d7b41b815c9fda84\nBUTUN","nom":"原始消息"},{"in":"kafedra-kalit\nTo‘lov: 950000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: 69d740747bc6e5a3\nO‘ZGARTIRILGAN","nom":"金额被篡改"},{"in":"abc\nsalom\n0000000000000000","out":"Hisoblangan: 78d3ca8ec50e4c7d\nO‘ZGARTIRILGAN","nom":"标记错误"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -1103,7 +1103,7 @@ print("BUTUN" if hmac.compare_digest(h, teg) else "O‘ZGARTIRILGAN")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\naziz 08:30 10:15\nmalika 09:00 09:40\naziz 13:00 13:20\nbobur 07:55 12:05","out":"aziz: 125 daq\nbobur: 250 daq\nmalika: 40 daq\nEng uzun sessiya: bobur (250 daq)"},{"in":"3\nzarina 10:00 11:00\nanvar 12:00 13:00\nzarina 14:00 14:30","out":"anvar: 60 daq\nzarina: 90 daq\nEng uzun sessiya: zarina (60 daq)","nom":"teng sessiyalar"},{"in":"1\nadmin 00:00 23:59","out":"admin: 1439 daq\nEng uzun sessiya: admin (1439 daq)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\naziz 08:30 10:15\nmalika 09:00 09:40\naziz 13:00 13:20\nbobur 07:55 12:05","out":"aziz: 125 daq\nbobur: 250 daq\nmalika: 40 daq\nEng uzun sessiya: bobur (250 daq)"},{"in":"3\nzarina 10:00 11:00\nanvar 12:00 13:00\nzarina 14:00 14:30","out":"anvar: 60 daq\nzarina: 90 daq\nEng uzun sessiya: zarina (60 daq)","nom":"会话数相同"},{"in":"1\nadmin 00:00 23:59","out":"admin: 1439 daq\nEng uzun sessiya: admin (1439 daq)"}]</script>
   <script type="text/plain" class="yechim">
 def daq(t):
     h, m = map(int, t.split(":"))
@@ -1144,7 +1144,7 @@ if shifr % 16:
 jami = 20 + 8 + 16 + shifr
 print("Jami:", jami)
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000","out":"Jami: 1064"},{"in":"100","out":"Jami: 168"},{"in":"14","out":"Jami: 72","nom":"padding kerak emas"},{"in":"30","out":"Jami: 88"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000","out":"Jami: 1064"},{"in":"100","out":"Jami: 168"},{"in":"14","out":"Jami: 72","nom":"无需 padding"},{"in":"30","out":"Jami: 88"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 shifr = P + 2
@@ -1179,7 +1179,7 @@ def oqi(satr):
 A = oqi(input())
 B = oqi(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256","out":"Tunnel UP","nom":"hammasi mos"},{"in":"enc=aes256;hash=sha256;dh=14;psk=Abc;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes128;hash=sha256;dh=5;psk=Abd;local=10.2.0.0/16;remote=10.1.0.0/16","out":"IKE xato: enc mos emas (aes256 / aes128)\nIKE xato: dh mos emas (14 / 5)\nIKE xato: psk mos emas\nTunnel DOWN","nom":"1-faza xatolari"},{"in":"enc=aes256;hash=sha1;dh=2;psk=K;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes256;hash=sha1;dh=2;psk=K;local=10.2.0.0/16;remote=10.1.0.0/24","out":"Proxy-ID mos emas\nTunnel DOWN\nOgohlantirish: DH guruhi zaif","nom":"proxy-ID + zaif DH"},{"in":"enc=3des;hash=sha256;dh=14;psk=K;local=192.168.1.0/24;remote=192.168.0.0/16\nenc=3des;hash=sha256;dh=14;psk=K;local=192.168.0.0/16;remote=192.168.1.0/24","out":"Subnetlar ustma-ust\nTunnel DOWN\nOgohlantirish: shifr eskirgan","nom":"ustma-ust subnet"}]</script>
+    <script type="application/json" class="testlar">[{"in":"enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256","out":"Tunnel UP","nom":"全部匹配"},{"in":"enc=aes256;hash=sha256;dh=14;psk=Abc;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes128;hash=sha256;dh=5;psk=Abd;local=10.2.0.0/16;remote=10.1.0.0/16","out":"IKE xato: enc mos emas (aes256 / aes128)\nIKE xato: dh mos emas (14 / 5)\nIKE xato: psk mos emas\nTunnel DOWN","nom":"第 1 阶段错误"},{"in":"enc=aes256;hash=sha1;dh=2;psk=K;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes256;hash=sha1;dh=2;psk=K;local=10.2.0.0/16;remote=10.1.0.0/24","out":"Proxy-ID mos emas\nTunnel DOWN\nOgohlantirish: DH guruhi zaif","nom":"proxy-ID + 弱 DH"},{"in":"enc=3des;hash=sha256;dh=14;psk=K;local=192.168.1.0/24;remote=192.168.0.0/16\nenc=3des;hash=sha256;dh=14;psk=K;local=192.168.0.0/16;remote=192.168.1.0/24","out":"Subnetlar ustma-ust\nTunnel DOWN\nOgohlantirish: shifr eskirgan","nom":"子网重叠"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1221,11 +1221,11 @@ if A["enc"] in ("des", "3des"):
   [["PPTP","TCP 1723 + GRE (IP 47)"],["L2TP","UDP 1701，本身没有加密"],["IKE","UDP 500，在 NAT 之后为 UDP 4500"],["ESP","IP 协议 50：加密 + 完整性"],["AH","IP 协议 51：只提供完整性，无法与 NAT 一起工作"],["WireGuard","UDP 51820, ChaCha20-Poly1305"]]
   </script></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"要永久连接两个办公室，哪种方案最合适？","o":["站点到站点 IPSec（隧道模式）","给每位员工配 PPTP","L2TP shifrlashsiz","只用传输模式的 AH"],"a":0,"e":"站点到站点隧道由网关建立，内部计算机上无需安装任何东西。"},
+  [{"q":"要永久连接两个办公室，哪种方案最合适？","o":["站点到站点 IPSec（隧道模式）","给每位员工配 PPTP","不加密的 L2TP","只用传输模式的 AH"],"a":0,"e":"站点到站点隧道由网关建立，内部计算机上无需安装任何东西。"},
    {"q":"在 ESP 隧道模式下，内层数据包为 200 字节。模型：20+8+16+ceil16(P+2)+12。外层数据包是多少字节？","o":["264","256","248","272"],"a":0,"e":"P+2 = 202 → 208；20+8+16+208+12 = 264。"},
    {"q":"为什么 L2TP 几乎总是和 IPSec 一起使用？","o":["L2TP 自己不加密","L2TP 只能在 IPv6 上工作","IPSec 能给 L2TP 加速","L2TP 自己无法打开端口"],"a":0,"e":"L2TP 只是隧道协议。机密性由 IPSec ESP 提供。"},
    {"q":"隧道已建立，ping 正常，但大文件下载不了。你首先检查什么？","o":["MTU 和 TCP MSS 设置","显示器亮度","清除 DNS 缓存","线缆的颜色"],"a":0,"e":"由于隧道的开销，大数据包可能超过 MTU 而被丢弃。"},
-   {"q":"防重放（anti-replay）机制能防范什么？","o":["重新发送被截获的数据包","猜测密码","带病毒的文件","DNS xatosidan"],"a":0,"e":"ESP 序列号和窗口会拒绝已经收到过的或太旧的数据包。"}]
+   {"q":"防重放（anti-replay）机制能防范什么？","o":["重新发送被截获的数据包","猜测密码","带病毒的文件","DNS 错误导致"],"a":0,"e":"ESP 序列号和窗口会拒绝已经收到过的或太旧的数据包。"}]
   </script></div>
 </section>
 
@@ -1458,7 +1458,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1472,7 +1472,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1604,7 +1604,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -777,12 +777,12 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     var w=document.getElementById('m01-metro'); if(!w) return;
     var S=[
       {n:'Telegram app',k:'End device · program',c:'#0284C7',d:'Aziz wrote “Hello!”. The app encrypts the text and prepares a request “send to the Telegram server”. This is the <b>source of the data</b>.'},
-      {n:'OT protokollari',k:'Protocols (TCP/IP)',c:'#7C3AED',d:'The phone’s operating system puts the message into a <b>packet</b>: the header gets the sender’s and receiver’s <b>IP addresses</b> and port numbers. A packet is a letter placed in an envelope.'},
+      {n:'OT protocols',k:'Protocols (TCP/IP)',c:'#7C3AED',d:'The phone’s operating system puts the message into a <b>packet</b>: the header gets the sender’s and receiver’s <b>IP addresses</b> and port numbers. A packet is a letter placed in an envelope.'},
       {n:'Wi-Fi module',k:'Network interface (NIC)',c:'#0891B2',d:'The digital bits are converted into a <b>radio signal</b>. The phone’s <b>MAC address</b> is written into the Wi-Fi frame. The transmission medium is air (2.4 or 5 GHz radio waves).'},
       {n:'Home router',k:'Intermediary device',c:'#E11D48',d:'The router receives the packet and passes it from the home network to the <b>provider’s network</b>. It decides “this packet is going outside” — this is <b>routing</b>. Here the private address is replaced by a public one (NAT — in Lecture 15).'},
       {n:'Internet service provider (ISP)',k:'Network of intermediary devices',c:'#F59E0B',d:'The Internet provider (Uztelecom or private providers) pushes the packet through its routers onto the <b>backbone channel</b>. Here the traffic of hundreds of customers is combined.'},
       {n:'Backbone fiber',k:'Transmission medium',c:'#10B981',d:'The packet travels hundreds of kilometers along the <b>optical fiber</b> as light pulses in milliseconds. On the way, several routers pass the packet on to the next “station”.'},
-      {n:'Telegram server',k:'End device (server)',c:'#0284C7',d:'The server receives the packet, stores the message and finds out on which device Malika is online. A “delivered” (✓) reply goes back to Aziz’s phone. This is the <b>client–server</b> model (Lecture 10).'},
+      {n:'Telegram server',k:'End device (server)',c:'#0284C7',d:'The server receives the packet, stores the message and determines from which device Malika is online. A “delivered” (✓) reply goes back to Aziz\'s phone. This is the <b>client–server</b> model (Lecture 10).'},
       {n:'Malika’s phone',k:'End device · receiver',c:'#0284C7',d:'The message reaches Malika by the reverse route (server → provider → router → Wi-Fi/4G) and “Hello!” appears on the screen. When it is read — ✓✓. The whole process usually takes <b>less than a second</b>.'}
     ];
     var g=w.querySelector('.m01-sts'), pk=w.querySelector('.m01-pk'), done=w.querySelector('.m01-done');
@@ -859,7 +859,7 @@ Ping statistics for 192.168.0.2:
   <p><b>Reading it:</b> “Reply from…” — the second computer answered, so the transmission medium (cable), the interfaces (NIC) and the protocols (IP, ICMP) work. <code>time&lt;1ms</code> — the message arrived in under a millisecond (the devices are side by side). “Default Gateway” is empty — there is no way out of this network (to the Internet). Each of these concepts will be studied in depth in a separate lesson.</p>
 
   <div class="w-match" data-title="Which component does the device belong to?"><script type="application/json">
-  [["ATM (cash machine)","End device"],["24-port switch","Intermediary device (inside a local network)"],["Home Wi-Fi router","Intermediary device (between networks)"],["Optical fiber","Transmission medium"],["HTTP","Protokol"],["Wi-Fi module in a laptop","Network interface (NIC)"]]
+  [["ATM (cash machine)","End device"],["24-port switch","Intermediary device (inside a local network)"],["Home Wi-Fi router","Intermediary device (between networks)"],["Optical fiber","Transmission medium"],["HTTP","Protocol"],["Wi-Fi module in a laptop","Network interface (NIC)"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: topic 1.1"><script type="application/json">
@@ -970,7 +970,7 @@ for n in [2, 5, 10, 50, 100, 1000]:
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"5","out":"Kabellar: 10","nom":"5 ta kompyuter"},{"in":"2","out":"Kabellar: 1","nom":"eng kichik tarmoq"},{"in":"12","out":"Kabellar: 66"},{"in":"1","out":"Tarmoq emas","nom":"bitta kompyuter"},{"in":"0","out":"Tarmoq emas"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5","out":"Kabellar: 10","nom":"5 computers"},{"in":"2","out":"Kabellar: 1","nom":"smallest network"},{"in":"12","out":"Kabellar: 66"},{"in":"1","out":"Tarmoq emas","nom":"one computer"},{"in":"0","out":"Tarmoq emas"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 if n < 2:
@@ -1043,12 +1043,12 @@ else:
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 1"><script type="application/json">
   [{"q":"Which triple fully matches the definition of a computer network?","o":["Autonomous devices, a transmission medium, common protocols","Computer, monitor, keyboard","Server, printer, flash drive","Only the Internet and Wi-Fi"],"a":0,"e":"The devices must be independent, connected through a medium, and talk by the same rules."},
-   {"q":"Which of the following is an intermediary device?","o":["Switch","Smartphone","Network printer","Veb-server"],"a":0,"e":"A switch does not create data itself, it only forwards it."},
+   {"q":"Which of the following is an intermediary device?","o":["Switch","Smartphone","Network printer","Web server"],"a":0,"e":"A switch does not create data itself, it only forwards it."},
    {"q":"Which device chooses a path for a packet between different networks?","o":["Router","Switch","Network card","Repiter"],"a":0,"e":"A router chooses an inter-network route by IP address."},
    {"q":"What is a protocol?","o":["A set of agreed rules by which devices exchange data","A type of cable","A model of a network card","A computer’s operating system"],"a":0,"e":"A protocol defines the format, order and handling of errors."},
    {"q":"Which of these is an example of a transmission medium?","o":["Optical fiber","HTTP","Router","Browser"],"a":0,"e":"Optical fiber is the physical path along which the signal (light) travels."},
    {"q":"When was ARPANET launched?","o":["1969","1983","1991","1997"],"a":0,"e":"1983 — the switch to TCP/IP, 1991 — the WWW opened to the public, 1997 — the Wi-Fi standard."},
-   {"q":"Which network function is turning the name “telegram.org” into an IP address?","o":["Naming (DNS)","Marshrutlash","Flow control","Physical transmission"],"a":0,"e":"DNS is the “phone book” of the Internet."},
+   {"q":"Which network function is turning the name “telegram.org” into an IP address?","o":["Naming (DNS)","Routing","Flow control","Physical transmission"],"a":0,"e":"DNS is the “phone book” of the Internet."},
    {"q":"All departments of a university using a single student database is an example of sharing which type of resource?","o":["Data","Hardware","Communication channel","Electric power"],"a":0,"e":"A single database is a data resource."},
    {"q":"How many cables are needed to connect 10 computers, each to every other one, with a separate cable?","o":["45","100","90","10"],"a":0,"e":"n·(n−1)/2 = 10·9/2 = 45."},
    {"q":"Wi-Fi is working, but websites do not open. What is the most likely cause?","o":["The connection between the router and the provider (Internet) is broken","The phone has no Wi-Fi module","The websites do not exist at all","Wi-Fi and the Internet are the same thing, so this cannot happen"],"a":0,"e":"Wi-Fi is only the part from the device to the router; the external channel is separate."}]
@@ -1425,7 +1425,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

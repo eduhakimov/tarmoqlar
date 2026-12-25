@@ -673,7 +673,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Routing table","d":"A list in the router’s memory: network/prefix → next hop or exit interface. Viewed with <code>show ip route</code>."},
    {"t":"Directly connected network (C)","d":"The network where a router interface is located. It is added to the table automatically when the interface comes up — no static route is needed."},
    {"t":"Next hop","d":"The IP address of the neighbouring router to which the packet is passed. It must be in a directly connected network."},
-   {"t":"Exit interface","d":"The port the packet leaves through, for example <code>GigabitEthernet0/1</code>. On point-to-point links it can be written instead of a next hop."},
+   {"t":"Exit interface","d":"The port through which the packet is sent out, for example <code>GigabitEthernet0/1</code>. On point-to-point links it can be specified instead of the next hop."},
    {"t":"Default route","d":"<code>0.0.0.0/0</code> — the route “for everything else”. Marked S* in the table; the “gateway of last resort”."},
    {"t":"Longest prefix rule (LPM)","d":"If several entries match an address, the one with the longest (most specific) prefix is chosen: /24 beats /16, /16 beats /0."},
    {"t":"Return route","d":"A route in the opposite direction for the reply packets. Forgetting it is the most common mistake in static routing."}
@@ -1026,8 +1026,8 @@ R3(config)# ip route 0.0.0.0 0.0.0.0 10.0.23.1      <span class="tc"># R3: every
   <div class="w-trials" data-title="Predict in the console, then check"><script type="application/json">
   [{"t":"Only R1 is configured","task":"<p>Press “Restore the initial state”. On R1 only, enter <code>ip route 192.168.3.0 255.255.255.0 10.0.12.2</code> and press “PC1 → ping 192.168.3.10”.</p>","predict":{"q":"What is the result?","o":["!!!!! — works","U.U.U — no route on R2","..... — no reply came back","R1 gives an error"],"a":1},"result":"U.U.U, note: R2 has no route for 192.168.3.10","why":"R1 passed the packet to R2, R2’s table has no 192.168.3.0 — the packet is dropped and an ICMP “unreachable” (U) goes back to the source."},
    {"t":"One-way path","task":"<p>Now add <code>ip route 192.168.3.0 255.255.255.0 10.0.23.2</code> on R2 and ping again.</p>","predict":{"q":"Result?","o":["!!!!!","U.U.U","..... — the request arrived, no reply came back","R3 shuts down"],"a":2},"result":".....  — the packet arrived, but NO REPLY came back","why":"PC3 sent a reply, but R3 does not know 192.168.1.0. Two-way connectivity needs the reverse routes too."},
-   {"t":"Next hop is its own address","task":"<p>On R1 enter: <code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"What does the router say?","o":["Accepts it","%Invalid next hop address (it's this router)","%Inconsistent address and mask","A loop appears"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 is R1’s own interface. The next hop is always the address of a <b>neighbouring</b> router."},
-   {"t":"Route with a host address","task":"<p>On R1 enter: <code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"What happens?","o":["Accepts it","%Inconsistent address and mask","A route appears only for PC3","The router reboots"],"a":1},"result":"%Inconsistent address and mask","why":"With the /24 mask the network address must be 192.168.3.0; the host bits are not zero. If a route to a single host is needed — it is written with the /32 (255.255.255.255) mask."}]
+   {"t":"Next hop is its own address","task":"<p>On R1 enter: <code>ip route 192.168.2.0 255.255.255.0 10.0.12.1</code></p>","predict":{"q":"What does the router say?","o":["It accepts them","%Invalid next hop address (it's this router)","%Inconsistent address and mask","A loop appears"],"a":1},"result":"%Invalid next hop address (it's this router)","why":"10.0.12.1 is R1's own interface. The next hop is always the address of a <b>neighbouring</b> router."},
+   {"t":"Route with a host address","task":"<p>On R1 enter: <code>ip route 192.168.3.10 255.255.255.0 10.0.12.2</code></p>","predict":{"q":"What happens?","o":["It accepts them","%Inconsistent address and mask","A route appears only for PC3","The router reboots"],"a":1},"result":"%Inconsistent address and mask","why":"With the /24 mask the network address must be 192.168.3.0; the host bits are not zero. If a route to a single host is needed — it is written with the /32 (255.255.255.255) mask."}]
   </script></div>
 
   <h3>The router’s brain in Python: longest prefix match lookup</h3>
@@ -1058,7 +1058,7 @@ while True:
     ip = ipaddress.ip_address(s)
     # mos yozuvlardan prefixlen eng kattasini toping
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8","out":"10.1.5.77 -> 10.0.14.2 (10.1.5.0/24)\n10.1.200.1 -> 10.0.13.2 (10.1.0.0/16)\n8.8.8.8 -> 10.0.99.1 (0.0.0.0/0)","nom":"standart marshrut bilan"},{"in":"2\n192.168.1.0/24 10.0.12.2\n192.168.0.0/16 10.0.13.2\n192.168.1.255\n192.169.0.1","out":"192.168.1.255 -> 10.0.12.2 (192.168.1.0/24)\n192.169.0.1 -> marshrut yo‘q, paket tashlandi","nom":"standart marshrutsiz"},{"in":"3\n172.16.0.0/12 1.1.1.1\n172.16.4.0/22 2.2.2.2\n172.16.4.0/24 3.3.3.3\n172.16.7.200\n172.16.4.1\n172.31.0.1","out":"172.16.7.200 -> 2.2.2.2 (172.16.4.0/22)\n172.16.4.1 -> 3.3.3.3 (172.16.4.0/24)\n172.31.0.1 -> 1.1.1.1 (172.16.0.0/12)","nom":"ichma-ich prefikslar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n10.0.0.0/8 10.0.12.2\n10.1.0.0/16 10.0.13.2\n10.1.5.0/24 10.0.14.2\n0.0.0.0/0 10.0.99.1\n10.1.5.77\n10.1.200.1\n8.8.8.8","out":"10.1.5.77 -> 10.0.14.2 (10.1.5.0/24)\n10.1.200.1 -> 10.0.13.2 (10.1.0.0/16)\n8.8.8.8 -> 10.0.99.1 (0.0.0.0/0)","nom":"with a default route"},{"in":"2\n192.168.1.0/24 10.0.12.2\n192.168.0.0/16 10.0.13.2\n192.168.1.255\n192.169.0.1","out":"192.168.1.255 -> 10.0.12.2 (192.168.1.0/24)\n192.169.0.1 -> marshrut yo‘q, paket tashlandi","nom":"without a default route"},{"in":"3\n172.16.0.0/12 1.1.1.1\n172.16.4.0/22 2.2.2.2\n172.16.4.0/24 3.3.3.3\n172.16.7.200\n172.16.4.1\n172.31.0.1","out":"172.16.7.200 -> 2.2.2.2 (172.16.4.0/22)\n172.16.4.1 -> 3.3.3.3 (172.16.4.0/24)\n172.31.0.1 -> 1.1.1.1 (172.16.0.0/12)","nom":"nested prefixes"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1124,7 +1124,7 @@ while True:
         break
     t = ipaddress.ip_network(p, strict=False)
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2","out":"ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 10.0.23.0 255.255.255.252 10.0.12.2\nXato: tarmoq manzili 192.168.3.0 bo‘lishi kerak"},{"in":"0.0.0.0/0 10.0.23.1\n172.16.5.0/22 10.0.13.2","out":"ip route 0.0.0.0 0.0.0.0 10.0.23.1\nXato: tarmoq manzili 172.16.4.0 bo‘lishi kerak","nom":"standart marshrut va /22"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.3.0/24 10.0.12.2\n10.0.23.0/30 10.0.12.2\n192.168.3.10/24 10.0.12.2","out":"ip route 192.168.3.0 255.255.255.0 10.0.12.2\nip route 10.0.23.0 255.255.255.252 10.0.12.2\nXato: tarmoq manzili 192.168.3.0 bo‘lishi kerak"},{"in":"0.0.0.0/0 10.0.23.1\n172.16.5.0/22 10.0.13.2","out":"ip route 0.0.0.0 0.0.0.0 10.0.23.1\nXato: tarmoq manzili 172.16.4.0 bo‘lishi kerak","nom":"default route and /22"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1145,7 +1145,7 @@ while True:
 ulangan = input().split()
 hammasi = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.2.0/24 192.168.3.0/24 10.0.23.0/30 (3 ta)","nom":"R1"},{"in":"192.168.2.0/24 10.0.12.0/30 10.0.23.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.1.0/24 192.168.3.0/24 (2 ta)","nom":"R2"},{"in":"10.0.0.0/30 192.168.5.0/24\n192.168.5.0/24 10.0.0.0/30","out":"Statik marshrut kerak emas","nom":"hammasi ulangan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24 10.0.12.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.2.0/24 192.168.3.0/24 10.0.23.0/30 (3 ta)","nom":"R1"},{"in":"192.168.2.0/24 10.0.12.0/30 10.0.23.0/30\n192.168.1.0/24 192.168.2.0/24 192.168.3.0/24 10.0.12.0/30 10.0.23.0/30","out":"192.168.1.0/24 192.168.3.0/24 (2 ta)","nom":"R2"},{"in":"10.0.0.0/30 192.168.5.0/24\n192.168.5.0/24 10.0.0.0/30","out":"Statik marshrut kerak emas","nom":"all connected"}]</script>
   <script type="text/plain" class="yechim">
 ulangan = input().split()
 hammasi = input().split()
@@ -1199,7 +1199,7 @@ while True:
 k = int(input())
 # jami tarmoqlar: k ta LAN + (k-1) ta kanal
   </script>
-  <script type="application/json" class="testlar">[{"in":"3","out":"Faqat aniq marshrutlar: 8\nChekkalarda standart marshrut bilan: 4","nom":"bugungi topologiya"},{"in":"2","out":"Faqat aniq marshrutlar: 2\nChekkalarda standart marshrut bilan: 2"},{"in":"10","out":"Faqat aniq marshrutlar: 162\nChekkalarda standart marshrut bilan: 130","nom":"10 ta filial"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3","out":"Faqat aniq marshrutlar: 8\nChekkalarda standart marshrut bilan: 4","nom":"today's topology"},{"in":"2","out":"Faqat aniq marshrutlar: 2\nChekkalarda standart marshrut bilan: 2"},{"in":"10","out":"Faqat aniq marshrutlar: 162\nChekkalarda standart marshrut bilan: 130","nom":"10 branches"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 jami_tarmoq = k + (k - 1)
@@ -1298,7 +1298,7 @@ for i in range(1, k + 1):
     print(f"R{i}:")
     # LAN’lar, keyin kanallar
     </script>
-    <script type="application/json" class="testlar">[{"in":"2","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1","nom":"2 ta filial"},{"in":"3","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 10.0.1.0 255.255.255.252 10.0.2.1","nom":"3 ta filial"},{"in":"4","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 192.168.4.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nip route 10.0.3.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nip route 192.168.4.0 255.255.255.0 10.0.2.2\nip route 10.0.3.0 255.255.255.252 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 192.168.4.0 255.255.255.0 10.0.3.2\nip route 10.0.1.0 255.255.255.252 10.0.2.1\nR4:\nip route 192.168.1.0 255.255.255.0 10.0.3.1\nip route 192.168.2.0 255.255.255.0 10.0.3.1\nip route 192.168.3.0 255.255.255.0 10.0.3.1\nip route 10.0.1.0 255.255.255.252 10.0.3.1\nip route 10.0.2.0 255.255.255.252 10.0.3.1","nom":"4 ta filial"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1","nom":"2 branches"},{"in":"3","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 10.0.1.0 255.255.255.252 10.0.2.1","nom":"3 branches"},{"in":"4","out":"R1:\nip route 192.168.2.0 255.255.255.0 10.0.1.2\nip route 192.168.3.0 255.255.255.0 10.0.1.2\nip route 192.168.4.0 255.255.255.0 10.0.1.2\nip route 10.0.2.0 255.255.255.252 10.0.1.2\nip route 10.0.3.0 255.255.255.252 10.0.1.2\nR2:\nip route 192.168.1.0 255.255.255.0 10.0.1.1\nip route 192.168.3.0 255.255.255.0 10.0.2.2\nip route 192.168.4.0 255.255.255.0 10.0.2.2\nip route 10.0.3.0 255.255.255.252 10.0.2.2\nR3:\nip route 192.168.1.0 255.255.255.0 10.0.2.1\nip route 192.168.2.0 255.255.255.0 10.0.2.1\nip route 192.168.4.0 255.255.255.0 10.0.3.2\nip route 10.0.1.0 255.255.255.252 10.0.2.1\nR4:\nip route 192.168.1.0 255.255.255.0 10.0.3.1\nip route 192.168.2.0 255.255.255.0 10.0.3.1\nip route 192.168.3.0 255.255.255.0 10.0.3.1\nip route 10.0.1.0 255.255.255.252 10.0.3.1\nip route 10.0.2.0 255.255.255.252 10.0.3.1","nom":"4 branches"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 for i in range(1, k + 1):
@@ -1707,7 +1707,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -877,13 +877,13 @@ for t in (10, 100, 1000, 10000):
     var g=w.querySelector('.m07-g'), keys=Object.keys(A);
     function draw(){
       var k=keys.slice(); for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}
-      var opts='<option value="">— choose —</option>'+keys.map(function(x){return '<option value="'+x+'">'+N[x]+'</option>';}).join('');
+      var opts='<option value="">— select —</option>'+keys.map(function(x){return '<option value="'+x+'">'+N[x]+'</option>';}).join('');
       g.innerHTML=k.map(function(x){return '<div class="m07-c" data-k="'+x+'"><svg viewBox="0 0 150 100" aria-hidden="true">'+A[x]+'</svg><select aria-label="Ulagich nomi">'+opts+'</select><div class="m07-h"></div></div>';}).join('');
       w.querySelector('.m07-r').textContent='';
     }
     w.querySelector('.m07-chk').addEventListener('click',function(){
       var c=g.querySelectorAll('.m07-c'),ok=0;
-      c.forEach(function(d){var v=d.querySelector('select').value,k=d.getAttribute('data-k');d.className='m07-c '+(v===k?'ok':'no');d.querySelector('.m07-h').textContent=v===k?'✓ '+H[k]:(v?'✕ not '+N[v]+' is not':'tanlanmagan');if(v===k)ok++;});
+      c.forEach(function(d){var v=d.querySelector('select').value,k=d.getAttribute('data-k');d.className='m07-c '+(v===k?'ok':'no');d.querySelector('.m07-h').textContent=v===k?'✓ '+H[k]:(v?'✕ not '+N[v]+' is not it':'tanlanmagan');if(v===k)ok++;});
       w.querySelector('.m07-r').textContent=ok+' / '+c.length+(ok===c.length?' — excellent! You will no longer get lost in a server room :ik-tabrik:':' — look at the red cards again.');
     });
     w.querySelector('.m07-mix').addEventListener('click',draw);
@@ -901,7 +901,7 @@ for t in (10, 100, 1000, 10000):
   <p>The only difference is when the <b>orange and green pairs swap places</b>. If both ends use the same scheme (B–B or A–A), it is a <b>straight-through cable</b>: computer ↔ switch, router ↔ switch. If one end is A and the other is B, it is a <b>crossover cable</b>: formerly used for computer ↔ computer or switch ↔ switch. Most of today’s devices have <b>Auto-MDI/X</b> — they detect the cable type themselves, so in practice a B–B straight-through cable is used almost everywhere. Fast Ethernet (100 Mbit/s) uses only pins 1, 2, 3 and 6 (2 pairs), while Gigabit Ethernet uses all 4 pairs.</p>
 
   <div class="w-order" data-title="Assemble the T568B order" data-desc="Arrange them in the order from pin 1 to pin 8."><script type="application/json">
-  ["white-orange","orange","oq-yashil","blue","white-blue","yashil","oq-jigarrang","jigarrang"]
+  ["white-orange","orange","white-green","blue","white-blue","green","white-brown","brown"]
   </script></div>
 
   <p>Now pick up the virtual crimper. Click a wire colour in the “palette” above — it drops into the next empty pin of the active end. After assembling both ends, press <b>Test the cable</b>: like a real LAN tester, it shows where each pin is connected.</p>
@@ -1052,7 +1052,7 @@ hajm = float(input())
 tezlik = float(input())
 # vaqtni hisoblang va chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"700\n100","out":"Vaqt: 56.00 s","nom":"film 700 MB, 100 Mbit/s"},{"in":"700\n1000","out":"Vaqt: 5.60 s","nom":"1 Gbit/s optika"},{"in":"1\n8","out":"Vaqt: 1.00 s"},{"in":"4096\n300","out":"Vaqt: 109.23 s","nom":"4 GB o‘yin, 300 Mbit/s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"700\n100","out":"Vaqt: 56.00 s","nom":"film 700 MB, 100 Mbit/s"},{"in":"700\n1000","out":"Vaqt: 5.60 s","nom":"1 Gbit/s fibre"},{"in":"1\n8","out":"Vaqt: 1.00 s"},{"in":"4096\n300","out":"Vaqt: 109.23 s","nom":"4 GB game, 300 Mbit/s"}]</script>
   <script type="text/plain" class="yechim">
 hajm = float(input())
 tezlik = float(input())
@@ -1100,11 +1100,11 @@ print(f"Vaqt: {vaqt:.2f} s")
    {"q":"How many pairs of a twisted pair does Gigabit Ethernet use?","o":["4","2","1","3"],"a":0,"e":"1000BASE-T uses all 4 pairs; 100BASE-TX — only 2 pairs (pins 1, 2, 3, 6)."},
    {"q":"What is the lowest category that carries 10 Gbit/s over 100 m?","o":["Cat6a","Cat5e","Cat6","Cat5"],"a":0,"e":"Cat6 carries 10G up to ~55 m; Cat6a — the full 100 m."},
    {"q":"Which phenomenon keeps light from leaving the core in an optical fiber?","o":["Total internal reflection","Interferensiya","Difraksiya","Electromagnetic induction"],"a":0,"e":"The cladding has a lower refractive index — the ray is totally reflected at the boundary."},
-   {"q":"Which medium would a provider choose for a 40 km intercity backbone?","o":["Single-mode optical fiber","Multimode optical fiber","A Cat8 cable","RG-6 koaksial"],"a":0,"e":"Only SMF reliably covers tens of km without an amplifier."},
+   {"q":"Which medium would a provider choose for a 40 km intercity backbone?","o":["Single-mode optical fiber","Multimode optical fiber","A Cat8 cable","RG-6 coaxial"],"a":0,"e":"Only SMF reliably covers tens of km without an amplifier."},
    {"q":"What is the characteristic impedance of the RG-6 cable on a TV antenna?","o":["75 Ω","50 Ω","100 Ω","120 Ω"],"a":0,"e":"TV coaxial — 75 Ω; 50 Ω — RG-58 (radio, old Ethernet). The nominal impedance of UTP is 100 Ω."},
    {"q":"One end of a cable uses the T568A scheme, the other T568B. What kind of cable is it?","o":["Crossover","Straight-through","Console (rollover)","Non-standard, does not work"],"a":0,"e":"The orange and green pairs swap places — crossover."},
    {"q":"What does the “F” in the S/FTP marking mean?","o":["Each pair is shielded with foil","The cable is optical (fiber)","The cable is flat","The cable is fire-resistant"],"a":0,"e":"X/YTP: X — overall shield (S — braid), Y — pair shield (F — foil)."},
-   {"q":"Which optical connector is the most common on SFP modules?","o":["LC","ST","BNC","F-tipli"],"a":0,"e":"LC is small (1.25 mm ferrule), and in a duplex pair it fits an SFP."},
+   {"q":"Which optical connector is the most common on SFP modules?","o":["LC","ST","BNC","F-type"],"a":0,"e":"LC is small (1.25 mm ferrule), and in a duplex pair it fits an SFP."},
    {"q":"Which statement about the propagation speed of a signal in copper wire and in optical fiber is true?","o":["About 200 000 km/s in both — the advantage of optics is in bandwidth and low attenuation","300 000 km/s in optics, 1000 km/s in copper","The signal is faster in copper","In optics the signal is infinitely fast"],"a":0,"e":"Both ~0.65–0.7 c. Optics gives more bit/s and a longer distance."}]
   </script></div>
 </section>
@@ -1489,7 +1489,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

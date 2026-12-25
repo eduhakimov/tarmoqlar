@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "网络的物理与逻辑架构", "lead": "同一个网络可以用两种“眼睛”来看。<b>物理的眼睛</b>看到线缆、端口、机柜和房间：“哪根线插在哪里？”。<b>逻辑的眼睛</b>看到地址、网段和数据流：“谁能和谁通信，走哪条路径？”。本课你将学习这两种视角，更重要的是，在模拟器中看到它们是如何相互联系的。", "duration": "2 个学时（80 分钟）", "goals": ["说明网络物理架构的组成（终端设备和中间设备、传输介质、接口）", "说出结构化布线系统的要素（工作区、水平线缆、主干、配线柜）以及 90 + 10 米规则", "评估设备端口与传输介质是否匹配（RJ-45、SFP、无线电）", "阐述逻辑架构的要素（编址、子网、VLAN、广播域、路由）", "通过实例说明同一物理结构上可以存在不同的逻辑结构", "区分数据包的物理路径和逻辑路径，并分析它们的相互影响"], "plan": ["网络的物理架构，以及设备与传输介质之间的联系", "逻辑架构、数据在网络中的传输，以及它与物理结构的相互关系"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "net", "title": "网络的物理与逻辑架构", "lead": "同一个网络可以用两种“眼睛”来看。<b>物理的眼睛</b>看到线缆、端口、机柜和房间：“哪根线插在哪里？”。<b>逻辑的眼睛</b>看到地址、网段和数据流：“谁能和谁通信，走哪条路径？”。本课你将学习这两种视角，更重要的是，在模拟器中看到它们是如何相互联系的。", "duration": "2课时（80分钟）", "goals": ["说明网络物理架构的组成（终端设备和中间设备、传输介质、接口）", "说出结构化布线系统的要素（工作区、水平线缆、主干、配线柜）以及 90 + 10 米规则", "评估设备端口与传输介质是否匹配（RJ-45、SFP、无线电）", "阐述逻辑架构的要素（编址、子网、VLAN、广播域、路由）", "通过实例说明同一物理结构上可以存在不同的逻辑结构", "区分数据包的物理路径和逻辑路径，并分析它们的相互影响"], "plan": ["网络的物理架构，以及设备与传输介质之间的联系", "逻辑架构、数据在网络中的传输，以及它与物理结构的相互关系"], "file": "04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -676,7 +676,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"终端设备（end device）","d":"数据的来源或接收方：计算机、手机、打印机、服务器、IP 摄像头。"},
    {"t":"中间设备（intermediary）","d":"引导数据转发的设备：交换机、路由器、接入点、防火墙（firewall）。"},
    {"t":"结构化布线系统","d":"建筑物内线缆网络的标准结构（TIA-568、ISO/IEC 11801）：工作区、水平线缆、主干、配线柜。"},
-   {"t":"Patch-panel","d":"机柜中的配线面板：墙上插座引来的线缆在这里“端接”，再用一根短跳线连到交换机。"},
+   {"t":"配线架","d":"机柜中的配线面板：墙上插座引来的线缆在这里“端接”，再用一根短跳线连到交换机。"},
    {"t":"VLAN","d":"Virtual LAN——在一台物理交换机内部划分出多个独立逻辑网络的技术（IEEE 802.1Q）。"},
    {"t":"广播域","d":"一条广播消息能到达的设备集合。每个 VLAN/子网都是独立的广播域；路由器把它们隔开。"},
    {"t":"物理 / 逻辑拓扑","d":"物理——线缆的形状（例如星型）。逻辑——信号或数据如何流转（例如集线器上的共享总线）。"}
@@ -747,7 +747,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div><span class="e">:ik-savat:</span><b>超市</b>收银机走铜缆，仓库摄像头用 PoE，分店通过运营商连接。</div>
   </div>
   <div class="w-match" data-title="部件及其作用"><script type="application/json">
-  [["Patch-panel","机柜中用来端接插座引来的永久线缆的面板"],["SFP 模块","用于把光纤接入交换机的可更换模块"],["主干线缆","把楼层机柜与主机柜连接起来"],["水平线缆","从工作区插座到楼层机柜，≤ 90 m"],["NIC","终端设备的网络接口"]]
+  [["配线架","机柜中用来端接插座引来的永久线缆的面板"],["SFP 模块","用于把光纤接入交换机的可更换模块"],["主干线缆","把楼层机柜与主机柜连接起来"],["水平线缆","从工作区插座到楼层机柜，≤ 90 m"],["NIC","终端设备的网络接口"]]
   </script></div>
 </section>
 
@@ -825,7 +825,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       SW1:{n:'SW-1',p:[360,205],l:[680,262],v:1,ph:'位置：1 楼机柜（IDF-1）\nUplink：光纤 → R1\n24 个 RJ-45 端口（PoE）',lg:'L2 设备，trunk → R1\nVLAN 10, 20, 30 的端口'},
       B1:{n:'Buxgalter-1',p:[110,115],l:[90,140],v:10,ph:'位置：2 楼 205 房间，插座 2-205-03\n连接：SW-2 Gi1/0/3，Cat6，34 m',lg:'VLAN 10（财务）\nIP 10.10.10.21/24，网关 10.10.10.1'},
       S3:{n:'Sinf PC-3',p:[230,115],l:[600,110],v:20,ph:'位置：2 楼 214 房间，插座 2-214-07\n连接：SW-2 Gi1/0/7，Cat6，41 m',lg:'VLAN 20（学生）\nIP 10.10.20.37/24，网关 10.10.20.1'},
-      B3:{n:'Kassir',p:[110,205],l:[180,140],v:10,ph:'位置：1 楼 104 房间，插座 1-104-01\n连接：SW-1 Gi1/0/1，Cat6，18 m',lg:'VLAN 10（财务）\nIP 10.10.10.35/24，网关 10.10.10.1'},
+      B3:{n:'收银员',p:[110,205],l:[180,140],v:10,ph:'位置：1 楼 104 房间，插座 1-104-01\n连接：SW-1 Gi1/0/1，Cat6，18 m',lg:'VLAN 10（财务）\nIP 10.10.10.35/24，网关 10.10.10.1'},
       S1:{n:'Sinf PC-1',p:[560,205],l:[600,170],v:20,ph:'位置：1 楼 112 房间，插座 1-112-05\n连接：SW-1 Gi1/0/12，Cat6，52 m',lg:'VLAN 20（学生）\nIP 10.10.20.11/24，网关 10.10.20.1'},
       AP:{n:'Wi-Fi AP',p:[230,205],l:[360,262],v:30,ph:'位置：1 楼走廊天花板\n连接：SW-1 Gi1/0/20（PoE），Cat6，47 m',lg:'两个 SSID：“ADU-Staff” → VLAN 10，“ADU-Guest” → VLAN 30\n接入点本身是 L2 “网桥”'},
       PH:{n:'访客手机',p:[230,272],l:[270,262],v:30,ph:'位置：1 楼走廊\n连接：无线电（Wi-Fi 5 GHz）→ AP',lg:'VLAN 30（访客）\nIP 10.10.30.104/24（DHCP）\n仅限 Internet，内部服务器关闭'}
@@ -866,7 +866,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       var same=D[a].v===D[b].v, phys, logi, note;
       if(same){ phys=bfs(a,b); logi=[a,b]; note='同一个 VLAN（同一个广播域）：路由器<b>不进行路由</b>。 '+(phys.indexOf('R1')>=0?'数据包在物理上确实经过 R1，但在这里它的作用相当于普通交换机（L2）。':'数据包只在交换机内部流转。'); }
       else { var p1=bfs(a,'R1'), p2=bfs('R1',b); phys=p1.concat(p2.slice(1)); logi=[a,'R1',b];
-        note='不同 VLAN：数据包<b>必须</b>经过 R1（L3）。';
+        note='不同 VLAN：数据包<b>一定</b>经过 R1（L3）。';
         if(a!=='SRV'&&b!=='SRV'&&p1[1]===p2[p2.length-2]) note+=' 请注意：两台设备在同一台交换机上，但数据包要走到 R1，再<b>回到同一台交换机</b>（发夹式——hairpin）。';
         if(D[a].v===20&&D[b].v===10) note+='\n<b>R1 规则：VLAN 20 → VLAN 10 禁止——数据包被丢弃！</b>物理路径存在，逻辑上不被允许。';
         if(D[a].v===30&&b!=='PH') note+='\n<b>访客 VLAN 无法访问内部网络——数据包被丢弃。</b>'; }
@@ -882,7 +882,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-trials" data-title="在模拟器中检验"><script type="application/json">
   [{"t":"一台交换机，两个 VLAN","task":"<p>在物理视图中发送 <b>Buxgalter-1 → Sinf PC-3</b>（两者都在 SW-2 上）。</p>","predict":{"q":"物理路径是怎样的？","o":["Buxgalter-1 → SW-2 → Sinf PC-3","Buxgalter-1 → SW-2 → R1 → SW-2 → Sinf PC-3","直接连通，无需线缆","根本没有路径"],"a":1},"result":"SW-2 → R1 → SW-2（hairpin）","why":"不同 VLAN——不同的逻辑网络。只有 L3 设备才能把它们连起来，所以数据包要“绕”到相邻端口。","more":"因此，如果 VLAN 之间的流量很大，uplink 线缆就会成为瓶颈（bottleneck）——物理设计和逻辑设计要一起考虑。"},
    {"t":"不同楼层，同一个 VLAN","task":"<p><b>Buxgalter-1</b>（2 楼）→ <b>Kassir</b>（1 楼）。</p>","predict":{"q":"逻辑路径上有几个环节（从设备到设备的跳转）？","o":["1 个——直接（没有路由器）","2 个","3 个","4 个"],"a":0},"result":"1 个：Buxgalter-1 → Kassir","why":"两者都在 VLAN 10——同一个广播域。物理路径有 4 段（经过 R1），但逻辑上它们是“邻居”。","more":"物理距离并不决定逻辑上的远近。"},
-   {"t":"物理路径存在，但没有许可","task":"<p><b>Sinf PC-1 → Buxgalter-1</b>。</p>","predict":{"q":"会发生什么？","o":["Yetkaziladi","R1 按规则丢弃数据包","线缆不够长","SW-1 丢弃"],"a":1},"result":"R1：VLAN 20 → VLAN 10 禁止","why":"逻辑架构还包括安全规则。从线缆上看每个人都连着，但许可是在逻辑层面授予的。","more":"这就是开头问题里计算机“彼此看不见”的秘密。"}]
+   {"t":"物理路径存在，但没有许可","task":"<p><b>Sinf PC-1 → Buxgalter-1</b>。</p>","predict":{"q":"会发生什么？","o":["会送达","R1 按规则丢弃数据包","线缆不够长","SW-1 丢弃"],"a":1},"result":"R1：VLAN 20 → VLAN 10 禁止","why":"逻辑架构还包括安全规则。从线缆上看每个人都连着，但许可是在逻辑层面授予的。","more":"这就是开头问题里计算机“彼此看不见”的秘密。"}]
   </script></div>
 
   <h3>两种架构如何相互影响</h3>
@@ -911,7 +911,7 @@ for v in sorted(sanoq):
     print(f"VLAN {v}: {sanoq[v]} ta qurilma")
 print("Broadcast domenlari:", len(sanoq))
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nbuxgalter1 10\nkassir 10\nsinf1 20\nsinf3 20\nmehmon 30\nserver 99","out":"VLAN 10: 2 ta qurilma\nVLAN 20: 2 ta qurilma\nVLAN 30: 1 ta qurilma\nVLAN 99: 1 ta qurilma\nBroadcast domenlari: 4"},{"in":"3\na 1\nb 1\nc 1","out":"VLAN 1: 3 ta qurilma\nBroadcast domenlari: 1","nom":"VLAN’siz tarmoq (hammasi VLAN 1)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nbuxgalter1 10\nkassir 10\nsinf1 20\nsinf3 20\nmehmon 30\nserver 99","out":"VLAN 10: 2 ta qurilma\nVLAN 20: 2 ta qurilma\nVLAN 30: 1 ta qurilma\nVLAN 99: 1 ta qurilma\nBroadcast domenlari: 4"},{"in":"3\na 1\nb 1\nc 1","out":"VLAN 1: 3 ta qurilma\nBroadcast domenlari: 1","nom":"无 VLAN 的网络（全部在 VLAN 1）"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 sanoq = {}
@@ -967,9 +967,9 @@ print("Broadcast domenlari:", len(sanoq))
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
   [{"q":"下列哪一项属于物理架构？","o":["接在交换机端口上的 Cat6 线缆","IP 编址方案","VLAN 20","访问规则"],"a":0,"e":"线缆和端口是实体要素。其余都是逻辑的。"},
    {"q":"结构化布线系统中水平线缆的最大长度是多少？","o":["90 m","100 m","50 m","300 m"],"a":0,"e":"水平（永久链路）部分为 90 m，加上跳线整条信道为 100 m。"},
-   {"q":"连接楼层机柜与主机柜的线缆叫什么？","o":["主干（backbone）","Patch-kord","水平线缆","Krossover"],"a":0,"e":"主干是网络的“主干道”。"},
+   {"q":"连接楼层机柜与主机柜的线缆叫什么？","o":["主干（backbone）","跳线","水平线缆","Krossover"],"a":0,"e":"主干是网络的“主干道”。"},
    {"q":"把光纤接入交换机通常使用什么？","o":["SFP 模块","RJ-45 端口","RJ-11 连接器","USB 适配器"],"a":0,"e":"SFP——可更换的光（或铜）模块。"},
-   {"q":"哪一项是逻辑架构的要素？","o":["广播域","Patch-panel","19 英寸机架","线槽"],"a":0,"e":"广播域是由配置决定的逻辑概念。"},
+   {"q":"哪一项是逻辑架构的要素？","o":["广播域","配线架","19 英寸机架","线槽"],"a":0,"e":"广播域是由配置决定的逻辑概念。"},
    {"q":"同一台交换机上、但属于不同 VLAN 的两台计算机之间，数据包如何传输？","o":["通过 L3 设备（路由器）","直接在交换机内部","根本不通，也不可能通","只能通过 Wi-Fi"],"a":0,"e":"不同 VLAN——不同网络；它们在路由器上连接。"},
    {"q":"对于使用集线器构建的网络，哪一组是正确的？","o":["物理——星型，逻辑——共享总线","物理——总线型，逻辑——星型","两者都是环型","两者都是网状"],"a":0,"e":"线缆汇聚到中心，但信号扩散给所有设备。"},
    {"q":"哪种更改通常最便宜、最快？","o":["把端口划到另一个 VLAN","给新楼层拉线缆","把铜缆主干换成光纤","安装新机柜"],"a":0,"e":"逻辑更改只是配置。"},
@@ -1206,7 +1206,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1220,7 +1220,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1352,7 +1352,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

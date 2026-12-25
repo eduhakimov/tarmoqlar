@@ -676,8 +676,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Совпадение по самому длинному префиксу (LPM)","d":"Если подходит несколько записей, выбирается запись с самым длинным (самым точным) префиксом: /24 &gt; /16 &gt; /8 &gt; /0."},
    {"t":"Маршрут по умолчанию (default route)","d":"0.0.0.0/0 — подходит для любого адреса; используется, если другой подходящей записи нет. В Cisco — «gateway of last resort»."},
    {"t":"Административная дистанция (AD)","d":"Степень доверия к источнику маршрута: подключённый — 0, статический — 1, EIGRP — 90, OSPF — 110, RIP — 120. Меньшее предпочтительнее."},
-   {"t":"Metrika","d":"Мера для сравнения путей внутри одного протокола: RIP — число переходов, OSPF — стоимость (cost)."},
-   {"t":"TTL (Time To Live)","d":"Счётчик в заголовке IP: каждый маршрутизатор уменьшает его на 1; при достижении 0 пакет отбрасывается — защита от петель."}
+   {"t":"Метрика","d":"Мера для сравнения путей внутри одного протокола: RIP — число переходов, OSPF — стоимость (cost)."},
+   {"t":"Время жизни пакета (TTL, Time To Live)","d":"Счётчик в заголовке IP: каждый маршрутизатор уменьшает его на 1; при достижении 0 пакет отбрасывается — защита от петель."}
   ]
   </script></div>
 </section>
@@ -898,7 +898,7 @@ default via 192.168.1.1 dev wlan0 proto dhcp metric 600
 
   <h3>Пробные запуски: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Как маршрутизатор принимает решение?"><script type="application/json">
-  [{"t":"AD и префикс","task":"<p>В таблице: <code>O 10.5.0.0/16 [110/20]</code> и <code>R 10.5.1.0/24 [120/2]</code>. Адрес: 10.5.1.9.</p>","predict":{"q":"Какая запись будет выбрана?","o":["OSPF /16 — AD меньше","RIP /24 — префикс длиннее","Обе по очереди","Ни один"],"a":1},"result":"RIP /24","why":"Сначала LPM: /24 точнее. AD — судья только среди записей с одинаковым префиксом."},
+  [{"t":"AD и префикс","task":"<p>В таблице: <code>O 10.5.0.0/16 [110/20]</code> и <code>R 10.5.1.0/24 [120/2]</code>. Адрес: 10.5.1.9.</p>","predict":{"q":"Какая запись будет выбрана?","o":["OSPF /16 — AD меньше","RIP /24 — префикс длиннее","Обе по очереди","Ни один из них"],"a":1},"result":"RIP /24","why":"Сначала LPM: /24 точнее. AD — судья только среди записей с одинаковым префиксом."},
    {"t":"Один префикс, разные источники","task":"<p>Маршрутизатор знает 192.168.7.0/24 из статического маршрута (AD 1), OSPF (AD 110) и RIP (AD 120).</p>","predict":{"q":"Какая из них попадёт в таблицу?","o":["Статический","OSPF","RIP","Все три"],"a":0},"result":"Статический (AD 1)","why":"Для одного префикса побеждает наименьшая административная дистанция. Остальные остаются «в резерве»."},
    {"t":"TTL = 1","task":"<p>Компьютер отправил пакет с TTL = 1 серверу в другой сети.</p>","predict":{"q":"Что произойдёт?","o":["Сервер отвечает","Первый маршрутизатор отбрасывает пакет и возвращает ICMP Time Exceeded","Компьютер не отправляет пакет","Пакет циркулирует вечно"],"a":1},"result":"Первый маршрутизатор: Time Exceeded.","why":"Маршрутизатор уменьшает TTL с 1 до 0 и отбрасывает пакет. Именно это использует traceroute: отправляя пакеты с TTL=1, 2, 3…, он рисует путь по ответам каждого маршрутизатора."},
    {"t":"Нет маршрута по умолчанию","task":"<p>В маршрутизаторе только подключённые сети, 0.0.0.0/0 нет. Адрес: 8.8.8.8.</p>","predict":{"q":"Результат?","o":["Пакет уходит к провайдеру","Пакет отбрасывается, Destination Unreachable","Пакет отправляется на все порты","Маршрутизатор отвечает сам"],"a":1},"result":"Отбрасывается, ICMP Destination Unreachable.","why":"Маршрутизатор — не коммутатор: он не рассылает неизвестный адрес «всем». Если маршрута нет, пакет пропадает."}]
@@ -919,7 +919,7 @@ for _ in range(k):
     jadval.append((ipaddress.ip_network(net), nh))
 ip = ipaddress.ip_address(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.2.77","out":"10.1.2.0/24 -> R4"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.9.1","out":"10.1.0.0/16 -> R3"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n0.0.0.0/0 ISP\n8.8.8.8","out":"0.0.0.0/0 -> ISP","nom":"standart marshrut"},{"in":"2\n192.168.1.0/24 LAN\n172.16.0.0/12 R2\n8.8.4.4","out":"Marshrut yo‘q"},{"in":"2\n172.16.0.0/12 R2\n172.16.0.0/16 R5\n172.31.255.1","out":"172.16.0.0/12 -> R2","nom":"/16 mos emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.2.77","out":"10.1.2.0/24 -> R4"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.9.1","out":"10.1.0.0/16 -> R3"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n0.0.0.0/0 ISP\n8.8.8.8","out":"0.0.0.0/0 -> ISP","nom":"маршрут по умолчанию"},{"in":"2\n192.168.1.0/24 LAN\n172.16.0.0/12 R2\n8.8.4.4","out":"Marshrut yo‘q"},{"in":"2\n172.16.0.0/12 R2\n172.16.0.0/16 R5\n172.31.255.1","out":"172.16.0.0/12 -> R2","nom":"/16 не подходит"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -941,7 +941,7 @@ else:
 ttl = int(input())
 h = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"64\n5","out":"Yetib bordi, qolgan TTL: 59"},{"in":"3\n5","out":"TTL tugadi: 3-routerda tashlandi"},{"in":"5\n5","out":"TTL tugadi: 5-routerda tashlandi","nom":"chegaraviy holat"},{"in":"1\n1","out":"TTL tugadi: 1-routerda tashlandi"},{"in":"128\n12","out":"Yetib bordi, qolgan TTL: 116","nom":"Windows (TTL 128)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"64\n5","out":"Yetib bordi, qolgan TTL: 59"},{"in":"3\n5","out":"TTL tugadi: 3-routerda tashlandi"},{"in":"5\n5","out":"TTL tugadi: 5-routerda tashlandi","nom":"граничный случай"},{"in":"1\n1","out":"TTL tugadi: 1-routerda tashlandi"},{"in":"128\n12","out":"Yetib bordi, qolgan TTL: 116","nom":"Windows (TTL 128)"}]</script>
   <script type="text/plain" class="yechim">
 ttl = int(input())
 h = int(input())
@@ -982,7 +982,7 @@ r = "R1"
 yol = []
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.16.30.10\n64","out":"R1 -> R2 -> R3 -> 172.16.30.10\nYetkazildi"},{"in":"10.20.5.5\n64","out":"R1 -> R2 -> 10.20.5.5\nYetkazildi"},{"in":"8.8.8.8\n64","out":"R1 -> R2 -> ISP -> 8.8.8.8\nYetkazildi"},{"in":"1.1.1.1\n64","out":"R1 -> R2 -> ISP\nISP: marshrut yo‘q, paket tashlandi"},{"in":"172.16.40.1\n8","out":"R1 -> R2 -> R3 -> R2 -> R3 -> R2 -> R3 -> R2\nR2: TTL tugadi, paket tashlandi","nom":"marshrutlash halqasi"},{"in":"192.168.1.50\n64","out":"R1 -> 192.168.1.50\nYetkazildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.16.30.10\n64","out":"R1 -> R2 -> R3 -> 172.16.30.10\nYetkazildi"},{"in":"10.20.5.5\n64","out":"R1 -> R2 -> 10.20.5.5\nYetkazildi"},{"in":"8.8.8.8\n64","out":"R1 -> R2 -> ISP -> 8.8.8.8\nYetkazildi"},{"in":"1.1.1.1\n64","out":"R1 -> R2 -> ISP\nISP: marshrut yo‘q, paket tashlandi"},{"in":"172.16.40.1\n8","out":"R1 -> R2 -> R3 -> R2 -> R3 -> R2 -> R3 -> R2\nR2: TTL tugadi, paket tashlandi","nom":"петля маршрутизации"},{"in":"192.168.1.50\n64","out":"R1 -> 192.168.1.50\nYetkazildi"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 JADVAL = {
@@ -1021,7 +1021,7 @@ import ipaddress
 AD = {"connected": 0, "static": 1, "eigrp": 90, "ospf": 110, "rip": 120}
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n10.5.0.0/16 rip 3 10.0.0.2\n10.5.0.0/16 ospf 20 10.0.0.6\n10.5.0.0/16 static 0 10.0.0.9\n192.168.7.0/24 ospf 30 10.0.0.6","out":"10.5.0.0/16 via 10.0.0.9 [1/0] static\n192.168.7.0/24 via 10.0.0.6 [110/30] ospf"},{"in":"3\n172.16.0.0/16 ospf 50 10.1.1.1\n172.16.0.0/16 ospf 20 10.1.1.5\n172.16.0.0/24 rip 1 10.1.1.9","out":"172.16.0.0/16 via 10.1.1.5 [110/20] ospf\n172.16.0.0/24 via 10.1.1.9 [120/1] rip","nom":"metrika va turli prefiks"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n10.5.0.0/16 rip 3 10.0.0.2\n10.5.0.0/16 ospf 20 10.0.0.6\n10.5.0.0/16 static 0 10.0.0.9\n192.168.7.0/24 ospf 30 10.0.0.6","out":"10.5.0.0/16 via 10.0.0.9 [1/0] static\n192.168.7.0/24 via 10.0.0.6 [110/30] ospf"},{"in":"3\n172.16.0.0/16 ospf 50 10.1.1.1\n172.16.0.0/16 ospf 20 10.1.1.5\n172.16.0.0/24 rip 1 10.1.1.9","out":"172.16.0.0/16 via 10.1.1.5 [110/20] ospf\n172.16.0.0/24 via 10.1.1.9 [120/1] rip","nom":"метрика и разные префиксы"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 AD = {"connected": 0, "static": 1, "eigrp": 90, "ospf": 110, "rip": 120}
@@ -1118,7 +1118,7 @@ for _ in range(k):
     intf.append((nom, ipaddress.ip_interface(ipm)))
 # statik marshrutlar va so‘rovlarni o‘qing
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\nGi0/0 192.168.1.1/24\nGi0/1 10.0.12.1/30\n3\n10.20.0.0/16 10.0.12.2\n0.0.0.0/0 10.0.12.2\n172.16.0.0/16 10.9.9.9\n6\n192.168.1.77\n10.20.5.5\n8.8.8.8\n10.0.12.1\n172.16.1.1\n10.0.12.2","out":"192.168.1.77: Gi0/0 orqali to‘g‘ridan-to‘g‘ri\n10.20.5.5: via 10.0.12.2 (Gi0/1)\n8.8.8.8: via 10.0.12.2 (Gi0/1)\n10.0.12.1: o‘zimga (local)\n172.16.1.1: via 10.0.12.2 (Gi0/1)\n10.0.12.2: Gi0/1 orqali to‘g‘ridan-to‘g‘ri","nom":"R1 (o‘rnatilmagan statik bilan)"},{"in":"1\nGi0/0 10.1.1.1/24\n1\n10.2.0.0/16 10.1.1.254\n3\n10.2.3.4\n10.3.0.1\n10.1.1.200","out":"10.2.3.4: via 10.1.1.254 (Gi0/0)\n10.3.0.1: tashlandi (marshrut yo‘q)\n10.1.1.200: Gi0/0 orqali to‘g‘ridan-to‘g‘ri","nom":"standart marshrutsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\nGi0/0 192.168.1.1/24\nGi0/1 10.0.12.1/30\n3\n10.20.0.0/16 10.0.12.2\n0.0.0.0/0 10.0.12.2\n172.16.0.0/16 10.9.9.9\n6\n192.168.1.77\n10.20.5.5\n8.8.8.8\n10.0.12.1\n172.16.1.1\n10.0.12.2","out":"192.168.1.77: Gi0/0 orqali to‘g‘ridan-to‘g‘ri\n10.20.5.5: via 10.0.12.2 (Gi0/1)\n8.8.8.8: via 10.0.12.2 (Gi0/1)\n10.0.12.1: o‘zimga (local)\n172.16.1.1: via 10.0.12.2 (Gi0/1)\n10.0.12.2: Gi0/1 orqali to‘g‘ridan-to‘g‘ri","nom":"R1 (с неустановленным статическим маршрутом)"},{"in":"1\nGi0/0 10.1.1.1/24\n1\n10.2.0.0/16 10.1.1.254\n3\n10.2.3.4\n10.3.0.1\n10.1.1.200","out":"10.2.3.4: via 10.1.1.254 (Gi0/0)\n10.3.0.1: tashlandi (marshrut yo‘q)\n10.1.1.200: Gi0/0 orqali to‘g‘ridan-to‘g‘ri","nom":"без маршрута по умолчанию"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1164,7 +1164,7 @@ for _ in range(q):
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"В таблице есть 0.0.0.0/0, 172.16.0.0/12 и 172.16.8.0/21. Какая запись выбирается для 172.16.12.5?","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","Ни один"],"a":0,"e":"Блок /21 охватывает 8.0–15.255 и является самым длинным."},
+  [{"q":"В таблице есть 0.0.0.0/0, 172.16.0.0/12 и 172.16.8.0/21. Какая запись выбирается для 172.16.12.5?","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","Ни один из них"],"a":0,"e":"Блок /21 охватывает 8.0–15.255 и является самым длинным."},
    {"q":"Один и тот же префикс пришёл от OSPF (110) и из статического маршрута (1). Какой попадёт в таблицу?","o":["Статический","OSPF","Оба делят нагрузку поровну","Тот, у которого метрика больше"],"a":0,"e":"Меньшая административная дистанция — больше доверия."},
    {"q":"Что маршрутизатор меняет в заголовке IP перед пересылкой пакета?","o":["Уменьшает TTL (и обновляет контрольную сумму)","IP-адрес источника","IP-адрес назначения","Номер порта"],"a":0,"e":"Без NAT адреса не меняются."},
    {"q":"Что означает результат ping «U.U.U»?","o":["Маршрутизатор на пути возвращает «Destination unreachable»","Всё прошло успешно","TTL истёк","Кабель оборван"],"a":0,"e":"U — ICMP unreachable; «.» — ответ не пришёл (timeout)."},
@@ -1550,7 +1550,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

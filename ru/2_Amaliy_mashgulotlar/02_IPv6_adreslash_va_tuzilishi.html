@@ -674,8 +674,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Отбрасывание ведущих нулей","d":"Нули слева в каждой группе не пишутся: <code>0db8</code> → <code>db8</code>, <code>0000</code> → <code>0</code>."},
    {"t":"Двойное двоеточие (::)","d":"Цепочка идущих подряд нулевых групп записывается один раз вместо них: <code>2001:db8:0:0:0:0:0:1</code> → <code>2001:db8::1</code>."},
    {"t":"Префикс (prefix)","d":"Длина сетевой части адреса: <code>/64</code> — первые 64 бита обозначают сеть, остальные 64 бита — интерфейс."},
-   {"t":"Global unicast (2000::/3)","d":"Уникальные адреса, маршрутизируемые в Интернете (аналог публичных адресов IPv4)."},
-   {"t":"Link-local (fe80::/10)","d":"Адрес, который работает только внутри этого сегмента (канала); есть на каждом интерфейсе IPv6 автоматически."},
+   {"t":"Глобальный индивидуальный адрес (Global unicast, 2000::/3)","d":"Уникальные адреса, маршрутизируемые в Интернете (аналог публичных адресов IPv4)."},
+   {"t":"Локальный адрес канала (Link-local, fe80::/10)","d":"Адрес, который работает только внутри этого сегмента (канала); есть на каждом интерфейсе IPv6 автоматически."},
    {"t":"ULA (fc00::/7)","d":"Unique Local Address — внутренние адреса, похожие на частные адреса IPv4 (10.x, 192.168.x); на практике начинаются с fd…."},
    {"t":"EUI-64","d":"Способ получить 64-битный идентификатор интерфейса из 48-битного MAC-адреса: в середину вставляется fffe, 7-й бит инвертируется."}
   ]
@@ -894,7 +894,7 @@ Reply from ::1: time&lt;1ms</pre></div>
   <div class="w-trials" data-title="Сначала предскажите, потом проверьте"><script type="application/json">
   [{"t":"Два «::»","task":"<p>Адрес: <code>2001::25de::cade</code></p>","predict":{"q":"Корректен ли этот адрес?","o":["Ha","Нет — «::» встречается дважды","Да, но только как link-local","Нет — буквы должны быть заглавными"],"a":1},"result":"Некорректный адрес","why":"При двух «::» нельзя определить, сколько нулей куда приходится (1+5? 2+4? 3+3?).","more":"В Python <code>ipaddress.IPv6Address(\"2001::25de::cade\")</code> → AddressValueError."},
    {"t":"Одиночная нулевая группа","task":"Сократите <p><code>2001:db8:0:1:1:1:1:1</code>.</p>","predict":{"q":"Результат?","o":["2001:db8::1:1:1:1:1","2001:db8:0:1:1:1:1:1 (не меняется)","2001:db8:1:1:1:1:1","2001::db8:1"],"a":1},"result":"Не изменится","why":"RFC 5952: «::» только для 2 и более нулевых групп. Одиночный 0 остаётся.","more":"Некоторые старые устройства всё равно пишут <code>::</code> — это тоже понимается правильно, но не рекомендуется."},
-   {"t":"Равные цепочки","task":"<p><code>2001:0db8:0000:0000:0001:0000:0000:0001</code></p>","predict":{"q":"Какая цепочка станет «::»?","o":["Первая (левая)","Вторая","Обе","Ни один"],"a":0},"result":"2001:db8::1:0:0:1","why":"Длины равны (2 и 2) — сокращается первая, вторая остаётся как «0:0»."},
+   {"t":"Равные цепочки","task":"<p><code>2001:0db8:0000:0000:0001:0000:0000:0001</code></p>","predict":{"q":"Какая цепочка станет «::»?","o":["Первая (левая)","Вторая","Обе","Ни один из них"],"a":0},"result":"2001:db8::1:0:0:1","why":"Длины равны (2 и 2) — сокращается первая, вторая остаётся как «0:0»."},
    {"t":"Тип адреса","task":"<p><code>fd00:1234:5678::10</code></p>","predict":{"q":"Что это за адрес?","o":["Global unicast","Link-local","Уникальный локальный (ULA)","Multicast"],"a":2},"result":"ULA (fc00::/7)","why":"Начинается с fd… — внутренний (частный) адрес, не маршрутизируется в Интернете.","more":"Аналог 10.x.x.x в IPv4."}]
   </script></div>
 </section>
@@ -908,7 +908,7 @@ Reply from ::1: time&lt;1ms</pre></div>
 import ipaddress
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329","out":"2001:db8::ff00:42:8329"},{"in":"FE80:0000:0000:0000:0202:B3FF:FE1E:8329","out":"fe80::202:b3ff:fe1e:8329","nom":"katta harflar"},{"in":"2001:0db8:0000:0001:0001:0001:0001:0001","out":"2001:db8:0:1:1:1:1:1","nom":"yolg‘iz 0"},{"in":"2001:0db8:0000:0000:0001:0000:0000:0001","out":"2001:db8::1:0:0:1","nom":"teng zanjirlar"},{"in":"0000:0000:0000:0000:0000:0000:0000:0001","out":"::1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329","out":"2001:db8::ff00:42:8329"},{"in":"FE80:0000:0000:0000:0202:B3FF:FE1E:8329","out":"fe80::202:b3ff:fe1e:8329","nom":"заглавные буквы"},{"in":"2001:0db8:0000:0001:0001:0001:0001:0001","out":"2001:db8:0:1:1:1:1:1","nom":"одиночный 0"},{"in":"2001:0db8:0000:0000:0001:0000:0000:0001","out":"2001:db8::1:0:0:1","nom":"равные цепочки"},{"in":"0000:0000:0000:0000:0000:0000:0000:0001","out":"::1"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -932,7 +932,7 @@ print(ipaddress.IPv6Address(s).exploded)
 s = input().strip()
 # maslahat: "abc".zfill(4) → "0abc"
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:db8::8a2e:370:7334","out":"2001:0db8:0000:0000:0000:8a2e:0370:7334"},{"in":"::1","out":"0000:0000:0000:0000:0000:0000:0000:0001"},{"in":"fe80::","out":"fe80:0000:0000:0000:0000:0000:0000:0000"},{"in":"2001:db8:1:2:3:4:5:6","out":"2001:0db8:0001:0002:0003:0004:0005:0006","nom":"«::» yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:db8::8a2e:370:7334","out":"2001:0db8:0000:0000:0000:8a2e:0370:7334"},{"in":"::1","out":"0000:0000:0000:0000:0000:0000:0000:0001"},{"in":"fe80::","out":"fe80:0000:0000:0000:0000:0000:0000:0000"},{"in":"2001:db8:1:2:3:4:5:6","out":"2001:0db8:0001:0002:0003:0004:0005:0006","nom":"нет «::»"}]</script>
   <script type="text/plain" class="yechim">
 s = input().strip()
 if "::" in s:
@@ -950,7 +950,7 @@ print(":".join(g.zfill(4) for g in guruhlar))
 import ipaddress
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001::25de::cade","out":"Noto‘g‘ri","nom":"ikki marta ::"},{"in":"fe80::1","out":"To‘g‘ri"},{"in":"2001:db8:0:0:0:0:0:1","out":"To‘g‘ri"},{"in":"12345::1","out":"Noto‘g‘ri","nom":"5 xonali guruh"},{"in":"2001:db8:g::1","out":"Noto‘g‘ri","nom":"g — hex emas"},{"in":"1:2:3:4:5:6:7:8:9","out":"Noto‘g‘ri","nom":"9 guruh"},{"in":"::","out":"To‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001::25de::cade","out":"Noto‘g‘ri","nom":":: дважды"},{"in":"fe80::1","out":"To‘g‘ri"},{"in":"2001:db8:0:0:0:0:0:1","out":"To‘g‘ri"},{"in":"12345::1","out":"Noto‘g‘ri","nom":"группа из 5 знаков"},{"in":"2001:db8:g::1","out":"Noto‘g‘ri","nom":"g — не hex"},{"in":"1:2:3:4:5:6:7:8:9","out":"Noto‘g‘ri","nom":"9 групп"},{"in":"::","out":"To‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -967,7 +967,7 @@ import ipaddress
 a = ipaddress.IPv6Address(input().strip())
 # a in ipaddress.ip_network("fe80::/10") kabi tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"fd00:1234:5678::10","out":"ULA"},{"in":"fe80::21a:2bff:fe3c:4d5e","out":"Link-local"},{"in":"2a02:e98:20:1a5::3c","out":"Global unicast"},{"in":"ff02::1","out":"Multicast"},{"in":"::1","out":"Loopback"},{"in":"::","out":"Aniqlanmagan"},{"in":"3001::1","out":"Global unicast","nom":"3… ham 2000::/3 da"},{"in":"febf::1","out":"Link-local","nom":"fe80::/10 chegarasi"},{"in":"100::1","out":"Boshqa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"fd00:1234:5678::10","out":"ULA"},{"in":"fe80::21a:2bff:fe3c:4d5e","out":"Link-local"},{"in":"2a02:e98:20:1a5::3c","out":"Global unicast"},{"in":"ff02::1","out":"Multicast"},{"in":"::1","out":"Loopback"},{"in":"::","out":"Aniqlanmagan"},{"in":"3001::1","out":"Global unicast","nom":"3… тоже входит в 2000::/3"},{"in":"febf::1","out":"Link-local","nom":"граница fe80::/10"},{"in":"100::1","out":"Boshqa"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.IPv6Address(input().strip())
@@ -993,7 +993,7 @@ else:
 import ipaddress
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:db8:abcd:12:21a:2bff:fe3c:4d5e/64","out":"Tarmoq: 2001:db8:abcd:12::/64\nXost bitlari: 64"},{"in":"2001:db8:aaaa:bbbb::1/48","out":"Tarmoq: 2001:db8:aaaa::/48\nXost bitlari: 80"},{"in":"fe80::4d2a:91c3:7b1e:2f10/64","out":"Tarmoq: fe80::/64\nXost bitlari: 64"},{"in":"2a02:e98:20:1a5::3c/56","out":"Tarmoq: 2a02:e98:20:100::/56\nXost bitlari: 72","nom":"/56 — guruh o‘rtasidan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:db8:abcd:12:21a:2bff:fe3c:4d5e/64","out":"Tarmoq: 2001:db8:abcd:12::/64\nXost bitlari: 64"},{"in":"2001:db8:aaaa:bbbb::1/48","out":"Tarmoq: 2001:db8:aaaa::/48\nXost bitlari: 80"},{"in":"fe80::4d2a:91c3:7b1e:2f10/64","out":"Tarmoq: fe80::/64\nXost bitlari: 64"},{"in":"2a02:e98:20:1a5::3c/56","out":"Tarmoq: 2a02:e98:20:100::/56\nXost bitlari: 72","nom":"/56 — посередине группы"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -1007,7 +1007,7 @@ print("Xost bitlari:", 128 - iface.network.prefixlen)
 import ipaddress
 mac = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"00:1A:2B:3C:4D:5E","out":"fe80::21a:2bff:fe3c:4d5e"},{"in":"02:00:00:00:00:01","out":"fe80::ff:fe00:1","nom":"7-bit 1 edi → 0"},{"in":"a4:5e:60:c2:11:9b","out":"fe80::a65e:60ff:fec2:119b"},{"in":"00:00:00:00:00:00","out":"fe80::200:ff:fe00:0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"00:1A:2B:3C:4D:5E","out":"fe80::21a:2bff:fe3c:4d5e"},{"in":"02:00:00:00:00:01","out":"fe80::ff:fe00:1","nom":"7-й бит был 1 → 0"},{"in":"a4:5e:60:c2:11:9b","out":"fe80::a65e:60ff:fec2:119b"},{"in":"00:00:00:00:00:00","out":"fe80::200:ff:fe00:0"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 mac = input().strip()
@@ -1065,7 +1065,7 @@ Subnetlar soni (/64): 1</pre>
 import ipaddress
 s = input().strip()
     </script>
-    <script type="application/json" class="testlar">[{"in":"2001:0DB8:ABCD:0012:0000:0000:0000:0001/64","out":"Qisqa: 2001:db8:abcd:12::1\nTo‘liq: 2001:0db8:abcd:0012:0000:0000:0000:0001\nTuri: Global unicast\nTarmoq: 2001:db8:abcd:12::/64\nSubnetlar soni (/64): 1"},{"in":"2a02:e98:20:1a5::3c/56","out":"Qisqa: 2a02:e98:20:1a5::3c\nTo‘liq: 2a02:0e98:0020:01a5:0000:0000:0000:003c\nTuri: Global unicast\nTarmoq: 2a02:e98:20:100::/56\nSubnetlar soni (/64): 256"},{"in":"fd12:3456:789a::1/48","out":"Qisqa: fd12:3456:789a::1\nTo‘liq: fd12:3456:789a:0000:0000:0000:0000:0001\nTuri: ULA\nTarmoq: fd12:3456:789a::/48\nSubnetlar soni (/64): 65536"},{"in":"fe80::1/64","out":"Qisqa: fe80::1\nTo‘liq: fe80:0000:0000:0000:0000:0000:0000:0001\nTuri: Link-local\nTarmoq: fe80::/64\nSubnetlar soni (/64): 1"},{"in":"2001:db8::10/126","out":"Qisqa: 2001:db8::10\nTo‘liq: 2001:0db8:0000:0000:0000:0000:0000:0010\nTuri: Global unicast\nTarmoq: 2001:db8::10/126\nSubnetlar soni (/64): 0","nom":"/126 — nuqtadan nuqtaga"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2001:0DB8:ABCD:0012:0000:0000:0000:0001/64","out":"Qisqa: 2001:db8:abcd:12::1\nTo‘liq: 2001:0db8:abcd:0012:0000:0000:0000:0001\nTuri: Global unicast\nTarmoq: 2001:db8:abcd:12::/64\nSubnetlar soni (/64): 1"},{"in":"2a02:e98:20:1a5::3c/56","out":"Qisqa: 2a02:e98:20:1a5::3c\nTo‘liq: 2a02:0e98:0020:01a5:0000:0000:0000:003c\nTuri: Global unicast\nTarmoq: 2a02:e98:20:100::/56\nSubnetlar soni (/64): 256"},{"in":"fd12:3456:789a::1/48","out":"Qisqa: fd12:3456:789a::1\nTo‘liq: fd12:3456:789a:0000:0000:0000:0000:0001\nTuri: ULA\nTarmoq: fd12:3456:789a::/48\nSubnetlar soni (/64): 65536"},{"in":"fe80::1/64","out":"Qisqa: fe80::1\nTo‘liq: fe80:0000:0000:0000:0000:0000:0000:0001\nTuri: Link-local\nTarmoq: fe80::/64\nSubnetlar soni (/64): 1"},{"in":"2001:db8::10/126","out":"Qisqa: 2001:db8::10\nTo‘liq: 2001:0db8:0000:0000:0000:0000:0000:0010\nTuri: Global unicast\nTarmoq: 2001:db8::10/126\nSubnetlar soni (/64): 0","nom":"/126 — точка-точка"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

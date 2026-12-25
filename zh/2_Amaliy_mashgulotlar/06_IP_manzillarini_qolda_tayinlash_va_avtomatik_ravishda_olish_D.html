@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是两次连续课中的<b>第2次</b>。在实践课5中你手动填写过地址，也用<code>ipconfig /renew</code>获取过地址。今天我们“掀开盖子”看一看：DHCP客户端与服务器之间由四条报文组成的对话（<b>DORA</b>）、租约定时器、通过<b>中继</b>访问其他网络中的服务器、在Cisco路由器上配置DHCP服务器，以及最重要的——真实故障：169.254.x.x、地址池耗尽、假冒DHCP服务器。", "duration": "2 个学时（80 分钟）", "goals": ["说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）", "计算租约时长以及 T1（50%）和 T2（87.5%）计时器", "用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器", "说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用", "根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突", "用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是两次连续课中的<b>第2次</b>。在实践课5中你手动填写过地址，也用<code>ipconfig /renew</code>获取过地址。今天我们“掀开盖子”看一看：DHCP客户端与服务器之间由四条报文组成的对话（<b>DORA</b>）、租约定时器、通过<b>中继</b>访问其他网络中的服务器、在Cisco路由器上配置DHCP服务器，以及最重要的——真实故障：169.254.x.x、地址池耗尽、假冒DHCP服务器。", "duration": "2课时（80分钟）", "goals": ["说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）", "计算租约时长以及 T1（50%）和 T2（87.5%）计时器", "用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器", "说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用", "根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突", "用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -793,7 +793,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       ]},
       rogue:{ip:'192.168.0.105',res:'Ethernet adapter Ethernet:\n   IPv4 Address. . . . . . . . . . . : 192.168.0.105(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.0.1\n   DHCP Server . . . . . . . . . . . : 192.168.0.1',rog:true,st:[
         (function(){var x=disc('DISCOVER 广播 —— 交换机把它转发到<b>所有</b>端口，包括有人接入的家用路由器。');x.also=['sw','rog'];return x;})(),
-        {t:'OFFER',c:'#DC2626',path:['rog','sw','pc'],f:{'Src MAC':GM,'Src IP:port':'192.168.0.1:67','ciaddr / yiaddr':'0.0.0.0 / 192.168.0.105','Opsiyalar':'54=192.168.0.1, 3=192.168.0.1（伪造的网关！）, 6=192.168.0.1'},n:'家用路由器更近且空闲 —— 它的 OFFER <b>最先</b>到达。客户端通常会选择第一个提议。'},
+        {t:'OFFER',c:'#DC2626',path:['rog','sw','pc'],f:{'Src MAC':GM,'Src IP:port':'192.168.0.1:67','ciaddr / yiaddr':'0.0.0.0 / 192.168.0.105','Opsiyalar':'54=192.168.0.1, 3=192.168.0.1（伪造的网关！）, 6=192.168.0.1'},n:'家用路由器更近且空闲——它的 OFFER <b>最先</b>到达。客户端通常选择第一个到达的提供。'},
         {t:'OFFER',c:'#0284C7',path:['r1','sw','pc'],f:{'Src MAC':RM,'Src IP:port':'192.168.10.1:67','ciaddr / yiaddr':'0.0.0.0 / 192.168.10.137','Holat':'来晚了 —— 客户端已经选好了'},n:'真正的服务器也发了提议，但来晚了。'},
         {t:'REQUEST',c:'#B45309',path:['pc','sw','r1'],also:['sw','rog'],f:{'Dst IP:port':'255.255.255.255:67','Opsiyalar':'53=REQUEST, 50=192.168.0.105, 54=192.168.0.1'},n:'REQUEST 广播：R1 看到选项 54，明白自己的提议被拒绝，于是把地址放回地址池。'},
         {t:'ACK',c:'#DC2626',path:['rog','sw','pc'],f:{'Src IP:port':'192.168.0.1:67','yiaddr':'192.168.0.105','结果':'网关 = 192.168.0.1'},n:'<b>表现：</b>地址来自完全不同的网络（192.168.0.x），DHCP Server 是陌生的。后果：没有网络，或者所有流量都经过陌生设备（MITM 攻击）。<b>解决办法：</b>在交换机上启用 <code>ip dhcp snooping</code> —— OFFER/ACK 只允许从“受信任”（trusted）端口通过；找出并断开非法路由器。',end:'bad'}
@@ -926,7 +926,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     var H='TTJ-R1', mode='exec', pool=null, ifc=null;
     var EX=[], POOLS={}, BIND={}, DONE={};
     var IFN=ip2n('192.168.10.0'), IFM=ip2n('255.255.255.0'), IFIP=ip2n('192.168.10.1');
-    var CL=[{n:'PC1',mac:'3c52.821a.7f07',cid:'013c.5282.1a7f.07'},{n:'PC2',mac:'3c52.821a.7f11',cid:'013c.5282.1a7f.11'},{n:'手机',mac:'a8db.0326.5e90',cid:'01a8.db03.265e.90'}];
+    var CL=[{n:'PC1',mac:'3c52.821a.7f07',cid:'013c.5282.1a7f.07'},{n:'PC2',mac:'3c52.821a.7f11',cid:'013c.5282.1a7f.11'},{n:'电话',mac:'a8db.0326.5e90',cid:'01a8.db03.265e.90'}];
     function prompt(){ var m={exec:'>',priv:'#',conf:'(config)#',dhcp:'(dhcp-config)#',ifc:'(config-if)#'}[mode]; pr.textContent=H+m; }
     function done(k){ if(DONE[k]) return; DONE[k]=1; var li=w.querySelector('li[data-k="'+k+'"]'); if(li) li.className='ok'; var n=Object.keys(DONE).length; w.querySelector('.a06i-sc').textContent=n+' / 6'; if(window.KG&&window.KG.setScore) window.KG.setScore('a06-ios',n,6,'Cisco DHCP 服务器控制台'); if(n===6&&window.KG) window.KG.toast(':ik-kubok: DHCP 服务器已配置完毕！'); }
     function chk(){
@@ -1058,7 +1058,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>试运行：先预测，再验证</h3>
   <div class="w-trials" data-title="预测结果"><script type="application/json">
-  [{"t":"没有排除项的地址池","task":"<p>在 TTJ-R1 控制台中，<b>不写 excluded-address</b>，只写 <code>ip dhcp pool TTJ</code>、<code>network 192.168.10.0 255.255.255.0</code>、<code>default-router 192.168.10.1</code>、<code>dns-server 8.8.8.8</code>，然后连接 PC1。</p>","predict":{"q":"PC1 会得到哪个地址？","o":["192.168.10.2","192.168.10.21","192.168.10.1","169.254.x.x"],"a":0},"result":"<code>192.168.10.2</code>（+ 冲突警告）","why":"路由器不会分配自己的接口（.1），而是选第一个空闲地址。而 .2 正好在留给静态设备的范围内。","more":"真实的路由器在分配地址前会先用 ping 检查（conflict detection），但不要依赖这一点 —— 要写上排除项。"},
+  [{"t":"没有排除项的地址池","task":"<p>在 TTJ-R1 控制台上，<b>不配置 excluded-address</b>，只输入 <code>ip dhcp pool TTJ</code>、<code>network 192.168.10.0 255.255.255.0</code>、<code>default-router 192.168.10.1</code>、<code>dns-server 8.8.8.8</code>，然后连接 PC1。</p>","predict":{"q":"PC1 会得到哪个地址？","o":["192.168.10.2","192.168.10.21","192.168.10.1","169.254.x.x"],"a":0},"result":"<code>192.168.10.2</code>（+ 冲突警告）","why":"路由器不会分配自己的接口（.1），而是选第一个空闲地址。而 .2 正好在留给静态设备的范围内。","more":"真实的路由器在分配地址前会先用 ping 检查（conflict detection），但不要依赖这一点 —— 要写上排除项。"},
    {"t":"错误的 network","task":"<p>在地址池中写 <code>network 192.168.11.0 255.255.255.0</code>（而接口是 192.168.10.1/24），然后连接 PC2。</p>","predict":{"q":"结果如何？","o":["得到地址 192.168.11.x","169.254.x.x —— 没有应答","得到 192.168.10.x","路由器报错"],"a":1},"result":"<i>unable to contact your DHCP server</i> → 169.254.x.x","why":"路由器查找与收到请求的接口所在网络（192.168.10.0/24）匹配的地址池。192.168.11.0 是另一个网络，没有匹配的地址池。","more":"对于经由中继到达的请求，地址池按 giaddr 选择。"},
    {"t":"租约续期","task":"<p>租期为 8 小时。计算机在 09:00 获得地址，服务器在 12:00 关闭。</p>","predict":{"q":"计算机什么时候会断网？","o":["17:00 —— 租约结束时","12:00 —— 立刻","13:00 —— 在 T1 时","永远不会"],"a":0},"result":"在 T1（13:00）和 T2（16:00）时的续租尝试都失败；17:00 时地址丢失。","why":"租约有效期间不需要服务器。客户端只有在租期结束时才放弃地址。","more":"8 小时 × 50% = 4 小时 → 13:00；× 87.5% = 7 小时 → 16:00。"},
    {"t":"同一个 MAC 再次请求","task":"<p>连续点击两次 PC1 按钮，然后查看 <code>show ip dhcp binding</code>。</p>","predict":{"q":"会有几条记录？","o":["1 条 —— 再次分配同一个地址","2 条 —— 每次都是新地址","0 条","出现错误"],"a":0},"result":"一条记录，地址没有变化","why":"服务器通过 MAC（Client-ID）识别客户端，并续用已有的租约。","more":"所以你家里的笔记本电脑几乎总是得到同一个 IP。"}]
@@ -1077,7 +1077,7 @@ t2 = lease * 7 // 8
 def fmt(s):
     return ""   # S:DD:SS
   </script>
-  <script type="application/json" class="testlar">[{"in":"86400","out":"T1 (yangilash): 12:00:00\nT2 (qayta bog‘lanish): 21:00:00\nTugash: 24:00:00","nom":"1 kun"},{"in":"28800","out":"T1 (yangilash): 4:00:00\nT2 (qayta bog‘lanish): 7:00:00\nTugash: 8:00:00","nom":"8 soat"},{"in":"3600","out":"T1 (yangilash): 0:30:00\nT2 (qayta bog‘lanish): 0:52:30\nTugash: 1:00:00","nom":"1 soat"},{"in":"691200","out":"T1 (yangilash): 96:00:00\nT2 (qayta bog‘lanish): 168:00:00\nTugash: 192:00:00","nom":"8 kun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"86400","out":"T1 (yangilash): 12:00:00\nT2 (qayta bog‘lanish): 21:00:00\nTugash: 24:00:00","nom":"1 天"},{"in":"28800","out":"T1 (yangilash): 4:00:00\nT2 (qayta bog‘lanish): 7:00:00\nTugash: 8:00:00","nom":"8 小时"},{"in":"3600","out":"T1 (yangilash): 0:30:00\nT2 (qayta bog‘lanish): 0:52:30\nTugash: 1:00:00","nom":"1 小时"},{"in":"691200","out":"T1 (yangilash): 96:00:00\nT2 (qayta bog‘lanish): 168:00:00\nTugash: 192:00:00","nom":"8 天"}]</script>
   <script type="text/plain" class="yechim">
 lease = int(input())
 t1 = lease // 2
@@ -1095,7 +1095,7 @@ import ipaddress
 ip = ipaddress.ip_address(input())
 XUSUSIY = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
   </script>
-  <script type="application/json" class="testlar">[{"in":"169.254.37.12","out":"APIPA: DHCP javob bermadi"},{"in":"0.0.0.0","out":"Manzil yo‘q"},{"in":"127.0.0.1","out":"Loopback"},{"in":"172.20.1.5","out":"Xususiy manzil"},{"in":"172.32.0.1","out":"Ommaviy manzil","nom":"172.32 — /12 dan tashqarida"},{"in":"192.168.10.137","out":"Xususiy manzil"},{"in":"8.8.8.8","out":"Ommaviy manzil"}]</script>
+  <script type="application/json" class="testlar">[{"in":"169.254.37.12","out":"APIPA: DHCP javob bermadi"},{"in":"0.0.0.0","out":"Manzil yo‘q"},{"in":"127.0.0.1","out":"Loopback"},{"in":"172.20.1.5","out":"Xususiy manzil"},{"in":"172.32.0.1","out":"Ommaviy manzil","nom":"172.32——在 /12 之外"},{"in":"192.168.10.137","out":"Xususiy manzil"},{"in":"8.8.8.8","out":"Ommaviy manzil"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = ipaddress.ip_address(input())
@@ -1119,7 +1119,7 @@ net = ipaddress.ip_network(input())
 m = int(input())
 chiqarilgan = set()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n1\n192.168.10.1 192.168.10.20","out":"Hovuz: 234 ta manzil"},{"in":"192.168.10.0/24\n3\n192.168.10.1 192.168.10.20\n192.168.10.15 192.168.10.30\n192.168.10.254 192.168.10.254","out":"Hovuz: 223 ta manzil","nom":"ustma-ust + bitta manzil"},{"in":"172.16.3.128/26\n1\n172.16.3.129 172.16.3.139","out":"Hovuz: 51 ta manzil"},{"in":"10.0.0.0/22\n0","out":"Hovuz: 1022 ta manzil","nom":"istisnosiz /22"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n1\n192.168.10.1 192.168.10.20","out":"Hovuz: 234 ta manzil"},{"in":"192.168.10.0/24\n3\n192.168.10.1 192.168.10.20\n192.168.10.15 192.168.10.30\n192.168.10.254 192.168.10.254","out":"Hovuz: 223 ta manzil","nom":"重叠 + 单个地址"},{"in":"172.16.3.128/26\n1\n172.16.3.129 172.16.3.139","out":"Hovuz: 51 ta manzil"},{"in":"10.0.0.0/22\n0","out":"Hovuz: 1022 ta manzil","nom":"无排除项的 /22"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input())
@@ -1142,7 +1142,7 @@ oxir = ipaddress.ip_address(input())
 n = int(input())
 ijara = {}      # MAC -> IP
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.100\n192.168.10.102\n5\naa:01\naa:02\naa:01\naa:03\naa:04","out":"aa:01 -> 192.168.10.100\naa:02 -> 192.168.10.101\naa:01 -> 192.168.10.100\naa:03 -> 192.168.10.102\naa:04 -> javob yo‘q"},{"in":"10.0.0.10\n10.0.0.11\n3\nx1\nx2\nx3","out":"x1 -> 10.0.0.10\nx2 -> 10.0.0.11\nx3 -> javob yo‘q"},{"in":"172.16.0.254\n172.16.1.1\n3\nm1\nm2\nm3","out":"m1 -> 172.16.0.254\nm2 -> 172.16.0.255\nm3 -> 172.16.1.0","nom":"oktet chegarasidan o‘tish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.100\n192.168.10.102\n5\naa:01\naa:02\naa:01\naa:03\naa:04","out":"aa:01 -> 192.168.10.100\naa:02 -> 192.168.10.101\naa:01 -> 192.168.10.100\naa:03 -> 192.168.10.102\naa:04 -> javob yo‘q"},{"in":"10.0.0.10\n10.0.0.11\n3\nx1\nx2\nx3","out":"x1 -> 10.0.0.10\nx2 -> 10.0.0.11\nx3 -> javob yo‘q"},{"in":"172.16.0.254\n172.16.1.1\n3\nm1\nm2\nm3","out":"m1 -> 172.16.0.254\nm2 -> 172.16.0.255\nm3 -> 172.16.1.0","nom":"跨越字节段边界"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 bosh = ipaddress.ip_address(input())
@@ -1169,7 +1169,7 @@ for _ in range(n):
 qonuniy = input()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.1\n4\n192.168.10.1 192.168.10.137 192.168.10.1\n192.168.0.1 192.168.0.105 192.168.0.1\n192.168.0.1 192.168.0.106 192.168.0.1\n192.168.10.1 192.168.10.138 192.168.10.1","out":"Soxta DHCP: 192.168.0.1 (taklif: 192.168.0.105, shlyuz: 192.168.0.1)"},{"in":"10.30.4.1\n2\n10.30.4.1 10.30.4.50 10.30.4.1\n10.30.4.1 10.30.4.51 10.30.4.1","out":"Soxta server topilmadi"},{"in":"10.0.0.2\n3\n192.168.1.1 192.168.1.20 192.168.1.1\n10.0.0.2 10.0.5.9 10.0.5.1\n172.16.0.1 172.16.0.100 172.16.0.1","out":"Soxta DHCP: 192.168.1.1 (taklif: 192.168.1.20, shlyuz: 192.168.1.1)\nSoxta DHCP: 172.16.0.1 (taklif: 172.16.0.100, shlyuz: 172.16.0.1)","nom":"ikki begona server"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.1\n4\n192.168.10.1 192.168.10.137 192.168.10.1\n192.168.0.1 192.168.0.105 192.168.0.1\n192.168.0.1 192.168.0.106 192.168.0.1\n192.168.10.1 192.168.10.138 192.168.10.1","out":"Soxta DHCP: 192.168.0.1 (taklif: 192.168.0.105, shlyuz: 192.168.0.1)"},{"in":"10.30.4.1\n2\n10.30.4.1 10.30.4.50 10.30.4.1\n10.30.4.1 10.30.4.51 10.30.4.1","out":"Soxta server topilmadi"},{"in":"10.0.0.2\n3\n192.168.1.1 192.168.1.20 192.168.1.1\n10.0.0.2 10.0.5.9 10.0.5.1\n172.16.0.1 172.16.0.100 172.16.0.1","out":"Soxta DHCP: 192.168.1.1 (taklif: 192.168.1.20, shlyuz: 192.168.1.1)\nSoxta DHCP: 172.16.0.1 (taklif: 172.16.0.100, shlyuz: 172.16.0.1)","nom":"两台非法服务器"}]</script>
   <script type="text/plain" class="yechim">
 qonuniy = input()
 n = int(input())
@@ -1191,7 +1191,7 @@ import ipaddress
 k = int(input())
 hovuzlar = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1","out":"Hovuz: QAVAT2"},{"in":"3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n10.99.3.1","out":"Hovuz: MEHMON","nom":"/22 ichida"},{"in":"2\nA 10.1.0.0/24\nB 10.2.0.0/24\n0.0.0.0","out":"Relay yo‘q: mijoz server bilan bitta tarmoqda"},{"in":"2\nA 10.1.0.0/24\nB 10.2.0.0/24\n10.3.0.1","out":"Mos hovuz yo‘q: mijoz APIPA oladi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n192.168.20.1","out":"Hovuz: QAVAT2"},{"in":"3\nQAVAT1 192.168.10.0/24\nQAVAT2 192.168.20.0/24\nMEHMON 10.99.0.0/22\n10.99.3.1","out":"Hovuz: MEHMON","nom":"在 /22 之内"},{"in":"2\nA 10.1.0.0/24\nB 10.2.0.0/24\n0.0.0.0","out":"Relay yo‘q: mijoz server bilan bitta tarmoqda"},{"in":"2\nA 10.1.0.0/24\nB 10.2.0.0/24\n10.3.0.1","out":"Mos hovuz yo‘q: mijoz APIPA oladi"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1211,7 +1211,7 @@ else:
   <script type="text/plain" class="kod">
 x = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"DISCOVER OFFER REQUEST ACK","out":"Muvaffaqiyatli"},{"in":"DISCOVER DISCOVER DISCOVER DISCOVER","out":"Server javob bermadi (4 ta DISCOVER)"},{"in":"REQUEST NAK DISCOVER","out":"Rad etildi: qaytadan DISCOVER","nom":"eski manzil — NAK"},{"in":"DISCOVER OFFER REQUEST","out":"Tasdiq kelmadi"},{"in":"DISCOVER OFFER DISCOVER OFFER","out":"Taklif qabul qilinmadi"},{"in":"REQUEST ACK","out":"Muvaffaqiyatli","nom":"T1 yangilash"}]</script>
+  <script type="application/json" class="testlar">[{"in":"DISCOVER OFFER REQUEST ACK","out":"Muvaffaqiyatli"},{"in":"DISCOVER DISCOVER DISCOVER DISCOVER","out":"Server javob bermadi (4 ta DISCOVER)"},{"in":"REQUEST NAK DISCOVER","out":"Rad etildi: qaytadan DISCOVER","nom":"旧地址——NAK"},{"in":"DISCOVER OFFER REQUEST","out":"Tasdiq kelmadi"},{"in":"DISCOVER OFFER DISCOVER OFFER","out":"Taklif qabul qilinmadi"},{"in":"REQUEST ACK","out":"Muvaffaqiyatli","nom":"T1 续租"}]</script>
   <script type="text/plain" class="yechim">
 x = input().split()
 if "NAK" in x:
@@ -1246,7 +1246,7 @@ t2 = daqiqa * 0.75
 print("T1 =", t1, "daqiqa")
 print("T2 =", t2, "daqiqa")
   </script>
-  <script type="application/json" class="testlar">[{"in":"8","out":"T1 = 240 daqiqa\nT2 = 420 daqiqa"},{"in":"24","out":"T1 = 720 daqiqa\nT2 = 1260 daqiqa"},{"in":"1","out":"T1 = 30 daqiqa\nT2 = 52 daqiqa","nom":"52,5 → butun qismi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8","out":"T1 = 240 daqiqa\nT2 = 420 daqiqa"},{"in":"24","out":"T1 = 720 daqiqa\nT2 = 1260 daqiqa"},{"in":"1","out":"T1 = 30 daqiqa\nT2 = 52 daqiqa","nom":"52.5 → 取整数部分"}]</script>
   <script type="text/plain" class="yechim">
 soat = int(input())
 daqiqa = soat * 60
@@ -1281,7 +1281,7 @@ e = int(input())
 ijara = {}            # MAC -> IP
 # voqealarni qayta ishlang
     </script>
-    <script type="application/json" class="testlar">[{"in":"10.0.0.0/29\n10.0.0.1 10.0.0.1\n1\naa:01 10.0.0.6\n10\nDISCOVER bb:01\nDISCOVER aa:01\nDISCOVER bb:02\nDISCOVER bb:01\nDISCOVER bb:03\nDISCOVER bb:04\nDISCOVER bb:05\nRELEASE bb:02\nDISCOVER bb:05\nRELEASE cc:09","out":"bb:01 -> 10.0.0.2\naa:01 -> 10.0.0.6\nbb:02 -> 10.0.0.3\nbb:01 -> 10.0.0.2\nbb:03 -> 10.0.0.4\nbb:04 -> 10.0.0.5\nbb:05 -> hovuz tugadi\nbb:02 bo‘shatdi 10.0.0.3\nbb:05 -> 10.0.0.3\ncc:09: ijara yo‘q"},{"in":"192.168.10.0/24\n192.168.10.1 192.168.10.20\n2\npr:01 192.168.10.21\npr:02 192.168.10.22\n5\nDISCOVER pc:01\nDISCOVER pr:02\nDISCOVER pc:02\nRELEASE pc:01\nDISCOVER pc:03","out":"pc:01 -> 192.168.10.23\npr:02 -> 192.168.10.22\npc:02 -> 192.168.10.24\npc:01 bo‘shatdi 192.168.10.23\npc:03 -> 192.168.10.23","nom":"rezervatsiyalarni chetlab o‘tish"},{"in":"10.0.0.0/30\n10.0.0.1 10.0.0.1\n0\n3\nDISCOVER x\nDISCOVER y\nRELEASE x","out":"x -> 10.0.0.2\ny -> hovuz tugadi\nx bo‘shatdi 10.0.0.2","nom":"/30"}]</script>
+    <script type="application/json" class="testlar">[{"in":"10.0.0.0/29\n10.0.0.1 10.0.0.1\n1\naa:01 10.0.0.6\n10\nDISCOVER bb:01\nDISCOVER aa:01\nDISCOVER bb:02\nDISCOVER bb:01\nDISCOVER bb:03\nDISCOVER bb:04\nDISCOVER bb:05\nRELEASE bb:02\nDISCOVER bb:05\nRELEASE cc:09","out":"bb:01 -> 10.0.0.2\naa:01 -> 10.0.0.6\nbb:02 -> 10.0.0.3\nbb:01 -> 10.0.0.2\nbb:03 -> 10.0.0.4\nbb:04 -> 10.0.0.5\nbb:05 -> hovuz tugadi\nbb:02 bo‘shatdi 10.0.0.3\nbb:05 -> 10.0.0.3\ncc:09: ijara yo‘q"},{"in":"192.168.10.0/24\n192.168.10.1 192.168.10.20\n2\npr:01 192.168.10.21\npr:02 192.168.10.22\n5\nDISCOVER pc:01\nDISCOVER pr:02\nDISCOVER pc:02\nRELEASE pc:01\nDISCOVER pc:03","out":"pc:01 -> 192.168.10.23\npr:02 -> 192.168.10.22\npc:02 -> 192.168.10.24\npc:01 bo‘shatdi 192.168.10.23\npc:03 -> 192.168.10.23","nom":"跳过保留地址"},{"in":"10.0.0.0/30\n10.0.0.1 10.0.0.1\n0\n3\nDISCOVER x\nDISCOVER y\nRELEASE x","out":"x -> 10.0.0.2\ny -> hovuz tugadi\nx bo‘shatdi 10.0.0.2","nom":"/30"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input())
@@ -1559,7 +1559,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1573,7 +1573,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1705,7 +1705,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

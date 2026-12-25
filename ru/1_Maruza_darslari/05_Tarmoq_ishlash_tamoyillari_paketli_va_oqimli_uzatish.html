@@ -678,7 +678,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"MTU","d":"Maximum Transmission Unit — наибольший размер пакета, переносимого в одном кадре. В Ethernet обычно 1500 байт."},
    {"t":"Сохранение с пересылкой (store-and-forward)","d":"Маршрутизатор полностью принимает пакет, проверяет его и только затем передаёт на следующую линию."},
    {"t":"Задержка (latency)","d":"Время, за которое пакет доходит от источника до адресата: обработка + очередь + передача + распространение."},
-   {"t":"Jitter","d":"Изменчивость задержки: даже если пакеты отправляют через равные интервалы, они приходят в разное время. Портит голос и видео."},
+   {"t":"Джиттер (Jitter)","d":"Изменчивость задержки: даже если пакеты отправляют через равные интервалы, они приходят в разное время. Портит голос и видео."},
    {"t":"QoS (Quality of Service)","d":"Качество обслуживания: механизмы, дающие важному трафику (голос, видеозвонки) приоритет в очереди."}
   ]
   </script></div>
@@ -802,7 +802,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         else { tok.setAttribute('opacity',0); if(!reserved){ reserve(path); stat(w.querySelector('.m05-st').innerHTML+'\n2) Канал готов и <b>занят</b>: весь сеанс только для Aziz–Malika.\n3) Символы идут с одинаковой скоростью, по порядку…'); }
           var k2=Math.min(n,Math.floor((tm-setupT)/per)); w.querySelector('.m05-asm').textContent=msg.substr(0,k2);
           dots.forEach(function(d,i){ var u=((tm/900)+i/8)%1; var p=at(u); d.setAttribute('cx',p[0]); d.setAttribute('cy',p[1]); d.setAttribute('opacity',tm<setupT+n*per?1:0); }); }
-        if(tm<tot) raf=requestAnimationFrame(f); else { running=false; stat(w.querySelector('.m05-st').innerHTML+'\n\n<b>Результат:</b> порядок не нарушен, задержка постоянна, заголовка нет.\nНо и после окончания отправки канал остаётся занятым до конца разговора (даже когда молчат).\nЧтобы освободить канал, перейдите в режим «Пакетный».'); SC.c=1; upd(); } }
+        if(tm<tot) raf=requestAnimationFrame(f); else { running=false; stat(w.querySelector('.m05-st').innerHTML+'\n\n<b>Результат:</b> порядок не нарушен, задержка постоянна, заголовка нет.\nНо и после окончания передачи канал занят до конца разговора (даже во время молчания).\nЧтобы освободить канал, перейдите в режим «Пакетный».'); SC.c=1; upd(); } }
       running=true; raf=requestAnimationFrame(f);
     }
     var SC={};
@@ -895,7 +895,7 @@ print(f"Uzatish: {uzatish:.3f} ms")
 print(f"Tarqalish: {tarqalish:.3f} ms")
 print(f"Jami: {uzatish + tarqalish:.3f} ms")
   </script>
-  <script type="application/json" class="testlar">[{"in":"1500\n100\n300\n3","out":"Uzatish: 0.360 ms\nTarqalish: 1.500 ms\nJami: 1.860 ms"},{"in":"1500\n1\n300\n3","out":"Uzatish: 36.000 ms\nTarqalish: 1.500 ms\nJami: 37.500 ms","nom":"sekin liniya (1 Mbit/s)"},{"in":"64\n1000\n10000\n10","out":"Uzatish: 0.005 ms\nTarqalish: 50.000 ms\nJami: 50.005 ms","nom":"kichik paket, uzoq masofa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1500\n100\n300\n3","out":"Uzatish: 0.360 ms\nTarqalish: 1.500 ms\nJami: 1.860 ms"},{"in":"1500\n1\n300\n3","out":"Uzatish: 36.000 ms\nTarqalish: 1.500 ms\nJami: 37.500 ms","nom":"медленная линия (1 Мбит/с)"},{"in":"64\n1000\n10000\n10","out":"Uzatish: 0.005 ms\nTarqalish: 50.000 ms\nJami: 50.005 ms","nom":"маленький пакет, большое расстояние"}]</script>
   <script type="text/plain" class="yechim">
 L = int(input())
 R = float(input())
@@ -926,7 +926,7 @@ for _ in range(n):
     paketlar[int(raqam)] = matn
 # xabarni yig‘ing yoki yetishmaganlarni ayting
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n3 laboratoriya\n1 Ertaga\n4 bor.\n2 214-xonada","out":"Ertaga 214-xonada laboratoriya bor."},{"in":"3\n2 B\n5 E\n1 A","out":"Yetishmaydi: 3, 4","nom":"ikkitasi yo‘qolgan"},{"in":"1\n1 Salom","out":"Salom"},{"in":"3\n3 uch\n2 ikki\n2 ikki","out":"Yetishmaydi: 1","nom":"dublikat paket"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n3 laboratoriya\n1 Ertaga\n4 bor.\n2 214-xonada","out":"Ertaga 214-xonada laboratoriya bor."},{"in":"3\n2 B\n5 E\n1 A","out":"Yetishmaydi: 3, 4","nom":"два потеряны"},{"in":"1\n1 Salom","out":"Salom"},{"in":"3\n3 uch\n2 ikki\n2 ikki","out":"Yetishmaydi: 1","nom":"дубликат пакета"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 paketlar = {}
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -740,7 +740,7 @@ manzil = ipaddress.ip_address(input())
 print("Mening tarmog‘im:", men.network)
 # manzil men.network ichidami? (in operatori)
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.200","out":"Mening tarmog‘im: 192.168.1.0/24\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"bitta /24"},{"in":"192.168.1.10/24\n192.168.2.5","out":"Mening tarmog‘im: 192.168.1.0/24\nShlyuz orqali: boshqa tarmoq","nom":"qo‘shni /24"},{"in":"10.20.30.40/16\n10.20.255.1","out":"Mening tarmog‘im: 10.20.0.0/16\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"/16"},{"in":"172.16.5.130/26\n172.16.5.60","out":"Mening tarmog‘im: 172.16.5.128/26\nShlyuz orqali: boshqa tarmoq","nom":"/26 — qiyin holat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.200","out":"Mening tarmog‘im: 192.168.1.0/24\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"one /24"},{"in":"192.168.1.10/24\n192.168.2.5","out":"Mening tarmog‘im: 192.168.1.0/24\nShlyuz orqali: boshqa tarmoq","nom":"adjacent /24"},{"in":"10.20.30.40/16\n10.20.255.1","out":"Mening tarmog‘im: 10.20.0.0/16\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"/16"},{"in":"172.16.5.130/26\n172.16.5.60","out":"Mening tarmog‘im: 172.16.5.128/26\nShlyuz orqali: boshqa tarmoq","nom":"/26 — the hard case"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -933,7 +933,7 @@ s = sum(sozlar)
 # 1) ko‘chishni (s >> 16) pastki 16 bitga qo‘shing, toki s 16 bitga sig‘guncha
 # 2) invertlang va chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 0000 c0a8 0001 c0a8 00c7","out":"b861","nom":"darslik namunasi"},{"in":"4500 003c 1c46 4000 4006 0000 ac10 0a63 ac10 0a0c","out":"b1e6","nom":"TCP paket"},{"in":"4500 0014 0000 0000 ff01 0000 ffff ffff ffff ffff","out":"bbe9","nom":"ko‘p ko‘chish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 0000 c0a8 0001 c0a8 00c7","out":"b861","nom":"textbook example"},{"in":"4500 003c 1c46 4000 4006 0000 ac10 0a63 ac10 0a0c","out":"b1e6","nom":"TCP packet"},{"in":"4500 0014 0000 0000 ff01 0000 ffff ffff ffff ffff","out":"bbe9","nom":"many moves"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = [int(x, 16) for x in input().split()]
 s = sum(sozlar)
@@ -980,7 +980,7 @@ max_data = (mtu - 20) // 8 * 8   # bitta bo‘lakka sig‘adigan ma’lumot (8 g
 offset = 0
 # data tugaguncha bo‘laklarni chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000\n1500","out":"1500 0 1\n1500 185 1\n1040 370 0","nom":"darslik namunasi"},{"in":"1200\n1500","out":"1200 0 0","nom":"sig‘adi"},{"in":"3000\n1000","out":"996 0 1\n996 122 1\n996 244 1\n72 366 0","nom":"MTU 1000 (976 bayt ma’lumot)"},{"in":"1500\n1500","out":"1500 0 0","nom":"aynan MTU"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000\n1500","out":"1500 0 1\n1500 185 1\n1040 370 0","nom":"textbook example"},{"in":"1200\n1500","out":"1200 0 0","nom":"fits"},{"in":"3000\n1000","out":"996 0 1\n996 122 1\n996 244 1\n72 366 0","nom":"MTU 1000 (976 bytes of data)"},{"in":"1500\n1500","out":"1500 0 0","nom":"exactly the MTU"}]</script>
   <script type="text/plain" class="yechim">
 jami = int(input())
 mtu = int(input())
@@ -1037,7 +1037,7 @@ while True:
     a = ipaddress.ip_address(x)
     # chiqaring: qisqa | to‘liq
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1","out":"2001:db8::ff00:42:8329 | 2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1 | fe80:0000:0000:0000:0000:0000:0000:0001"},{"in":"2001:db8:0:0:1:0:0:1","out":"2001:db8::1:0:0:1 | 2001:0db8:0000:0000:0001:0000:0000:0001","nom":"birinchi uzun nol guruh qisqaradi"},{"in":"::1","out":"::1 | 0000:0000:0000:0000:0000:0000:0000:0001","nom":"loopback"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1","out":"2001:db8::ff00:42:8329 | 2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1 | fe80:0000:0000:0000:0000:0000:0000:0001"},{"in":"2001:db8:0:0:1:0:0:1","out":"2001:db8::1:0:0:1 | 2001:0db8:0000:0000:0001:0000:0000:0001","nom":"the first long zero run is compressed"},{"in":"::1","out":"::1 | 0000:0000:0000:0000:0000:0000:0000:0001","nom":"loopback"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1085,7 +1085,7 @@ if s == 0:
 else:
     print("Sarlavha buzilgan")
   </script>
-  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha butun"},{"in":"4500 0073 0000 4000 3f11 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha buzilgan","nom":"TTL o‘zgargan, checksum eski"},{"in":"4500 003c 1c46 4000 4006 b1e6 ac10 0a63 ac10 0a0c","out":"Sarlavha butun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha butun"},{"in":"4500 0073 0000 4000 3f11 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha buzilgan","nom":"TTL changed, checksum stale"},{"in":"4500 003c 1c46 4000 4006 b1e6 ac10 0a63 ac10 0a0c","out":"Sarlavha butun"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = [int(x, 16) for x in input().split()]
 s = sum(sozlar)
@@ -1124,9 +1124,9 @@ else:
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 11"><script type="application/json">
-  [{"q":"At which layer of the TCP/IP model does the IP protocol work?","o":["The Internet (network) layer","The transport layer","The application layer","The link layer"],"a":0,"e":"TCP/UDP are above it, Ethernet/Wi-Fi below it."},
+  [{"q":"At which layer of the TCP/IP model does the IP protocol work?","o":["The Internet (network) layer","Transport layer","The application layer","The link layer"],"a":0,"e":"TCP/UDP are above it, Ethernet/Wi-Fi below it."},
    {"q":"What does a “best effort” service mean?","o":["Delivery is attempted, but there is no guarantee","Packets go by the fastest route","Each packet is sent twice","Delivery is guaranteed 100%"],"a":0,"e":"Loss, delay and reordering are possible."},
-   {"q":"If a computer determines that the destination IP is not on its own network, whom does it send the packet to?","o":["To the default gateway","DNS serverga","To all devices (broadcast)","To nobody — it gives an error"],"a":0,"e":"Indirect delivery goes through the gateway."},
+   {"q":"If a computer determines that the destination IP is not on its own network, whom does it send the packet to?","o":["To the default gateway","To the DNS server","To all devices (broadcast)","To nobody — it gives an error"],"a":0,"e":"Indirect delivery goes through the gateway."},
    {"q":"What is the main purpose of TTL?","o":["To prevent a packet from circling in the network forever","To store the time the packet was sent","To show the packet length","To store an encryption key"],"a":0,"e":"Every router decreases it by 1; at 0 the packet is discarded."},
    {"q":"What is the minimum length of an IPv4 header?","o":["20 bytes","40 bytes","32 bit","60 bytes"],"a":0,"e":"Without options — 5 words of 32 bits."},
    {"q":"What does the value 6 in the Protocol field mean?","o":["TCP","UDP","ICMP","IPv6"],"a":0,"e":"6 — TCP, 17 — UDP, 1 — ICMP."},
@@ -1518,7 +1518,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

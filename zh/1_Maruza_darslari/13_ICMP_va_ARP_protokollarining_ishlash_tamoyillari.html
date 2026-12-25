@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "ICMP和ARP协议的工作原理", "lead": "你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。", "duration": "2 个学时（80 分钟）", "goals": ["解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）", "读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里", "通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制", "逐步描述 ARP 请求（广播）和应答（单播）的过程", "读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化", "判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模", "说出 ARP 欺骗的危险以及防范方法"], "plan": ["ICMP 协议在网络诊断和传递服务消息中的作用", "借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "net", "title": "ICMP和ARP协议的工作原理", "lead": "你输入 <code>ping 8.8.8.8</code>——转眼间就收到了“Reply from 8.8.8.8: time=34ms”的回复。带来这个回复的是 <b>ICMP</b>。但在数据包离开你的计算机之前，还要进行一次小小的“问询”：“谁是 192.168.1.1？请告诉我你的 MAC 地址！”——这就是 <b>ARP</b>。今天你将认识网络的两位“隐形助手”：一位负责报告错误和诊断，另一位把 IP 地址与 MAC 地址绑定起来。", "duration": "2课时（80分钟）", "goals": ["解释 ICMP 消息的作用和主要类型（Echo Request/Reply、Destination Unreachable、Time Exceeded、Redirect）", "读懂 ping 和 tracert (traceroute) 的结果，并推测网络中的问题出在哪里", "通过 ICMP Time Exceeded 解释 TTL 字段和 tracert 的工作机制", "逐步描述 ARP 请求（广播）和应答（单播）的过程", "读懂 arp -a 表，并解释动态与静态条目以及 ARP 缓存的老化", "判断访问本地地址或远程地址时 ARP 发给谁，并用 Python 对其建模", "说出 ARP 欺骗的危险以及防范方法"], "plan": ["ICMP 协议在网络诊断和传递服务消息中的作用", "借助 ARP 协议把 IPv4 地址映射到 MAC 地址的过程，以及各协议在局域网中的相互配合"], "file": "13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -670,16 +670,16 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"ICMP (Internet Control Message Protocol)","d":"在 IP 网络中传送服务消息和错误消息的协议。它携带的不是用户数据，而是“数据包未送达”“TTL 已耗尽”之类的消息。"},
-   {"t":"Echo Request / Echo Reply","d":"ICMP 的 8 型（请求）和 0 型（应答）。<code>ping</code> 命令用的正是这一对。"},
-   {"t":"TTL (Time To Live)","d":"IP 首部中的计数器。每个路由器把它减 1；减到 0 时数据包被丢弃，并向发送方发送 ICMP Time Exceeded。"},
+   {"t":"ICMP（Internet Control Message Protocol）","d":"在 IP 网络中传送服务消息和错误消息的协议。它携带的不是用户数据，而是“数据包未送达”“TTL 已耗尽”之类的消息。"},
+   {"t":"回显请求 / 回显应答（Echo Request / Echo Reply）","d":"ICMP 的 8 型（请求）和 0 型（应答）。<code>ping</code> 命令用的正是这一对。"},
+   {"t":"生存时间（TTL，Time To Live）","d":"IP 首部中的计数器。每个路由器把它减 1；减到 0 时数据包被丢弃，并向发送方发送 ICMP Time Exceeded。"},
    {"t":"tracert / traceroute","d":"一种诊断工具，通过依次设置 TTL = 1、2、3……来逐个确定数据包路径上的路由器。"},
-   {"t":"ARP (Address Resolution Protocol)","d":"在局域网中确定与 IPv4 地址对应的 MAC 地址的协议 (RFC 826)。"},
+   {"t":"地址解析协议（ARP，Address Resolution Protocol）","d":"在局域网中确定与 IPv4 地址对应的 MAC 地址的协议 (RFC 826)。"},
    {"t":"MAC 地址","d":"网卡的 48 位物理地址，例如 <code>3C-52-82-1A-7F-09</code>。用于数据链路层（第 2 层）。"},
    {"t":"广播 (broadcast)","d":"发送给局域网中所有设备的帧。在以太网中，目的 MAC 是 <code>FF-FF-FF-FF-FF-FF</code>。"},
    {"t":"ARP 缓存 (ARP cache)","d":"临时保存 IP ↔ MAC 对应关系的表。在 Windows 中用 <code>arp -a</code> 查看。"},
-   {"t":"Gratuitous ARP","d":"设备在无人询问的情况下公布自己 IP–MAC 对应关系的 ARP 消息（用于检查 IP 冲突和更新缓存）。"},
-   {"t":"ARP spoofing","d":"攻击者用伪造的 ARP 应答冒充另一台设备（例如网关）的攻击——它是“中间人”(MITM) 攻击的基础。"}
+   {"t":"免费 ARP（Gratuitous ARP）","d":"设备在无人询问的情况下公布自己 IP–MAC 对应关系的 ARP 消息（用于检查 IP 冲突和更新缓存）。"},
+   {"t":"ARP 欺骗","d":"攻击者用伪造的 ARP 应答冒充另一台设备（例如网关）的攻击——它是“中间人”(MITM) 攻击的基础。"}
   ]
   </script></div>
 </section>
@@ -780,7 +780,7 @@ over a maximum of 30 hops:
   (function(){
     var w=document.getElementById('m13-tr'); if(!w) return;
     var hops=[
-      {n:'Kompyuter',ip:'192.168.1.10',t:0},
+      {n:'计算机',ip:'192.168.1.10',t:0},
       {n:'家用路由器',ip:'192.168.1.1',t:1},
       {n:'运营商（安集延）',ip:'10.20.0.1',t:4},
       {n:'运营商（塔什干）',ip:'198.51.100.9',t:11},
@@ -1009,7 +1009,7 @@ t = int(input())
 c = int(input())
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0","out":"Echo Reply"},{"in":"8\n0","out":"Echo Request"},{"in":"11\n0","out":"TTL expired in transit"},{"in":"3\n1","out":"Host unreachable"},{"in":"3\n3","out":"Port unreachable"},{"in":"3\n4","out":"Fragmentation needed"},{"in":"5\n1","out":"Redirect"},{"in":"3\n9","out":"Noma’lum xabar","nom":"3/9 — jadvalda yo‘q"},{"in":"42\n0","out":"Noma’lum xabar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0","out":"Echo Reply"},{"in":"8\n0","out":"Echo Request"},{"in":"11\n0","out":"TTL expired in transit"},{"in":"3\n1","out":"Host unreachable"},{"in":"3\n3","out":"Port unreachable"},{"in":"3\n4","out":"Fragmentation needed"},{"in":"5\n1","out":"Redirect"},{"in":"3\n9","out":"Noma’lum xabar","nom":"3/9——表中没有"},{"in":"42\n0","out":"Noma’lum xabar"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input())
 c = int(input())
@@ -1026,7 +1026,7 @@ else:
   <script type="text/plain" class="kod">
 ttl = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"117","out":"Boshlang‘ich: 128, routerlar: 11"},{"in":"64","out":"Boshlang‘ich: 64, routerlar: 0","nom":"chegara 64"},{"in":"55","out":"Boshlang‘ich: 64, routerlar: 9"},{"in":"65","out":"Boshlang‘ich: 128, routerlar: 63"},{"in":"243","out":"Boshlang‘ich: 255, routerlar: 12"}]</script>
+  <script type="application/json" class="testlar">[{"in":"117","out":"Boshlang‘ich: 128, routerlar: 11"},{"in":"64","out":"Boshlang‘ich: 64, routerlar: 0","nom":"边界值 64"},{"in":"55","out":"Boshlang‘ich: 64, routerlar: 9"},{"in":"65","out":"Boshlang‘ich: 128, routerlar: 63"},{"in":"243","out":"Boshlang‘ich: 255, routerlar: 12"}]</script>
   <script type="text/plain" class="yechim">
 ttl = int(input())
 for b in (64, 128, 255):
@@ -1042,7 +1042,7 @@ iface = ipaddress.ip_interface(input())
 gw = input()
 dst = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n8.8.8.8","out":"ARP: 192.168.1.1"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.40","out":"ARP: 192.168.1.40"},{"in":"10.0.5.20/16\n10.0.0.1\n10.0.200.7","out":"ARP: 10.0.200.7","nom":"/16 — bitta tarmoq"},{"in":"172.16.1.130/25\n172.16.1.129\n172.16.1.20","out":"ARP: 172.16.1.129","nom":"/25 — boshqa yarmi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n8.8.8.8","out":"ARP: 192.168.1.1"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.40","out":"ARP: 192.168.1.40"},{"in":"10.0.5.20/16\n10.0.0.1\n10.0.200.7","out":"ARP: 10.0.200.7","nom":"/16——同一网络"},{"in":"172.16.1.130/25\n172.16.1.129\n172.16.1.20","out":"ARP: 172.16.1.129","nom":"/25——另一半"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 iface = ipaddress.ip_interface(input())
@@ -1063,7 +1063,7 @@ for _ in range(n):
     q = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61","out":"c8-3a-35-08-90-01\nARP so‘rovi kerak\nARP so‘rovi kerak","nom":"aynan 60 s da eskiradi"},{"in":"120\n5\nadd 10.0.0.1 aa-aa-aa-aa-aa-01 0\nadd 10.0.0.1 aa-aa-aa-aa-aa-02 100\nget 10.0.0.1 150\nget 10.0.0.1 219\nget 10.0.0.1 220","out":"aa-aa-aa-aa-aa-02\naa-aa-aa-aa-aa-02\nARP so‘rovi kerak","nom":"yangilangan yozuv"}]</script>
+  <script type="application/json" class="testlar">[{"in":"60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61","out":"c8-3a-35-08-90-01\nARP so‘rovi kerak\nARP so‘rovi kerak","nom":"正好 60 秒时过期"},{"in":"120\n5\nadd 10.0.0.1 aa-aa-aa-aa-aa-01 0\nadd 10.0.0.1 aa-aa-aa-aa-aa-02 100\nget 10.0.0.1 150\nget 10.0.0.1 219\nget 10.0.0.1 220","out":"aa-aa-aa-aa-aa-02\naa-aa-aa-aa-aa-02\nARP so‘rovi kerak","nom":"更新后的条目"}]</script>
   <script type="text/plain" class="yechim">
 umr = int(input())
 n = int(input())
@@ -1088,7 +1088,7 @@ for _ in range(n):
 n = int(input())
 # MAC -> IP lar ro‘yxati lug‘ati tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\n192.168.1.1 00-0c-29-66-d1-e2 dynamic\n192.168.1.30 00-0c-29-66-d1-e2 dynamic\n192.168.1.40 00-1b-a9-4c-21-77 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static","out":"Shubhali: 00-0c-29-66-d1-e2 (192.168.1.1, 192.168.1.30)"},{"in":"4\n192.168.1.1 c8-3a-35-08-90-01 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static\n255.255.255.255 ff-ff-ff-ff-ff-ff static\n224.0.0.22 01-00-5e-00-00-16 static","out":"Toza","nom":"broadcast takrori — normal"},{"in":"5\n10.0.0.1 aa-00-00-00-00-01 dynamic\n10.0.0.2 bb-00-00-00-00-02 dynamic\n10.0.0.3 aa-00-00-00-00-01 dynamic\n10.0.0.4 bb-00-00-00-00-02 dynamic\n10.0.0.5 aa-00-00-00-00-01 dynamic","out":"Shubhali: aa-00-00-00-00-01 (10.0.0.1, 10.0.0.3, 10.0.0.5)\nShubhali: bb-00-00-00-00-02 (10.0.0.2, 10.0.0.4)","nom":"ikki shubhali MAC"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\n192.168.1.1 00-0c-29-66-d1-e2 dynamic\n192.168.1.30 00-0c-29-66-d1-e2 dynamic\n192.168.1.40 00-1b-a9-4c-21-77 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static","out":"Shubhali: 00-0c-29-66-d1-e2 (192.168.1.1, 192.168.1.30)"},{"in":"4\n192.168.1.1 c8-3a-35-08-90-01 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static\n255.255.255.255 ff-ff-ff-ff-ff-ff static\n224.0.0.22 01-00-5e-00-00-16 static","out":"Toza","nom":"广播重复属于正常"},{"in":"5\n10.0.0.1 aa-00-00-00-00-01 dynamic\n10.0.0.2 bb-00-00-00-00-02 dynamic\n10.0.0.3 aa-00-00-00-00-01 dynamic\n10.0.0.4 bb-00-00-00-00-02 dynamic\n10.0.0.5 aa-00-00-00-00-01 dynamic","out":"Shubhali: aa-00-00-00-00-01 (10.0.0.1, 10.0.0.3, 10.0.0.5)\nShubhali: bb-00-00-00-00-02 (10.0.0.2, 10.0.0.4)","nom":"两个可疑 MAC"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 jadval = {}
@@ -1152,7 +1152,7 @@ if not topildi:
    {"q":"“Destination host unreachable”对应哪种 ICMP 类型？","o":["Type 3","Type 11","Type 0","Type 5"],"a":0,"e":"Type 3——Destination Unreachable，code 1——主机。"},
    {"q":"ARP 的主要任务是什么？","o":["在局域网中找出与 IPv4 地址对应的 MAC 地址","把域名转换成 IP","自动分配 IP 地址","确定数据包的路径"],"a":0,"e":"域名——DNS，自动 IP——DHCP，路径——tracert/路由。"},
    {"q":"ARP Request 帧的目的 MAC 地址是什么？","o":["FF-FF-FF-FF-FF-FF","00-00-00-00-00-00","网关的 MAC 地址","01-00-5E-00-00-01"],"a":0,"e":"请求是广播——发给网段中的所有设备。"},
-   {"q":"计算机 192.168.1.10/24 正在 ping 8.8.8.8，缓存为空。ARP 请求的是谁的 MAC 地址？","o":["默认网关（192.168.1.1）的","8.8.8.8 的","DNS serverning","谁的都不是——不需要 ARP"],"a":0,"e":"发往远程地址的数据包经由网关转发。"},
+   {"q":"计算机 192.168.1.10/24 正在 ping 8.8.8.8，缓存为空。ARP 请求的是谁的 MAC 地址？","o":["默认网关（192.168.1.1）的","8.8.8.8 的","DNS 服务器的","谁的都不是——不需要 ARP"],"a":0,"e":"发往远程地址的数据包经由网关转发。"},
    {"q":"在 Windows 中，哪条命令用来查看 ARP 缓存？","o":["arp -a","ipconfig /arp","netstat -arp","route print"],"a":0,"e":"<code>arp -a</code> 显示所有接口的缓存。"},
    {"q":"ARP 欺骗攻击的实质是什么？","o":["用伪造的 ARP 应答把自己的 MAC 地址绑定到另一台设备的 IP 上","用 ping 请求塞满链路","篡改 DNS 记录","耗尽 DHCP 地址池"],"a":0,"e":"结果是流量经过攻击者 (MITM)。"},
    {"q":"在 IPv6 网络中，由什么承担 ARP 的功能？","o":["基于 ICMPv6 的邻居发现","ARPv6","DHCPv6","RARP"],"a":0,"e":"IPv6 中没有单独的 ARP——使用 NDP (Neighbor Discovery Protocol)。"}]
@@ -1382,7 +1382,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1396,7 +1396,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1528,7 +1528,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

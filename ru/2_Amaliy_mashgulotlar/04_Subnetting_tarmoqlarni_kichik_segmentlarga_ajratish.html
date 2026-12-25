@@ -787,7 +787,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         used+=blk; waste+=blk-2-r.h; if(gap>0) waste+=0; cur=start+blk;
       });
       var free=end-cur;
-      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: Некоторые требования не поместились.</span> ':':ik-ok: Все требования размещены. ')+'Выделено блокам: <b>'+used+'</b> / '+size+' адресов; потери внутри блоков: <b>'+waste+'</b>; свободно в конце: <b>'+free+'</b> адресов'+(free>0?' (первый свободный адрес '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' Серые полосатые участки — адреса, пропущенные из-за «выравнивания» из-за нарушенного порядка.':'');
+      sum.innerHTML=(bad?'<span class="a04-err">:ik-ogoh: Некоторые требования не поместились.</span> ':':ik-ok: Все требования размещены. ')+'Выделено блокам: <b>'+used+'</b> / '+size+' адресов; потери внутри блоков: <b>'+waste+'</b>; свободно в конце: <b>'+free+'</b> адрес'+(free>0?' (первый свободный адрес '+toS(cur)+')':'')+'.'+(!w.querySelector('.a04-sort').checked?' Серые полосатые участки — адреса, пропущенные из-за «выравнивания» из-за нарушенного порядка.':'');
     }
     w.querySelector('.a04-go').addEventListener('click',run);
     w.querySelector('.a04-sort').addEventListener('change',run);
@@ -939,8 +939,8 @@ Request timed out.</pre></div>
   <div class="w-trials" data-title="Расследование: найдите причину"><script type="application/json">
   [{"t":"Случай 1: ping не доходит даже до шлюза","task":"<p>IP 10.20.2.170, маска 255.255.255.224, шлюз 10.20.2.129. По плану кафедра — 10.20.2.128/26.</p>","predict":{"q":"В чём причина?","o":["Маска неверна: при /27 компьютер считает, что находится в 10.20.2.160/27, а шлюз остаётся в другой подсети","Адрес шлюза в плане неверен","Кабель оборван","Нет DNS-сервера"],"a":0},"result":"Маска должна быть /26 (255.255.255.192)","why":"Если считать 170 с /27 (блок 32): подсеть 160–191. Шлюз .129 находится в 128–159. Компьютер считает, что шлюз «в другой сети», и не может до него добраться.","more":"«Destination host unreachable» — ответ вернул сам компьютер (10.20.2.170): он не знал, куда отправить пакет."},
    {"t":"Случай 2: Windows не принимает адрес","task":"<p>IP 10.20.2.223/27, шлюз 10.20.2.193.</p>","predict":{"q":"Почему «invalid»?","o":["10.20.2.223 — broadcast-адрес подсети 10.20.2.192/27","Шлюз неверен","Маски /27 не существует","IP занят"],"a":0},"result":"Адрес broadcast нельзя выдавать хосту","why":"192 + 32 − 1 = 223 — broadcast. Допустимые хосты для деканата: .194 – .222 (.193 — шлюз).","more":"Маршрутизатор тоже отвечает на такой адрес «Bad mask … for address» — попробуйте в консоли."},
-   {"t":"Случай 3: ping в другое подразделение не проходит","task":"<p>Компьютер в компьютерном классе 10.20.2.77/25 пингует 10.20.2.150 на кафедре. У обоих настройки верны, интерфейсы на маршрутизаторе в состоянии up.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Ошибка subnetting — адреса в одной подсети","Межсетевой экран (firewall) на принимающем компьютере блокирует ICMP, или компьютер выключен","Два адреса одинаковы","Маска /25 не работает"],"a":1},"result":"Subnetting выполнен верно — проблема в другом месте","why":"10.20.2.77 — в 10.20.2.0/25, 10.20.2.150 — в 10.20.2.128/26: разные подсети, и пакет правильно уходит через шлюз. «Request timed out» — ответ не пришёл: чаще всего это брандмауэр Windows или выключенное устройство.","more":"Порядок: сначала пингуйте свой шлюз, затем шлюз с другой стороны, затем само устройство — так вы методом «деления пополам» найдёте, где проблема."},
-   {"t":"Случай 4: ошибка в консоли маршрутизатора","task":"<p>Администратор на R1 ввёл на G0/2 <code>ip address 10.20.2.200 255.255.255.128</code> (на G0/1 уже есть шлюз кафедры 10.20.2.129/26).</p>","predict":{"q":"Что скажет маршрутизатор?","o":["Примет","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Ничего не скажет, но не будет работать"],"a":1},"result":"Ошибка пересечения","why":"/25 с 10.20.2.200 → 10.20.2.128/25 (128–255) — этот блок включает подсеть кафедры 10.20.2.128/26 (G0/1), то есть они пересекаются. Маршрутизатор не назначает одну подсеть двум интерфейсам.","more":"Попробуйте в консоли: сначала задайте G0/1 адрес 10.20.2.129/26, затем введите эту неверную команду на G0/2."}]
+   {"t":"Случай 3: ping в другое подразделение не проходит","task":"<p>Компьютер в компьютерном классе 10.20.2.77/25 пингует 10.20.2.150 на кафедре. У обоих настройки верны, интерфейсы на маршрутизаторе в состоянии up.</p>","predict":{"q":"Самая вероятная причина?","o":["Ошибка subnetting — адреса в одной подсети","Межсетевой экран (firewall) на принимающем компьютере блокирует ICMP, или компьютер выключен","Два адреса одинаковы","Маска /25 не работает"],"a":1},"result":"Subnetting выполнен верно — проблема в другом месте","why":"10.20.2.77 — в 10.20.2.0/25, 10.20.2.150 — в 10.20.2.128/26: разные подсети, и пакет правильно уходит через шлюз. «Request timed out» — ответ не пришёл: чаще всего это брандмауэр Windows или выключенное устройство.","more":"Порядок: сначала пингуйте свой шлюз, затем шлюз с другой стороны, затем само устройство — так вы методом «деления пополам» найдёте, где проблема."},
+   {"t":"Случай 4: ошибка в консоли маршрутизатора","task":"<p>Администратор на R1 ввёл на G0/2 <code>ip address 10.20.2.200 255.255.255.128</code> (на G0/1 уже есть шлюз кафедры 10.20.2.129/26).</p>","predict":{"q":"Что скажет маршрутизатор?","o":["Примет их","% 10.20.2.128 overlaps with GigabitEthernet0/1","Bad mask","Ничего не скажет, но не будет работать"],"a":1},"result":"Ошибка пересечения","why":"/25 с 10.20.2.200 → 10.20.2.128/25 (128–255) — этот блок включает подсеть кафедры 10.20.2.128/26 (G0/1), то есть они пересекаются. Маршрутизатор не назначает одну подсеть двум интерфейсам.","more":"Попробуйте в консоли: сначала задайте G0/1 адрес 10.20.2.129/26, затем введите эту неверную команду на G0/2."}]
   </script></div>
 </section>
 
@@ -952,7 +952,7 @@ Request timed out.</pre></div>
   <script type="text/plain" class="kod">
 talablar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"chegaralar"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300 120 50 25 10 2 2","out":"/23 /25 /26 /27 /28 /30 /30"},{"in":"62 63 126 127","out":"/26 /25 /25 /24","nom":"границы"},{"in":"1000 500 14 6","out":"/22 /23 /28 /29"},{"in":"1","out":"/30"}]</script>
   <script type="text/plain" class="yechim">
 talablar = list(map(int, input().split()))
 natija = []
@@ -974,7 +974,7 @@ for i in range(n):
     nom, h = input().split()
     talablar.append((nom, int(h)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"universitet rejasi"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"tartibsiz kiritish"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"teng talablar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.0.0/22\n7\nKutubxona 300\nKomp_sinflari 120\nKafedra 50\nDekanat 25\nServerlar 10\nKanal_ISP 2\nKanal_R2 2","out":"Kutubxona: 10.20.0.0/23\nKomp_sinflari: 10.20.2.0/25\nKafedra: 10.20.2.128/26\nDekanat: 10.20.2.192/27\nServerlar: 10.20.2.224/28\nKanal_ISP: 10.20.2.240/30\nKanal_R2: 10.20.2.244/30","nom":"план университета"},{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30","nom":"ввод вразнобой"},{"in":"192.168.1.0/24\n2\nX 200\nY 100","out":"Sig‘maydi"},{"in":"172.16.0.0/24\n3\nP 60\nQ 60\nR 60","out":"P: 172.16.0.0/26\nQ: 172.16.0.64/26\nR: 172.16.0.128/26","nom":"равные требования"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 asos = ipaddress.ip_network(input().strip())
@@ -1010,7 +1010,7 @@ import ipaddress
 a = ipaddress.ip_network(input().strip(), strict=False)
 b = ipaddress.ip_network(input().strip(), strict=False)
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"biri ikkinchisi ichida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.128/25\n10.20.2.192/27","out":"Ustma-ust: ha"},{"in":"10.20.2.128/26\n10.20.2.192/27","out":"Ustma-ust: yo‘q"},{"in":"10.20.2.200/25\n10.20.2.1/25","out":"Ustma-ust: yo‘q","nom":"128–255 va 0–127"},{"in":"10.20.0.0/22\n10.20.3.5/30","out":"Ustma-ust: ha","nom":"один внутри другого"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.ip_network(input().strip(), strict=False)
@@ -1024,7 +1024,7 @@ import ipaddress
 xost = ipaddress.ip_interface(input().strip())
 shlyuz = ipaddress.ip_address(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"1-holat"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"2-holat"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.2.170/27\n10.20.2.129","out":"Xato: shlyuz boshqa subnetda","nom":"Случай 1"},{"in":"10.20.2.223/27\n10.20.2.193","out":"Xato: broadcast manzili","nom":"Случай 2"},{"in":"10.20.2.192/27\n10.20.2.193","out":"Xato: tarmoq manzili"},{"in":"10.20.2.170/26\n10.20.2.129","out":"Sozlama to‘g‘ri"},{"in":"10.20.2.1/25\n10.20.2.1","out":"Xato: shlyuz va xost bir xil"},{"in":"10.20.2.77/25\n10.20.2.1","out":"Sozlama to‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 xost = ipaddress.ip_interface(input().strip())
@@ -1069,7 +1069,7 @@ blok = ipaddress.ip_network(input().strip())
 k = int(input())
 p = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"/29 da faqat 2 ta /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.20.3.0/28\n3\n30","out":"1-kanal: 10.20.3.1 - 10.20.3.2\n2-kanal: 10.20.3.5 - 10.20.3.6\n3-kanal: 10.20.3.9 - 10.20.3.10"},{"in":"10.20.3.0/28\n3\n31","out":"1-kanal: 10.20.3.0 - 10.20.3.1\n2-kanal: 10.20.3.2 - 10.20.3.3\n3-kanal: 10.20.3.4 - 10.20.3.5"},{"in":"10.20.3.0/29\n3\n30","out":"Blok yetmaydi","nom":"в /29 только две /30"},{"in":"192.168.0.252/30\n1\n30","out":"1-kanal: 192.168.0.253 - 192.168.0.254"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 blok = ipaddress.ip_network(input().strip())
@@ -1147,7 +1147,7 @@ for nom, H in t:
     print(f"{nom}: {ipaddress.ip_network((cur, 32 - h))}")
     cur += 2 ** h + 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62 — /26 chegarasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.0/24\n4\nA 10\nB 100\nC 2\nD 50","out":"B: 192.168.1.0/25\nD: 192.168.1.128/26\nA: 192.168.1.192/28\nC: 192.168.1.208/30"},{"in":"10.0.0.0/24\n2\nX 62\nY 30","out":"X: 10.0.0.0/26\nY: 10.0.0.64/27","nom":"62 — граница /26"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 asos = ipaddress.ip_network(input().strip())
@@ -1598,7 +1598,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

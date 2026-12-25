@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "net", "title": "DNS系统与域名的工作原理。NAT与PAT技术", "lead": "你在浏览器里输入<code>my.gov.uz</code>——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是<b>DNS</b>——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由<b>NAT</b>和<b>PAT</b>完成的。今天我们将借助模拟器和Python代码揭开这两种机制。", "duration": "2 个学时（80 分钟）", "goals": ["解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）", "逐步描述递归DNS查询与迭代DNS查询的区别", "解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL", "读懂nslookup的输出并发现DNS问题", "区分私有（RFC 1918）和全局IP地址", "解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表", "用Python模拟DNS查询和PAT转换"], "plan": ["DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型", "NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义"], "file": "15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "net", "title": "DNS系统与域名的工作原理。NAT与PAT技术", "lead": "你在浏览器里输入<code>my.gov.uz</code>——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是<b>DNS</b>——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由<b>NAT</b>和<b>PAT</b>完成的。今天我们将借助模拟器和Python代码揭开这两种机制。", "duration": "2课时（80分钟）", "goals": ["解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）", "逐步描述递归DNS查询与迭代DNS查询的区别", "解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL", "读懂nslookup的输出并发现DNS问题", "区分私有（RFC 1918）和全局IP地址", "解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表", "用Python模拟DNS查询和PAT转换"], "plan": ["DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型", "NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义"], "file": "15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -677,7 +677,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"权威服务器","d":"某个特定区域（例如 adu.uz）记录的“官方”来源。"},
    {"t":"TTL（DNS）","d":"响应可以在缓存中保存多少秒。TTL到期后，该记录会被重新请求。"},
    {"t":"NAT（网络地址转换，Network Address Translation）","d":"在数据包经过时替换IP地址的技术——通常是把私有地址换成全局地址。"},
-   {"t":"PAT（NAT overload）","d":"许多内部设备共用<b>一个</b>全局IP，靠端口号来区分。"},
+   {"t":"PAT（NAT overload）","d":"让多台内部设备通过<b>一个</b>公网 IP 出网，并用端口号加以区分。"},
    {"t":"私有地址（RFC 1918）","d":"10.0.0.0/8、172.16.0.0/12、192.168.0.0/16——不在互联网上路由，可在任何局域网中重复使用。"},
    {"t":"端口转发（port forwarding）","d":"把到达外部IP:端口的连接转发给内部的某台特定设备（静态PAT）。"}
   ]
@@ -950,7 +950,7 @@ Router# show ip nat translations</pre>
 import ipaddress
 ip = ipaddress.ip_address(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.20.5.1","out":"Xususiy"},{"in":"172.32.0.1","out":"Global","nom":"172.32 — oraliqdan tashqarida"},{"in":"10.255.0.9","out":"Xususiy"},{"in":"192.168.100.1","out":"Xususiy"},{"in":"100.72.1.5","out":"CGNAT"},{"in":"8.8.8.8","out":"Global"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.20.5.1","out":"Xususiy"},{"in":"172.32.0.1","out":"Global","nom":"172.32 — 超出范围"},{"in":"10.255.0.9","out":"Xususiy"},{"in":"192.168.100.1","out":"Xususiy"},{"in":"100.72.1.5","out":"CGNAT"},{"in":"8.8.8.8","out":"Global"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = ipaddress.ip_address(input())
@@ -967,7 +967,7 @@ else:
   <script type="text/plain" class="kod">
 nom = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"www.adu.uz","out":".\nuz.\nadu.uz.\nwww.adu.uz."},{"in":"my.gov.uz.","out":".\nuz.\ngov.uz.\nmy.gov.uz.","nom":"oxirida nuqta bilan"},{"in":"google.com","out":".\ncom.\ngoogle.com."}]</script>
+  <script type="application/json" class="testlar">[{"in":"www.adu.uz","out":".\nuz.\nadu.uz.\nwww.adu.uz."},{"in":"my.gov.uz.","out":".\nuz.\ngov.uz.\nmy.gov.uz.","nom":"末尾带点号"},{"in":"google.com","out":".\ncom.\ngoogle.com."}]</script>
   <script type="text/plain" class="yechim">
 nom = input().rstrip(".")
 qism = nom.split(".")
@@ -985,7 +985,7 @@ for _ in range(n):
     zona[nom] = (tur, qiymat)
 q = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nwww.wikipedia.org CNAME dyna.wikimedia.org\ndyna.wikimedia.org A 185.15.59.224\nadu.uz A 195.158.31.100\nwww.wikipedia.org","out":"www.wikipedia.org → 185.15.59.224 (1 ta CNAME)"},{"in":"1\nadu.uz A 195.158.31.100\nadu.uz","out":"adu.uz → 195.158.31.100 (0 ta CNAME)"},{"in":"2\na.uz CNAME b.uz\nb.uz CNAME a.uz\na.uz","out":"Halqa"},{"in":"1\nadu.uz A 195.158.31.100\nyoq.uz","out":"NXDOMAIN"},{"in":"2\nm.uz CNAME x.uz\nk.uz A 1.2.3.4\nm.uz","out":"NXDOMAIN","nom":"CNAME manzili yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nwww.wikipedia.org CNAME dyna.wikimedia.org\ndyna.wikimedia.org A 185.15.59.224\nadu.uz A 195.158.31.100\nwww.wikipedia.org","out":"www.wikipedia.org → 185.15.59.224 (1 ta CNAME)"},{"in":"1\nadu.uz A 195.158.31.100\nadu.uz","out":"adu.uz → 195.158.31.100 (0 ta CNAME)"},{"in":"2\na.uz CNAME b.uz\nb.uz CNAME a.uz\na.uz","out":"Halqa"},{"in":"1\nadu.uz A 195.158.31.100\nyoq.uz","out":"NXDOMAIN"},{"in":"2\nm.uz CNAME x.uz\nk.uz A 1.2.3.4\nm.uz","out":"NXDOMAIN","nom":"CNAME 没有地址"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 zona = {}
@@ -1041,7 +1041,7 @@ n = int(input())
 jadval = {}      # (ichki_ip, ichki_port) -> global_port
 band = set()     # band global portlar
     </script>
-    <script type="application/json" class="testlar">[{"in":"203.0.113.5\n3\n192.168.1.10 51000\n192.168.1.11 51000\n192.168.1.12 1024\n1025","out":"192.168.1.10:51000 → 203.0.113.5:51000\n192.168.1.11:51000 → 203.0.113.5:1024\n192.168.1.12:1024 → 203.0.113.5:1025\n192.168.1.12:1024","nom":"to‘qnashuvlar zanjiri"},{"in":"198.51.100.7\n3\n10.0.0.5 40000\n10.0.0.5 40000\n10.0.0.6 40001\n5555","out":"10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.6:40001 → 198.51.100.7:40001\nDROP","nom":"takror va DROP"}]</script>
+    <script type="application/json" class="testlar">[{"in":"203.0.113.5\n3\n192.168.1.10 51000\n192.168.1.11 51000\n192.168.1.12 1024\n1025","out":"192.168.1.10:51000 → 203.0.113.5:51000\n192.168.1.11:51000 → 203.0.113.5:1024\n192.168.1.12:1024 → 203.0.113.5:1025\n192.168.1.12:1024","nom":"冲突链"},{"in":"198.51.100.7\n3\n10.0.0.5 40000\n10.0.0.5 40000\n10.0.0.6 40001\n5555","out":"10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.6:40001 → 198.51.100.7:40001\nDROP","nom":"takror va DROP"}]</script>
     <script type="text/plain" class="yechim">
 g = input()
 n = int(input())
@@ -1104,13 +1104,13 @@ else:
   [{"q":"DNS的主要作用是什么？","o":["把域名映射到IP地址","自动分发IP地址","把私有地址转换为全局地址","确定数据包的路径"],"a":0,"e":"分发地址靠DHCP，地址转换靠NAT。"},
    {"q":"DNS查询主要通过哪个端口发送？","o":["UDP 53","TCP 80","UDP 67","TCP 443"],"a":0,"e":"较大的响应和区域传送也会使用TCP 53。"},
    {"q":"在名称 www.adu.uz 中，TLD是哪一部分？","o":["uz","adu","www","adu.uz"],"a":0,"e":"最右边的一级（紧接在根之后）。"},
-   {"q":"解析器从根服务器收到的不是答案，而是一个转介：“去问.uz的服务器”。这是哪种查询？","o":["Iterativ","Rekursiv","反向","区域传送"],"a":0,"e":"在迭代查询中，服务器只指出下一步。"},
+   {"q":"解析器从根服务器收到的不是答案，而是一个转介：“去问.uz的服务器”。这是哪种查询？","o":["迭代","递归型","反向","区域传送"],"a":0,"e":"在迭代查询中，服务器只指出下一步。"},
    {"q":"哪种记录指出接收域名邮件的服务器？","o":["MX","A","PTR","CNAME"],"a":0,"e":"Mail eXchanger（邮件交换器）。"},
    {"q":"通过IP地址查找域名要用哪种记录？","o":["PTR","AAAA","NS","TXT"],"a":0,"e":"反向区域 in-addr.arpa 中的PTR记录。"},
    {"q":"下列哪一个是私有（RFC 1918）地址？","o":["172.31.200.1","172.32.0.1","11.0.0.1","192.169.1.1"],"a":0,"e":"172.16.0.0/12 → 172.16–172.31."},
-   {"q":"许多内部设备通过同一个全局IP出去、靠端口号区分，这叫什么？","o":["PAT（NAT overload）","静态NAT","Dinamik NAT","CGNAT"],"a":0,"e":"PAT——端口地址转换（Port Address Translation）。"},
+   {"q":"许多内部设备通过同一个全局IP出去、靠端口号区分，这叫什么？","o":["PAT（NAT overload）","静态NAT","动态 NAT","CGNAT"],"a":0,"e":"PAT——端口地址转换（Port Address Translation）。"},
    {"q":"在Cisco的术语中，内部设备的私有地址叫什么？","o":["Inside local","Inside global","Outside local","Outside global"],"a":0,"e":"Inside global是它从外部看起来的样子。"},
-   {"q":"要把家里的Web服务器开放到互联网，需要在路由器上配置什么？","o":["端口转发（静态PAT）","DHCP rezervatsiya","DNS kesh","静态ARP表项"],"a":0,"e":"外部端口被转发到内部服务器的地址和端口。"}]
+   {"q":"要把家里的Web服务器开放到互联网，需要在路由器上配置什么？","o":["端口转发（静态PAT）","DHCP 保留","DNS 缓存","静态ARP表项"],"a":0,"e":"外部端口被转发到内部服务器的地址和端口。"}]
   </script></div>
 </section>
 
@@ -1337,7 +1337,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1351,7 +1351,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1483,7 +1483,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

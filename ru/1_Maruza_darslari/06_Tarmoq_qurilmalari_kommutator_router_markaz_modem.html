@@ -679,7 +679,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Домен коллизий","d":"Набор устройств, сигналы которых могут сталкиваться друг с другом. Концентратор — один общий домен; каждый порт коммутатора — отдельный домен."},
    {"t":"Широковещательный домен","d":"Набор устройств, до которых доходит широковещательный кадр. Его разделяют маршрутизатор (и VLAN)."},
    {"t":"Полный дуплекс / полудуплекс (full-duplex / half-duplex)","d":"Передача в обе стороны одновременно (full) или по очереди (half). Концентратор — half, порт коммутатора — full."},
-   {"t":"Modulyatsiya","d":"Изменение амплитуды, частоты или фазы несущей волны в соответствии с битами (ASK, FSK, PSK, QAM)."}
+   {"t":"Модуляция","d":"Изменение амплитуды, частоты или фазы несущей волны в соответствии с битами (ASK, FSK, PSK, QAM)."}
   ]
   </script></div>
 </section>
@@ -773,7 +773,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         Object.keys(T).sort().forEach(function(k){ r.push('   1    '+MAC[k]+'    DYNAMIC     '+T[k]); }); r.push('Total Mac Addresses for this criterion: '+Object.keys(T).length); return r.join('\n'); }
       if(mode==='hub') o.textContent='У HUB нет таблицы MAC-адресов:\nон не читает адреса, а просто повторяет сигнал\nна все порты.';
       else if(mode==='sw') o.textContent=tbl('Switch',CAM);
-      else o.textContent=tbl('SW1',CAM1)+'\n\n'+tbl('SW2',CAM2)+'\n\nR1# show ip route (qisqa)\nC  192.168.1.0/24 is directly connected, G0/0\nC  192.168.2.0/24 is directly connected, G0/1';
+      else o.textContent=tbl('SW1',CAM1)+'\n\n'+tbl('SW2',CAM2)+'\n\nR1# show ip route (кратко)\nC  192.168.1.0/24 is directly connected, G0/0\nC  192.168.2.0/24 is directly connected, G0/1';
     }
     function anim(legs,done){ // legs: [[fromKey,toKey,col,delay]]
       var t0=null, D=650, dots=legs.map(function(l){ var c=el('circle',{r:7,fill:l[2],opacity:0}); gp.appendChild(c); return c; }), end=Math.max.apply(null,legs.map(function(l){return l[3]+D;}));
@@ -827,7 +827,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   })();
   </script>
   <div class="w-trials" data-title="Проверьте в лаборатории"><script type="application/json">
-  [{"t":"Первый кадр","task":"<p>В режиме коммутатора очистите таблицу и отправьте <b>A → B</b>.</p>","predict":{"q":"До кого дойдёт кадр?","o":["Только на B","До B, C и D (лавинная рассылка)","Ни до кого","Вернётся только к A"],"a":1},"result":"Лавинная рассылка: B, C, D. В таблице появился A.","why":"Коммутатор пока не знает, на каком порту находится B. Он учится только по <b>MAC-адресу отправителя</b>.","more":"Теперь отправьте B → A: A уже известен — кадр уйдёт только на Fa0/1, а B добавится в таблицу."},
+  [{"t":"Первый кадр","task":"<p>В режиме коммутатора очистите таблицу и отправьте <b>A → B</b>.</p>","predict":{"q":"До кого дойдёт кадр?","o":["Только на B","До B, C и D (лавинная рассылка)","Ни до кого","Вернётся только к A"],"a":1},"result":"Лавинная рассылка: B, C, D. В таблице появился A.","why":"Коммутатор B ещё не знает, на каком он порту. Он учится только по MAC-адресу <b>источника</b>.","more":"Теперь отправьте B → A: A уже известен — кадр уйдёт только на Fa0/1, а B добавится в таблицу."},
    {"t":"Два разговора на концентраторе","task":"<p>В режиме концентратора нажмите «Одновременно: A→B и C→D».</p>","predict":{"q":"Что произойдёт?","o":["Оба кадра доставлены","Коллизия — оба кадра искажены и отправляются повторно","Доставлен только A→B","Концентратор ставит их в очередь"],"a":1},"result":"Коллизия, повторная попытка по CSMA/CD","why":"Концентратор — один общий домен коллизий; он не буферизует и не создаёт очередь.","more":"Тот же опыт на коммутаторе проходит без проблем."},
    {"t":"Маршрутизатор и broadcast","task":"<p>В режиме маршрутизатора отправьте <b>A → Broadcast</b>.</p>","predict":{"q":"Получат ли C и D широковещательный кадр?","o":["Да, маршрутизатор его передаст","Нет, маршрутизатор не пропускает broadcast в другую сеть","Получит только C","Получит только маршрутизатор"],"a":1},"result":"Получили только B и интерфейс маршрутизатора","why":"Каждым своим интерфейсом маршрутизатор ограничивает отдельный широковещательный домен.","more":"Поэтому большие сети делят маршрутизаторами (или VLAN) — иначе широковещательные запросы ARP/DHCP беспокоили бы всех."}]
   </script></div>
@@ -842,7 +842,7 @@ for _ in range(n):
     port, manba, manzil = input().split()
     # 1) o‘rganish  2) qaror
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n1 A B\n2 B A\n3 C FF\n1 A C","out":"toshqin\nuzatish 1\ntoshqin\nuzatish 3\nA 1\nB 2\nC 3"},{"in":"3\n1 A B\n1 B A\n2 C B","out":"toshqin\nfiltr\nuzatish 1\nA 1\nB 1\nC 2","nom":"ikki qurilma bitta portda (hub orqali)"},{"in":"3\n1 A B\n2 A B\n3 B A","out":"toshqin\ntoshqin\nuzatish 2\nA 2\nB 3","nom":"A boshqa portga ko‘chdi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n1 A B\n2 B A\n3 C FF\n1 A C","out":"toshqin\nuzatish 1\ntoshqin\nuzatish 3\nA 1\nB 2\nC 3"},{"in":"3\n1 A B\n1 B A\n2 C B","out":"toshqin\nfiltr\nuzatish 1\nA 1\nB 1\nC 2","nom":"два устройства на одном порту (через хаб)"},{"in":"3\n1 A B\n2 A B\n3 B A","out":"toshqin\ntoshqin\nuzatish 2\nA 2\nB 3","nom":"A перешёл на другой порт"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 jadval = {}
@@ -974,7 +974,7 @@ def birlashtir(a, b):
 # 1) to‘qnashuv: har kabel — o‘z domeni, hubdagi kabellar birlashadi
 # 2) broadcast: router bo‘lmagan qurilmalarni kabellar bo‘yicha birlashtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nPA S1\nPB S1\nS1 R1\nR1 S2\nS2 PC\nS2 PD","out":"To‘qnashuv domenlari: 6\nBroadcast domenlari: 2","nom":"laboratoriyadagi router rejimi"},{"in":"4\nPA H1\nPB H1\nPC H1\nPD H1","out":"To‘qnashuv domenlari: 1\nBroadcast domenlari: 1","nom":"faqat hub"},{"in":"6\nH1 PA\nH1 PB\nH1 S1\nS1 PC\nS1 R1\nR1 PD","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 2","nom":"hub + kommutator + router"},{"in":"4\nPA S1\nPB S1\nS1 S2\nS2 PC","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 1","nom":"ikki kommutator kaskad"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nPA S1\nPB S1\nS1 R1\nR1 S2\nS2 PC\nS2 PD","out":"To‘qnashuv domenlari: 6\nBroadcast domenlari: 2","nom":"режим маршрутизатора в лаборатории"},{"in":"4\nPA H1\nPB H1\nPC H1\nPD H1","out":"To‘qnashuv domenlari: 1\nBroadcast domenlari: 1","nom":"только хаб"},{"in":"6\nH1 PA\nH1 PB\nH1 S1\nS1 PC\nS1 R1\nR1 PD","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 2","nom":"хаб + коммутатор + маршрутизатор"},{"in":"4\nPA S1\nPB S1\nS1 S2\nS2 PC","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 1","nom":"каскад из двух коммутаторов"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 kabellar = [input().split() for _ in range(k)]
@@ -1046,7 +1046,7 @@ print("Broadcast domenlari:", bc)
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 6"><script type="application/json">
-  [{"q":"По каким данным коммутатор заполняет таблицу MAC-адресов?","o":["MAC-адрес отправителя и порт пришедшего кадра","MAC-адрес получателя кадра","IP manzildan","DHCP serverdan"],"a":0,"e":"MAC отправителя + входной порт → запись в таблице."},
+  [{"q":"По каким данным коммутатор заполняет таблицу MAC-адресов?","o":["MAC-адрес отправителя и порт пришедшего кадра","MAC-адрес получателя кадра","Из IP-адреса","От DHCP-сервера"],"a":0,"e":"MAC отправителя + входной порт → запись в таблице."},
    {"q":"На каком уровне OSI работает концентратор?","o":["1 — физический","2 — канальный","3 — сетевой","7 — прикладной"],"a":0,"e":"Концентратор только повторяет биты."},
    {"q":"Какое устройство разделяет широковещательные домены?","o":["Маршрутизатор","Hub","L2-коммутатор (без VLAN)","Repiter"],"a":0,"e":"Маршрутизатор (или VLAN) ограничивает broadcast."},
    {"q":"Что делает коммутатор, если не находит MAC-адрес получателя в таблице?","o":["Отправляет на все порты, кроме того, с которого пришёл кадр","Отбрасывает кадр","Отправляет запрос маршрутизатору","Спрашивает у DHCP"],"a":0,"e":"Лавинная рассылка (flooding)."},
@@ -1055,7 +1055,7 @@ print("Broadcast domenlari:", bc)
    {"q":"К 4-портовому коммутатору подключены 4 компьютера. Сколько доменов коллизий и широковещательных доменов?","o":["4 и 1","1 и 1","4 и 4","1 и 4"],"a":0,"e":"Каждый порт — домен коллизий; без VLAN — один широковещательный домен."},
    {"q":"Что меняется в IP-заголовке, когда пакет проходит через маршрутизатор?","o":["TTL уменьшается на единицу","IP-адрес отправителя становится адресом маршрутизатора","IP-адрес получателя становится адресом маршрутизатора","Ничего"],"a":0,"e":"TTL−1 (без NAT адреса не меняются)."},
    {"q":"Что произойдёт в сети на концентраторе, если два компьютера передают одновременно?","o":["Коллизия: сигналы искажаются и передаются повторно по CSMA/CD","Оба доставляются","Концентратор ставит их в очередь","Решает маршрутизатор"],"a":0,"e":"Общая среда — коллизия."},
-   {"q":"Какое основное устройство для соединения филиалов и выбора лучшего пути в WAN?","o":["Маршрутизатор","Hub","Точка доступа","L2 kommutator"],"a":0,"e":"Маршрутизация — задача 3-го уровня."}]
+   {"q":"Какое основное устройство для соединения филиалов и выбора лучшего пути в WAN?","o":["Маршрутизатор","Hub","Точка доступа","L2-коммутатор"],"a":0,"e":"Маршрутизация — задача 3-го уровня."}]
   </script></div>
 </section>
 
@@ -1433,7 +1433,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

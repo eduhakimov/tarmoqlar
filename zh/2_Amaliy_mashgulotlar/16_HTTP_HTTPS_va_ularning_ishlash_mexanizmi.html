@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP、HTTPS及其工作机制", "lead": "每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。", "duration": "2 个学时（80 分钟）", "goals": ["读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）", "区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）", "把 URL 拆分成各个部分，并识别端口、路径和查询参数", "解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用", "读懂 curl -v 和 netstat 的输出并分析连接", "编写解析和构造 HTTP 消息的 Python 程序"], "plan": ["HTTP、HTTPS及其工作机制"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "net", "title": "HTTP、HTTPS及其工作机制", "lead": "每次你在 Uzum 上打开商品、通过 Payme 付款或登录 HEMIS 时，浏览器都会向服务器发送<b>HTTP 请求</b>并收到<b>HTTP 响应</b>。今天你要打开并读懂这些“信件”：请求行、头部、状态码、cookie。然后你将在模拟器中看到 <b>HTTPS</b>——也就是 TLS“铠甲”内的 HTTP——如何工作，锁形图标背后是怎样的握手（handshake），并编写分析 HTTP 消息的 Python 程序。", "duration": "2课时（80分钟）", "goals": ["读写 HTTP 请求和响应的结构（起始行、头部、空行、正文）", "区分主要方法（GET、POST、PUT、DELETE、HEAD）和状态码的类别（1xx–5xx）", "把 URL 拆分成各个部分，并识别端口、路径和查询参数", "解释 HTTPS = HTTP + TLS、TLS 1.3 握手的各阶段以及证书的作用", "读懂 curl -v 和 netstat 的输出并分析连接", "编写解析和构造 HTTP 消息的 Python 程序"], "plan": ["HTTP、HTTPS及其工作机制"], "file": "16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -671,10 +671,10 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"HTTP（HyperText Transfer Protocol）","d":"网页浏览器与服务器之间的请求–响应协议。应用层，默认 TCP 80 端口。本身是无状态的（stateless）。"},
    {"t":"HTTPS","d":"TLS 加密通道内的 HTTP。默认 TCP 443 端口。提供机密性、完整性和服务器的真实性。"},
-   {"t":"Metod","d":"请求的目的：GET（获取）、POST（提交/创建）、PUT（替换）、DELETE（删除）、HEAD（仅获取头部）。"},
+   {"t":"方法","d":"请求的目的：GET（获取）、POST（提交/创建）、PUT（替换）、DELETE（删除）、HEAD（仅获取头部）。"},
    {"t":"状态码（status code）","d":"响应的结果：2xx——成功，3xx——重定向，4xx——客户端错误，5xx——服务器错误。"},
    {"t":"头部（header）","d":"“名称: 值”形式的附加信息：Host、User-Agent、Content-Type、Content-Length、Cookie、Set-Cookie。"},
-   {"t":"Cookie","d":"服务器通过 <code>Set-Cookie</code> 让浏览器保存的一小段数据；浏览器在之后的请求中通过 <code>Cookie</code> 头部把它带回。在无状态的 HTTP 中记住会话的方法。"},
+   {"t":"Cookie","d":"服务器通过 <code>Set-Cookie</code> 让浏览器保存的一小段数据；浏览器在之后的请求中通过 <code>Cookie</code> 首部把它发回。这是在无状态的 HTTP 中记住会话的方法。"},
    {"t":"TLS（Transport Layer Security）","d":"TCP 之上的加密协议。目前主要版本为 TLS 1.2 和 TLS 1.3。旧名称为 SSL。"},
    {"t":"证书（X.509）","d":"把域名与公钥绑定、由可信机构（CA）签名的数字文档。浏览器沿证书链对其进行验证。"}
   ]
@@ -878,7 +878,7 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
 
   <h3>试运行：先预测，再验证</h3>
   <div class="w-trials" data-title="预测结果"><script type="application/json">
-  [{"t":"片段会发给服务器吗？","task":"<p>在浏览器中打开了 <code>https://uzum.uz/katalog?sahifa=2#filtr</code>。</p>","predict":{"q":"请求行中的路径是什么样的？","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"# 之后的部分（片段）只在浏览器中使用，不会发送给服务器。主机名在 Host 头中。","more":"片段用于跳转到同一页面内的某个部分。"},
+  [{"t":"片段会发给服务器吗？","task":"<p>浏览器中打开了 <code>https://uzum.uz/katalog?sahifa=2#filtr</code>。</p>","predict":{"q":"请求行中的路径是什么样的？","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"# 之后的部分（片段）只在浏览器中使用，不会发送给服务器。主机名在 Host 头中。","more":"片段用于跳转到同一页面内的某个部分。"},
    {"t":"Content-Length 与乌兹别克语字母","task":"<p>服务器正文：<code>Salom, o‘quvchi!</code>（UTF-8）。其中有 16 个字符，“‘”在 UTF-8 中占 3 个字节。</p>","predict":{"q":"Content-Length 等于多少？","o":["16","17","18","32"],"a":2},"result":"<code>Content-Length: 18</code>","why":"Content-Length 表示的是<b>字节</b>数而不是字符数：15 个 ASCII 字符 × 1 + “‘” × 3 = 18。","more":"在 Python 中：<code>len(matn.encode(\"utf-8\"))</code>。"},
    {"t":"HTTP → HTTPS","task":"<p>学生输入了 <code>http://hemis.adu.uz</code>，服务器返回了 <code>301 Moved Permanently</code> 以及 <code>Location: https://hemis.adu.uz/</code>。</p>","predict":{"q":"第一个请求是加密的吗？","o":["是，因为服务器返回了 301","不是——它是以普通 HTTP 发出的","只有 cookie 被加密","只有 Host 被加密"],"a":1},"result":"不是，第一个请求是明文发出的","why":"重定向只保护<b>后续</b>的请求。因此网站会发送 HSTS 头部（<code>Strict-Transport-Security</code>）——下次浏览器会直接使用 HTTPS。","more":"在地址栏中始终以 https:// 开头输入，是个好习惯。"},
    {"t":"HTTPS 中能看到什么？","task":"<p>咖啡馆的 Wi-Fi 所有者在监视流量。你通过 HTTPS 打开了 <code>https://bank.uz/hisob?id=77</code>。</p>","predict":{"q":"观察者能看到什么？","o":["完整的 URL 和密码","只有服务器 IP 地址、443 端口和（通过 SNI）域名","什么都看不到，连 IP 也看不到","只有 cookie"],"a":1},"result":"IP、端口、域名（SNI）和流量大小","why":"路径（<code>/hisob?id=77</code>）、头部、cookie 和正文——都在 TLS 内部被加密。","more":"如果 DNS 查询没有单独受到保护（DoH/DoT），域名也会通过 DNS 暴露。"}]
@@ -907,7 +907,7 @@ else:
   <script type="text/plain" class="kod">
 q = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"GET /katalog?q=telefon HTTP/1.1","out":"Metod: GET | Yo‘l: /katalog?q=telefon | Versiya: HTTP/1.1"},{"in":"POST /login HTTP/2","out":"Metod: POST | Yo‘l: /login | Versiya: HTTP/2"},{"in":"OLISH / HTTP/1.1","out":"400 Bad Request","nom":"noma’lum metod"},{"in":"GET /","out":"400 Bad Request","nom":"versiya yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"GET /katalog?q=telefon HTTP/1.1","out":"Metod: GET | Yo‘l: /katalog?q=telefon | Versiya: HTTP/1.1"},{"in":"POST /login HTTP/2","out":"Metod: POST | Yo‘l: /login | Versiya: HTTP/2"},{"in":"OLISH / HTTP/1.1","out":"400 Bad Request","nom":"未知方法"},{"in":"GET /","out":"400 Bad Request","nom":"缺少版本"}]</script>
   <script type="text/plain" class="yechim">
 q = input().split()
 metodlar = {"GET", "POST", "PUT", "DELETE", "HEAD", "PATCH", "OPTIONS"}
@@ -926,7 +926,7 @@ while True:
         break
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"Host: uzum.uz\nUser-Agent: Mozilla/5.0\ncontent-length: 27\nReferer: https://uzum.uz/\n","out":"Host: uzum.uz\nSarlavhalar soni: 4\nTana: 27 bayt","nom":"kichik harfli nom, qiymatda «:»"},{"in":"HOST: hemis.adu.uz\nAccept: */*\n","out":"Host: hemis.adu.uz\nSarlavhalar soni: 2\nTana: yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Host: uzum.uz\nUser-Agent: Mozilla/5.0\ncontent-length: 27\nReferer: https://uzum.uz/\n","out":"Host: uzum.uz\nSarlavhalar soni: 4\nTana: 27 bayt","nom":"小写名称，值中含“:”"},{"in":"HOST: hemis.adu.uz\nAccept: */*\n","out":"Host: hemis.adu.uz\nSarlavhalar soni: 2\nTana: yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 sarlavha = {}
 while True:
@@ -948,7 +948,7 @@ else:
 from urllib.parse import urlsplit
 u = urlsplit(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"https://hemis.adu.uz/dashboard?semestr=3#baholar","out":"Sxema: https\nXost: hemis.adu.uz\nPort: 443\nSo‘rov qatori: /dashboard?semestr=3"},{"in":"http://example.com","out":"Sxema: http\nXost: example.com\nPort: 80\nSo‘rov qatori: /","nom":"yo‘l bo‘sh"},{"in":"http://localhost:8770/tarmoqlar/index.html","out":"Sxema: http\nXost: localhost\nPort: 8770\nSo‘rov qatori: /tarmoqlar/index.html","nom":"aniq port"}]</script>
+  <script type="application/json" class="testlar">[{"in":"https://hemis.adu.uz/dashboard?semestr=3#baholar","out":"Sxema: https\nXost: hemis.adu.uz\nPort: 443\nSo‘rov qatori: /dashboard?semestr=3"},{"in":"http://example.com","out":"Sxema: http\nXost: example.com\nPort: 80\nSo‘rov qatori: /","nom":"路径为空"},{"in":"http://localhost:8770/tarmoqlar/index.html","out":"Sxema: http\nXost: localhost\nPort: 8770\nSo‘rov qatori: /tarmoqlar/index.html","nom":"显式端口"}]</script>
   <script type="text/plain" class="yechim">
 from urllib.parse import urlsplit
 u = urlsplit(input())
@@ -967,7 +967,7 @@ print("So‘rov qatori:", yol)
 kod = int(input())
 tana = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"200\nSalom, o‘quvchi!","out":"HTTP/1.1 200 OK\nContent-Type: text/plain; charset=utf-8\nContent-Length: 18\n\nSalom, o‘quvchi!","nom":"UTF-8 baytlar"},{"in":"404\nTopilmadi","out":"HTTP/1.1 404 Not Found\nContent-Type: text/plain; charset=utf-8\nContent-Length: 9\n\nTopilmadi"},{"in":"500\nXato","out":"HTTP/1.1 500 Internal Server Error\nContent-Type: text/plain; charset=utf-8\nContent-Length: 4\n\nXato"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200\nSalom, o‘quvchi!","out":"HTTP/1.1 200 OK\nContent-Type: text/plain; charset=utf-8\nContent-Length: 18\n\nSalom, o‘quvchi!","nom":"UTF-8 字节"},{"in":"404\nTopilmadi","out":"HTTP/1.1 404 Not Found\nContent-Type: text/plain; charset=utf-8\nContent-Length: 9\n\nTopilmadi"},{"in":"500\nXato","out":"HTTP/1.1 500 Internal Server Error\nContent-Type: text/plain; charset=utf-8\nContent-Length: 4\n\nXato"}]</script>
   <script type="text/plain" class="yechim">
 kod = int(input())
 tana = input()
@@ -983,7 +983,7 @@ print(tana)
   <script type="text/plain" class="kod">
 matn = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"til=uz; sessiya=a8f3; tema=dark","out":"sessiya = a8f3\ntema = dark\ntil = uz\nJami: 3"},{"in":"token=x=y; a=1;","out":"a = 1\ntoken = x=y\nJami: 2","nom":"qiymatda «=», oxirida «;»"}]</script>
+  <script type="application/json" class="testlar">[{"in":"til=uz; sessiya=a8f3; tema=dark","out":"sessiya = a8f3\ntema = dark\ntil = uz\nJami: 3"},{"in":"token=x=y; a=1;","out":"a = 1\ntoken = x=y\nJami: 2","nom":"值中含“=”，末尾有“;”"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 ck = {}
@@ -1002,7 +1002,7 @@ print("Jami:", len(ck))
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nTCP 192.168.1.105:52114 149.154.167.50:443 ESTABLISHED\nTCP 192.168.1.105:52130 142.250.185.78:443 ESTABLISHED\nTCP 192.168.1.105:52131 142.250.185.78:443 TIME_WAIT\nTCP 192.168.1.105:52140 195.158.31.100:80 ESTABLISHED\nTCP 0.0.0.0:135 0.0.0.0:0 LISTENING","out":"ESTABLISHED: 2\nTIME_WAIT: 1\nHTTP (80): 1"},{"in":"2\nTCP 10.0.0.5:50000 1.1.1.1:443 SYN_SENT\nTCP 10.0.0.5:50001 10.0.0.9:8443 ESTABLISHED","out":"SYN_SENT: 1\nHTTP (80): 0","nom":"8443 — 443 emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nTCP 192.168.1.105:52114 149.154.167.50:443 ESTABLISHED\nTCP 192.168.1.105:52130 142.250.185.78:443 ESTABLISHED\nTCP 192.168.1.105:52131 142.250.185.78:443 TIME_WAIT\nTCP 192.168.1.105:52140 195.158.31.100:80 ESTABLISHED\nTCP 0.0.0.0:135 0.0.0.0:0 LISTENING","out":"ESTABLISHED: 2\nTIME_WAIT: 1\nHTTP (80): 1"},{"in":"2\nTCP 10.0.0.5:50000 1.1.1.1:443 SYN_SENT\nTCP 10.0.0.5:50001 10.0.0.9:8443 ESTABLISHED","out":"SYN_SENT: 1\nHTTP (80): 0","nom":"8443 不是 443"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {}
@@ -1044,7 +1044,7 @@ while True:
         host = qiymat.strip()
 print(host, yol)
   </script>
-  <script type="application/json" class="testlar">[{"in":"GET /talabalar HTTP/1.1\nhost: demo.adu.uz\nAccept: */*\n","out":"demo.adu.uz /talabalar"},{"in":"POST /login HTTP/1.1\nHost: localhost:8770\n","out":"localhost:8770 /login","nom":"Host qiymatida «:»"}]</script>
+  <script type="application/json" class="testlar">[{"in":"GET /talabalar HTTP/1.1\nhost: demo.adu.uz\nAccept: */*\n","out":"demo.adu.uz /talabalar"},{"in":"POST /login HTTP/1.1\nHost: localhost:8770\n","out":"localhost:8770 /login","nom":"Host 值中含“:”"}]</script>
   <script type="text/plain" class="yechim">
 birinchi = input().split()
 yol = birinchi[1]
@@ -1087,7 +1087,7 @@ while True:
     sarlavha[nom.strip().lower()] = qiymat.strip()
 # marshrutlash mantiqini yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"GET /talaba?id=2 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 6\n\nMalika"},{"in":"GET / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 11\n\nBosh sahifa"},{"in":"GET /talaba?id=9 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nTalaba topilmadi"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\nContent-Length: 13\n\nparol=adu2026","out":"HTTP/1.1 200 OK\nContent-Length: 13\n\nXush kelibsiz"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\n\nparol=123","out":"HTTP/1.1 401 Unauthorized\nContent-Length: 19\n\nParol noto‘g‘ri","nom":"noto‘g‘ri parol (UTF-8)"},{"in":"DELETE / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 405 Method Not Allowed\nContent-Length: 17\n\nMetod mumkin emas"},{"in":"GET /admin HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nSahifa topilmadi"},{"in":"GET / HTTP/1.1\nAccept: */*\n","out":"HTTP/1.1 400 Bad Request\nContent-Length: 13\n\nXato so‘rov","nom":"Host yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"GET /talaba?id=2 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 6\n\nMalika"},{"in":"GET / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 11\n\nBosh sahifa"},{"in":"GET /talaba?id=9 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nTalaba topilmadi"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\nContent-Length: 13\n\nparol=adu2026","out":"HTTP/1.1 200 OK\nContent-Length: 13\n\nXush kelibsiz"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\n\nparol=123","out":"HTTP/1.1 401 Unauthorized\nContent-Length: 19\n\nParol noto‘g‘ri","nom":"密码错误（UTF-8）"},{"in":"DELETE / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 405 Method Not Allowed\nContent-Length: 17\n\nMetod mumkin emas"},{"in":"GET /admin HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nSahifa topilmadi"},{"in":"GET / HTTP/1.1\nAccept: */*\n","out":"HTTP/1.1 400 Bad Request\nContent-Length: 13\n\nXato so‘rov","nom":"没有 Host"}]</script>
     <script type="text/plain" class="yechim">
 from urllib.parse import urlsplit, parse_qs
 qator = input().split()
@@ -1367,7 +1367,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1381,7 +1381,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1513,7 +1513,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

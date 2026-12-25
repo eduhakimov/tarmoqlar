@@ -671,14 +671,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"ICMP (Internet Control Message Protocol)","d":"Протокол, доставляющий служебные сообщения и сообщения об ошибках в IP-сети. Он переносит не пользовательские данные, а сообщения вроде «пакет не дошёл», «TTL истёк»."},
-   {"t":"Echo Request / Echo Reply","d":"ICMP тип 8 (запрос) и тип 0 (ответ). Команда <code>ping</code> использует именно эту пару."},
-   {"t":"TTL (Time To Live)","d":"Счётчик в заголовке IP. Каждый маршрутизатор уменьшает его на 1; при достижении 0 пакет отбрасывается, а отправителю посылается ICMP Time Exceeded."},
+   {"t":"Эхо-запрос / эхо-ответ (Echo Request / Echo Reply)","d":"ICMP тип 8 (запрос) и тип 0 (ответ). Команда <code>ping</code> использует именно эту пару."},
+   {"t":"Время жизни пакета (TTL, Time To Live)","d":"Счётчик в заголовке IP. Каждый маршрутизатор уменьшает его на 1; при достижении 0 пакет отбрасывается, а отправителю посылается ICMP Time Exceeded."},
    {"t":"tracert / traceroute","d":"Диагностический инструмент, который последовательно определяет маршрутизаторы на пути пакета, задавая TTL = 1, 2, 3…"},
-   {"t":"ARP (Address Resolution Protocol)","d":"Протокол, определяющий в локальной сети MAC-адрес, соответствующий IPv4-адресу (RFC 826)."},
+   {"t":"Протокол разрешения адресов (ARP, Address Resolution Protocol)","d":"Протокол, определяющий в локальной сети MAC-адрес, соответствующий IPv4-адресу (RFC 826)."},
    {"t":"MAC-адрес","d":"48-битный физический адрес сетевой карты, например <code>3C-52-82-1A-7F-09</code>. Используется на канальном (2-м) уровне."},
    {"t":"Широковещание (broadcast)","d":"Кадр, отправляемый всем устройствам локальной сети. В Ethernet MAC назначения — <code>FF-FF-FF-FF-FF-FF</code>."},
    {"t":"ARP-кэш (ARP cache)","d":"Таблица, в которой временно хранятся соответствия IP ↔ MAC. В Windows просматривается командой <code>arp -a</code>."},
-   {"t":"Gratuitous ARP","d":"ARP-сообщение, в котором устройство объявляет свою пару IP–MAC без чьего-либо запроса (для проверки конфликта IP и обновления кэшей)."},
+   {"t":"Самообращённый ARP (Gratuitous ARP)","d":"ARP-сообщение, в котором устройство объявляет свою пару IP–MAC без чьего-либо запроса (для проверки конфликта IP и обновления кэшей)."},
    {"t":"ARP spoofing","d":"Атака, при которой злоумышленник с помощью поддельных ARP-ответов выдаёт себя за другое устройство (например, шлюз) — основа атаки «человек посередине» (MITM)."}
   ]
   </script></div>
@@ -780,7 +780,7 @@ over a maximum of 30 hops:
   (function(){
     var w=document.getElementById('m13-tr'); if(!w) return;
     var hops=[
-      {n:'Kompyuter',ip:'192.168.1.10',t:0},
+      {n:'Компьютер',ip:'192.168.1.10',t:0},
       {n:'Домашний маршрутизатор',ip:'192.168.1.1',t:1},
       {n:'Провайдер (Андижан)',ip:'10.20.0.1',t:4},
       {n:'Провайдер (Ташкент)',ip:'198.51.100.9',t:11},
@@ -1009,7 +1009,7 @@ t = int(input())
 c = int(input())
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0","out":"Echo Reply"},{"in":"8\n0","out":"Echo Request"},{"in":"11\n0","out":"TTL expired in transit"},{"in":"3\n1","out":"Host unreachable"},{"in":"3\n3","out":"Port unreachable"},{"in":"3\n4","out":"Fragmentation needed"},{"in":"5\n1","out":"Redirect"},{"in":"3\n9","out":"Noma’lum xabar","nom":"3/9 — jadvalda yo‘q"},{"in":"42\n0","out":"Noma’lum xabar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0","out":"Echo Reply"},{"in":"8\n0","out":"Echo Request"},{"in":"11\n0","out":"TTL expired in transit"},{"in":"3\n1","out":"Host unreachable"},{"in":"3\n3","out":"Port unreachable"},{"in":"3\n4","out":"Fragmentation needed"},{"in":"5\n1","out":"Redirect"},{"in":"3\n9","out":"Noma’lum xabar","nom":"3/9 — нет в таблице"},{"in":"42\n0","out":"Noma’lum xabar"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input())
 c = int(input())
@@ -1026,7 +1026,7 @@ else:
   <script type="text/plain" class="kod">
 ttl = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"117","out":"Boshlang‘ich: 128, routerlar: 11"},{"in":"64","out":"Boshlang‘ich: 64, routerlar: 0","nom":"chegara 64"},{"in":"55","out":"Boshlang‘ich: 64, routerlar: 9"},{"in":"65","out":"Boshlang‘ich: 128, routerlar: 63"},{"in":"243","out":"Boshlang‘ich: 255, routerlar: 12"}]</script>
+  <script type="application/json" class="testlar">[{"in":"117","out":"Boshlang‘ich: 128, routerlar: 11"},{"in":"64","out":"Boshlang‘ich: 64, routerlar: 0","nom":"граница 64"},{"in":"55","out":"Boshlang‘ich: 64, routerlar: 9"},{"in":"65","out":"Boshlang‘ich: 128, routerlar: 63"},{"in":"243","out":"Boshlang‘ich: 255, routerlar: 12"}]</script>
   <script type="text/plain" class="yechim">
 ttl = int(input())
 for b in (64, 128, 255):
@@ -1042,7 +1042,7 @@ iface = ipaddress.ip_interface(input())
 gw = input()
 dst = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n8.8.8.8","out":"ARP: 192.168.1.1"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.40","out":"ARP: 192.168.1.40"},{"in":"10.0.5.20/16\n10.0.0.1\n10.0.200.7","out":"ARP: 10.0.200.7","nom":"/16 — bitta tarmoq"},{"in":"172.16.1.130/25\n172.16.1.129\n172.16.1.20","out":"ARP: 172.16.1.129","nom":"/25 — boshqa yarmi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n8.8.8.8","out":"ARP: 192.168.1.1"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.40","out":"ARP: 192.168.1.40"},{"in":"10.0.5.20/16\n10.0.0.1\n10.0.200.7","out":"ARP: 10.0.200.7","nom":"/16 — одна сеть"},{"in":"172.16.1.130/25\n172.16.1.129\n172.16.1.20","out":"ARP: 172.16.1.129","nom":"/25 — другая половина"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 iface = ipaddress.ip_interface(input())
@@ -1063,7 +1063,7 @@ for _ in range(n):
     q = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61","out":"c8-3a-35-08-90-01\nARP so‘rovi kerak\nARP so‘rovi kerak","nom":"aynan 60 s da eskiradi"},{"in":"120\n5\nadd 10.0.0.1 aa-aa-aa-aa-aa-01 0\nadd 10.0.0.1 aa-aa-aa-aa-aa-02 100\nget 10.0.0.1 150\nget 10.0.0.1 219\nget 10.0.0.1 220","out":"aa-aa-aa-aa-aa-02\naa-aa-aa-aa-aa-02\nARP so‘rovi kerak","nom":"yangilangan yozuv"}]</script>
+  <script type="application/json" class="testlar">[{"in":"60\n4\nadd 192.168.1.1 c8-3a-35-08-90-01 0\nget 192.168.1.1 30\nget 192.168.1.1 60\nget 192.168.1.40 61","out":"c8-3a-35-08-90-01\nARP so‘rovi kerak\nARP so‘rovi kerak","nom":"устаревает ровно в 60 с"},{"in":"120\n5\nadd 10.0.0.1 aa-aa-aa-aa-aa-01 0\nadd 10.0.0.1 aa-aa-aa-aa-aa-02 100\nget 10.0.0.1 150\nget 10.0.0.1 219\nget 10.0.0.1 220","out":"aa-aa-aa-aa-aa-02\naa-aa-aa-aa-aa-02\nARP so‘rovi kerak","nom":"обновлённая запись"}]</script>
   <script type="text/plain" class="yechim">
 umr = int(input())
 n = int(input())
@@ -1088,7 +1088,7 @@ for _ in range(n):
 n = int(input())
 # MAC -> IP lar ro‘yxati lug‘ati tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\n192.168.1.1 00-0c-29-66-d1-e2 dynamic\n192.168.1.30 00-0c-29-66-d1-e2 dynamic\n192.168.1.40 00-1b-a9-4c-21-77 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static","out":"Shubhali: 00-0c-29-66-d1-e2 (192.168.1.1, 192.168.1.30)"},{"in":"4\n192.168.1.1 c8-3a-35-08-90-01 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static\n255.255.255.255 ff-ff-ff-ff-ff-ff static\n224.0.0.22 01-00-5e-00-00-16 static","out":"Toza","nom":"broadcast takrori — normal"},{"in":"5\n10.0.0.1 aa-00-00-00-00-01 dynamic\n10.0.0.2 bb-00-00-00-00-02 dynamic\n10.0.0.3 aa-00-00-00-00-01 dynamic\n10.0.0.4 bb-00-00-00-00-02 dynamic\n10.0.0.5 aa-00-00-00-00-01 dynamic","out":"Shubhali: aa-00-00-00-00-01 (10.0.0.1, 10.0.0.3, 10.0.0.5)\nShubhali: bb-00-00-00-00-02 (10.0.0.2, 10.0.0.4)","nom":"ikki shubhali MAC"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\n192.168.1.1 00-0c-29-66-d1-e2 dynamic\n192.168.1.30 00-0c-29-66-d1-e2 dynamic\n192.168.1.40 00-1b-a9-4c-21-77 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static","out":"Shubhali: 00-0c-29-66-d1-e2 (192.168.1.1, 192.168.1.30)"},{"in":"4\n192.168.1.1 c8-3a-35-08-90-01 dynamic\n192.168.1.255 ff-ff-ff-ff-ff-ff static\n255.255.255.255 ff-ff-ff-ff-ff-ff static\n224.0.0.22 01-00-5e-00-00-16 static","out":"Toza","nom":"повтор broadcast — норма"},{"in":"5\n10.0.0.1 aa-00-00-00-00-01 dynamic\n10.0.0.2 bb-00-00-00-00-02 dynamic\n10.0.0.3 aa-00-00-00-00-01 dynamic\n10.0.0.4 bb-00-00-00-00-02 dynamic\n10.0.0.5 aa-00-00-00-00-01 dynamic","out":"Shubhali: aa-00-00-00-00-01 (10.0.0.1, 10.0.0.3, 10.0.0.5)\nShubhali: bb-00-00-00-00-02 (10.0.0.2, 10.0.0.4)","nom":"два подозрительных MAC"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 jadval = {}
@@ -1152,7 +1152,7 @@ if not topildi:
    {"q":"Какому типу ICMP соответствует «Destination host unreachable»?","o":["Type 3","Type 11","Type 0","Type 5"],"a":0,"e":"Type 3 — Destination Unreachable, code 1 — хост."},
    {"q":"Какова основная задача ARP?","o":["Найти в локальной сети MAC-адрес, соответствующий IPv4-адресу","Преобразовать доменное имя в IP","Автоматически раздавать IP-адреса","Определять путь пакета"],"a":0,"e":"Домен — DNS, автоматический IP — DHCP, путь — tracert/маршрутизация."},
    {"q":"Каков MAC-адрес назначения кадра ARP Request?","o":["FF-FF-FF-FF-FF-FF","00-00-00-00-00-00","MAC-адрес шлюза","01-00-5E-00-00-01"],"a":0,"e":"Запрос — broadcast, ко всем устройствам сегмента."},
-   {"q":"Компьютер 192.168.1.10/24 отправляет ping на 8.8.8.8, кэш пуст. MAC-адрес кого запрашивается с помощью ARP?","o":["Шлюза по умолчанию (192.168.1.1)","Для 8.8.8.8","DNS serverning","Ничей — ARP не нужен"],"a":0,"e":"Пакет на удалённый адрес идёт через шлюз."},
+   {"q":"Компьютер 192.168.1.10/24 отправляет ping на 8.8.8.8, кэш пуст. MAC-адрес кого запрашивается с помощью ARP?","o":["Шлюза по умолчанию (192.168.1.1)","Для 8.8.8.8","DNS-сервера","Ничей — ARP не нужен"],"a":0,"e":"Пакет на удалённый адрес идёт через шлюз."},
    {"q":"Какая команда показывает ARP-кэш в Windows?","o":["arp -a","ipconfig /arp","netstat -arp","route print"],"a":0,"e":"<code>arp -a</code> показывает кэш всех интерфейсов."},
    {"q":"В чём суть атаки ARP-спуфинга?","o":["Привязка своего MAC-адреса к IP другого устройства с помощью поддельного ARP-ответа","Заполнение канала запросами ping","Изменение записей DNS","Исчерпание пула DHCP"],"a":0,"e":"В результате трафик проходит через злоумышленника (MITM)."},
    {"q":"Что выполняет функцию ARP в сетях IPv6?","o":["Neighbor Discovery на основе ICMPv6","ARPv6","DHCPv6","RARP"],"a":0,"e":"В IPv6 отдельного ARP нет — используется NDP (Neighbor Discovery Protocol)."}]
@@ -1528,7 +1528,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

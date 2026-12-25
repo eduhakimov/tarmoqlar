@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "TCP与UDP协议之间的区别", "lead": "在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。", "duration": "2 个学时（80 分钟）", "goals": ["解释传输层的任务（进程间传递、端口、多路复用）", "用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程", "解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口", "比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处", "解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算", "为给定的应用有理有据地选择 TCP 或 UDP"], "plan": ["TCP 和 UDP 传输协议的工作机制与主要特点", "按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "net", "title": "TCP与UDP协议之间的区别", "lead": "在 Payme 里转账时，一个字节都不能丢；而在 PUBG 里，晚了 50 毫秒的开枪消息则完全没有用。针对这两种不同的需求，传输层有两个协议：<b>TCP</b>——严谨可靠，<b>UDP</b>——轻便快速。今天你将在模拟器中看到“三次握手”、滑动窗口以及丢失数据包的命运。", "duration": "2课时（80分钟）", "goals": ["解释传输层的任务（进程间传递、端口、多路复用）", "用 seq/ack 序号描述 TCP 连接的建立（三次握手）和关闭过程", "解释保证 TCP 可靠性的机制——确认、重传、排序、滑动窗口", "比较 TCP 与 UDP 的首部，并解释 UDP 的简单性有什么用处", "解释流量控制和拥塞控制的思想（rwnd、cwnd、慢启动），并做简单计算", "为给定的应用有理有据地选择 TCP 或 UDP"], "plan": ["TCP 和 UDP 传输协议的工作机制与主要特点", "按可靠性、连接管理、速度、控制和应用领域比较 TCP 与 UDP 协议"], "file": "12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -671,8 +671,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"传输层","d":"把数据从一台计算机上的<b>进程</b>（应用程序）传递到另一台计算机上的进程。主要协议是 TCP 和 UDP。"},
-   {"t":"TCP (Transmission Control Protocol)","d":"面向连接、可靠、保持顺序的字节流协议。"},
-   {"t":"UDP (User Datagram Protocol)","d":"无连接、不保证可靠、首部极小（8 字节）的数据报协议。"},
+   {"t":"传输控制协议（TCP，Transmission Control Protocol）","d":"面向连接、可靠、保持顺序的字节流协议。"},
+   {"t":"用户数据报协议（UDP，User Datagram Protocol）","d":"无连接、不保证可靠、首部极小（8 字节）的数据报协议。"},
    {"t":"段 / 数据报","d":"TCP 的数据单位是段，UDP 的是数据报。两者都被封装在 IP 数据包内。"},
    {"t":"三次握手 (3-way handshake)","d":"建立 TCP 连接：SYN → SYN-ACK → ACK。"},
    {"t":"序号 (seq)","d":"段中第一个字节在字节流中的编号。初始值（ISN）是随机选取的。"},
@@ -761,7 +761,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       s.push({d:1,l:'SYN  seq='+x,c:'SYN-SENT',sv:'LISTEN',t:'客户端请求连接：SYN 标志，随机 ISN = '+x+'。状态：SYN-SENT。'});
       if(loss){
         s.push({d:-1,l:'SYN-ACK  seq='+y+' ack='+(x+1),c:'SYN-SENT',sv:'SYN-RCVD',lost:1,t:'服务器回复了，但 SYN-ACK 在途中丢失了 ✗。客户端什么也没收到。'});
-        s.push({d:1,l:'SYN  seq='+x+'（重传）',c:'SYN-SENT',sv:'SYN-RCVD',t:'客户端计时器超时（通常约 1 秒）——SYN 被重新发送。延迟就是 TCP 可靠性的“代价”。'});
+        s.push({d:1,l:'SYN  seq='+x+' （重传）',c:'SYN-SENT',sv:'SYN-RCVD',t:'客户端计时器超时（通常约 1 秒）——SYN 被重新发送。延迟就是 TCP 可靠性的“代价”。'});
       }
       s.push({d:-1,l:'SYN-ACK  seq='+y+' ack='+(x+1),c:'ESTABLISHED',sv:'SYN-RCVD',t:'服务器：“收到你的请求了（ack = '+(x+1)+'），我的 ISN = '+y+'”。SYN 像一个字节一样“占用”1 个序号。'});
       s.push({d:1,l:'ACK  seq='+(x+1)+' ack='+(y+1),c:'ESTABLISHED',sv:'ESTABLISHED',t:'客户端确认了。连接已建立——双方都处于 ESTABLISHED 状态。一共 3 条消息：三次握手 (3-way handshake)。'});
@@ -806,7 +806,7 @@ uzunliklar = [int(x) for x in input().split()]
 seq = isn + 1
 # har segment uchun qatorni chiqaring va seq ni yangilang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100 200 50","out":"Segment 1: seq=1001 len=100 -> ACK=1101\nSegment 2: seq=1101 len=200 -> ACK=1301\nSegment 3: seq=1301 len=50 -> ACK=1351"},{"in":"0\n1460 1460","out":"Segment 1: seq=1 len=1460 -> ACK=1461\nSegment 2: seq=1461 len=1460 -> ACK=2921","nom":"ISN=0, to‘liq segmentlar"},{"in":"4294967000\n100","out":"Segment 1: seq=4294967001 len=100 -> ACK=4294967101","nom":"katta ISN"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100 200 50","out":"Segment 1: seq=1001 len=100 -> ACK=1101\nSegment 2: seq=1101 len=200 -> ACK=1301\nSegment 3: seq=1301 len=50 -> ACK=1351"},{"in":"0\n1460 1460","out":"Segment 1: seq=1 len=1460 -> ACK=1461\nSegment 2: seq=1461 len=1460 -> ACK=2921","nom":"ISN=0，完整报文段"},{"in":"4294967000\n100","out":"Segment 1: seq=4294967001 len=100 -> ACK=4294967101","nom":"大 ISN"}]</script>
   <script type="text/plain" class="yechim">
 isn = int(input())
 uzunliklar = [int(x) for x in input().split()]
@@ -899,7 +899,7 @@ for _ in range(n):
     segmentlar.append((int(s), matn))
 # UDP va TCP natijasini chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n7 _qalay\n1 Salom\n13 ?\n6 ,","out":"UDP: _qalaySalom?,\nTCP: Salom,_qalay?"},{"in":"3\n1 Ali\n4 _va\n7 _Vali","out":"UDP: Ali_va_Vali\nTCP: Ali_va_Vali","nom":"tartib buzilmagan"},{"in":"5\n50 E\n10 A\n40 D\n20 B\n30 C","out":"UDP: EADBC\nTCP: ABCDE"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n7 _qalay\n1 Salom\n13 ?\n6 ,","out":"UDP: _qalaySalom?,\nTCP: Salom,_qalay?"},{"in":"3\n1 Ali\n4 _va\n7 _Vali","out":"UDP: Ali_va_Vali\nTCP: Ali_va_Vali","nom":"顺序未被打乱"},{"in":"5\n50 E\n10 A\n40 D\n20 B\n30 C","out":"UDP: EADBC\nTCP: ABCDE"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 segmentlar = []
@@ -945,7 +945,7 @@ yoqolgan = [] if qator == ["-"] else [int(x) for x in qator]
 # UDP: har paket bir marta yuboriladi; yo‘qolganlar (har xil raqamlar) yetmaydi
 # TCP: har yo‘qotish — bitta qo‘shimcha yuborish
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n3 7 7","out":"UDP: yetdi 8/10, yuborildi 10\nTCP: yetdi 10/10, yuborildi 13"},{"in":"5\n-","out":"UDP: yetdi 5/5, yuborildi 5\nTCP: yetdi 5/5, yuborildi 5","nom":"yo‘qotishsiz"},{"in":"4\n1 2 3 4 4 4","out":"UDP: yetdi 0/4, yuborildi 4\nTCP: yetdi 4/4, yuborildi 10","nom":"juda yomon kanal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n3 7 7","out":"UDP: yetdi 8/10, yuborildi 10\nTCP: yetdi 10/10, yuborildi 13"},{"in":"5\n-","out":"UDP: yetdi 5/5, yuborildi 5\nTCP: yetdi 5/5, yuborildi 5","nom":"无丢包"},{"in":"4\n1 2 3 4 4 4","out":"UDP: yetdi 0/4, yuborildi 4\nTCP: yetdi 4/4, yuborildi 10","nom":"很差的链路"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 qator = input().split()
@@ -962,7 +962,7 @@ oyna = int(input())
 rtt_ms = float(input())
 fayl_mb = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"65535\n100\n100","out":"Tezlik: 5.24 Mbit/s\nVaqt: 152.6 s","nom":"Andijon–Yevropa, oyna 64 KB"},{"in":"65535\n10\n100","out":"Tezlik: 52.43 Mbit/s\nVaqt: 15.3 s","nom":"Toshkent ichida"},{"in":"1048576\n100\n100","out":"Tezlik: 83.89 Mbit/s\nVaqt: 9.5 s","nom":"window scaling bilan 1 MB oyna"}]</script>
+  <script type="application/json" class="testlar">[{"in":"65535\n100\n100","out":"Tezlik: 5.24 Mbit/s\nVaqt: 152.6 s","nom":"安集延–欧洲，窗口 64 KB"},{"in":"65535\n10\n100","out":"Tezlik: 52.43 Mbit/s\nVaqt: 15.3 s","nom":"塔什干市内"},{"in":"1048576\n100\n100","out":"Tezlik: 83.89 Mbit/s\nVaqt: 9.5 s","nom":"启用窗口缩放的 1 MB 窗口"}]</script>
   <script type="text/plain" class="yechim">
 oyna = int(input())
 rtt_ms = float(input())
@@ -988,7 +988,7 @@ for i in range(1, k + 1):
     print(f"RTT {i}: cwnd={cwnd}")
     # cwnd ni yangilang
   </script>
-  <script type="application/json" class="testlar">[{"in":"16\n8","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=16\nRTT 6: cwnd=17\nRTT 7: cwnd=18\nRTT 8: cwnd=19"},{"in":"10\n6","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=10\nRTT 6: cwnd=11","nom":"ssthresh 2 ning darajasi emas"},{"in":"1\n3","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=3","nom":"darhol AIMD"}]</script>
+  <script type="application/json" class="testlar">[{"in":"16\n8","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=16\nRTT 6: cwnd=17\nRTT 7: cwnd=18\nRTT 8: cwnd=19"},{"in":"10\n6","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=10\nRTT 6: cwnd=11","nom":"ssthresh 不是 2 的幂"},{"in":"1\n3","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=3","nom":"直接进入 AIMD"}]</script>
   <script type="text/plain" class="yechim">
 ssthresh = int(input())
 k = int(input())
@@ -1085,7 +1085,7 @@ for L in uz:
    {"q":"流量控制 (flow control) 的目的是什么？","o":["避免撑满接收方的缓冲区","避免使路由器过载","对数据包加密","分配端口"],"a":0,"e":"通过 rwnd；对网络而言则是拥塞控制。"},
    {"q":"在 Go-Back-N 中，如果丢失一个段，会发生什么？","o":["丢失的段及窗口中其后的段都会被重发","只重发丢失的那个","连接被断开","什么也不会发生——丢失被忽略"],"a":0,"e":"因为接收方会丢弃乱序到达的段。"},
    {"q":"窗口为 65 535 字节，RTT 为 100 毫秒。TCP 的最高速度大约是多少？","o":["≈ 5.2 Mbit/s","≈ 65 Mbit/s","≈ 0.65 Mbit/s","≈ 524 Mbit/s"],"a":0,"e":"65535·8 / 0.1 ≈ 5.24·10<sup>6</sup> bit/s。"},
-   {"q":"为什么网络游戏更喜欢 UDP？","o":["低延迟比重发过时数据更重要","UDP shifrlangan","UDP 总是能送达","游戏中禁止使用 TCP"],"a":0,"e":"在实时应用中，延迟是主要标准。"}]
+   {"q":"为什么网络游戏更喜欢 UDP？","o":["低延迟比重发过时数据更重要","UDP 是加密的","UDP 总是能送达","游戏中禁止使用 TCP"],"a":0,"e":"在实时应用中，延迟是主要标准。"}]
   </script></div>
 </section>
 
@@ -1324,7 +1324,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1338,7 +1338,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1470,7 +1470,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "默认网关的概念", "lead": "在实践课 5–6 中，你填写过“Default Gateway”一行，并通过 DHCP 获取过它。今天我们来看这一行的<b>内部机制</b>：计算机如何决定是把数据包直接发给邻居，还是交给网关；为什么<b>沿途 MAC 地址会变而 IP 不变</b>；以及网关出错时 Windows 会怎样“说话”。你将在 Cisco 控制台中亲自修复路由器。", "duration": "2 个学时（80 分钟）", "goals": ["说明默认网关的概念及其在局域网中的作用", "通过对 IP 和掩码按位 AND，判断地址是本地还是远程", "说明数据包经过网关时，以太网帧（MAC）和 IP 头部如何变化", "在 route print、arp -a、tracert 以及 Cisco show ip route 的输出中找到网关", "根据表现诊断网关缺失、网关位于另一个网络，或路由器接口关闭的情况", "用 Python 的 ipaddress 模拟“本地/远程”判断以及按最长前缀选择路由"], "plan": ["默认网关的概念"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "默认网关的概念", "lead": "在实践课 5–6 中，你填写过“Default Gateway”一行，并通过 DHCP 获取过它。今天我们来看这一行的<b>内部机制</b>：计算机如何决定是把数据包直接发给邻居，还是交给网关；为什么<b>沿途 MAC 地址会变而 IP 不变</b>；以及网关出错时 Windows 会怎样“说话”。你将在 Cisco 控制台中亲自修复路由器。", "duration": "2课时（80分钟）", "goals": ["说明默认网关的概念及其在局域网中的作用", "通过对 IP 和掩码按位 AND，判断地址是本地还是远程", "说明数据包经过网关时，以太网帧（MAC）和 IP 头部如何变化", "在 route print、arp -a、tracert 以及 Cisco show ip route 的输出中找到网关", "根据表现诊断网关缺失、网关位于另一个网络，或路由器接口关闭的情况", "用 Python 的 ipaddress 模拟“本地/远程”判断以及按最长前缀选择路由"], "plan": ["默认网关的概念"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -674,7 +674,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"按位与","d":"两个位都是 1 时结果为 1，否则为 0。<code>IP AND niqob</code> = 网络地址。"},
    {"t":"ARP","d":"Address Resolution Protocol：“谁拥有 IP X？请告诉我你的 MAC 地址。”本地投递需要 MAC（详见讲座 13）。"},
    {"t":"默认路由（0.0.0.0/0）","d":"“其他所有地方”的路由。在计算机上它指向网关，在路由器上指向运营商。在 Cisco 中：Gateway of last resort。"},
-   {"t":"TTL (Time To Live)","d":"IP 头部中的计数器：每经过一台路由器减 1，减到 0 时数据包被丢弃。tracert 就利用了这一点。"},
+   {"t":"生存时间（TTL，Time To Live）","d":"IP 头部中的计数器：每经过一台路由器减 1，减到 0 时数据包被丢弃。tracert 就利用了这一点。"},
    {"t":"跳（hop）","d":"数据包经过一台路由器。tracert 把每一跳显示在单独一行；第 1 行是你的网关。"},
    {"t":"接口（interface）","d":"路由器的每个端口连接到一个独立的网络，并拥有自己的 IP 地址。网关就是面向你的那个接口的地址。"}
   ]
@@ -976,10 +976,10 @@ Trace complete.</pre></div><p>第 1 跳是网关（R1）。第 3 行的 <code>*<
 
   <h3>测试用例：先预测，再在模拟器中验证</h3>
   <div class="w-trials" data-title="预测结果"><script type="application/json">
-  [{"t":"掩码变成了 /16","task":"<p>在实验 1 中选择“掩码错误：255.255.0.0”的情形，修复 R1 G0/1 之后，向 PC-C（192.168.2.20）发送。</p>","predict":{"q":"会发生什么？","o":["Yetkaziladi","Destination host unreachable —— 计算机认为 PC-C 是本地的","General failure","Request timed out"],"a":1},"result":"<i>Reply from 192.168.1.10: Destination host unreachable.</i>","why":"使用 /16 时，192.168.1.10 和 192.168.2.20 都落在 192.168.0.0 网络中。计算机绕过网关，直接向 PC-C 发送 ARP——没有回应，因为 PC-C 位于另一个网段。","more":"与此同时，8.8.8.8 却能通！掩码错误会带来奇怪的表现，比如“有些网站能打开，有些不能”。"},
+  [{"t":"掩码变成了 /16","task":"<p>在实验 1 中选择“掩码错误：255.255.0.0”的情形，修复 R1 G0/1 之后，向 PC-C（192.168.2.20）发送。</p>","predict":{"q":"会发生什么？","o":["会送达","Destination host unreachable —— 计算机认为 PC-C 是本地的","General failure","Request timed out"],"a":1},"result":"<i>Reply from 192.168.1.10: Destination host unreachable.</i>","why":"使用 /16 时，192.168.1.10 和 192.168.2.20 都落在 192.168.0.0 网络中。计算机绕过网关，直接向 PC-C 发送 ARP——没有回应，因为 PC-C 位于另一个网段。","more":"与此同时，8.8.8.8 却能通！掩码错误会带来奇怪的表现，比如“有些网站能打开，有些不能”。"},
    {"t":"网关是邻近的计算机","task":"<p>在“网关 = PC-B”的情形下向 8.8.8.8 发送。</p>","predict":{"q":"Windows 会怎么说？","o":["Request timed out","General failure","Destination host unreachable","Reply from 8.8.8.8"],"a":0},"result":"<i>Request timed out.</i>","why":"PC-B 应答了 ARP（它是活着的），帧发往了它，但 PC-B 不是路由器，会把数据包丢弃。没有任何应答。","more":"这三条错误信息分别代表不同的原因：General failure —— 根本无法发送；unreachable —— ARP 无应答，或路由器说“没有路由”；timed out —— 数据包已发出，但没有收到应答。"},
    {"t":"从路由器发出的第一个 ping","task":"<p>在 R1 控制台中配置完 G0/1 后，执行两次 <code>ping 192.168.2.20</code>。</p>","predict":{"q":"第一次的结果是什么？","o":["!!!!!","..!!!","!!!!.",".!!!!"],"a":3},"result":"<code>.!!!!</code> —— 80 percent，第二次是 <code>!!!!!</code>","why":"第一个数据包在 R1 用 ARP 询问 PC-C 的 MAC 时等待并被丢弃。之后 MAC 会保存在 ARP 表中。","more":"<code>show arp</code> —— 看看是否出现了新条目。"},
-   {"t":"网关地址不匹配","task":"<p>在 R1 G0/1 上写入 <code>192.168.2.254 255.255.255.0</code>，启用它，然后从 PC-A 向 PC-C 发送。</p>","predict":{"q":"结果如何？","o":["Yetkaziladi","请求到达 PC-C，应答无法返回 —— Request timed out","General failure","R1 报错"],"a":1},"result":"<i>Request timed out.</i>","why":"R1 有通往 192.168.2.0/24 的路由 —— 请求能到达。但 PC-C 想把应答发给自己的网关 192.168.2.1，而这个地址并不存在。","more":"网关是双方的约定：计算机上的设置与路由器接口上的地址必须完全一致。"}]
+   {"t":"网关地址不匹配","task":"<p>在 R1 G0/1 上写入 <code>192.168.2.254 255.255.255.0</code>，启用它，然后从 PC-A 向 PC-C 发送。</p>","predict":{"q":"结果如何？","o":["会送达","请求到达 PC-C，应答无法返回 —— Request timed out","General failure","R1 报错"],"a":1},"result":"<i>Request timed out.</i>","why":"R1 有通往 192.168.2.0/24 的路由 —— 请求能到达。但 PC-C 想把应答发给自己的网关 192.168.2.1，而这个地址并不存在。","more":"网关是双方的约定：计算机上的设置与路由器接口上的地址必须完全一致。"}]
   </script></div>
 </section>
 
@@ -994,7 +994,7 @@ i = ipaddress.ip_interface(input())
 gw = input()
 dst = ipaddress.ip_address(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n8.8.8.8","out":"Shlyuz orqali -> ARP: 192.168.1.1"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.11","out":"Lokal -> ARP: 192.168.1.11"},{"in":"192.168.1.10/16\n192.168.1.1\n192.168.2.20","out":"Lokal -> ARP: 192.168.2.20","nom":"/16 — lokal deb o‘ylaydi"},{"in":"10.5.17.200/27\n10.5.17.193\n10.5.17.230","out":"Shlyuz orqali -> ARP: 10.5.17.193","nom":"/27 — qo‘shni subnet"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n8.8.8.8","out":"Shlyuz orqali -> ARP: 192.168.1.1"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.11","out":"Lokal -> ARP: 192.168.1.11"},{"in":"192.168.1.10/16\n192.168.1.1\n192.168.2.20","out":"Lokal -> ARP: 192.168.2.20","nom":"/16——误认为是本地"},{"in":"10.5.17.200/27\n10.5.17.193\n10.5.17.230","out":"Shlyuz orqali -> ARP: 10.5.17.193","nom":"/27——相邻子网"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 i = ipaddress.ip_interface(input())
@@ -1037,7 +1037,7 @@ togri = ipaddress.ip_network(f"{ip}/{input()}", strict=False)
 xato = ipaddress.ip_network(f"{ip}/{input()}", strict=False)
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10\n24\n16\n3\n192.168.1.11\n192.168.2.20\n8.8.8.8","out":"192.168.1.11: to‘g‘ri (lokal)\n192.168.2.20: XATO — lokal deb o‘ylaydi\n8.8.8.8: to‘g‘ri (shlyuz)"},{"in":"10.0.4.20\n22\n24\n3\n10.0.5.7\n10.0.4.99\n10.0.8.1","out":"10.0.5.7: XATO — shlyuzga yuboradi\n10.0.4.99: to‘g‘ri (lokal)\n10.0.8.1: to‘g‘ri (shlyuz)","nom":"niqob juda tor"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10\n24\n16\n3\n192.168.1.11\n192.168.2.20\n8.8.8.8","out":"192.168.1.11: to‘g‘ri (lokal)\n192.168.2.20: XATO — lokal deb o‘ylaydi\n8.8.8.8: to‘g‘ri (shlyuz)"},{"in":"10.0.4.20\n22\n24\n3\n10.0.5.7\n10.0.4.99\n10.0.8.1","out":"10.0.5.7: XATO — shlyuzga yuboradi\n10.0.4.99: to‘g‘ri (lokal)\n10.0.8.1: to‘g‘ri (shlyuz)","nom":"掩码范围过小"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = input()
@@ -1063,7 +1063,7 @@ gw = input()
 k = int(input())
 arp = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n2\n192.168.1.1 00-1a-2b-3c-00-01\n192.168.1.11 00-50-56-a1-00-11\n8.8.8.8","out":"Kadr: dst MAC = 00-1a-2b-3c-00-01, dst IP = 8.8.8.8"},{"in":"192.168.1.10/24\n192.168.1.1\n2\n192.168.1.1 00-1a-2b-3c-00-01\n192.168.1.11 00-50-56-a1-00-11\n192.168.1.11","out":"Kadr: dst MAC = 00-50-56-a1-00-11, dst IP = 192.168.1.11"},{"in":"192.168.1.10/24\n192.168.1.1\n1\n192.168.1.11 00-50-56-a1-00-11\n93.184.216.34","out":"ARP so‘rov: kim 192.168.1.1?","nom":"shlyuz MAC’i hali noma’lum"},{"in":"192.168.1.10/24\n192.168.1.1\n1\n192.168.1.1 00-1a-2b-3c-00-01\n192.168.1.50","out":"ARP so‘rov: kim 192.168.1.50?"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n2\n192.168.1.1 00-1a-2b-3c-00-01\n192.168.1.11 00-50-56-a1-00-11\n8.8.8.8","out":"Kadr: dst MAC = 00-1a-2b-3c-00-01, dst IP = 8.8.8.8"},{"in":"192.168.1.10/24\n192.168.1.1\n2\n192.168.1.1 00-1a-2b-3c-00-01\n192.168.1.11 00-50-56-a1-00-11\n192.168.1.11","out":"Kadr: dst MAC = 00-50-56-a1-00-11, dst IP = 192.168.1.11"},{"in":"192.168.1.10/24\n192.168.1.1\n1\n192.168.1.11 00-50-56-a1-00-11\n93.184.216.34","out":"ARP so‘rov: kim 192.168.1.1?","nom":"网关的 MAC 尚未知"},{"in":"192.168.1.10/24\n192.168.1.1\n1\n192.168.1.1 00-1a-2b-3c-00-01\n192.168.1.50","out":"ARP so‘rov: kim 192.168.1.50?"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 i = ipaddress.ip_interface(input())
@@ -1087,7 +1087,7 @@ import ipaddress
 n = int(input())
 jadval = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n192.168.1.0/24 on-link\n192.168.0.0/16 10.0.0.2\n0.0.0.0/0 192.168.1.1\n192.168.7.5","out":"192.168.7.5 -> 10.0.0.2 (192.168.0.0/16)"},{"in":"3\n192.168.1.0/24 on-link\n192.168.0.0/16 10.0.0.2\n0.0.0.0/0 192.168.1.1\n192.168.1.77","out":"192.168.1.77 -> on-link (192.168.1.0/24)"},{"in":"3\n192.168.1.0/24 on-link\n192.168.0.0/16 10.0.0.2\n0.0.0.0/0 192.168.1.1\n8.8.8.8","out":"8.8.8.8 -> 192.168.1.1 (0.0.0.0/0)","nom":"standart marshrut"},{"in":"2\n10.0.0.0/8 10.255.0.1\n172.16.0.0/12 10.255.0.2\n8.8.8.8","out":"Marshrut yo‘q: paket tashlanadi","nom":"shlyuzsiz jadval"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n192.168.1.0/24 on-link\n192.168.0.0/16 10.0.0.2\n0.0.0.0/0 192.168.1.1\n192.168.7.5","out":"192.168.7.5 -> 10.0.0.2 (192.168.0.0/16)"},{"in":"3\n192.168.1.0/24 on-link\n192.168.0.0/16 10.0.0.2\n0.0.0.0/0 192.168.1.1\n192.168.1.77","out":"192.168.1.77 -> on-link (192.168.1.0/24)"},{"in":"3\n192.168.1.0/24 on-link\n192.168.0.0/16 10.0.0.2\n0.0.0.0/0 192.168.1.1\n8.8.8.8","out":"8.8.8.8 -> 192.168.1.1 (0.0.0.0/0)","nom":"默认路由"},{"in":"2\n10.0.0.0/8 10.255.0.1\n172.16.0.0/12 10.255.0.2\n8.8.8.8","out":"Marshrut yo‘q: paket tashlanadi","nom":"没有网关的路由表"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1109,7 +1109,7 @@ else:
 n = int(input())
 qatorlar = [input() for _ in range(n)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n  1    <1 ms    <1 ms    <1 ms  192.168.1.1\n  2     3 ms     2 ms     3 ms  203.0.113.1\n  3     *        *        *     Request timed out.\n  4    28 ms    27 ms    29 ms  8.8.8.8","out":"Shlyuz: 192.168.1.1\nSakrashlar: 4\nJavobsiz: 3"},{"in":"2\n  1    <1 ms    <1 ms    <1 ms  10.30.4.1\n  2    15 ms    14 ms    16 ms  1.1.1.1","out":"Shlyuz: 10.30.4.1\nSakrashlar: 2\nJavobsiz: yo‘q"},{"in":"3\n  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.","out":"Shlyuz: javob yo‘q (shlyuzni tekshiring)\nSakrashlar: 3\nJavobsiz: 1, 2, 3","nom":"birinchi sakrashdan jimlik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n  1    <1 ms    <1 ms    <1 ms  192.168.1.1\n  2     3 ms     2 ms     3 ms  203.0.113.1\n  3     *        *        *     Request timed out.\n  4    28 ms    27 ms    29 ms  8.8.8.8","out":"Shlyuz: 192.168.1.1\nSakrashlar: 4\nJavobsiz: 3"},{"in":"2\n  1    <1 ms    <1 ms    <1 ms  10.30.4.1\n  2    15 ms    14 ms    16 ms  1.1.1.1","out":"Shlyuz: 10.30.4.1\nSakrashlar: 2\nJavobsiz: yo‘q"},{"in":"3\n  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.","out":"Shlyuz: javob yo‘q (shlyuzni tekshiring)\nSakrashlar: 3\nJavobsiz: 1, 2, 3","nom":"从第一跳起就无响应"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 qatorlar = [input() for _ in range(n)]
@@ -1180,7 +1180,7 @@ for q in input().split():
     pass
 dst = input()
     </script>
-    <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: paket shlyuzga topshirildi"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n192.168.1.20","out":"Qaror: lokal\nNatija: Reply from 192.168.1.20"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11\n192.168.1.99","out":"Qaror: lokal\nNatija: Destination host unreachable (ARP javobsiz)"},{"in":"192.168.1.10/24\n-\n192.168.1.1:R\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: General failure (shlyuz yo‘q)"},{"in":"192.168.1.10/24\n192.168.2.1\n192.168.1.1:R\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: General failure (shlyuz boshqa tarmoqda)"},{"in":"192.168.1.10/24\n192.168.1.254\n192.168.1.1:R 192.168.1.11\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: Destination host unreachable (shlyuz javob bermadi)"},{"in":"192.168.1.10/24\n192.168.1.11\n192.168.1.1:R 192.168.1.11\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: Request timed out (shlyuz router emas)"},{"in":"192.168.1.10/16\n192.168.1.1\n192.168.1.1:R 192.168.1.11\n192.168.2.20","out":"Qaror: lokal\nNatija: Destination host unreachable (ARP javobsiz)","nom":"niqob xatosi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: paket shlyuzga topshirildi"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11 192.168.1.20\n192.168.1.20","out":"Qaror: lokal\nNatija: Reply from 192.168.1.20"},{"in":"192.168.1.10/24\n192.168.1.1\n192.168.1.1:R 192.168.1.11\n192.168.1.99","out":"Qaror: lokal\nNatija: Destination host unreachable (ARP javobsiz)"},{"in":"192.168.1.10/24\n-\n192.168.1.1:R\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: General failure (shlyuz yo‘q)"},{"in":"192.168.1.10/24\n192.168.2.1\n192.168.1.1:R\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: General failure (shlyuz boshqa tarmoqda)"},{"in":"192.168.1.10/24\n192.168.1.254\n192.168.1.1:R 192.168.1.11\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: Destination host unreachable (shlyuz javob bermadi)"},{"in":"192.168.1.10/24\n192.168.1.11\n192.168.1.1:R 192.168.1.11\n8.8.8.8","out":"Qaror: shlyuz orqali\nNatija: Request timed out (shlyuz router emas)"},{"in":"192.168.1.10/16\n192.168.1.1\n192.168.1.1:R 192.168.1.11\n192.168.2.20","out":"Qaror: lokal\nNatija: Destination host unreachable (ARP javobsiz)","nom":"掩码错误"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 i = ipaddress.ip_interface(input())
@@ -1450,7 +1450,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1464,7 +1464,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1596,7 +1596,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

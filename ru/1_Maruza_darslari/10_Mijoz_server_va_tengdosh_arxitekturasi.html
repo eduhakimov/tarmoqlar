@@ -671,14 +671,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Клиент (client)","d":"Программа или устройство, которое <b>запрашивает</b> услугу: браузер, приложение Telegram, банковское приложение. Общение всегда начинает клиент."},
-   {"t":"Server","d":"Программа (и компьютер, на котором она работает), которая <b>ожидает запросы и отвечает на них</b>. Всегда включена, адрес (IP/домен) постоянный."},
+   {"t":"Сервер","d":"Программа (и компьютер, на котором она работает), которая <b>ожидает запросы и отвечает на них</b>. Всегда включена, адрес (IP/домен) постоянный."},
    {"t":"Запрос–ответ (request–response)","d":"Клиент отправляет запрос, сервер обрабатывает его и возвращает ответ. По этой модели работают HTTP, DNS, SMTP."},
    {"t":"Пир (peer)","d":"Равноправный участник P2P-сети: одновременно выполняет роль и клиента, и сервера."},
    {"t":"P2P (Peer-to-Peer)","d":"Архитектура, в которой пиры обмениваются ресурсами напрямую, без центрального сервера (или с минимальной помощью сервера)."},
-   {"t":"Socket","d":"«Дверь» сетевого общения: пара IP-адрес + порт. Например, <code>93.184.216.34:443</code>."},
+   {"t":"Сокет (Socket)","d":"«Дверь» сетевого общения: пара IP-адрес + порт. Например, <code>93.184.216.34:443</code>."},
    {"t":"Порт","d":"16-битное число (0–65535), различающее разные службы на одном компьютере: HTTP — 80, HTTPS — 443, DNS — 53."},
    {"t":"Масштабируемость (scalability)","d":"Способность системы работать без потери качества при росте числа пользователей."},
-   {"t":"Tracker","d":"Вспомогательный сервер в BitTorrent, который знает, у какого пира какой файл. Сам файл он не раздаёт."},
+   {"t":"Трекер (Tracker)","d":"Вспомогательный сервер в BitTorrent, который знает, у какого пира какой файл. Сам файл он не раздаёт."},
    {"t":"Сидер / Личер (Seeder / Leecher)","d":"Сидер — пир, у которого есть полная копия файла и который только раздаёт; личер — пир, который ещё скачивает (но раздаёт уже полученные фрагменты)."}
   ]
   </script></div>
@@ -843,7 +843,7 @@ while True:
       var h='<div class="m10-row m10-srv"><span>SRV</span>'; for(var k=0;k<K;k++) h+='<span class="m10-c"></span>'; h+='<span>8/8</span></div>';
       for(var i=0;i<N;i++){
         var c=0; h+='<div class="m10-row"><span>'+(rejim==='cs'?'M':'T')+(i+1)+'</span>';
-        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' yangi':(v?' on':''))+'"></span>'; }
+        for(var k=0;k<K;k++){ var v=has[i][k]; if(v) c++; h+='<span class="m10-c'+(v===2?' новых':(v?' on':''))+'"></span>'; }
         h+='<span>'+c+'/8</span></div>';
       }
       grid.innerHTML=h; w.querySelector('.m10-t').textContent=t;
@@ -967,7 +967,7 @@ while True:
       g+='<text x="'+(W-R-4)+'" y="'+(T+12)+'" text-anchor="end" font-size="12" fill="#E11D48" font-weight="700">— Клиент-сервер</text><text x="'+(W-R-4)+'" y="'+(T+28)+'" text-anchor="end" font-size="12" fill="#0284C7" font-weight="700">— P2P</text>';
       w.querySelector('.m10-svg').innerHTML=g;
       var c=cs(Nn), p=p2p(Nn);
-      w.querySelector('.m10-out').textContent='N = '+Nn+':  D_cs = '+fmt(c)+'   D_P2P = '+fmt(p)+'   → P2P быстрее в '+(c/p).toFixed(1)+' раз'+(u===0?'\nВнимание: u = 0: пиры ничего не отдают — P2P превратился в «клиент-сервер»!':'');
+      w.querySelector('.m10-out').textContent='N = '+Nn+':  D_cs = '+fmt(c)+'   D_P2P = '+fmt(p)+'   → P2P '+(c/p).toFixed(1)+' раз(а) быстрее'+(u===0?'\nВнимание: u = 0: пиры ничего не отдают — P2P превратился в «клиент-сервер»!':'');
     }
     w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
   })();
@@ -983,7 +983,7 @@ u = float(input())
 N = int(input())
 # D_cs va D_p2p ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"kafedra videosi, 30 talaba"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 talaba — farq yo‘q"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0: P2P ham sekin"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100\n100\n10\n30","out":"Mijoz-server: 2400.0 s\nP2P: 600.0 s","nom":"видео кафедры, 30 студентов"},{"in":"1000\n100\n100\n10\n1","out":"Mijoz-server: 80.0 s\nP2P: 80.0 s","nom":"1 студент — разницы нет"},{"in":"500\n50\n20\n0\n10","out":"Mijoz-server: 800.0 s\nP2P: 800.0 s","nom":"u = 0: P2P тоже медленный"},{"in":"2000\n200\n50\n5\n100","out":"Mijoz-server: 8000.0 s\nP2P: 2285.7 s","nom":"100 студентов"}]</script>
   <script type="text/plain" class="yechim">
 F = float(input()) * 8      # MB -> Mbit
 us = float(input())
@@ -1031,7 +1031,7 @@ for _ in range(P):
     qator = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"4-bo‘lak hech kimda yo‘q — e’tiborsiz"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"teng holat — kichigi"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"hamma joyda teng"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"bo‘sh tengdosh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5 3\n1 2 3\n2 3 5\n1 2 5","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"4-го фрагмента нет ни у кого — игнорировать"},{"in":"4 3\n1 2 3 4\n1 2 3\n2 4","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"равенство — меньший"},{"in":"3 2\n1 2 3\n1 2 3","out":"Nodir bo‘lak: 1 (2 ta tengdoshda)","nom":"везде поровну"},{"in":"6 4\n1 2\n2 3\n-\n2 3 4 5 6","out":"Nodir bo‘lak: 1 (1 ta tengdoshda)","nom":"пустой пир"}]</script>
   <script type="text/plain" class="yechim">
 K, P = map(int, input().split())
 sanoq = [0] * (K + 1)
@@ -1048,7 +1048,7 @@ print(f"Nodir bo‘lak: {eng} ({sanoq[eng]} ta tengdoshda)")
   </script></div>
 
   <div class="w-quiz" data-title="Выберите архитектуру"><script type="application/json">
-  [{"q":"Университет хочет построить систему онлайн-экзаменов: вопросы конфиденциальны, результаты хранятся в единой базе, каждая попытка должна записываться в журнал. Какая модель?","o":["Mijoz-server","Sof P2P","Gibrid P2P","Архитектура не имеет значения"],"a":0,"e":"Нужны центральный контроль, аутентификация и единый учёт — «клиент-сервер»."},
+  [{"q":"Университет хочет построить систему онлайн-экзаменов: вопросы конфиденциальны, результаты хранятся в единой базе, каждая попытка должна записываться в журнал. Какая модель?","o":["Клиент–сервер","Чистая P2P","Гибридная P2P","Архитектура не имеет значения"],"a":0,"e":"Нужны центральный контроль, аутентификация и единый учёт — «клиент-сервер»."},
    {"q":"Киностудия хочет за один день доставить фильм объёмом 50 ГБ миллионам людей, но канал сервера ограничен. Какой путь самый дешёвый?","o":["P2P или CDN + P2P","Один мощный сервер","FTP server","Электронная почта"],"a":0,"e":"При раздаче одного большого файла многим людям P2P «масштабируется сам» (или коммерческое решение — CDN)."},
    {"q":"Есть ли в P2P-сети «единая точка отказа»?","o":["В чистом P2P обычно нет; в гибридном такой точкой может быть центральный индексный сервер","Всегда есть — это трекер","Нет, потому что в P2P серверов вообще не бывает","Есть — это самый быстрый пир"],"a":0,"e":"В гибридном P2P, если трекер выйдет из строя, новые пиры не смогут найти друг друга (если нет DHT)."}]
   </script></div>
@@ -1077,7 +1077,7 @@ for i in range(n):
     else:
         print("404 Not found")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT ham taqiqlangan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nGET /baho\nPOST /baho\nGET /yoq","out":"200 OK | 86 ball\n405 Method Not Allowed\n404 Not Found"},{"in":"2\nGET /\nPUT /","out":"200 OK | Bosh sahifa\n405 Method Not Allowed","nom":"PUT тоже запрещён"}]</script>
   <script type="text/plain" class="yechim">
 resurslar = {"/": "Bosh sahifa", "/baho": "86 ball"}
 n = int(input())
@@ -1118,7 +1118,7 @@ for i in range(n):
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 10"><script type="application/json">
-  [{"q":"Кто начинает общение в архитектуре «клиент-сервер»?","o":["Mijoz","Server","Маршрутизатор","Оба одновременно"],"a":0,"e":"Сервер ждёт, клиент отправляет запрос."},
+  [{"q":"Кто начинает общение в архитектуре «клиент-сервер»?","o":["Клиент","Сервер","Маршрутизатор","Оба одновременно"],"a":0,"e":"Сервер ждёт, клиент отправляет запрос."},
    {"q":"Что такое сокет?","o":["Пара из IP-адреса и порта","Гнездо, в которое вставляется кабель","Операционная система сервера","Заголовок пакета"],"a":0,"e":"Например, 192.168.1.10:51834."},
    {"q":"Какой стандартный порт службы HTTPS?","o":["443","80","53","22"],"a":0,"e":"80 — HTTP, 53 — DNS, 22 — SSH."},
    {"q":"Какую функцию выполняет пир в P2P-сети?","o":["И клиента, и сервера одновременно","Только клиента","Только сервера","Только маршрутизатора"],"a":0,"e":"Пир получает и отдаёт ресурсы."},
@@ -1512,7 +1512,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。", "duration": "2 个学时（80 分钟）", "goals": ["在子网掩码和前缀（/n）两种写法之间相互转换", "对 IP 地址和掩码做 AND 运算，手工求出网络地址", "用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围", "根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数", "把网络划分为等大小的子网，并列出完整的子网表", "通过计算说明两个地址是否在同一个子网中"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "net", "title": "子网划分（Subnetting）——将网络划分为较小的网段", "lead": "大学从运营商那里得到了一个 192.168.10.0/24 网络，但教务处、机房、图书馆和访客 Wi-Fi 不能混在一起。解决办法是 <b>subnetting（子网划分）</b>：把一个大网络分成几个较小的网段。这是 <b>子网划分的第 1 次课</b>：你将学习 <b>手工</b>计算掩码、前缀、AND 运算、“魔数”和等大小的子网，然后用 Python 检验结果。在第 2 次课（实践课 4）中，这些知识将用于 VLSM、真实项目和故障排查。", "duration": "2课时（80分钟）", "goals": ["在子网掩码和前缀（/n）两种写法之间相互转换", "对 IP 地址和掩码做 AND 运算，手工求出网络地址", "用“魔数”（块大小）方法快速算出网络地址、广播地址和主机范围", "根据主机数量要求确定所需前缀，根据子网数量要求确定借用的位数", "把网络划分为等大小的子网，并列出完整的子网表", "通过计算说明两个地址是否在同一个子网中"], "plan": ["子网划分（Subnetting）——将网络划分为较小的网段"], "file": "03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -672,7 +672,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Subnetting（划分子网）","d":"通过“借用”一部分主机位，把一个 IP 网络划分为若干较小的网络（子网）。"},
    {"t":"子网掩码（subnet mask）","d":"一个 32 位数：左边是连续的 1（网络部分），右边是 0（主机部分）。例如 255.255.255.192。"},
    {"t":"前缀（/n）","d":"掩码中 1 的个数：255.255.255.192 = /26。简短方便的写法（CIDR 写法）。"},
-   {"t":"AND amali","d":"按位“与”：1 AND 1 = 1，其余都是 0。IP AND 掩码 = 网络地址。"},
+   {"t":"AND 运算","d":"按位“与”：1 AND 1 = 1，其余都是 0。IP AND 掩码 = 网络地址。"},
    {"t":"借用位（borrowed bits）","d":"为创建子网而从主机部分移到网络部分的位。s 位 → 2<sup>s</sup> 个子网。"},
    {"t":"魔数（块大小）","d":"256 − 掩码中最后一个“不完整”的八位组。/26 时：256 − 192 = 64：子网从 0、64、128、192 开始。"},
    {"t":"网络地址和广播地址","d":"子网的第一个地址（主机位全为 0）和最后一个地址（主机位全为 1）。它们不分配给主机。"},
@@ -873,7 +873,7 @@ print(".".join(str((m >> s) & 255) for s in (24, 16, 8, 0)))
   <script type="text/plain" class="kod">
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.224","out":"/27"},{"in":"255.255.0.0","out":"/16"},{"in":"255.255.248.0","out":"/21"},{"in":"255.0.255.0","out":"Noto‘g‘ri niqob","nom":"uzilgan birlar"},{"in":"255.255.255.250","out":"Noto‘g‘ri niqob"},{"in":"0.0.0.0","out":"/0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.224","out":"/27"},{"in":"255.255.0.0","out":"/16"},{"in":"255.255.248.0","out":"/21"},{"in":"255.0.255.0","out":"Noto‘g‘ri niqob","nom":"不连续的 1"},{"in":"255.255.255.250","out":"Noto‘g‘ri niqob"},{"in":"0.0.0.0","out":"/0"}]</script>
   <script type="text/plain" class="yechim">
 s = input().strip()
 b = "".join(format(int(o), "08b") for o in s.split("."))
@@ -887,7 +887,7 @@ else:
   <script type="text/plain" class="kod">
 H = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50","out":"Prefiks: /26, xostlar: 62"},{"in":"62","out":"Prefiks: /26, xostlar: 62","nom":"aynan 62"},{"in":"63","out":"Prefiks: /25, xostlar: 126","nom":"63 — sig‘maydi"},{"in":"2","out":"Prefiks: /30, xostlar: 2"},{"in":"254","out":"Prefiks: /24, xostlar: 254"},{"in":"1000","out":"Prefiks: /22, xostlar: 1022"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50","out":"Prefiks: /26, xostlar: 62"},{"in":"62","out":"Prefiks: /26, xostlar: 62","nom":"正好 62"},{"in":"63","out":"Prefiks: /25, xostlar: 126","nom":"63——装不下"},{"in":"2","out":"Prefiks: /30, xostlar: 2"},{"in":"254","out":"Prefiks: /24, xostlar: 254"},{"in":"1000","out":"Prefiks: /22, xostlar: 1022"}]</script>
   <script type="text/plain" class="yechim">
 H = int(input())
 h = 2
@@ -938,7 +938,7 @@ a = input().strip()
 b = input().strip()
 p = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.5.62\n192.168.5.65\n26","out":"Turli subnetlarda"},{"in":"192.168.5.62\n192.168.5.1\n26","out":"Bir subnetda"},{"in":"10.0.15.1\n10.0.8.200\n21","out":"Bir subnetda","nom":"3-oktetda"},{"in":"10.0.16.1\n10.0.15.255\n21","out":"Turli subnetlarda"},{"in":"172.16.0.1\n172.31.0.1\n12","out":"Bir subnetda"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.5.62\n192.168.5.65\n26","out":"Turli subnetlarda"},{"in":"192.168.5.62\n192.168.5.1\n26","out":"Bir subnetda"},{"in":"10.0.15.1\n10.0.8.200\n21","out":"Bir subnetda","nom":"在第 3 个字节段"},{"in":"10.0.16.1\n10.0.15.255\n21","out":"Turli subnetlarda"},{"in":"172.16.0.1\n172.31.0.1\n12","out":"Bir subnetda"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = input().strip()
@@ -1021,7 +1021,7 @@ import ipaddress
 net = ipaddress.ip_network(input().strip())
 H = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n50","out":"Prefiks: /26, subnetlar: 4, xost/subnet: 62\n1 192.168.10.0 192.168.10.1 192.168.10.62 192.168.10.63\n2 192.168.10.64 192.168.10.65 192.168.10.126 192.168.10.127\n3 192.168.10.128 192.168.10.129 192.168.10.190 192.168.10.191\n4 192.168.10.192 192.168.10.193 192.168.10.254 192.168.10.255"},{"in":"10.5.0.0/23\n200","out":"Prefiks: /24, subnetlar: 2, xost/subnet: 254\n1 10.5.0.0 10.5.0.1 10.5.0.254 10.5.0.255\n2 10.5.1.0 10.5.1.1 10.5.1.254 10.5.1.255"},{"in":"192.168.1.0/24\n300","out":"Sig‘maydi"},{"in":"172.16.0.0/16\n1000","out":"Prefiks: /22, subnetlar: 64, xost/subnet: 1022\n1 172.16.0.0 172.16.0.1 172.16.3.254 172.16.3.255\n2 172.16.4.0 172.16.4.1 172.16.7.254 172.16.7.255\n3 172.16.8.0 172.16.8.1 172.16.11.254 172.16.11.255\n4 172.16.12.0 172.16.12.1 172.16.15.254 172.16.15.255\n5 172.16.16.0 172.16.16.1 172.16.19.254 172.16.19.255\n6 172.16.20.0 172.16.20.1 172.16.23.254 172.16.23.255\n7 172.16.24.0 172.16.24.1 172.16.27.254 172.16.27.255\n8 172.16.28.0 172.16.28.1 172.16.31.254 172.16.31.255\n9 172.16.32.0 172.16.32.1 172.16.35.254 172.16.35.255\n10 172.16.36.0 172.16.36.1 172.16.39.254 172.16.39.255\n11 172.16.40.0 172.16.40.1 172.16.43.254 172.16.43.255\n12 172.16.44.0 172.16.44.1 172.16.47.254 172.16.47.255\n13 172.16.48.0 172.16.48.1 172.16.51.254 172.16.51.255\n14 172.16.52.0 172.16.52.1 172.16.55.254 172.16.55.255\n15 172.16.56.0 172.16.56.1 172.16.59.254 172.16.59.255\n16 172.16.60.0 172.16.60.1 172.16.63.254 172.16.63.255\n... jami 64 ta","nom":"ko‘p subnet"}]</script>
+    <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n50","out":"Prefiks: /26, subnetlar: 4, xost/subnet: 62\n1 192.168.10.0 192.168.10.1 192.168.10.62 192.168.10.63\n2 192.168.10.64 192.168.10.65 192.168.10.126 192.168.10.127\n3 192.168.10.128 192.168.10.129 192.168.10.190 192.168.10.191\n4 192.168.10.192 192.168.10.193 192.168.10.254 192.168.10.255"},{"in":"10.5.0.0/23\n200","out":"Prefiks: /24, subnetlar: 2, xost/subnet: 254\n1 10.5.0.0 10.5.0.1 10.5.0.254 10.5.0.255\n2 10.5.1.0 10.5.1.1 10.5.1.254 10.5.1.255"},{"in":"192.168.1.0/24\n300","out":"Sig‘maydi"},{"in":"172.16.0.0/16\n1000","out":"Prefiks: /22, subnetlar: 64, xost/subnet: 1022\n1 172.16.0.0 172.16.0.1 172.16.3.254 172.16.3.255\n2 172.16.4.0 172.16.4.1 172.16.7.254 172.16.7.255\n3 172.16.8.0 172.16.8.1 172.16.11.254 172.16.11.255\n4 172.16.12.0 172.16.12.1 172.16.15.254 172.16.15.255\n5 172.16.16.0 172.16.16.1 172.16.19.254 172.16.19.255\n6 172.16.20.0 172.16.20.1 172.16.23.254 172.16.23.255\n7 172.16.24.0 172.16.24.1 172.16.27.254 172.16.27.255\n8 172.16.28.0 172.16.28.1 172.16.31.254 172.16.31.255\n9 172.16.32.0 172.16.32.1 172.16.35.254 172.16.35.255\n10 172.16.36.0 172.16.36.1 172.16.39.254 172.16.39.255\n11 172.16.40.0 172.16.40.1 172.16.43.254 172.16.43.255\n12 172.16.44.0 172.16.44.1 172.16.47.254 172.16.47.255\n13 172.16.48.0 172.16.48.1 172.16.51.254 172.16.51.255\n14 172.16.52.0 172.16.52.1 172.16.55.254 172.16.55.255\n15 172.16.56.0 172.16.56.1 172.16.59.254 172.16.59.255\n16 172.16.60.0 172.16.60.1 172.16.63.254 172.16.63.255\n... jami 64 ta","nom":"多个子网"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input().strip())
@@ -1275,7 +1275,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1289,7 +1289,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1421,7 +1421,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

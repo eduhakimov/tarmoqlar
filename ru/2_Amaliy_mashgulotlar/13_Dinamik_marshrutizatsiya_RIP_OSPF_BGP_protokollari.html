@@ -670,11 +670,11 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Динамическая маршрутизация","d":"Маршрутизаторы обмениваются информацией через протокол маршрутизации, автоматически строят таблицы и обновляют их при изменении сети."},
-   {"t":"Metrika","d":"«Цена» пути. В RIP — число хопов, в OSPF — cost (обратно пропорциональна скорости канала), в BGP — политика и AS_PATH."},
+   {"t":"Метрика","d":"«Цена» пути. В RIP — число хопов, в OSPF — cost (обратно пропорциональна скорости канала), в BGP — политика и AS_PATH."},
    {"t":"Distance vector (вектор расстояний)","d":"Маршрутизатор получает от соседей список «какая сеть как далеко» и вычисляет свой собственный (Беллман–Форд). Пример: RIP."},
    {"t":"Link-state (состояние каналов)","d":"Каждый маршрутизатор сообщает всем о своих каналах; у всех оказывается одинаковая карта, и кратчайший путь каждый считает сам (Дейкстра). Пример: OSPF."},
    {"t":"Path vector (вектор путей)","d":"Вместе с маршрутом передаётся список автономных систем, через которые он прошёл (AS_PATH). Пример: BGP."},
-   {"t":"Konvergensiya","d":"После изменения таблицы всех маршрутизаторов снова согласуются друг с другом — устойчивое состояние. Чем быстрее, тем лучше."},
+   {"t":"Сходимость","d":"После изменения таблицы всех маршрутизаторов снова согласуются друг с другом — устойчивое состояние. Чем быстрее, тем лучше."},
    {"t":"Автономная система (AS)","d":"Группа сетей, управляемых одной организацией (провайдер, университет, компания); имеет собственный номер (ASN)."},
    {"t":"IGP и EGP","d":"IGP — протоколы внутри AS (RIP, OSPF, EIGRP); EGP — протокол между AS (на практике BGP)."}
   ]
@@ -883,8 +883,8 @@ R1# show ip route ospf                                     <span class="tc"># O 
   </script></div>
 
   <div class="w-trials" data-title="Прогноз в симуляторах"><script type="application/json">
-  [{"t":"RIP konvergensiyasi","task":"<p>В симуляторе RIP нажмите «До конвергенции».</p>","predict":{"q":"За сколько раундов всё стабилизируется?","o":["1","3","6","10"],"a":1},"result":"3 raund","why":"Кратчайший путь между самой далёкой парой (например, N и B) — 3 хопа; информация распространяется на один хоп за раунд."},
-   {"t":"OSPF ildizi S","task":"<p>В симуляторе Дейкстры сделайте корнем S и выполните до конца.</p>","predict":{"q":"Самый дешёвый путь S → A?","o":["S → F → A (cost 101)","S → T → F → A (cost 3)","S → T → A (cost 101)","S → T → N → A (cost 21)"],"a":1},"result":"S → T → F → A, cost 3","why":"Три канала 1G (1 + 1 + 1) намного дешевле двух медленных каналов."},
+  [{"t":"RIP konvergensiyasi","task":"<p>В симуляторе RIP нажмите «До конвергенции».</p>","predict":{"q":"За сколько раундов всё стабилизируется?","o":["1","3","6","10"],"a":1},"result":"3 раунда","why":"Кратчайший путь между самой далёкой парой (например, N и B) — 3 хопа; информация распространяется на один хоп за раунд."},
+   {"t":"Корень OSPF S","task":"<p>В симуляторе Дейкстры сделайте корнем S и выполните до конца.</p>","predict":{"q":"Самый дешёвый путь S → A?","o":["S → F → A (cost 101)","S → T → F → A (cost 3)","S → T → A (cost 101)","S → T → N → A (cost 21)"],"a":1},"result":"S → T → F → A, cost 3","why":"Три канала 1G (1 + 1 + 1) намного дешевле двух медленных каналов."},
    {"t":"Равные хопы","task":"<p>Посмотрите на запись A → S в таблице RIP.</p>","predict":{"q":"Сколько хопов от A до S?","o":["1","2","3","4"],"a":1},"result":"2 хопа (через F или T)","why":"A–F–S и A–T–S — оба по 2 хопа. Симулятор показывает первый по алфавиту (F); настоящий RIP может сохранять равные пути вместе для распределения нагрузки."}]
   </script></div>
 </section>
@@ -898,7 +898,7 @@ R1# show ip route ospf                                     <span class="tc"># O 
 ref = int(input())
 tezliklar = [int(x) for x in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n10 100 1000","out":"10 Mbit/s -> cost 10\n100 Mbit/s -> cost 1\n1000 Mbit/s -> cost 1","nom":"Cisco sukut (100)"},{"in":"10000\n10 100 1000 10000","out":"10 Mbit/s -> cost 1000\n100 Mbit/s -> cost 100\n1000 Mbit/s -> cost 10\n10000 Mbit/s -> cost 1","nom":"10G mos yozuv"},{"in":"1000\n2 45","out":"2 Mbit/s -> cost 500\n45 Mbit/s -> cost 22","nom":"butun qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n10 100 1000","out":"10 Mbit/s -> cost 10\n100 Mbit/s -> cost 1\n1000 Mbit/s -> cost 1","nom":"по умолчанию Cisco (100)"},{"in":"10000\n10 100 1000 10000","out":"10 Mbit/s -> cost 1000\n100 Mbit/s -> cost 100\n1000 Mbit/s -> cost 10\n10000 Mbit/s -> cost 1","nom":"эталон 10G"},{"in":"1000\n2 45","out":"2 Mbit/s -> cost 500\n45 Mbit/s -> cost 22","nom":"целая часть"}]</script>
   <script type="text/plain" class="yechim">
 ref = int(input())
 tezliklar = [int(x) for x in input().split()]
@@ -923,7 +923,7 @@ while True:
         break
     yollar.append(q)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nA T 100\nA F 1\nF T 1\nA T\nA F T","out":"A-T: 1 hop, cost 100\nA-F-T: 2 hop, cost 2\nRIP tanlaydi: A-T\nOSPF tanlaydi: A-F-T"},{"in":"4\nX Y 10\nY Z 10\nX W 1\nW Z 1\nX Y Z\nX W Z","out":"X-Y-Z: 2 hop, cost 20\nX-W-Z: 2 hop, cost 2\nRIP tanlaydi: X-Y-Z\nOSPF tanlaydi: X-W-Z","nom":"teng hop"},{"in":"2\nP Q 5\nQ R 5\nP Q R","out":"P-Q-R: 2 hop, cost 10\nRIP tanlaydi: P-Q-R\nOSPF tanlaydi: P-Q-R","nom":"yagona yo‘l"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nA T 100\nA F 1\nF T 1\nA T\nA F T","out":"A-T: 1 hop, cost 100\nA-F-T: 2 hop, cost 2\nRIP tanlaydi: A-T\nOSPF tanlaydi: A-F-T"},{"in":"4\nX Y 10\nY Z 10\nX W 1\nW Z 1\nX Y Z\nX W Z","out":"X-Y-Z: 2 hop, cost 20\nX-W-Z: 2 hop, cost 2\nRIP tanlaydi: X-Y-Z\nOSPF tanlaydi: X-W-Z","nom":"равные hop"},{"in":"2\nP Q 5\nQ R 5\nP Q R","out":"P-Q-R: 2 hop, cost 10\nRIP tanlaydi: P-Q-R\nOSPF tanlaydi: P-Q-R","nom":"единственный путь"}]</script>
   <script type="text/plain" class="yechim">
 m = int(input())
 narx = {}
@@ -970,7 +970,7 @@ while True:
         tartib.append(prefiks)
     # halqa tekshiruvi va saqlash
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n203.0.113.0/24 200 300 500\n203.0.113.0/24 400 500\n198.51.100.0/24 200 100 600\n198.51.100.0/24 400 600 700 800","out":"203.0.113.0/24: 400 500 (uzunlik 2)\n198.51.100.0/24: 400 600 700 800 (uzunlik 4)\nRad etilgan e’lonlar: 1"},{"in":"300\n10.0.0.0/8 200 300\n10.0.0.0/8 100 200 300 400","out":"10.0.0.0/8: yo‘l yo‘q\nRad etilgan e’lonlar: 2","nom":"hammasi halqa"},{"in":"65001\n192.0.2.0/24 64512 64513\n192.0.2.0/24 64600 64700","out":"192.0.2.0/24: 64512 64513 (uzunlik 2)\nRad etilgan e’lonlar: 0","nom":"teng uzunlik — birinchisi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n203.0.113.0/24 200 300 500\n203.0.113.0/24 400 500\n198.51.100.0/24 200 100 600\n198.51.100.0/24 400 600 700 800","out":"203.0.113.0/24: 400 500 (uzunlik 2)\n198.51.100.0/24: 400 600 700 800 (uzunlik 4)\nRad etilgan e’lonlar: 1"},{"in":"300\n10.0.0.0/8 200 300\n10.0.0.0/8 100 200 300 400","out":"10.0.0.0/8: yo‘l yo‘q\nRad etilgan e’lonlar: 2","nom":"всё — петли"},{"in":"65001\n192.0.2.0/24 64512 64513\n192.0.2.0/24 64600 64700","out":"192.0.2.0/24: 64512 64513 (uzunlik 2)\nRad etilgan e’lonlar: 0","nom":"равная длина — берётся первое"}]</script>
   <script type="text/plain" class="yechim">
 mening = input().strip()
 elonlar = {}
@@ -1016,7 +1016,7 @@ for _ in range(m):
 jadval = {x: (0, None)}
 # 1) qo‘shnilarning o‘zi; 2) vektorlar orqali — Bellman–Ford
   </script>
-  <script type="application/json" class="testlar">[{"in":"X\n2\nB 1\nC 4\n4\nB Y 6\nB Z 2\nC Y 1\nC Z 5","out":"B: 1 via B\nC: 4 via C\nX: 0 (o‘zi)\nY: 5 via C\nZ: 3 via B","nom":"darsdagi misol"},{"in":"A\n2\nB 1\nC 1\n2\nB C 1\nC B 1","out":"A: 0 (o‘zi)\nB: 1 via B\nC: 1 via C","nom":"qo‘shnilar o‘zaro"},{"in":"R\n2\nP 5\nQ 1\n3\nQ P 1\nP D 1\nQ D 9","out":"D: 6 via P\nP: 2 via Q\nQ: 1 via Q\nR: 0 (o‘zi)","nom":"qo‘shniga aylanma yo‘l arzon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"X\n2\nB 1\nC 4\n4\nB Y 6\nB Z 2\nC Y 1\nC Z 5","out":"B: 1 via B\nC: 4 via C\nX: 0 (o‘zi)\nY: 5 via C\nZ: 3 via B","nom":"пример из урока"},{"in":"A\n2\nB 1\nC 1\n2\nB C 1\nC B 1","out":"A: 0 (o‘zi)\nB: 1 via B\nC: 1 via C","nom":"соседи между собой"},{"in":"R\n2\nP 5\nQ 1\n3\nQ P 1\nP D 1\nQ D 9","out":"D: 6 via P\nP: 2 via Q\nQ: 1 via Q\nR: 0 (o‘zi)","nom":"обход через соседа дешевле"}]</script>
   <script type="text/plain" class="yechim">
 x = input().strip()
 k = int(input())
@@ -1062,7 +1062,7 @@ jadval = {r: {r: (0, None)} for r in qoshni}
 raund = 0
 # while True: yangi jadvallarni hisoblang; o‘zgarmasa — to‘xtang
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nA B\nB C\nC D\nA","out":"Konvergensiya: 3 raund\nB: 1 hop via B\nC: 2 hop via B\nD: 3 hop via B","nom":"zanjir"},{"in":"8\nA T\nA F\nF T\nA N\nN T\nT S\nF S\nS B\nA","out":"Konvergensiya: 3 raund\nB: 3 hop via F\nF: 1 hop via F\nN: 1 hop via N\nS: 2 hop via F\nT: 1 hop via T","nom":"darsdagi magistral"},{"in":"3\nX Y\nY Z\nZ X\nY","out":"Konvergensiya: 1 raund\nX: 1 hop via X\nZ: 1 hop via Z","nom":"uchburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nA B\nB C\nC D\nA","out":"Konvergensiya: 3 raund\nB: 1 hop via B\nC: 2 hop via B\nD: 3 hop via B","nom":"цепочка"},{"in":"8\nA T\nA F\nF T\nA N\nN T\nT S\nF S\nS B\nA","out":"Konvergensiya: 3 raund\nB: 3 hop via F\nF: 1 hop via F\nN: 1 hop via N\nS: 2 hop via F\nT: 1 hop via T","nom":"магистраль из урока"},{"in":"3\nX Y\nY Z\nZ X\nY","out":"Konvergensiya: 1 raund\nX: 1 hop via X\nZ: 1 hop via Z","nom":"треугольник"}]</script>
   <script type="text/plain" class="yechim">
 m = int(input())
 qoshni = {}
@@ -1111,7 +1111,7 @@ eng = {}                       # tugun -> (cost, yo‘l)
 navbat = [(0, [s])]
 # while navbat: ... heapq.heappop / heappush
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: cost 13, yo‘l A -> F -> T -> S -> B\nF: cost 1, yo‘l A -> F\nN: cost 10, yo‘l A -> N\nS: cost 3, yo‘l A -> F -> T -> S\nT: cost 2, yo‘l A -> F -> T","nom":"darsdagi magistral"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: cost 5, yo‘l X -> Y\nZ: cost 10, yo‘l X -> Y -> Z"},{"in":"3\nP Q 1\nQ R 2\nS T 1\nP","out":"Q: cost 1, yo‘l P -> Q\nR: cost 3, yo‘l P -> Q -> R\nS: yetib bo‘lmaydi\nT: yetib bo‘lmaydi","nom":"bog‘lanmagan qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: cost 13, yo‘l A -> F -> T -> S -> B\nF: cost 1, yo‘l A -> F\nN: cost 10, yo‘l A -> N\nS: cost 3, yo‘l A -> F -> T -> S\nT: cost 2, yo‘l A -> F -> T","nom":"магистраль из урока"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: cost 5, yo‘l X -> Y\nZ: cost 10, yo‘l X -> Y -> Z"},{"in":"3\nP Q 1\nQ R 2\nS T 1\nP","out":"Q: cost 1, yo‘l P -> Q\nR: cost 3, yo‘l P -> Q -> R\nS: yetib bo‘lmaydi\nT: yetib bo‘lmaydi","nom":"несвязанная часть"}]</script>
   <script type="text/plain" class="yechim">
 import heapq
 
@@ -1192,7 +1192,7 @@ def yechish(vazn):
     # natija: {tugun: (masofa, birinchi_qo‘shni)}
     pass
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: RIP -> F (3 hop) | OSPF -> F (cost 13)\nF: RIP -> F (1 hop) | OSPF -> F (cost 1)\nN: RIP -> N (1 hop) | OSPF -> N (cost 10)\nS: RIP -> F (2 hop) | OSPF -> F (cost 3)\nT: RIP -> T (1 hop) | OSPF -> F (cost 2) *","nom":"magistral, ildiz A"},{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nS","out":"A: RIP -> F (2 hop) | OSPF -> T (cost 3) *\nB: RIP -> B (1 hop) | OSPF -> B (cost 10)\nF: RIP -> F (1 hop) | OSPF -> T (cost 2) *\nN: RIP -> T (2 hop) | OSPF -> T (cost 11)\nT: RIP -> T (1 hop) | OSPF -> T (cost 1)","nom":"magistral, ildiz S"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: RIP -> Y (1 hop) | OSPF -> Y (cost 5)\nZ: RIP -> Z (1 hop) | OSPF -> Y (cost 10) *","nom":"uchburchak"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nA","out":"B: RIP -> F (3 hop) | OSPF -> F (cost 13)\nF: RIP -> F (1 hop) | OSPF -> F (cost 1)\nN: RIP -> N (1 hop) | OSPF -> N (cost 10)\nS: RIP -> F (2 hop) | OSPF -> F (cost 3)\nT: RIP -> T (1 hop) | OSPF -> F (cost 2) *","nom":"магистраль, корень A"},{"in":"8\nA T 100\nA F 1\nF T 1\nA N 10\nN T 10\nT S 1\nF S 100\nS B 10\nS","out":"A: RIP -> F (2 hop) | OSPF -> T (cost 3) *\nB: RIP -> B (1 hop) | OSPF -> B (cost 10)\nF: RIP -> F (1 hop) | OSPF -> T (cost 2) *\nN: RIP -> T (2 hop) | OSPF -> T (cost 11)\nT: RIP -> T (1 hop) | OSPF -> T (cost 1)","nom":"магистраль, корень S"},{"in":"3\nX Y 5\nY Z 5\nX Z 20\nX","out":"Y: RIP -> Y (1 hop) | OSPF -> Y (cost 5)\nZ: RIP -> Z (1 hop) | OSPF -> Y (cost 10) *","nom":"треугольник"}]</script>
     <script type="text/plain" class="yechim">
 import heapq
 
@@ -1620,7 +1620,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -674,16 +674,16 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">Прежде чем нажать на карточку, назовите значение термина сами.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"PAN (Personal Area Network)","d":"Персональная сеть: область в несколько метров вокруг одного человека. Телефон + наушники + умные часы (Bluetooth)."},
-   {"t":"LAN (Local Area Network)","d":"Локальная сеть: одна комната, этаж или здание. Обычно строится на кабеле Ethernet и коммутаторах и принадлежит одной организации."},
-   {"t":"WLAN (Wireless LAN)","d":"Беспроводная локальная сеть: разновидность LAN, работающая по радио (Wi-Fi, IEEE 802.11)."},
-   {"t":"CAN (Campus Area Network)","d":"Кампусная сеть: сеть, объединяющая LAN нескольких зданий на одной территории (университет, завод)."},
-   {"t":"MAN (Metropolitan Area Network)","d":"Городская сеть: десятки километров. Оптические кольца провайдера по городу, сеть городских камер."},
-   {"t":"WAN (Wide Area Network)","d":"Глобальная (территориально распределённая) сеть: связывает города, страны и континенты. Крупнейшая WAN — Интернет."},
+   {"t":"Персональная сеть (PAN, Personal Area Network)","d":"Персональная сеть: область в несколько метров вокруг одного человека. Телефон + наушники + умные часы (Bluetooth)."},
+   {"t":"Локальная сеть (LAN, Local Area Network)","d":"Локальная сеть: одна комната, этаж или здание. Обычно строится на кабеле Ethernet и коммутаторах и принадлежит одной организации."},
+   {"t":"Беспроводная локальная сеть (WLAN, Wireless LAN)","d":"Беспроводная локальная сеть: разновидность LAN, работающая по радио (Wi-Fi, IEEE 802.11)."},
+   {"t":"Кампусная сеть (CAN, Campus Area Network)","d":"Кампусная сеть: сеть, объединяющая LAN нескольких зданий на одной территории (университет, завод)."},
+   {"t":"Городская сеть (MAN, Metropolitan Area Network)","d":"Городская сеть: десятки километров. Оптические кольца провайдера по городу, сеть городских камер."},
+   {"t":"Глобальная сеть (WAN, Wide Area Network)","d":"Глобальная (территориально распределённая) сеть: связывает города, страны и континенты. Крупнейшая WAN — Интернет."},
    {"t":"Ethernet (IEEE 802.3)","d":"Основной стандарт для проводных LAN: скорости 100 Мбит/с, 1 Гбит/с, 10 Гбит/с и выше."},
    {"t":"Пропускная способность (bandwidth)","d":"Объём данных, который канал может передать за единицу времени: бит/с (Мбит/с, Гбит/с). «Ширина трубы»."},
    {"t":"Задержка (latency)","d":"Время, за которое данные доходят от источника до получателя (мс). Зависит от расстояния, маршрутизаторов и очередей."},
-   {"t":"RTT (Round-Trip Time)","d":"Время кругового обхода: от отправки запроса до получения ответа. Команда ping показывает именно RTT."}
+   {"t":"Время приёма-передачи (RTT, Round-Trip Time)","d":"Время кругового обхода: от отправки запроса до получения ответа. Команда ping показывает именно RTT."}
   ]
   </script></div>
 </section>
@@ -805,7 +805,7 @@ km = int(input())
 # bir tomonga vaqt (s) = km / 200000
 # RTT (ms) = 2 * bir tomonga vaqt * 1000
   </script>
-  <script type="application/json" class="testlar">[{"in":"300","out":"RTT: 3.0 ms","nom":"Andijon–Toshkent"},{"in":"4500","out":"RTT: 45.0 ms","nom":"Toshkent–Frankfurt"},{"in":"15","out":"RTT: 0.1 ms","nom":"shahar ichida"},{"in":"10000","out":"RTT: 100.0 ms"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300","out":"RTT: 3.0 ms","nom":"Андижан–Ташкент"},{"in":"4500","out":"RTT: 45.0 ms","nom":"Ташкент–Франкфурт"},{"in":"15","out":"RTT: 0.1 ms","nom":"внутри города"},{"in":"10000","out":"RTT: 100.0 ms"}]</script>
   <script type="text/plain" class="yechim">
 km = int(input())
 bir_tomon = km / 200000
@@ -973,7 +973,7 @@ mb = int(input())
 mbit_s = int(input())
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100","out":"Vaqt: 80.0 s","nom":"film, 100 Mbit/s"},{"in":"500\n1000","out":"Vaqt: 4.0 s","nom":"gigabit LAN"},{"in":"25\n8","out":"Vaqt: 25.0 s"},{"in":"3\n20","out":"Vaqt: 1.2 s"},{"in":"700\n0","out":"Ulanish yo‘q","nom":"tezlik 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100","out":"Vaqt: 80.0 s","nom":"film, 100 Mbit/s"},{"in":"500\n1000","out":"Vaqt: 4.0 s","nom":"gigabit LAN"},{"in":"25\n8","out":"Vaqt: 25.0 s"},{"in":"3\n20","out":"Vaqt: 1.2 s"},{"in":"700\n0","out":"Ulanish yo‘q","nom":"скорость 0"}]</script>
   <script type="text/plain" class="yechim">
 mb = int(input())
 mbit_s = int(input())
@@ -1028,7 +1028,7 @@ else:
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 2"><script type="application/json">
-  [{"q":"На каком критерии основано деление сетей на LAN, MAN и WAN?","o":["Охват территории","Topologiya","Операционная система","Цена компьютеров"],"a":0,"e":"Это классификация по географическому размеру."},
+  [{"q":"На каком критерии основано деление сетей на LAN, MAN и WAN?","o":["Охват территории","Топология","Операционная система","Цена компьютеров"],"a":0,"e":"Это классификация по географическому размеру."},
    {"q":"Как называется сеть, объединяющая несколько зданий университета?","o":["CAN (кампусная сеть)","PAN","WAN","WLAN"],"a":0,"e":"Несколько зданий на одной территории — кампусная сеть."},
    {"q":"Какой стандарт является основным для проводных LAN?","o":["Ethernet (IEEE 802.3)","IEEE 802.11","Bluetooth","5G"],"a":0,"e":"802.11 — это Wi-Fi (WLAN)."},
    {"q":"К какому семейству стандартов относится Wi-Fi?","o":["IEEE 802.11","IEEE 802.3","TCP/IP","ISO 9001"],"a":0,"e":"802.11 — стандарт беспроводных локальных сетей."},
@@ -1410,7 +1410,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

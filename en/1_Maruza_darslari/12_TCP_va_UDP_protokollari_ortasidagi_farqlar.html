@@ -761,7 +761,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       s.push({d:1,l:'SYN  seq='+x,c:'SYN-SENT',sv:'LISTEN',t:'The client requests a connection: SYN flag, random ISN = '+x+'. State: SYN-SENT.'});
       if(loss){
         s.push({d:-1,l:'SYN-ACK  seq='+y+' ack='+(x+1),c:'SYN-SENT',sv:'SYN-RCVD',lost:1,t:'The server answered, but the SYN-ACK was lost on the way ✗. The client received nothing.'});
-        s.push({d:1,l:'SYN  seq='+x+' (retransmission)',c:'SYN-SENT',sv:'SYN-RCVD',t:'The client timer expired (usually ~1 s) — the SYN was resent. The delay is the “price” of TCP reliability.'});
+        s.push({d:1,l:'SYN  seq='+x+' (resent)',c:'SYN-SENT',sv:'SYN-RCVD',t:'The client timer expired (usually ~1 s) — the SYN was resent. The delay is the “price” of TCP reliability.'});
       }
       s.push({d:-1,l:'SYN-ACK  seq='+y+' ack='+(x+1),c:'ESTABLISHED',sv:'SYN-RCVD',t:'Server: “I got your request (ack = '+(x+1)+'), my ISN = '+y+'”. The SYN “occupies” 1 number as if it were a byte.'});
       s.push({d:1,l:'ACK  seq='+(x+1)+' ack='+(y+1),c:'ESTABLISHED',sv:'ESTABLISHED',t:'The client confirmed. The connection is established — both sides are ESTABLISHED. 3 messages in total: the 3-way handshake.'});
@@ -806,7 +806,7 @@ uzunliklar = [int(x) for x in input().split()]
 seq = isn + 1
 # har segment uchun qatorni chiqaring va seq ni yangilang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n100 200 50","out":"Segment 1: seq=1001 len=100 -> ACK=1101\nSegment 2: seq=1101 len=200 -> ACK=1301\nSegment 3: seq=1301 len=50 -> ACK=1351"},{"in":"0\n1460 1460","out":"Segment 1: seq=1 len=1460 -> ACK=1461\nSegment 2: seq=1461 len=1460 -> ACK=2921","nom":"ISN=0, to‘liq segmentlar"},{"in":"4294967000\n100","out":"Segment 1: seq=4294967001 len=100 -> ACK=4294967101","nom":"katta ISN"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n100 200 50","out":"Segment 1: seq=1001 len=100 -> ACK=1101\nSegment 2: seq=1101 len=200 -> ACK=1301\nSegment 3: seq=1301 len=50 -> ACK=1351"},{"in":"0\n1460 1460","out":"Segment 1: seq=1 len=1460 -> ACK=1461\nSegment 2: seq=1461 len=1460 -> ACK=2921","nom":"ISN=0, full segments"},{"in":"4294967000\n100","out":"Segment 1: seq=4294967001 len=100 -> ACK=4294967101","nom":"large ISN"}]</script>
   <script type="text/plain" class="yechim">
 isn = int(input())
 uzunliklar = [int(x) for x in input().split()]
@@ -899,7 +899,7 @@ for _ in range(n):
     segmentlar.append((int(s), matn))
 # UDP va TCP natijasini chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n7 _qalay\n1 Salom\n13 ?\n6 ,","out":"UDP: _qalaySalom?,\nTCP: Salom,_qalay?"},{"in":"3\n1 Ali\n4 _va\n7 _Vali","out":"UDP: Ali_va_Vali\nTCP: Ali_va_Vali","nom":"tartib buzilmagan"},{"in":"5\n50 E\n10 A\n40 D\n20 B\n30 C","out":"UDP: EADBC\nTCP: ABCDE"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n7 _qalay\n1 Salom\n13 ?\n6 ,","out":"UDP: _qalaySalom?,\nTCP: Salom,_qalay?"},{"in":"3\n1 Ali\n4 _va\n7 _Vali","out":"UDP: Ali_va_Vali\nTCP: Ali_va_Vali","nom":"order not broken"},{"in":"5\n50 E\n10 A\n40 D\n20 B\n30 C","out":"UDP: EADBC\nTCP: ABCDE"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 segmentlar = []
@@ -945,7 +945,7 @@ yoqolgan = [] if qator == ["-"] else [int(x) for x in qator]
 # UDP: har paket bir marta yuboriladi; yo‘qolganlar (har xil raqamlar) yetmaydi
 # TCP: har yo‘qotish — bitta qo‘shimcha yuborish
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n3 7 7","out":"UDP: yetdi 8/10, yuborildi 10\nTCP: yetdi 10/10, yuborildi 13"},{"in":"5\n-","out":"UDP: yetdi 5/5, yuborildi 5\nTCP: yetdi 5/5, yuborildi 5","nom":"yo‘qotishsiz"},{"in":"4\n1 2 3 4 4 4","out":"UDP: yetdi 0/4, yuborildi 4\nTCP: yetdi 4/4, yuborildi 10","nom":"juda yomon kanal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n3 7 7","out":"UDP: yetdi 8/10, yuborildi 10\nTCP: yetdi 10/10, yuborildi 13"},{"in":"5\n-","out":"UDP: yetdi 5/5, yuborildi 5\nTCP: yetdi 5/5, yuborildi 5","nom":"no losses"},{"in":"4\n1 2 3 4 4 4","out":"UDP: yetdi 0/4, yuborildi 4\nTCP: yetdi 4/4, yuborildi 10","nom":"very bad link"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 qator = input().split()
@@ -962,7 +962,7 @@ oyna = int(input())
 rtt_ms = float(input())
 fayl_mb = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"65535\n100\n100","out":"Tezlik: 5.24 Mbit/s\nVaqt: 152.6 s","nom":"Andijon–Yevropa, oyna 64 KB"},{"in":"65535\n10\n100","out":"Tezlik: 52.43 Mbit/s\nVaqt: 15.3 s","nom":"Toshkent ichida"},{"in":"1048576\n100\n100","out":"Tezlik: 83.89 Mbit/s\nVaqt: 9.5 s","nom":"window scaling bilan 1 MB oyna"}]</script>
+  <script type="application/json" class="testlar">[{"in":"65535\n100\n100","out":"Tezlik: 5.24 Mbit/s\nVaqt: 152.6 s","nom":"Andijan–Europe, 64 KB window"},{"in":"65535\n10\n100","out":"Tezlik: 52.43 Mbit/s\nVaqt: 15.3 s","nom":"within Tashkent"},{"in":"1048576\n100\n100","out":"Tezlik: 83.89 Mbit/s\nVaqt: 9.5 s","nom":"1 MB window with window scaling"}]</script>
   <script type="text/plain" class="yechim">
 oyna = int(input())
 rtt_ms = float(input())
@@ -988,7 +988,7 @@ for i in range(1, k + 1):
     print(f"RTT {i}: cwnd={cwnd}")
     # cwnd ni yangilang
   </script>
-  <script type="application/json" class="testlar">[{"in":"16\n8","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=16\nRTT 6: cwnd=17\nRTT 7: cwnd=18\nRTT 8: cwnd=19"},{"in":"10\n6","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=10\nRTT 6: cwnd=11","nom":"ssthresh 2 ning darajasi emas"},{"in":"1\n3","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=3","nom":"darhol AIMD"}]</script>
+  <script type="application/json" class="testlar">[{"in":"16\n8","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=16\nRTT 6: cwnd=17\nRTT 7: cwnd=18\nRTT 8: cwnd=19"},{"in":"10\n6","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=4\nRTT 4: cwnd=8\nRTT 5: cwnd=10\nRTT 6: cwnd=11","nom":"ssthresh is not a power of 2"},{"in":"1\n3","out":"RTT 1: cwnd=1\nRTT 2: cwnd=2\nRTT 3: cwnd=3","nom":"AIMD immediately"}]</script>
   <script type="text/plain" class="yechim">
 ssthresh = int(input())
 k = int(input())
@@ -1085,7 +1085,7 @@ for L in uz:
    {"q":"What is the purpose of flow control?","o":["Not to overflow the receiver’s buffer","Not to overload routers","Encrypting packets","Allocating ports"],"a":0,"e":"Via rwnd; for the network — congestion control."},
    {"q":"What happens in Go-Back-N when one segment is lost?","o":["The lost segment and the following segments in the window are resent","Only the lost one is resent","The connection is dropped","Nothing — the loss is ignored"],"a":0,"e":"Because the receiver discards the out-of-order ones."},
    {"q":"The window is 65 535 bytes, the RTT is 100 ms. What is the approximate maximum speed of TCP?","o":["≈ 5.2 Mbit/s","≈ 65 Mbit/s","≈ 0.65 Mbit/s","≈ 524 Mbit/s"],"a":0,"e":"65535·8 / 0.1 ≈ 5.24·10<sup>6</sup> bit/s."},
-   {"q":"Why do online games prefer UDP?","o":["Low latency matters more than resending outdated data","UDP shifrlangan","UDP always delivers","TCP is forbidden in games"],"a":0,"e":"In real-time applications latency is the main criterion."}]
+   {"q":"Why do online games prefer UDP?","o":["Low latency matters more than resending outdated data","UDP is encrypted","UDP always delivers","TCP is forbidden in games"],"a":0,"e":"In real-time applications latency is the main criterion."}]
   </script></div>
 </section>
 
@@ -1470,7 +1470,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

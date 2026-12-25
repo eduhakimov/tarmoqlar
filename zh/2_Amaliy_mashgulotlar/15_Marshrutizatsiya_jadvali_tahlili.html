@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "路由表分析", "lead": "在之前的实践课中，你手动（静态）以及借助协议（RIP、OSPF、BGP）添加过路由。今天是“侦探”日：你要阅读现成的路由表，判断数据包会走哪条路径。你将分析 Windows 中 <code>route print</code>、Linux 中 <code>ip route</code> 和 Cisco 中 <code>show ip route</code> 的输出，在实践中应用<b>最长前缀</b>规则、<b>管理距离</b>和<b>度量值</b>，并用 Python 将这一切自动化。", "duration": "2 个学时（80 分钟）", "goals": ["读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码", "用最长前缀匹配（longest prefix match）规则确定数据包的下一跳", "在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由", "解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用", "找出路由表中的错误（缺失路由、错误的 next-hop、环路）", "编写分析路由表的 Python 程序（解析器、LPM、AD 选择）"], "plan": ["路由表分析"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "路由表分析", "lead": "在之前的实践课中，你手动（静态）以及借助协议（RIP、OSPF、BGP）添加过路由。今天是“侦探”日：你要阅读现成的路由表，判断数据包会走哪条路径。你将分析 Windows 中 <code>route print</code>、Linux 中 <code>ip route</code> 和 Cisco 中 <code>show ip route</code> 的输出，在实践中应用<b>最长前缀</b>规则、<b>管理距离</b>和<b>度量值</b>，并用 Python 将这一切自动化。", "duration": "2课时（80分钟）", "goals": ["读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码", "用最长前缀匹配（longest prefix match）规则确定数据包的下一跳", "在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由", "解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用", "找出路由表中的错误（缺失路由、错误的 next-hop、环路）", "编写分析路由表的 Python 程序（解析器、LPM、AD 选择）"], "plan": ["路由表分析"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -670,13 +670,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"路由表（routing table）","d":"路由器（或计算机）用来保存“到哪个网络该走哪条路”的表。每一行是一条路由。"},
-   {"t":"Prefiks","d":"地址和掩码：<code>10.1.1.0/24</code>。前缀长度——掩码中 1 的个数。"},
+   {"t":"前缀","d":"地址和掩码：<code>10.1.1.0/24</code>。前缀长度——掩码中 1 的个数。"},
    {"t":"最长前缀匹配（LPM）","d":"如果有多条路由匹配，则选择前缀最长（最精确）的路由。"},
    {"t":"Next-hop（下一跳）","d":"数据包要交给的相邻路由器的 IP 地址（<code>via 192.168.12.2</code>）。"},
    {"t":"管理距离（AD）","d":"对路由来源的信任程度：越小越可信。C = 0，S = 1，eBGP = 20，OSPF = 110，RIP = 120。"},
    {"t":"度量值（metric）","d":"在同一协议内比较路径的尺度：RIP——跳数，OSPF——cost（开销）。"},
    {"t":"默认路由（default route）","d":"<code>0.0.0.0/0</code>——没有其他路由匹配时使用。在 Cisco 中为 <code>S*</code> 或“Gateway of last resort”。"},
-   {"t":"Gateway of last resort","d":"Cisco 路由表开头显示的默认路由的 next-hop。“not set”——没有默认路由。"}
+   {"t":"默认最后网关（Gateway of last resort）","d":"Cisco 路由表开头显示的默认路由的 next-hop。“not set”——没有默认路由。"}
   ]
   </script></div>
 </section>
@@ -862,7 +862,7 @@ else:
   <script type="text/plain" class="kod">
 maska = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.0.0","out":"/16"},{"in":"0.0.0.0","out":"/0","nom":"standart marshrut"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.0","out":"/24"},{"in":"255.255.0.0","out":"/16"},{"in":"0.0.0.0","out":"/0","nom":"默认路由"},{"in":"255.255.255.255","out":"/32"},{"in":"255.255.255.252","out":"/30"},{"in":"255.0.255.0","out":"Noto‘g‘ri maska"}]</script>
   <script type="text/plain" class="yechim">
 maska = input()
 b = "".join(f"{int(x):08b}" for x in maska.split("."))
@@ -876,7 +876,7 @@ else:
   <script type="text/plain" class="kod">
 q = input().replace(",", " ").split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"O 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1","out":"Kod: O | Tarmoq: 10.1.0.0/16 | AD: 110 | Metrika: 20 | Next-hop: 10.0.0.2"},{"in":"S 10.2.0.0/16 [1/0] via 10.0.0.2","out":"Kod: S | Tarmoq: 10.2.0.0/16 | AD: 1 | Metrika: 0 | Next-hop: 10.0.0.2","nom":"statik, qisqa qator"},{"in":"S* 0.0.0.0/0 [1/0] via 203.0.113.1","out":"Kod: S* | Tarmoq: 0.0.0.0/0 | AD: 1 | Metrika: 0 | Next-hop: 203.0.113.1"},{"in":"R 10.3.0.0/16 [120/2] via 10.0.0.6, 00:00:17, Serial0/0/1","out":"Kod: R | Tarmoq: 10.3.0.0/16 | AD: 120 | Metrika: 2 | Next-hop: 10.0.0.6"}]</script>
+  <script type="application/json" class="testlar">[{"in":"O 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1","out":"Kod: O | Tarmoq: 10.1.0.0/16 | AD: 110 | Metrika: 20 | Next-hop: 10.0.0.2"},{"in":"S 10.2.0.0/16 [1/0] via 10.0.0.2","out":"Kod: S | Tarmoq: 10.2.0.0/16 | AD: 1 | Metrika: 0 | Next-hop: 10.0.0.2","nom":"静态路由，短行"},{"in":"S* 0.0.0.0/0 [1/0] via 203.0.113.1","out":"Kod: S* | Tarmoq: 0.0.0.0/0 | AD: 1 | Metrika: 0 | Next-hop: 203.0.113.1"},{"in":"R 10.3.0.0/16 [120/2] via 10.0.0.6, 00:00:17, Serial0/0/1","out":"Kod: R | Tarmoq: 10.3.0.0/16 | AD: 120 | Metrika: 2 | Next-hop: 10.0.0.6"}]</script>
   <script type="text/plain" class="yechim">
 q = input().replace(",", " ").split()
 kod, tarmoq = q[0], q[1]
@@ -890,7 +890,7 @@ print(f"Kod: {kod} | Tarmoq: {tarmoq} | AD: {ad} | Metrika: {metrika} | Next-hop
 import ipaddress
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.5.77","out":"10.1.5.0/24 → 10.0.0.3"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.9.9","out":"10.1.0.0/16 → 10.0.0.2"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n8.8.8.8","out":"0.0.0.0/0 → 203.0.113.1","nom":"standart marshrut"},{"in":"2\n192.168.1.0/24 10.0.0.1\n172.16.0.0/12 10.0.0.2\n8.8.8.8","out":"Marshrut yo‘q"},{"in":"3\n172.16.0.0/12 A\n172.16.4.0/22 B\n172.16.4.128/25 C\n172.16.7.200","out":"172.16.4.0/22 → B","nom":"/22 ichida, /25 dan tashqarida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.5.77","out":"10.1.5.0/24 → 10.0.0.3"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n10.1.9.9","out":"10.1.0.0/16 → 10.0.0.2"},{"in":"3\n0.0.0.0/0 203.0.113.1\n10.1.0.0/16 10.0.0.2\n10.1.5.0/24 10.0.0.3\n8.8.8.8","out":"0.0.0.0/0 → 203.0.113.1","nom":"默认路由"},{"in":"2\n192.168.1.0/24 10.0.0.1\n172.16.0.0/12 10.0.0.2\n8.8.8.8","out":"Marshrut yo‘q"},{"in":"3\n172.16.0.0/12 A\n172.16.4.0/22 B\n172.16.4.128/25 C\n172.16.7.200","out":"172.16.4.0/22 → B","nom":"在 /22 内，在 /25 外"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -911,7 +911,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nRIP 120 2 10.0.0.6\nOSPF 110 30 10.0.0.2\nOSPF 110 20 10.0.0.10","out":"OSPF via 10.0.0.10 [110/20]"},{"in":"2\nOSPF 110 5 10.0.0.2\nStatic 1 0 10.0.0.9","out":"Static via 10.0.0.9 [1/0]"},{"in":"2\nFloatingStatic 115 0 10.9.9.9\nOSPF 110 900 10.0.0.2","out":"OSPF via 10.0.0.2 [110/900]","nom":"floating static zaxirada"},{"in":"2\nRIP 120 3 A\nRIP 120 3 B","out":"RIP via A [120/3]","nom":"to‘liq tenglik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nRIP 120 2 10.0.0.6\nOSPF 110 30 10.0.0.2\nOSPF 110 20 10.0.0.10","out":"OSPF via 10.0.0.10 [110/20]"},{"in":"2\nOSPF 110 5 10.0.0.2\nStatic 1 0 10.0.0.9","out":"Static via 10.0.0.9 [1/0]"},{"in":"2\nFloatingStatic 115 0 10.9.9.9\nOSPF 110 900 10.0.0.2","out":"OSPF via 10.0.0.2 [110/900]","nom":"floating static 作为备份"},{"in":"2\nRIP 120 3 A\nRIP 120 3 B","out":"RIP via A [120/3]","nom":"完全相同"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 eng = None
@@ -929,7 +929,7 @@ print(f"{m} via {nh} [{ad}/{met}]")
 import ipaddress
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n8.8.8.8","out":"Gateway: 192.168.0.1, Interface: 192.168.0.20","nom":"metrika bo‘yicha"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n192.168.1.40","out":"Gateway: On-link, Interface: 192.168.1.105","nom":"On-link, metrika katta bo‘lsa ham"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n10.8.3.3","out":"Gateway: 10.8.0.1, Interface: 10.8.0.6","nom":"VPN"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n8.8.8.8","out":"Gateway: 192.168.0.1, Interface: 192.168.0.20","nom":"按度量值"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n192.168.1.40","out":"Gateway: On-link, Interface: 192.168.1.105","nom":"On-link，即使度量值更大"},{"in":"4\n0.0.0.0 0.0.0.0 192.168.1.1 192.168.1.105 35\n0.0.0.0 0.0.0.0 192.168.0.1 192.168.0.20 25\n192.168.1.0 255.255.255.0 On-link 192.168.1.105 291\n10.8.0.0 255.255.0.0 10.8.0.1 10.8.0.6 25\n10.8.3.3","out":"Gateway: 10.8.0.1, Interface: 10.8.0.6","nom":"VPN"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -952,7 +952,7 @@ print(f"Gateway: {eng[1]}, Interface: {eng[2]}")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\nC 10.0.0.0/30 is directly connected, Gi0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2\nO 10.1.5.0/24 [110/30] via 10.0.0.2\nL 10.0.0.1/32 is directly connected, Gi0/1","out":"C: 1\nL: 1\nO: 2\nS*: 1\nStandart marshrut: bor"},{"in":"3\nR 10.3.0.0/16 [120/2] via 10.0.0.6\nC 192.168.1.0/24 is directly connected, Gi0/0\nR 10.4.0.0/16 [120/3] via 10.0.0.6","out":"C: 1\nR: 2\nStandart marshrut: yo‘q"},{"in":"2\nO 0.0.0.0/0 [110/1] via 10.0.0.2\nC 10.0.0.0/30 is directly connected, Gi0/1","out":"C: 1\nO: 1\nStandart marshrut: bor","nom":"OSPF orqali kelgan standart marshrut"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\nC 10.0.0.0/30 is directly connected, Gi0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2\nO 10.1.5.0/24 [110/30] via 10.0.0.2\nL 10.0.0.1/32 is directly connected, Gi0/1","out":"C: 1\nL: 1\nO: 2\nS*: 1\nStandart marshrut: bor"},{"in":"3\nR 10.3.0.0/16 [120/2] via 10.0.0.6\nC 192.168.1.0/24 is directly connected, Gi0/0\nR 10.4.0.0/16 [120/3] via 10.0.0.6","out":"C: 1\nR: 2\nStandart marshrut: yo‘q"},{"in":"2\nO 0.0.0.0/0 [110/1] via 10.0.0.2\nC 10.0.0.0/30 is directly connected, Gi0/1","out":"C: 1\nO: 1\nStandart marshrut: bor","nom":"经 OSPF 学到的默认路由"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {}
@@ -1023,7 +1023,7 @@ print(eng[0], "→", eng[1])
       <li>没有匹配的路由：<code>IP → tashlanadi</code>。</li>
     </ul>
     <p><span class="xp">+60 XP</span></p>
-    <div class="w-py" id="py-9" data-title="show ip route tarjimoni" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
+    <div class="w-py" id="py-9" data-title="show ip route 解读器" data-stdin="6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8" data-rows="20">
     <script type="text/plain" class="kod">
 import ipaddress
 n = int(input())
@@ -1032,7 +1032,7 @@ for _ in range(n):
     q = input().replace(",", " ").split()
     # sarlavhalarni o‘tkazib yuboring, qolganlarini saqlang
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8","out":"10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)\n10.0.0.2 → bevosita, GigabitEthernet0/1 (C 10.0.0.0/30)\n8.8.8.8 → 203.0.113.1 (S* 0.0.0.0/0)"},{"in":"4\nGateway of last resort is not set\nC 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nR 172.16.0.0/16 [120/3] via 192.168.1.254, 00:00:09, GigabitEthernet0/0\n4\n192.168.1.1\n192.168.1.77\n172.16.200.1\n8.8.8.8","out":"192.168.1.1 → bevosita, GigabitEthernet0/0 (L 192.168.1.1/32)\n192.168.1.77 → bevosita, GigabitEthernet0/0 (C 192.168.1.0/24)\n172.16.200.1 → 192.168.1.254 (R 172.16.0.0/16)\n8.8.8.8 → tashlanadi","nom":"standart marshrutsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS* 0.0.0.0/0 [1/0] via 203.0.113.1\n10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nC 10.0.0.0/30 is directly connected, GigabitEthernet0/1\nO 10.1.0.0/16 [110/20] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\nO 10.1.5.0/24 [110/30] via 10.0.0.2, 00:12:44, GigabitEthernet0/1\n3\n10.1.5.77\n10.0.0.2\n8.8.8.8","out":"10.1.5.77 → 10.0.0.2 (O 10.1.5.0/24)\n10.0.0.2 → bevosita, GigabitEthernet0/1 (C 10.0.0.0/30)\n8.8.8.8 → 203.0.113.1 (S* 0.0.0.0/0)"},{"in":"4\nGateway of last resort is not set\nC 192.168.1.0/24 is directly connected, GigabitEthernet0/0\nL 192.168.1.1/32 is directly connected, GigabitEthernet0/0\nR 172.16.0.0/16 [120/3] via 192.168.1.254, 00:00:09, GigabitEthernet0/0\n4\n192.168.1.1\n192.168.1.77\n172.16.200.1\n8.8.8.8","out":"192.168.1.1 → bevosita, GigabitEthernet0/0 (L 192.168.1.1/32)\n192.168.1.77 → bevosita, GigabitEthernet0/0 (C 192.168.1.0/24)\n172.16.200.1 → 192.168.1.254 (R 172.16.0.0/16)\n8.8.8.8 → tashlanadi","nom":"没有默认路由"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1063,7 +1063,7 @@ for _ in range(k):
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在 <code>O 10.1.0.0/16 [110/20] via 10.0.0.2</code> 这一行中，20 表示什么？","o":["OSPF 度量值（cost）","管理距离","跳数","路由存在时间（秒）"],"a":0,"e":"[AD/metrika]: 110 — AD, 20 — cost."},
+  [{"q":"在 <code>O 10.1.0.0/16 [110/20] via 10.0.0.2</code> 这一行中，20 表示什么？","o":["OSPF 度量值（cost）","管理距离","跳数","路由存在时间（秒）"],"a":0,"e":"[AD/度量值]：110 是 AD，20 是 cost。"},
    {"q":"对于 10.5.5.5，路由表中有 0.0.0.0/0、10.0.0.0/8 和 10.5.0.0/16。选哪一条？","o":["10.5.0.0/16","10.0.0.0/8","0.0.0.0/0","AD 最小的"],"a":0,"e":"三条都匹配，最长前缀是 /16。"},
    {"q":"同一个 172.16.0.0/16 既通过静态路由（AD 1）又通过 RIP（AD 120）得知。哪一条进入路由表？","o":["静态路由","RIP","两条都进入（ECMP）","度量值较小的"],"a":0,"e":"前缀相同——AD 较小者。"},
    {"q":"route print 中的“On-link”表示什么？","o":["目的地就在本网段——直接发送","路由已被删除","通过 VPN","网关未知——数据包被丢弃"],"a":0,"e":"不需要 next-hop——通过 ARP 找到目的地本身。"},
@@ -1286,7 +1286,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1300,7 +1300,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

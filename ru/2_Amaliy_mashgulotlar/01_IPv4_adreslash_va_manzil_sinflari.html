@@ -675,7 +675,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Класс адреса (class)","d":"Классовая система 1981 года: по первым битам различают классы A, B, C (обычные), D (multicast), E (экспериментальный)."},
    {"t":"Маска по умолчанию (default mask)","d":"Маска, показывающая сетевую часть класса: A — 255.0.0.0 (/8), B — 255.255.0.0 (/16), C — 255.255.255.0 (/24)."},
    {"t":"Частный адрес (RFC 1918)","d":"Адреса, выделенные для локальных сетей и не маршрутизируемые в Интернете: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."},
-   {"t":"Loopback","d":"127.0.0.0/8 — пакеты, отправленные самому устройству. <code>ping 127.0.0.1</code> проверяет сетевое программное обеспечение."},
+   {"t":"Петлевой интерфейс (Loopback)","d":"127.0.0.0/8 — пакеты, отправленные самому устройству. <code>ping 127.0.0.1</code> проверяет сетевое программное обеспечение."},
    {"t":"APIPA","d":"169.254.0.0/16 — адрес, который Windows присваивает себе автоматически, если DHCP-сервер не найден. Признак «нет Интернета»."}
   ]
   </script></div>
@@ -897,7 +897,7 @@ Ethernet adapter VirtualBox Host-Only Network:
 n = int(input())
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"37","out":"00100101"},{"in":"192","out":"11000000"},{"in":"0","out":"00000000"},{"in":"255","out":"11111111"},{"in":"256","out":"Xato","nom":"256 — oktet emas"},{"in":"-1","out":"Xato"}]</script>
+  <script type="application/json" class="testlar">[{"in":"37","out":"00100101"},{"in":"192","out":"11000000"},{"in":"0","out":"00000000"},{"in":"255","out":"11111111"},{"in":"256","out":"Xato","nom":"256 — не октет"},{"in":"-1","out":"Xato"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 if 0 <= n <= 255:
@@ -910,7 +910,7 @@ else:
   <script type="text/plain" class="kod">
 ip = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.10.37","out":"11000000.10101000.00001010.00100101"},{"in":"10.0.0.1","out":"00001010.00000000.00000000.00000001"},{"in":"255.255.255.0","out":"11111111.11111111.11111111.00000000","nom":"niqob"},{"in":"172.16.254.1","out":"10101100.00010000.11111110.00000001"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.10.37","out":"11000000.10101000.00001010.00100101"},{"in":"10.0.0.1","out":"00001010.00000000.00000000.00000001"},{"in":"255.255.255.0","out":"11111111.11111111.11111111.00000000","nom":"маска"},{"in":"172.16.254.1","out":"10101100.00010000.11111110.00000001"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 print(".".join(format(int(o), "08b") for o in ip.split(".")))
@@ -931,7 +931,7 @@ print(".".join(str(int(b, 2)) for b in s.split(".")))
 ip = input()
 birinchi = int(ip.split(".")[0])
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.20.45.9","out":"B sinf"},{"in":"10.1.2.3","out":"A sinf"},{"in":"126.255.0.1","out":"A sinf","nom":"A chegarasi 126"},{"in":"127.0.0.1","out":"Loopback"},{"in":"128.0.0.1","out":"B sinf","nom":"B chegarasi 128"},{"in":"191.255.1.1","out":"B sinf"},{"in":"192.0.2.1","out":"C sinf"},{"in":"223.1.1.1","out":"C sinf"},{"in":"224.0.0.5","out":"D sinf (multicast)"},{"in":"240.0.0.1","out":"E sinf (tajriba)"},{"in":"0.0.0.0","out":"Maxsus"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.20.45.9","out":"B sinf"},{"in":"10.1.2.3","out":"A sinf"},{"in":"126.255.0.1","out":"A sinf","nom":"граница A 126"},{"in":"127.0.0.1","out":"Loopback"},{"in":"128.0.0.1","out":"B sinf","nom":"граница B 128"},{"in":"191.255.1.1","out":"B sinf"},{"in":"192.0.2.1","out":"C sinf"},{"in":"223.1.1.1","out":"C sinf"},{"in":"224.0.0.5","out":"D sinf (multicast)"},{"in":"240.0.0.1","out":"E sinf (tajriba)"},{"in":"0.0.0.0","out":"Maxsus"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 birinchi = int(ip.split(".")[0])
@@ -955,7 +955,7 @@ else:
   <script type="text/plain" class="kod">
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.1","out":"To‘g‘ri"},{"in":"192.168.1.256","out":"Noto‘g‘ri","nom":"256"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 ta oktet"},{"in":"10.0.0.0.1","out":"Noto‘g‘ri","nom":"5 ta oktet"},{"in":"8.8.8.8","out":"To‘g‘ri"},{"in":"10.0.0.01","out":"Noto‘g‘ri","nom":"boshida 0"},{"in":"abc.1.1.1","out":"Noto‘g‘ri"},{"in":"0.0.0.0","out":"To‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.1","out":"To‘g‘ri"},{"in":"192.168.1.256","out":"Noto‘g‘ri","nom":"256"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 октета"},{"in":"10.0.0.0.1","out":"Noto‘g‘ri","nom":"5 октетов"},{"in":"8.8.8.8","out":"To‘g‘ri"},{"in":"10.0.0.01","out":"Noto‘g‘ri","nom":"0 в начале"},{"in":"abc.1.1.1","out":"Noto‘g‘ri"},{"in":"0.0.0.0","out":"To‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -971,7 +971,7 @@ except ValueError:
 ip = input()
 a, b, c, d = map(int, ip.split("."))
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.31.0.5","out":"Xususiy","nom":"172.31 — hali xususiy"},{"in":"172.32.0.5","out":"Umumiy","nom":"172.32 — endi umumiy"},{"in":"172.15.9.9","out":"Umumiy"},{"in":"10.200.1.1","out":"Xususiy"},{"in":"192.168.100.7","out":"Xususiy"},{"in":"192.169.1.1","out":"Umumiy"},{"in":"127.0.0.1","out":"Loopback"},{"in":"169.254.10.20","out":"APIPA"},{"in":"8.8.8.8","out":"Umumiy"},{"in":"239.1.1.1","out":"Multicast"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.31.0.5","out":"Xususiy","nom":"172.31 — ещё частный"},{"in":"172.32.0.5","out":"Umumiy","nom":"172.32 — уже публичный"},{"in":"172.15.9.9","out":"Umumiy"},{"in":"10.200.1.1","out":"Xususiy"},{"in":"192.168.100.7","out":"Xususiy"},{"in":"192.169.1.1","out":"Umumiy"},{"in":"127.0.0.1","out":"Loopback"},{"in":"169.254.10.20","out":"APIPA"},{"in":"8.8.8.8","out":"Umumiy"},{"in":"239.1.1.1","out":"Multicast"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 a, b, c, d = map(int, ip.split("."))
@@ -1031,7 +1031,7 @@ else:
     print("Boshqa")
 print(format(birinchi, "b"))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.5.5.5","out":"Xususiy\n00001010"},{"in":"192.168.0.1","out":"Boshqa\n11000000"},{"in":"1.1.1.1","out":"Boshqa\n00000001","nom":"8 xona bo‘lishi shart"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.5.5.5","out":"Xususiy\n00001010"},{"in":"192.168.0.1","out":"Boshqa\n11000000"},{"in":"1.1.1.1","out":"Boshqa\n00000001","nom":"должно быть 8 разрядов"}]</script>
   <script type="text/plain" class="yechim">
 ip = input()
 birinchi = int(ip.split(".")[0])
@@ -1480,7 +1480,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

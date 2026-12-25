@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "net", "title": "什么是路由以及它如何工作", "lead": "在第 8–9 次课中你学会了测量、划分和合并网络。现在的核心问题是：数据包如何找到从一个网络到另一个网络的路？本次课你将认识路由器的“大脑”——<b>路由表</b>，手工以及用 Python 应用<b>最长前缀</b>规则，并在虚拟 Cisco 路由器的命令行中输入 <code>show ip route</code>、<code>ping</code> 和 <code>traceroute</code> 命令，跟踪数据包从安集延到撒马尔罕的路径——甚至还能“抓住”一次路由环路。", "duration": "2 个学时（80 分钟）", "goals": ["区分路由（选择路径）与转发（传送数据包）这两个概念", "逐步说明路由器如何处理每个数据包（TTL、查表、ARP、新帧）", "读懂路由表中的 C、L、S、O、R 表项，以及管理距离和度量值", "用最长前缀匹配（LPM）规则找出出站路由", "解释默认路由（0.0.0.0/0）和“gateway of last resort”的作用", "根据 show ip route、ping、traceroute 的输出判断路由问题（无路由、环路）"], "plan": ["什么是路由以及它如何工作"], "file": "10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "net", "title": "什么是路由以及它如何工作", "lead": "在第 8–9 次课中你学会了测量、划分和合并网络。现在的核心问题是：数据包如何找到从一个网络到另一个网络的路？本次课你将认识路由器的“大脑”——<b>路由表</b>，手工以及用 Python 应用<b>最长前缀</b>规则，并在虚拟 Cisco 路由器的命令行中输入 <code>show ip route</code>、<code>ping</code> 和 <code>traceroute</code> 命令，跟踪数据包从安集延到撒马尔罕的路径——甚至还能“抓住”一次路由环路。", "duration": "2课时（80分钟）", "goals": ["区分路由（选择路径）与转发（传送数据包）这两个概念", "逐步说明路由器如何处理每个数据包（TTL、查表、ARP、新帧）", "读懂路由表中的 C、L、S、O、R 表项，以及管理距离和度量值", "用最长前缀匹配（LPM）规则找出出站路由", "解释默认路由（0.0.0.0/0）和“gateway of last resort”的作用", "根据 show ip route、ping、traceroute 的输出判断路由问题（无路由、环路）"], "plan": ["什么是路由以及它如何工作"], "file": "10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -676,8 +676,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"最长前缀匹配（LPM）","d":"如果有多条表项匹配，则选择前缀最长（最具体）的那条：/24 &gt; /16 &gt; /8 &gt; /0。"},
    {"t":"默认路由（default route）","d":"0.0.0.0/0——匹配任何地址；没有其他匹配项时使用。在 Cisco 中即“gateway of last resort”。"},
    {"t":"管理距离（AD）","d":"对路由来源的信任程度：直连——0，静态——1，EIGRP——90，OSPF——110，RIP——120。越小越优先。"},
-   {"t":"Metrika","d":"在同一协议内比较路径的度量：RIP——跳数，OSPF——开销（cost）。"},
-   {"t":"TTL (Time To Live)","d":"IP 头部中的计数器：每台路由器将其减 1；减到 0 时数据包被丢弃——用于防止环路。"}
+   {"t":"度量值","d":"在同一协议内比较路径的度量：RIP——跳数，OSPF——开销（cost）。"},
+   {"t":"生存时间（TTL，Time To Live）","d":"IP 头部中的计数器：每台路由器将其减 1；减到 0 时数据包被丢弃——用于防止环路。"}
   ]
   </script></div>
 </section>
@@ -898,7 +898,7 @@ default via 192.168.1.1 dev wlan0 proto dhcp metric 600
 
   <h3>试运行：先预测，再验证</h3>
   <div class="w-trials" data-title="路由器如何做决定？"><script type="application/json">
-  [{"t":"AD 与前缀","task":"<p>表中有：<code>O 10.5.0.0/16 [110/20]</code> 和 <code>R 10.5.1.0/24 [120/2]</code>。地址：10.5.1.9。</p>","predict":{"q":"会选择哪条表项？","o":["OSPF /16——AD 更小","RIP /24——前缀更长","两条轮流使用","都不会变"],"a":1},"result":"RIP /24","why":"先看 LPM：/24 更具体。AD 只在前缀相同的表项之间充当裁判。"},
+  [{"t":"AD 与前缀","task":"<p>表中有：<code>O 10.5.0.0/16 [110/20]</code> 和 <code>R 10.5.1.0/24 [120/2]</code>。地址：10.5.1.9。</p>","predict":{"q":"会选择哪条表项？","o":["OSPF /16——AD 更小","RIP /24——前缀更长","两条轮流使用","以上都不是"],"a":1},"result":"RIP /24","why":"先看 LPM：/24 更具体。AD 只在前缀相同的表项之间充当裁判。"},
    {"t":"同一前缀，不同来源","task":"<p>一台路由器通过静态路由（AD 1）、OSPF（AD 110）和 RIP（AD 120）都学到了 192.168.7.0/24。</p>","predict":{"q":"哪一条会写入路由表？","o":["静态路由","OSPF","RIP","三条全部"],"a":0},"result":"静态路由（AD 1）","why":"对于同一前缀，管理距离最小的胜出。其余的“留作备用”。"},
    {"t":"TTL = 1","task":"<p>一台计算机向另一网络中的服务器发送了 TTL = 1 的数据包。</p>","predict":{"q":"会发生什么？","o":["服务器作出回复","第一台路由器丢弃数据包并返回 ICMP Time Exceeded","计算机不会发送该数据包","数据包永远循环"],"a":1},"result":"第一台路由器：Time Exceeded。","why":"路由器把 TTL 从 1 降到 0 并丢弃数据包。traceroute 利用的正是这一点：用 TTL=1、2、3… 发送，根据每台路由器的回复画出路径。"},
    {"t":"没有默认路由","task":"<p>路由器中只有直连网络，没有 0.0.0.0/0。地址：8.8.8.8。</p>","predict":{"q":"结果如何？","o":["数据包发往运营商","数据包被丢弃，Destination Unreachable","数据包从所有端口发出","路由器自己作出回复"],"a":1},"result":"被丢弃，返回 ICMP Destination Unreachable。","why":"路由器不是交换机——它不会把未知地址“发给所有人”。没有路由，数据包就丢失。"}]
@@ -919,7 +919,7 @@ for _ in range(k):
     jadval.append((ipaddress.ip_network(net), nh))
 ip = ipaddress.ip_address(input().strip())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.2.77","out":"10.1.2.0/24 -> R4"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.9.1","out":"10.1.0.0/16 -> R3"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n0.0.0.0/0 ISP\n8.8.8.8","out":"0.0.0.0/0 -> ISP","nom":"standart marshrut"},{"in":"2\n192.168.1.0/24 LAN\n172.16.0.0/12 R2\n8.8.4.4","out":"Marshrut yo‘q"},{"in":"2\n172.16.0.0/12 R2\n172.16.0.0/16 R5\n172.31.255.1","out":"172.16.0.0/12 -> R2","nom":"/16 mos emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.2.77","out":"10.1.2.0/24 -> R4"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n10.1.2.0/24 R4\n10.1.9.1","out":"10.1.0.0/16 -> R3"},{"in":"3\n10.0.0.0/8 R2\n10.1.0.0/16 R3\n0.0.0.0/0 ISP\n8.8.8.8","out":"0.0.0.0/0 -> ISP","nom":"默认路由"},{"in":"2\n192.168.1.0/24 LAN\n172.16.0.0/12 R2\n8.8.4.4","out":"Marshrut yo‘q"},{"in":"2\n172.16.0.0/12 R2\n172.16.0.0/16 R5\n172.31.255.1","out":"172.16.0.0/12 -> R2","nom":"/16 不匹配"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -941,7 +941,7 @@ else:
 ttl = int(input())
 h = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"64\n5","out":"Yetib bordi, qolgan TTL: 59"},{"in":"3\n5","out":"TTL tugadi: 3-routerda tashlandi"},{"in":"5\n5","out":"TTL tugadi: 5-routerda tashlandi","nom":"chegaraviy holat"},{"in":"1\n1","out":"TTL tugadi: 1-routerda tashlandi"},{"in":"128\n12","out":"Yetib bordi, qolgan TTL: 116","nom":"Windows (TTL 128)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"64\n5","out":"Yetib bordi, qolgan TTL: 59"},{"in":"3\n5","out":"TTL tugadi: 3-routerda tashlandi"},{"in":"5\n5","out":"TTL tugadi: 5-routerda tashlandi","nom":"边界情况"},{"in":"1\n1","out":"TTL tugadi: 1-routerda tashlandi"},{"in":"128\n12","out":"Yetib bordi, qolgan TTL: 116","nom":"Windows (TTL 128)"}]</script>
   <script type="text/plain" class="yechim">
 ttl = int(input())
 h = int(input())
@@ -982,7 +982,7 @@ r = "R1"
 yol = []
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.16.30.10\n64","out":"R1 -> R2 -> R3 -> 172.16.30.10\nYetkazildi"},{"in":"10.20.5.5\n64","out":"R1 -> R2 -> 10.20.5.5\nYetkazildi"},{"in":"8.8.8.8\n64","out":"R1 -> R2 -> ISP -> 8.8.8.8\nYetkazildi"},{"in":"1.1.1.1\n64","out":"R1 -> R2 -> ISP\nISP: marshrut yo‘q, paket tashlandi"},{"in":"172.16.40.1\n8","out":"R1 -> R2 -> R3 -> R2 -> R3 -> R2 -> R3 -> R2\nR2: TTL tugadi, paket tashlandi","nom":"marshrutlash halqasi"},{"in":"192.168.1.50\n64","out":"R1 -> 192.168.1.50\nYetkazildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.16.30.10\n64","out":"R1 -> R2 -> R3 -> 172.16.30.10\nYetkazildi"},{"in":"10.20.5.5\n64","out":"R1 -> R2 -> 10.20.5.5\nYetkazildi"},{"in":"8.8.8.8\n64","out":"R1 -> R2 -> ISP -> 8.8.8.8\nYetkazildi"},{"in":"1.1.1.1\n64","out":"R1 -> R2 -> ISP\nISP: marshrut yo‘q, paket tashlandi"},{"in":"172.16.40.1\n8","out":"R1 -> R2 -> R3 -> R2 -> R3 -> R2 -> R3 -> R2\nR2: TTL tugadi, paket tashlandi","nom":"路由环路"},{"in":"192.168.1.50\n64","out":"R1 -> 192.168.1.50\nYetkazildi"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 JADVAL = {
@@ -1021,7 +1021,7 @@ import ipaddress
 AD = {"connected": 0, "static": 1, "eigrp": 90, "ospf": 110, "rip": 120}
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n10.5.0.0/16 rip 3 10.0.0.2\n10.5.0.0/16 ospf 20 10.0.0.6\n10.5.0.0/16 static 0 10.0.0.9\n192.168.7.0/24 ospf 30 10.0.0.6","out":"10.5.0.0/16 via 10.0.0.9 [1/0] static\n192.168.7.0/24 via 10.0.0.6 [110/30] ospf"},{"in":"3\n172.16.0.0/16 ospf 50 10.1.1.1\n172.16.0.0/16 ospf 20 10.1.1.5\n172.16.0.0/24 rip 1 10.1.1.9","out":"172.16.0.0/16 via 10.1.1.5 [110/20] ospf\n172.16.0.0/24 via 10.1.1.9 [120/1] rip","nom":"metrika va turli prefiks"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n10.5.0.0/16 rip 3 10.0.0.2\n10.5.0.0/16 ospf 20 10.0.0.6\n10.5.0.0/16 static 0 10.0.0.9\n192.168.7.0/24 ospf 30 10.0.0.6","out":"10.5.0.0/16 via 10.0.0.9 [1/0] static\n192.168.7.0/24 via 10.0.0.6 [110/30] ospf"},{"in":"3\n172.16.0.0/16 ospf 50 10.1.1.1\n172.16.0.0/16 ospf 20 10.1.1.5\n172.16.0.0/24 rip 1 10.1.1.9","out":"172.16.0.0/16 via 10.1.1.5 [110/20] ospf\n172.16.0.0/24 via 10.1.1.9 [120/1] rip","nom":"度量值与不同前缀"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 AD = {"connected": 0, "static": 1, "eigrp": 90, "ospf": 110, "rip": 120}
@@ -1118,7 +1118,7 @@ for _ in range(k):
     intf.append((nom, ipaddress.ip_interface(ipm)))
 # statik marshrutlar va so‘rovlarni o‘qing
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\nGi0/0 192.168.1.1/24\nGi0/1 10.0.12.1/30\n3\n10.20.0.0/16 10.0.12.2\n0.0.0.0/0 10.0.12.2\n172.16.0.0/16 10.9.9.9\n6\n192.168.1.77\n10.20.5.5\n8.8.8.8\n10.0.12.1\n172.16.1.1\n10.0.12.2","out":"192.168.1.77: Gi0/0 orqali to‘g‘ridan-to‘g‘ri\n10.20.5.5: via 10.0.12.2 (Gi0/1)\n8.8.8.8: via 10.0.12.2 (Gi0/1)\n10.0.12.1: o‘zimga (local)\n172.16.1.1: via 10.0.12.2 (Gi0/1)\n10.0.12.2: Gi0/1 orqali to‘g‘ridan-to‘g‘ri","nom":"R1 (o‘rnatilmagan statik bilan)"},{"in":"1\nGi0/0 10.1.1.1/24\n1\n10.2.0.0/16 10.1.1.254\n3\n10.2.3.4\n10.3.0.1\n10.1.1.200","out":"10.2.3.4: via 10.1.1.254 (Gi0/0)\n10.3.0.1: tashlandi (marshrut yo‘q)\n10.1.1.200: Gi0/0 orqali to‘g‘ridan-to‘g‘ri","nom":"standart marshrutsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\nGi0/0 192.168.1.1/24\nGi0/1 10.0.12.1/30\n3\n10.20.0.0/16 10.0.12.2\n0.0.0.0/0 10.0.12.2\n172.16.0.0/16 10.9.9.9\n6\n192.168.1.77\n10.20.5.5\n8.8.8.8\n10.0.12.1\n172.16.1.1\n10.0.12.2","out":"192.168.1.77: Gi0/0 orqali to‘g‘ridan-to‘g‘ri\n10.20.5.5: via 10.0.12.2 (Gi0/1)\n8.8.8.8: via 10.0.12.2 (Gi0/1)\n10.0.12.1: o‘zimga (local)\n172.16.1.1: via 10.0.12.2 (Gi0/1)\n10.0.12.2: Gi0/1 orqali to‘g‘ridan-to‘g‘ri","nom":"R1（静态路由未安装）"},{"in":"1\nGi0/0 10.1.1.1/24\n1\n10.2.0.0/16 10.1.1.254\n3\n10.2.3.4\n10.3.0.1\n10.1.1.200","out":"10.2.3.4: via 10.1.1.254 (Gi0/0)\n10.3.0.1: tashlandi (marshrut yo‘q)\n10.1.1.200: Gi0/0 orqali to‘g‘ridan-to‘g‘ri","nom":"没有默认路由"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 k = int(input())
@@ -1164,7 +1164,7 @@ for _ in range(q):
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"路由表中有 0.0.0.0/0、172.16.0.0/12 和 172.16.8.0/21。对于 172.16.12.5 会选择哪一条？","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","都不会变"],"a":0,"e":"/21 块覆盖 8.0–15.255，并且是最长前缀。"},
+  [{"q":"路由表中有 0.0.0.0/0、172.16.0.0/12 和 172.16.8.0/21。对于 172.16.12.5 会选择哪一条？","o":["172.16.8.0/21","172.16.0.0/12","0.0.0.0/0","以上都不是"],"a":0,"e":"/21 块覆盖 8.0–15.255，并且是最长前缀。"},
    {"q":"同一前缀同时来自 OSPF（110）和静态路由（1）。哪一条会进入路由表？","o":["静态路由","OSPF","两者平均分担","度量值更大的那个"],"a":0,"e":"管理距离越小——可信度越高。"},
    {"q":"路由器在转发数据包前会修改 IP 头部中的什么？","o":["把 TTL 减 1（并更新校验和）","源 IP","目的 IP","端口号"],"a":0,"e":"没有 NAT 时，地址不会改变。"},
    {"q":"ping 结果“U.U.U”表示什么？","o":["路径上的路由器返回了“Destination unreachable”","全部成功","TTL 已超时","线缆断了"],"a":0,"e":"U 表示 ICMP unreachable；“.”表示没有收到回复（超时）。"},
@@ -1404,7 +1404,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1418,7 +1418,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1550,7 +1550,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

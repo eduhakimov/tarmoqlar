@@ -670,14 +670,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем нажмите на карточку, чтобы проверить.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"DNS (Domain Name System)","d":"Распределённая иерархическая система, которая сопоставляет доменные имена с IP-адресами (и наоборот). В основном UDP-порт 53; для больших ответов — TCP-порт 53."},
+   {"t":"Система доменных имён (DNS, Domain Name System)","d":"Распределённая иерархическая система, которая сопоставляет доменные имена с IP-адресами (и наоборот). В основном UDP-порт 53; для больших ответов — TCP-порт 53."},
    {"t":"FQDN","d":"Полное доменное имя (Fully Qualified Domain Name): <code>www.adu.uz.</code> — точка в конце обозначает корень."},
    {"t":"TLD (Top-Level Domain)","d":"Домен верхнего уровня: <code>.uz</code>, <code>.com</code>, <code>.org</code>. Домены стран — ccTLD."},
    {"t":"Рекурсивный резолвер","d":"DNS-сервер, который находит полный ответ от имени клиента (сервер провайдера, 8.8.8.8, 1.1.1.1)."},
    {"t":"Авторитативный сервер","d":"«Официальный» источник записей определённой зоны (например, adu.uz)."},
    {"t":"TTL (DNS)","d":"Сколько секунд ответ можно хранить в кэше. По истечении TTL запись запрашивается заново."},
    {"t":"NAT (Network Address Translation)","d":"Технология подмены IP-адресов при прохождении пакета — обычно частного адреса на глобальный."},
-   {"t":"PAT (NAT overload)","d":"Много внутренних устройств выходят через <b>один</b> глобальный IP, различаясь номерами портов."},
+   {"t":"PAT (NAT overload)","d":"Выход многих внутренних устройств через <b>один</b> глобальный IP с различением по номерам портов."},
    {"t":"Частные адреса (RFC 1918)","d":"10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 — не маршрутизируются в Интернете и могут повторно использоваться в любой локальной сети."},
    {"t":"Проброс портов (port forwarding)","d":"Перенаправление соединения, пришедшего на внешний IP:порт, на конкретное устройство внутри сети (статический PAT)."}
   ]
@@ -950,7 +950,7 @@ Router# show ip nat translations</pre>
 import ipaddress
 ip = ipaddress.ip_address(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.20.5.1","out":"Xususiy"},{"in":"172.32.0.1","out":"Global","nom":"172.32 — oraliqdan tashqarida"},{"in":"10.255.0.9","out":"Xususiy"},{"in":"192.168.100.1","out":"Xususiy"},{"in":"100.72.1.5","out":"CGNAT"},{"in":"8.8.8.8","out":"Global"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.20.5.1","out":"Xususiy"},{"in":"172.32.0.1","out":"Global","nom":"172.32 — вне диапазона"},{"in":"10.255.0.9","out":"Xususiy"},{"in":"192.168.100.1","out":"Xususiy"},{"in":"100.72.1.5","out":"CGNAT"},{"in":"8.8.8.8","out":"Global"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = ipaddress.ip_address(input())
@@ -967,7 +967,7 @@ else:
   <script type="text/plain" class="kod">
 nom = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"www.adu.uz","out":".\nuz.\nadu.uz.\nwww.adu.uz."},{"in":"my.gov.uz.","out":".\nuz.\ngov.uz.\nmy.gov.uz.","nom":"oxirida nuqta bilan"},{"in":"google.com","out":".\ncom.\ngoogle.com."}]</script>
+  <script type="application/json" class="testlar">[{"in":"www.adu.uz","out":".\nuz.\nadu.uz.\nwww.adu.uz."},{"in":"my.gov.uz.","out":".\nuz.\ngov.uz.\nmy.gov.uz.","nom":"с точкой в конце"},{"in":"google.com","out":".\ncom.\ngoogle.com."}]</script>
   <script type="text/plain" class="yechim">
 nom = input().rstrip(".")
 qism = nom.split(".")
@@ -985,7 +985,7 @@ for _ in range(n):
     zona[nom] = (tur, qiymat)
 q = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nwww.wikipedia.org CNAME dyna.wikimedia.org\ndyna.wikimedia.org A 185.15.59.224\nadu.uz A 195.158.31.100\nwww.wikipedia.org","out":"www.wikipedia.org → 185.15.59.224 (1 ta CNAME)"},{"in":"1\nadu.uz A 195.158.31.100\nadu.uz","out":"adu.uz → 195.158.31.100 (0 ta CNAME)"},{"in":"2\na.uz CNAME b.uz\nb.uz CNAME a.uz\na.uz","out":"Halqa"},{"in":"1\nadu.uz A 195.158.31.100\nyoq.uz","out":"NXDOMAIN"},{"in":"2\nm.uz CNAME x.uz\nk.uz A 1.2.3.4\nm.uz","out":"NXDOMAIN","nom":"CNAME manzili yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nwww.wikipedia.org CNAME dyna.wikimedia.org\ndyna.wikimedia.org A 185.15.59.224\nadu.uz A 195.158.31.100\nwww.wikipedia.org","out":"www.wikipedia.org → 185.15.59.224 (1 ta CNAME)"},{"in":"1\nadu.uz A 195.158.31.100\nadu.uz","out":"adu.uz → 195.158.31.100 (0 ta CNAME)"},{"in":"2\na.uz CNAME b.uz\nb.uz CNAME a.uz\na.uz","out":"Halqa"},{"in":"1\nadu.uz A 195.158.31.100\nyoq.uz","out":"NXDOMAIN"},{"in":"2\nm.uz CNAME x.uz\nk.uz A 1.2.3.4\nm.uz","out":"NXDOMAIN","nom":"у CNAME нет адреса"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 zona = {}
@@ -1041,7 +1041,7 @@ n = int(input())
 jadval = {}      # (ichki_ip, ichki_port) -> global_port
 band = set()     # band global portlar
     </script>
-    <script type="application/json" class="testlar">[{"in":"203.0.113.5\n3\n192.168.1.10 51000\n192.168.1.11 51000\n192.168.1.12 1024\n1025","out":"192.168.1.10:51000 → 203.0.113.5:51000\n192.168.1.11:51000 → 203.0.113.5:1024\n192.168.1.12:1024 → 203.0.113.5:1025\n192.168.1.12:1024","nom":"to‘qnashuvlar zanjiri"},{"in":"198.51.100.7\n3\n10.0.0.5 40000\n10.0.0.5 40000\n10.0.0.6 40001\n5555","out":"10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.6:40001 → 198.51.100.7:40001\nDROP","nom":"takror va DROP"}]</script>
+    <script type="application/json" class="testlar">[{"in":"203.0.113.5\n3\n192.168.1.10 51000\n192.168.1.11 51000\n192.168.1.12 1024\n1025","out":"192.168.1.10:51000 → 203.0.113.5:51000\n192.168.1.11:51000 → 203.0.113.5:1024\n192.168.1.12:1024 → 203.0.113.5:1025\n192.168.1.12:1024","nom":"цепочка коллизий"},{"in":"198.51.100.7\n3\n10.0.0.5 40000\n10.0.0.5 40000\n10.0.0.6 40001\n5555","out":"10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.6:40001 → 198.51.100.7:40001\nDROP","nom":"takror va DROP"}]</script>
     <script type="text/plain" class="yechim">
 g = input()
 n = int(input())
@@ -1104,13 +1104,13 @@ else:
   [{"q":"Какова основная задача DNS?","o":["Сопоставление доменных имён с IP-адресами","Автоматическая раздача IP-адресов","Трансляция частных адресов в глобальный адрес","Определение пути пакета"],"a":0,"e":"Раздача адресов — это DHCP, трансляция — NAT."},
    {"q":"Через какой порт в основном отправляются DNS-запросы?","o":["UDP 53","TCP 80","UDP 67","TCP 443"],"a":0,"e":"TCP 53 также используется для больших ответов и передачи зон."},
    {"q":"Что является TLD в имени www.adu.uz?","o":["uz","adu","www","adu.uz"],"a":0,"e":"Самый правый уровень (следующий после корня)."},
-   {"q":"Резолвер получил от корневого сервера вместо ответа перенаправление: «спроси у серверов .uz». Какой это запрос?","o":["Iterativ","Rekursiv","Обратный","Передача зоны"],"a":0,"e":"В итеративном запросе сервер лишь указывает следующий шаг."},
+   {"q":"Резолвер получил от корневого сервера вместо ответа перенаправление: «спроси у серверов .uz». Какой это запрос?","o":["Итеративный","Рекурсивный","Обратный","Передача зоны"],"a":0,"e":"В итеративном запросе сервер лишь указывает следующий шаг."},
    {"q":"Какая запись указывает сервер, принимающий почту домена?","o":["MX","A","PTR","CNAME"],"a":0,"e":"Mail eXchanger."},
    {"q":"Какая запись используется, чтобы найти доменное имя по IP-адресу?","o":["PTR","AAAA","NS","TXT"],"a":0,"e":"Запись PTR в обратной зоне in-addr.arpa."},
    {"q":"Какой из следующих адресов является частным (RFC 1918)?","o":["172.31.200.1","172.32.0.1","11.0.0.1","192.169.1.1"],"a":0,"e":"172.16.0.0/12 → 172.16–172.31."},
-   {"q":"Как называется выход многих внутренних устройств через один глобальный IP с различением по номерам портов?","o":["PAT (NAT overload)","Статический NAT","Dinamik NAT","CGNAT"],"a":0,"e":"PAT — Port Address Translation."},
+   {"q":"Как называется выход многих внутренних устройств через один глобальный IP с различением по номерам портов?","o":["PAT (NAT overload)","Статический NAT","Динамический NAT","CGNAT"],"a":0,"e":"PAT — Port Address Translation."},
    {"q":"Как в терминологии Cisco называется частный адрес внутреннего устройства?","o":["Inside local","Inside global","Outside local","Outside global"],"a":0,"e":"Inside global — это как оно выглядит снаружи."},
-   {"q":"Что настраивается на маршрутизаторе, чтобы открыть домашний веб-сервер для Интернета?","o":["Проброс портов (статический PAT)","DHCP rezervatsiya","DNS kesh","Статическая запись ARP"],"a":0,"e":"Внешний порт перенаправляется на адрес и порт внутреннего сервера."}]
+   {"q":"Что настраивается на маршрутизаторе, чтобы открыть домашний веб-сервер для Интернета?","o":["Проброс портов (статический PAT)","Резервирование DHCP","Кеш DNS","Статическая запись ARP"],"a":0,"e":"Внешний порт перенаправляется на адрес и порт внутреннего сервера."}]
   </script></div>
 </section>
 
@@ -1483,7 +1483,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

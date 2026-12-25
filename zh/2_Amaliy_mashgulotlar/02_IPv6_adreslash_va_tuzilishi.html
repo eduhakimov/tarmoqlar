@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6寻址及其结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2 个学时（80 分钟）", "goals": ["解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "把地址拆分为前缀（/64）和接口标识符", "用 EUI-64 方法根据 MAC 地址生成接口标识符", "根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6寻址及其结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6寻址及其结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2课时（80分钟）", "goals": ["解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "把地址拆分为前缀（/64）和接口标识符", "用 EUI-64 方法根据 MAC 地址生成接口标识符", "根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6寻址及其结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -674,8 +674,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"省略前导零","d":"每组左侧的零不写：<code>0db8</code> → <code>db8</code>，<code>0000</code> → <code>0</code>。"},
    {"t":"双冒号（::）","d":"连续的零组链用一个“::”代替，只写一次：<code>2001:db8:0:0:0:0:0:1</code> → <code>2001:db8::1</code>。"},
    {"t":"前缀（prefix）","d":"地址中网络部分的长度：<code>/64</code> ——前 64 位表示网络，其余 64 位表示接口。"},
-   {"t":"Global unicast (2000::/3)","d":"可在互联网上路由的唯一地址（相当于 IPv4 中的公网地址）。"},
-   {"t":"Link-local (fe80::/10)","d":"只在本网段（链路）内有效的地址；每个 IPv6 接口都会自动拥有一个。"},
+   {"t":"全球单播（Global unicast，2000::/3）","d":"可在互联网上路由的唯一地址（相当于 IPv4 中的公网地址）。"},
+   {"t":"链路本地（Link-local，fe80::/10）","d":"只在本网段（链路）内有效的地址；每个 IPv6 接口都会自动拥有一个。"},
    {"t":"ULA (fc00::/7)","d":"Unique Local Address（唯一本地地址）——类似 IPv4 私有地址（10.x、192.168.x）的内部地址；实际中以 fd… 开头。"},
    {"t":"EUI-64","d":"由 48 位 MAC 地址生成 64 位接口标识符的方法：在中间插入 fffe，并翻转第 7 位。"}
   ]
@@ -894,7 +894,7 @@ Reply from ::1: time&lt;1ms</pre></div>
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
   [{"t":"两个“::”","task":"<p>地址：<code>2001::25de::cade</code></p>","predict":{"q":"这个地址有效吗？","o":["Ha","否——“::”出现了两次","是，但只能作为链路本地地址","否——字母必须大写"],"a":1},"result":"无效地址","why":"有两个“::”时，无法确定各处各有几个零（1+5？2+4？3+3？）。","more":"在 Python 中，<code>ipaddress.IPv6Address(\"2001::25de::cade\")</code> → AddressValueError。"},
    {"t":"单独的零组","task":"缩写 <p><code>2001:db8:0:1:1:1:1:1</code>。</p>","predict":{"q":"结果如何？","o":["2001:db8::1:1:1:1:1","2001:db8:0:1:1:1:1:1（不变）","2001:db8:1:1:1:1:1","2001::db8:1"],"a":1},"result":"不变","why":"RFC 5952：“::”只用于 2 个或更多的零组。单独的一个 0 保留。","more":"有些老设备仍会写成 <code>::</code>——这同样能被正确理解，但不推荐。"},
-   {"t":"等长的链","task":"<p><code>2001:0db8:0000:0000:0001:0000:0000:0001</code></p>","predict":{"q":"哪条链会变成“::”？","o":["第一条（最左边的）","第二条","两条都是","都不会变"],"a":0},"result":"2001:db8::1:0:0:1","why":"长度相等（2 和 2）——缩写第一条，第二条保留为“0:0”。"},
+   {"t":"等长的链","task":"<p><code>2001:0db8:0000:0000:0001:0000:0000:0001</code></p>","predict":{"q":"哪条链会变成“::”？","o":["第一条（最左边的）","第二条","两条都是","以上都不是"],"a":0},"result":"2001:db8::1:0:0:1","why":"长度相等（2 和 2）——缩写第一条，第二条保留为“0:0”。"},
    {"t":"地址类型","task":"<p><code>fd00:1234:5678::10</code></p>","predict":{"q":"这是什么类型的地址？","o":["Global unicast","Link-local","唯一本地（ULA）","Multicast"],"a":2},"result":"ULA (fc00::/7)","why":"以 fd… 开头——内部（私有）地址，不会在互联网上路由。","more":"相当于 IPv4 中的 10.x.x.x。"}]
   </script></div>
 </section>
@@ -908,7 +908,7 @@ Reply from ::1: time&lt;1ms</pre></div>
 import ipaddress
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329","out":"2001:db8::ff00:42:8329"},{"in":"FE80:0000:0000:0000:0202:B3FF:FE1E:8329","out":"fe80::202:b3ff:fe1e:8329","nom":"katta harflar"},{"in":"2001:0db8:0000:0001:0001:0001:0001:0001","out":"2001:db8:0:1:1:1:1:1","nom":"yolg‘iz 0"},{"in":"2001:0db8:0000:0000:0001:0000:0000:0001","out":"2001:db8::1:0:0:1","nom":"teng zanjirlar"},{"in":"0000:0000:0000:0000:0000:0000:0000:0001","out":"::1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329","out":"2001:db8::ff00:42:8329"},{"in":"FE80:0000:0000:0000:0202:B3FF:FE1E:8329","out":"fe80::202:b3ff:fe1e:8329","nom":"大写字母"},{"in":"2001:0db8:0000:0001:0001:0001:0001:0001","out":"2001:db8:0:1:1:1:1:1","nom":"单独的 0"},{"in":"2001:0db8:0000:0000:0001:0000:0000:0001","out":"2001:db8::1:0:0:1","nom":"长度相等的零段"},{"in":"0000:0000:0000:0000:0000:0000:0000:0001","out":"::1"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -932,7 +932,7 @@ print(ipaddress.IPv6Address(s).exploded)
 s = input().strip()
 # maslahat: "abc".zfill(4) → "0abc"
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:db8::8a2e:370:7334","out":"2001:0db8:0000:0000:0000:8a2e:0370:7334"},{"in":"::1","out":"0000:0000:0000:0000:0000:0000:0000:0001"},{"in":"fe80::","out":"fe80:0000:0000:0000:0000:0000:0000:0000"},{"in":"2001:db8:1:2:3:4:5:6","out":"2001:0db8:0001:0002:0003:0004:0005:0006","nom":"«::» yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:db8::8a2e:370:7334","out":"2001:0db8:0000:0000:0000:8a2e:0370:7334"},{"in":"::1","out":"0000:0000:0000:0000:0000:0000:0000:0001"},{"in":"fe80::","out":"fe80:0000:0000:0000:0000:0000:0000:0000"},{"in":"2001:db8:1:2:3:4:5:6","out":"2001:0db8:0001:0002:0003:0004:0005:0006","nom":"没有“::”"}]</script>
   <script type="text/plain" class="yechim">
 s = input().strip()
 if "::" in s:
@@ -950,7 +950,7 @@ print(":".join(g.zfill(4) for g in guruhlar))
 import ipaddress
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001::25de::cade","out":"Noto‘g‘ri","nom":"ikki marta ::"},{"in":"fe80::1","out":"To‘g‘ri"},{"in":"2001:db8:0:0:0:0:0:1","out":"To‘g‘ri"},{"in":"12345::1","out":"Noto‘g‘ri","nom":"5 xonali guruh"},{"in":"2001:db8:g::1","out":"Noto‘g‘ri","nom":"g — hex emas"},{"in":"1:2:3:4:5:6:7:8:9","out":"Noto‘g‘ri","nom":"9 guruh"},{"in":"::","out":"To‘g‘ri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001::25de::cade","out":"Noto‘g‘ri","nom":":: 出现两次"},{"in":"fe80::1","out":"To‘g‘ri"},{"in":"2001:db8:0:0:0:0:0:1","out":"To‘g‘ri"},{"in":"12345::1","out":"Noto‘g‘ri","nom":"5 位分组"},{"in":"2001:db8:g::1","out":"Noto‘g‘ri","nom":"g 不是十六进制字符"},{"in":"1:2:3:4:5:6:7:8:9","out":"Noto‘g‘ri","nom":"9 个分组"},{"in":"::","out":"To‘g‘ri"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -967,7 +967,7 @@ import ipaddress
 a = ipaddress.IPv6Address(input().strip())
 # a in ipaddress.ip_network("fe80::/10") kabi tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"fd00:1234:5678::10","out":"ULA"},{"in":"fe80::21a:2bff:fe3c:4d5e","out":"Link-local"},{"in":"2a02:e98:20:1a5::3c","out":"Global unicast"},{"in":"ff02::1","out":"Multicast"},{"in":"::1","out":"Loopback"},{"in":"::","out":"Aniqlanmagan"},{"in":"3001::1","out":"Global unicast","nom":"3… ham 2000::/3 da"},{"in":"febf::1","out":"Link-local","nom":"fe80::/10 chegarasi"},{"in":"100::1","out":"Boshqa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"fd00:1234:5678::10","out":"ULA"},{"in":"fe80::21a:2bff:fe3c:4d5e","out":"Link-local"},{"in":"2a02:e98:20:1a5::3c","out":"Global unicast"},{"in":"ff02::1","out":"Multicast"},{"in":"::1","out":"Loopback"},{"in":"::","out":"Aniqlanmagan"},{"in":"3001::1","out":"Global unicast","nom":"3… 也属于 2000::/3"},{"in":"febf::1","out":"Link-local","nom":"fe80::/10 边界"},{"in":"100::1","out":"Boshqa"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = ipaddress.IPv6Address(input().strip())
@@ -993,7 +993,7 @@ else:
 import ipaddress
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:db8:abcd:12:21a:2bff:fe3c:4d5e/64","out":"Tarmoq: 2001:db8:abcd:12::/64\nXost bitlari: 64"},{"in":"2001:db8:aaaa:bbbb::1/48","out":"Tarmoq: 2001:db8:aaaa::/48\nXost bitlari: 80"},{"in":"fe80::4d2a:91c3:7b1e:2f10/64","out":"Tarmoq: fe80::/64\nXost bitlari: 64"},{"in":"2a02:e98:20:1a5::3c/56","out":"Tarmoq: 2a02:e98:20:100::/56\nXost bitlari: 72","nom":"/56 — guruh o‘rtasidan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:db8:abcd:12:21a:2bff:fe3c:4d5e/64","out":"Tarmoq: 2001:db8:abcd:12::/64\nXost bitlari: 64"},{"in":"2001:db8:aaaa:bbbb::1/48","out":"Tarmoq: 2001:db8:aaaa::/48\nXost bitlari: 80"},{"in":"fe80::4d2a:91c3:7b1e:2f10/64","out":"Tarmoq: fe80::/64\nXost bitlari: 64"},{"in":"2a02:e98:20:1a5::3c/56","out":"Tarmoq: 2a02:e98:20:100::/56\nXost bitlari: 72","nom":"/56——在分组中间切分"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -1007,7 +1007,7 @@ print("Xost bitlari:", 128 - iface.network.prefixlen)
 import ipaddress
 mac = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"00:1A:2B:3C:4D:5E","out":"fe80::21a:2bff:fe3c:4d5e"},{"in":"02:00:00:00:00:01","out":"fe80::ff:fe00:1","nom":"7-bit 1 edi → 0"},{"in":"a4:5e:60:c2:11:9b","out":"fe80::a65e:60ff:fec2:119b"},{"in":"00:00:00:00:00:00","out":"fe80::200:ff:fe00:0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"00:1A:2B:3C:4D:5E","out":"fe80::21a:2bff:fe3c:4d5e"},{"in":"02:00:00:00:00:01","out":"fe80::ff:fe00:1","nom":"第 7 位原为 1 → 0"},{"in":"a4:5e:60:c2:11:9b","out":"fe80::a65e:60ff:fec2:119b"},{"in":"00:00:00:00:00:00","out":"fe80::200:ff:fe00:0"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 mac = input().strip()
@@ -1065,7 +1065,7 @@ Subnetlar soni (/64): 1</pre>
 import ipaddress
 s = input().strip()
     </script>
-    <script type="application/json" class="testlar">[{"in":"2001:0DB8:ABCD:0012:0000:0000:0000:0001/64","out":"Qisqa: 2001:db8:abcd:12::1\nTo‘liq: 2001:0db8:abcd:0012:0000:0000:0000:0001\nTuri: Global unicast\nTarmoq: 2001:db8:abcd:12::/64\nSubnetlar soni (/64): 1"},{"in":"2a02:e98:20:1a5::3c/56","out":"Qisqa: 2a02:e98:20:1a5::3c\nTo‘liq: 2a02:0e98:0020:01a5:0000:0000:0000:003c\nTuri: Global unicast\nTarmoq: 2a02:e98:20:100::/56\nSubnetlar soni (/64): 256"},{"in":"fd12:3456:789a::1/48","out":"Qisqa: fd12:3456:789a::1\nTo‘liq: fd12:3456:789a:0000:0000:0000:0000:0001\nTuri: ULA\nTarmoq: fd12:3456:789a::/48\nSubnetlar soni (/64): 65536"},{"in":"fe80::1/64","out":"Qisqa: fe80::1\nTo‘liq: fe80:0000:0000:0000:0000:0000:0000:0001\nTuri: Link-local\nTarmoq: fe80::/64\nSubnetlar soni (/64): 1"},{"in":"2001:db8::10/126","out":"Qisqa: 2001:db8::10\nTo‘liq: 2001:0db8:0000:0000:0000:0000:0000:0010\nTuri: Global unicast\nTarmoq: 2001:db8::10/126\nSubnetlar soni (/64): 0","nom":"/126 — nuqtadan nuqtaga"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2001:0DB8:ABCD:0012:0000:0000:0000:0001/64","out":"Qisqa: 2001:db8:abcd:12::1\nTo‘liq: 2001:0db8:abcd:0012:0000:0000:0000:0001\nTuri: Global unicast\nTarmoq: 2001:db8:abcd:12::/64\nSubnetlar soni (/64): 1"},{"in":"2a02:e98:20:1a5::3c/56","out":"Qisqa: 2a02:e98:20:1a5::3c\nTo‘liq: 2a02:0e98:0020:01a5:0000:0000:0000:003c\nTuri: Global unicast\nTarmoq: 2a02:e98:20:100::/56\nSubnetlar soni (/64): 256"},{"in":"fd12:3456:789a::1/48","out":"Qisqa: fd12:3456:789a::1\nTo‘liq: fd12:3456:789a:0000:0000:0000:0000:0001\nTuri: ULA\nTarmoq: fd12:3456:789a::/48\nSubnetlar soni (/64): 65536"},{"in":"fe80::1/64","out":"Qisqa: fe80::1\nTo‘liq: fe80:0000:0000:0000:0000:0000:0000:0001\nTuri: Link-local\nTarmoq: fe80::/64\nSubnetlar soni (/64): 1"},{"in":"2001:db8::10/126","out":"Qisqa: 2001:db8::10\nTo‘liq: 2001:0db8:0000:0000:0000:0000:0000:0010\nTuri: Global unicast\nTarmoq: 2001:db8::10/126\nSubnetlar soni (/64): 0","nom":"/126——点对点链路"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 s = input().strip()
@@ -1101,8 +1101,8 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>2001:0db8:0000:0000:0000:0000:1428:57ab</code> 的正确缩写形式是什么？","o":["2001:db8::1428:57ab","2001:db8:0::1428:57ab","2001:db8::0:1428:57ab","2001:db8:1428:57ab"],"a":0,"e":"4 个零组全部变成“::”。最后一个选项中零丢失了——那是另一个地址。"},
    {"q":"在 <code>2001:db8::1</code> 中，“::”隐藏了多少个组？","o":["5","6","4","3"],"a":0,"e":"可见的组：2001、db8、1——共 3 个。8 − 3 = 5。"},
-   {"q":"哪个前缀属于链路本地地址？","o":["fe80::/10","ff00::/8","fc00::/7","2000::/3"],"a":0,"e":"ff — multicast, fc/fd — ULA, 2/3 — global unicast."},
-   {"q":"IPv6 中没有哪个概念？","o":["Broadcast","Multicast","Unicast","Anycast"],"a":0,"e":"组播（例如 ff02::1）承担广播的作用。"},
+   {"q":"哪个前缀属于链路本地地址？","o":["fe80::/10","ff00::/8","fc00::/7","2000::/3"],"a":0,"e":"ff 是组播，fc/fd 是 ULA，2/3 是全球单播。"},
+   {"q":"IPv6 中没有哪个概念？","o":["广播地址","Multicast","Unicast","Anycast"],"a":0,"e":"组播（例如 ff02::1）承担广播的作用。"},
    {"q":"MAC <code>00:1A:2B:3C:4D:5E</code> 对应的 EUI-64 标识符是哪个？","o":["021a:2bff:fe3c:4d5e","001a:2bff:fe3c:4d5e","021a:2bfe:ff3c:4d5e","001a:2b3c:4d5e:fffe"],"a":0,"e":"中间插入 ff:fe，第 1 个字节的第 7 位翻转：00 → 02。"}]
   </script></div>
 </section>
@@ -1329,7 +1329,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1343,7 +1343,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1475,7 +1475,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

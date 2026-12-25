@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "net", "title": "FTP、TFTP和SFTP协议", "lead": "把实验报告上传到教研室服务器、备份路由器的配置文件、把网站迁移到主机托管——这些都是<b>文件传输协议</b>的工作。今天你将认识三位“兄弟”：经典的<b>FTP</b>（双通道，主动和被动模式）、非常简单的<b>TFTP</b>（基于 UDP，用于网络设备）和安全的<b>SFTP</b>（在 SSH 内部）。你将在模拟器中演练一次 FTP 会话，并用 Python 分析协议命令。", "duration": "2 个学时（80 分钟）", "goals": ["说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令", "说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题", "从 PORT 和 PASV 的响应中计算出 IP 地址和端口号", "读懂 FTP 响应码（1xx–5xx）", "说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制", "从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议"], "plan": ["FTP、TFTP和SFTP协议"], "file": "17_FTP_TFTP_va_SFTP_protokollari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "net", "title": "FTP、TFTP和SFTP协议", "lead": "把实验报告上传到教研室服务器、备份路由器的配置文件、把网站迁移到主机托管——这些都是<b>文件传输协议</b>的工作。今天你将认识三位“兄弟”：经典的<b>FTP</b>（双通道，主动和被动模式）、非常简单的<b>TFTP</b>（基于 UDP，用于网络设备）和安全的<b>SFTP</b>（在 SSH 内部）。你将在模拟器中演练一次 FTP 会话，并用 Python 分析协议命令。", "duration": "2课时（80分钟）", "goals": ["说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令", "说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题", "从 PORT 和 PASV 的响应中计算出 IP 地址和端口号", "读懂 FTP 响应码（1xx–5xx）", "说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制", "从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议"], "plan": ["FTP、TFTP和SFTP协议"], "file": "17_FTP_TFTP_va_SFTP_protokollari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -669,13 +669,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"FTP (File Transfer Protocol)","d":"基于 TCP 的经典文件传输协议（RFC 959）。两条通道：控制通道使用 21 端口，数据通道为单独的连接。密码以明文传输。"},
+   {"t":"文件传输协议（FTP，File Transfer Protocol）","d":"基于 TCP 的经典文件传输协议（RFC 959）。两条通道：控制通道使用 21 端口，数据通道为单独的连接。密码以明文传输。"},
    {"t":"控制通道（control）","d":"一条持续存在的 TCP 连接，用来交换命令（USER、PASS、LIST、RETR…）和响应码（220、331、230…）；服务器端口为 21。"},
    {"t":"数据通道（data）","d":"为每个文件或文件夹列表单独建立的 TCP 连接。"},
-   {"t":"主动模式（active，PORT）","d":"客户端告知自己的 IP 和端口，由<b>服务器</b>从它自己的 20 端口连接到客户端。"},
-   {"t":"被动模式（passive，PASV）","d":"服务器为数据打开一个端口并告知客户端，由<b>客户端</b>连接到服务器。对位于 NAT/防火墙之后的客户端很方便。"},
-   {"t":"TFTP (Trivial FTP)","d":"基于 UDP 69 的非常简单的协议：没有登录，没有文件夹列表，数据块为 512 字节，每个数据块都要用 ACK 确认。"},
-   {"t":"SFTP (SSH File Transfer Protocol)","d":"运行在 SSH（TCP 22）内部的文件传输协议：一切都经过加密，只有一条连接。它并不是 FTP 的某个版本！"},
+   {"t":"主动模式（active，PORT）","d":"客户端告知自己的 IP 和端口，<b>服务器</b>从自己的 20 端口连接客户端。"},
+   {"t":"被动模式（passive，PASV）","d":"服务器开放一个数据端口并告知客户端，由<b>客户端</b>连接服务器。适合位于 NAT/防火墙后面的客户端。"},
+   {"t":"简单文件传输协议（TFTP，Trivial FTP）","d":"基于 UDP 69 的非常简单的协议：没有登录，没有文件夹列表，数据块为 512 字节，每个数据块都要用 ACK 确认。"},
+   {"t":"SSH 文件传输协议（SFTP，SSH File Transfer Protocol）","d":"运行在 SSH（TCP 22）内部的文件传输协议：一切都经过加密，只有一条连接。它并不是 FTP 的某个版本！"},
    {"t":"FTPS","d":"FTP + TLS（FTP over SSL/TLS）。两条通道依然保留，但都经过加密。不要与 SFTP 混淆。"}
   ]
   </script></div>
@@ -850,7 +850,7 @@ sftp&gt; bye</pre></div>
   <h3>试运行：先预测，再验证</h3>
   <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"PASV 响应中的端口","task":"<p>服务器响应：<code>227 Entering Passive Mode (10,0,0,7,39,16)</code>。</p>","predict":{"q":"客户端会连接到哪个地址？","o":["10.0.0.7:3916","10.0.0.7:10000","10.0.0.7:55","39.16.0.0:21"],"a":1},"result":"<code>10.0.0.7:10000</code>","why":"端口 = p1 × 256 + p2 = 39 × 256 + 16 = 9984 + 16 = 10000。","more":"前四个数是 IP，后两个数是端口的高字节和低字节。"},
-   {"t":"TFTP bloklari","task":"<p>通过 TFTP 发送一个恰好 1024 字节的文件。</p>","predict":{"q":"会发送多少个 DATA 数据包？","o":["2","3","1","1024"],"a":1},"result":"3 个 DATA 数据包（512 + 512 + 0 字节）","why":"接收方在收到小于 512 字节的数据块时才认为文件结束。前两个数据块都是满的（512），所以需要第三个 0 字节的数据块。","more":"对于 1000 字节的文件，则是 2 个数据包：512 + 488。"},
+   {"t":"TFTP 数据块","task":"<p>通过 TFTP 发送一个恰好 1024 字节的文件。</p>","predict":{"q":"会发送多少个 DATA 数据包？","o":["2","3","1","1024"],"a":1},"result":"3 个 DATA 数据包（512 + 512 + 0 字节）","why":"接收方在收到小于 512 字节的数据块时才认为文件结束。前两个数据块都是满的（512），所以需要第三个 0 字节的数据块。","more":"对于 1000 字节的文件，则是 2 个数据包：512 + 488。"},
    {"t":"Wireshark 中的密码","task":"<p>一名学生用同一个密码，分别通过 FTP（21）和 SFTP（22）连接到同一台服务器。Wireshark 已开启。</p>","predict":{"q":"在哪种情况下能看到明文密码？","o":["两种都能","只在 FTP 中","只在 SFTP 中","两种都不能"],"a":1},"result":"只有 FTP：<code>PASS adu2026</code>","why":"FTP 命令是明文的。SFTP 中的一切都在 SSH 内部加密。","more":"请使用 SFTP 或 FTPS 来代替 FTP。"},
    {"t":"Windows 的 ftp 与 NAT","task":"<p>在家里的 Windows 电脑上用内置的 <code>ftp</code> 命令连接到 Internet 上的服务器，登录成功，然后执行了 <code>ls</code>。</p>","predict":{"q":"最可能发生什么？","o":["会显示列表","ls 会卡住或出现 425 错误","服务器返回 530","会切换到 TFTP"],"a":1},"result":"“425 Can't open data connection”或一直等待","why":"Windows 的 ftp.exe 只支持主动模式；服务器无法连接到位于 NAT 之后的计算机。","more":"请使用支持被动模式的客户端（FileZilla、WinSCP、curl）。"}]
   </script></div>
@@ -876,7 +876,7 @@ print(m.get(kod[0], "Noto‘g‘ri kod") if len(kod) == 3 and kod.isdigit() else
   <script type="text/plain" class="kod">
 javob = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"227 Entering Passive Mode (198,51,100,20,195,85)","out":"198.51.100.20:50005"},{"in":"227 Entering Passive Mode (10,0,0,7,39,16)","out":"10.0.0.7:10000"},{"in":"227 Entering Passive Mode (192,168,10,20,0,21).","out":"192.168.10.20:21","nom":"oxirida nuqta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"227 Entering Passive Mode (198,51,100,20,195,85)","out":"198.51.100.20:50005"},{"in":"227 Entering Passive Mode (10,0,0,7,39,16)","out":"10.0.0.7:10000"},{"in":"227 Entering Passive Mode (192,168,10,20,0,21).","out":"192.168.10.20:21","nom":"末尾有句号"}]</script>
   <script type="text/plain" class="yechim">
 javob = input()
 ichi = javob[javob.index("(") + 1:javob.index(")")]
@@ -900,7 +900,7 @@ print("PORT " + ip.replace(".", ",") + f",{port // 256},{port % 256}")
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1300","out":"DATA: 3, ACK: 3, oxirgi blok: 276 bayt"},{"in":"1024","out":"DATA: 3, ACK: 3, oxirgi blok: 0 bayt","nom":"512 ga karrali"},{"in":"0","out":"DATA: 1, ACK: 1, oxirgi blok: 0 bayt","nom":"bo‘sh fayl"},{"in":"511","out":"DATA: 1, ACK: 1, oxirgi blok: 511 bayt"},{"in":"1432","out":"DATA: 3, ACK: 3, oxirgi blok: 408 bayt","nom":"router konfiguratsiyasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1300","out":"DATA: 3, ACK: 3, oxirgi blok: 276 bayt"},{"in":"1024","out":"DATA: 3, ACK: 3, oxirgi blok: 0 bayt","nom":"512 的整数倍"},{"in":"0","out":"DATA: 1, ACK: 1, oxirgi blok: 0 bayt","nom":"空文件"},{"in":"511","out":"DATA: 1, ACK: 1, oxirgi blok: 511 bayt"},{"in":"1432","out":"DATA: 3, ACK: 3, oxirgi blok: 408 bayt","nom":"路由器配置"}]</script>
   <script type="text/plain" class="yechim">
 hajm = int(input())
 n = hajm // 512 + 1
@@ -947,7 +947,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"9\n< 220 (vsFTPd 3.0.5)\n> USER aziz\n< 331 Please specify the password.\n> PASS adu2026\n< 230 Login successful.\n> RETR topologiya.pkt\n< 226 Transfer complete.\n> RETR yoq.txt\n< 550 Failed to open file.","out":"Login: muvaffaqiyatli\nYuklab olingan: topologiya.pkt\nXatolar: 1"},{"in":"5\n< 220 Salom\n> USER test\n< 331 Parol\n> PASS 123\n< 530 Login incorrect.","out":"Login: xato\nYuklab olingan: yo‘q\nXatolar: 1"},{"in":"8\n< 230 ok\n> RETR a.txt\n< 150 ochilmoqda\n< 226 ok\n> RETR b.txt\n< 425 no data\n> RETR c.txt\n< 226 ok","out":"Login: muvaffaqiyatli\nYuklab olingan: a.txt, c.txt\nXatolar: 1","nom":"150 oraliq javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"9\n< 220 (vsFTPd 3.0.5)\n> USER aziz\n< 331 Please specify the password.\n> PASS adu2026\n< 230 Login successful.\n> RETR topologiya.pkt\n< 226 Transfer complete.\n> RETR yoq.txt\n< 550 Failed to open file.","out":"Login: muvaffaqiyatli\nYuklab olingan: topologiya.pkt\nXatolar: 1"},{"in":"5\n< 220 Salom\n> USER test\n< 331 Parol\n> PASS 123\n< 530 Login incorrect.","out":"Login: xato\nYuklab olingan: yo‘q\nXatolar: 1"},{"in":"8\n< 230 ok\n> RETR a.txt\n< 150 ochilmoqda\n< 226 ok\n> RETR b.txt\n< 425 no data\n> RETR c.txt\n< 226 ok","out":"Login: muvaffaqiyatli\nYuklab olingan: a.txt, c.txt\nXatolar: 1","nom":"150 中间应答"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 login = False
@@ -1009,7 +1009,7 @@ n = int(input())
 print("220 Xush kelibsiz")
 # sessiya holati: user, kirildi, joriy papka
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nLIST\nUSER aziz\nPASS adu2026\nPWD\nCWD lab\nLIST\nRETR topologiya.pkt\nQUIT","out":"220 Xush kelibsiz\n530 Avval kiring\n331 Parol kerak\n230 Kirildi\n257 \"/\"\n250 OK\n226 hisobot.docx, topologiya.pkt\n226 topologiya.pkt yuborildi\n221 Xayr"},{"in":"9\nUSER aziz\nPASS 123\nUSER aziz\nPASS adu2026\nCWD rasm\nRETR topologiya.pkt\nCWD lab\nCWD ..\nLIST","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n331 Parol kerak\n230 Kirildi\n550 Papka yo‘q\n550 Fayl yo‘q\n250 OK\n250 OK\n226 lab, readme.txt","nom":"xato parol, .. bilan qaytish"},{"in":"6\nUSER aziz\nPASS adu2026\nCWD lab\nPWD\nMKD yangi\nQUIT","out":"220 Xush kelibsiz\n331 Parol kerak\n230 Kirildi\n250 OK\n257 \"/lab\"\n502 Buyruq qo‘llanmaydi\n221 Xayr"},{"in":"3\nUSER malika\nPASS adu2026\nPWD","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n530 Avval kiring","nom":"boshqa foydalanuvchi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nLIST\nUSER aziz\nPASS adu2026\nPWD\nCWD lab\nLIST\nRETR topologiya.pkt\nQUIT","out":"220 Xush kelibsiz\n530 Avval kiring\n331 Parol kerak\n230 Kirildi\n257 \"/\"\n250 OK\n226 hisobot.docx, topologiya.pkt\n226 topologiya.pkt yuborildi\n221 Xayr"},{"in":"9\nUSER aziz\nPASS 123\nUSER aziz\nPASS adu2026\nCWD rasm\nRETR topologiya.pkt\nCWD lab\nCWD ..\nLIST","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n331 Parol kerak\n230 Kirildi\n550 Papka yo‘q\n550 Fayl yo‘q\n250 OK\n250 OK\n226 lab, readme.txt","nom":"密码错误，用 .. 返回上级"},{"in":"6\nUSER aziz\nPASS adu2026\nCWD lab\nPWD\nMKD yangi\nQUIT","out":"220 Xush kelibsiz\n331 Parol kerak\n230 Kirildi\n250 OK\n257 \"/lab\"\n502 Buyruq qo‘llanmaydi\n221 Xayr"},{"in":"3\nUSER malika\nPASS adu2026\nPWD","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n530 Avval kiring","nom":"另一个用户"}]</script>
     <script type="text/plain" class="yechim">
 fs = {"/": ["lab", "readme.txt"], "/lab": ["topologiya.pkt", "hisobot.docx"]}
 papkalar = {"/lab"}
@@ -1065,7 +1065,7 @@ for _ in range(n):
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"FTP 的控制通道在哪个端口？","o":["TCP 21","TCP 20","UDP 69","TCP 22"],"a":0,"e":"20 是主动模式下的数据通道，69 是 TFTP，22 是 SSH/SFTP。"},
-   {"q":"在被动模式下由谁打开数据连接？","o":["Mijoz","Server","路由器","DNS server"],"a":0,"e":"服务器告知端口，客户端去连接——在 NAT 之后也能工作。"},
+   {"q":"在被动模式下由谁打开数据连接？","o":["客户端","服务器","路由器","DNS 服务器"],"a":0,"e":"服务器告知端口，客户端去连接——在 NAT 之后也能工作。"},
    {"q":"<code>227 Entering Passive Mode (10,1,1,5,4,0)</code>——端口是多少？","o":["1024","40","400","4000"],"a":0,"e":"4 × 256 + 0 = 1024."},
    {"q":"关于 TFTP，哪种说法正确？","o":["UDP 69，512 字节的数据块，每块都用 ACK 确认","TCP 21，带用户名和密码","在 SSH 内部加密","用 LIST 给出文件夹列表"],"a":0,"e":"TFTP 最简单：没有登录，也没有列表。"},
    {"q":"与服务器安全地交换文件，哪种协议最合适？","o":["SFTP","FTP","TFTP","Telnet"],"a":0,"e":"SFTP——一切都通过 SSH 加密。"}]
@@ -1287,7 +1287,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1301,7 +1301,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1433,7 +1433,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

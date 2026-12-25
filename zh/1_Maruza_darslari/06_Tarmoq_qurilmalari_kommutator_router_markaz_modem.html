@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "net", "title": "网络设备：交换机、路由器、集线器、调制解调器", "lead": "家里被称为“路由器”的小盒子里其实藏着四种设备：调制解调器、路由器、交换机和 Wi-Fi 接入点。而在大学机房里，它们是各自独立的，各干各的活。本课你将在实验模拟器中亲自试验<b>集线器</b>、<b>交换机</b>、<b>路由器</b>和<b>调制解调器</b>是如何工作的：帧会到达哪些设备，交换机怎样“学习”地址，路由器会拦住什么，调制解调器怎样把比特变成波形。", "duration": "2 个学时（80 分钟）", "goals": ["解释集线器、交换机、路由器和调制解调器的功能与工作原理", "演示交换机如何学习 MAC 地址表，以及过滤、转发和泛洪（flooding）的过程", "区分冲突域与广播域，并在给定的拓扑图中数出它们", "说明路由器如何分隔网络并把数据包转发到另一个网络", "说明调制解调器的类型（DSL、有线电视电缆、光纤 ONT、移动）以及调制的基本思想", "把设备对应到 OSI 各层，并比较它们在局域网和广域网中的作用"], "plan": ["交换机、路由器、集线器和调制解调器的功能与工作原理", "按 OSI 各层划分网络设备，并比较它们在局域网和广域网中的作用"], "file": "06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "net", "title": "网络设备：交换机、路由器、集线器、调制解调器", "lead": "家里被称为“路由器”的小盒子里其实藏着四种设备：调制解调器、路由器、交换机和 Wi-Fi 接入点。而在大学机房里，它们是各自独立的，各干各的活。本课你将在实验模拟器中亲自试验<b>集线器</b>、<b>交换机</b>、<b>路由器</b>和<b>调制解调器</b>是如何工作的：帧会到达哪些设备，交换机怎样“学习”地址，路由器会拦住什么，调制解调器怎样把比特变成波形。", "duration": "2课时（80分钟）", "goals": ["解释集线器、交换机、路由器和调制解调器的功能与工作原理", "演示交换机如何学习 MAC 地址表，以及过滤、转发和泛洪（flooding）的过程", "区分冲突域与广播域，并在给定的拓扑图中数出它们", "说明路由器如何分隔网络并把数据包转发到另一个网络", "说明调制解调器的类型（DSL、有线电视电缆、光纤 ONT、移动）以及调制的基本思想", "把设备对应到 OSI 各层，并比较它们在局域网和广域网中的作用"], "plan": ["交换机、路由器、集线器和调制解调器的功能与工作原理", "按 OSI 各层划分网络设备，并比较它们在局域网和广域网中的作用"], "file": "06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -672,14 +672,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"集线器（hub）","d":"第 1 层设备：把从一个端口收到的信号重复发送到其他所有端口。它不理解地址。"},
    {"t":"交换机（switch）","d":"第 2 层设备：根据 MAC 地址表，只把帧转发到需要的那个端口。"},
-   {"t":"路由器 (router)","d":"第 3 层设备：根据 IP 地址和路由表，在不同网络之间转发数据包。"},
+   {"t":"路由器（router）","d":"第 3 层设备：根据 IP 地址和路由表，在不同网络之间转发数据包。"},
    {"t":"调制解调器（modem）","d":"MOdulator-DEModulator（调制器—解调器）：把数字比特转换成适合传输介质的信号（波形），并能反向转换。"},
    {"t":"MAC 地址表（CAM）","d":"交换机中的“MAC 地址 → 端口”表。它是根据收到帧的源 MAC 地址学习得到的。"},
    {"t":"泛洪（flooding）","d":"如果交换机不知道目的 MAC 地址，或者该帧是广播帧，就会把它从除接收端口以外的所有端口发出去。"},
    {"t":"冲突域","d":"信号可能相互冲突的一组设备。集线器是一个共享的冲突域；交换机的每个端口都是一个独立的冲突域。"},
    {"t":"广播域","d":"广播帧能到达的所有设备的集合。路由器（以及 VLAN）可以将其分隔。"},
    {"t":"全双工 / 半双工（full-duplex / half-duplex）","d":"同时双向传输（全双工）或轮流传输（半双工）。集线器是半双工，交换机端口是全双工。"},
-   {"t":"Modulyatsiya","d":"按照比特改变载波的幅度、频率或相位（ASK、FSK、PSK、QAM）。"}
+   {"t":"调制","d":"按照比特改变载波的幅度、频率或相位（ASK、FSK、PSK、QAM）。"}
   ]
   </script></div>
 </section>
@@ -772,8 +772,8 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       function tbl(name,T){ var r=[name+'# show mac address-table','          Mac Address Table','-------------------------------------------','','Vlan    Mac Address       Type        Ports','----    -----------       --------    -----'];
         Object.keys(T).sort().forEach(function(k){ r.push('   1    '+MAC[k]+'    DYNAMIC     '+T[k]); }); r.push('Total Mac Addresses for this criterion: '+Object.keys(T).length); return r.join('\n'); }
       if(mode==='hub') o.textContent='HUB 没有 MAC 地址表：\n它不读取地址，只是把信号\n重复发送到所有端口。';
-      else if(mode==='sw') o.textContent=tbl('Switch',CAM);
-      else o.textContent=tbl('SW1',CAM1)+'\n\n'+tbl('SW2',CAM2)+'\n\nR1# show ip route (qisqa)\nC  192.168.1.0/24 is directly connected, G0/0\nC  192.168.2.0/24 is directly connected, G0/1';
+      else if(mode==='sw') o.textContent=tbl('交换机',CAM);
+      else o.textContent=tbl('SW1',CAM1)+'\n\n'+tbl('SW2',CAM2)+'\n\nR1# show ip route （节选）\nC  192.168.1.0/24 is directly connected, G0/0\nC  192.168.2.0/24 is directly connected, G0/1';
     }
     function anim(legs,done){ // legs: [[fromKey,toKey,col,delay]]
       var t0=null, D=650, dots=legs.map(function(l){ var c=el('circle',{r:7,fill:l[2],opacity:0}); gp.appendChild(c); return c; }), end=Math.max.apply(null,legs.map(function(l){return l[3]+D;}));
@@ -819,7 +819,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       legs=[['A','S1','#059669',0],['C','S2','#059669',0],['S1','B','#059669',650],['S2','D','#059669',650]];
       anim(legs,function(){ color('B','rgba(5,150,105,.25)'); color('D','rgba(5,150,105,.25)'); log.innerHTML='每个网络在各自的交换机上独立工作；路由器根本没有看到这些流量。'; busy=false; score('col'); });
     }
-    w.querySelectorAll('.m06-md button').forEach(function(b){ b.addEventListener('click',function(){ if(busy) return; mode=b.getAttribute('data-m'); w.querySelectorAll('.m06-md button').forEach(function(x){ x.classList.toggle('on',x===b); }); layout(); w.querySelector('.m06-log').textContent='模式：'+b.textContent+'。请发送一帧。'; }); });
+    w.querySelectorAll('.m06-md button').forEach(function(b){ b.addEventListener('click',function(){ if(busy) return; mode=b.getAttribute('data-m'); w.querySelectorAll('.m06-md button').forEach(function(x){ x.classList.toggle('on',x===b); }); layout(); w.querySelector('.m06-log').textContent='模式： '+b.textContent+'。请发送一帧。'; }); });
     w.querySelector('.m06-go').addEventListener('click',send);
     w.querySelector('.m06-two').addEventListener('click',two);
     w.querySelector('.m06-clr').addEventListener('click',function(){ CAM={}; CAM1={}; CAM2={}; cam(); w.querySelector('.m06-log').textContent='MAC 地址表已清空（Switch# clear mac address-table dynamic）。'; });
@@ -827,7 +827,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   })();
   </script>
   <div class="w-trials" data-title="在实验中验证"><script type="application/json">
-  [{"t":"第一个帧","task":"<p>在交换机模式下清空表，然后发送 <b>A → B</b>。</p>","predict":{"q":"这个帧会到达谁？","o":["只发给 B","B、C 和 D（泛洪）","谁都不会到达","只会返回给 A"],"a":1},"result":"泛洪：B、C、D。A 出现在了表中。","why":"交换机还不知道 B 在哪个端口上。它只会从<b>源</b> MAC 地址学习。","more":"现在发送 B → A：A 已经是已知地址——帧只会发往 Fa0/1，同时 B 被加入表中。"},
+  [{"t":"第一个帧","task":"<p>在交换机模式下清空表，然后发送 <b>A → B</b>。</p>","predict":{"q":"这个帧会到达谁？","o":["只发给 B","B、C 和 D（泛洪）","谁都不会到达","只会返回给 A"],"a":1},"result":"泛洪：B、C、D。A 出现在了表中。","why":"交换机 B 还不知道它在哪个端口。交换机只从<b>源</b> MAC 地址中学习。","more":"现在发送 B → A：A 已经是已知地址——帧只会发往 Fa0/1，同时 B 被加入表中。"},
    {"t":"集线器上的两路对话","task":"<p>在集线器模式下，点击“同时发送：A→B 和 C→D”。</p>","predict":{"q":"会发生什么？","o":["两个都会被送达","发生冲突——两个帧都被破坏并重新发送","只有 A→B 被送达","集线器把它们排成队列"],"a":1},"result":"发生冲突，按 CSMA/CD 重试","why":"集线器是一个共享的冲突域；它不做缓冲，也不排队。","more":"同样的实验在交换机上可以顺利完成。"},
    {"t":"路由器与广播","task":"<p>在路由器模式下发送 <b>A → Broadcast</b>。</p>","predict":{"q":"C 和 D 会收到广播吗？","o":["会，路由器会转发它","不会，路由器不会把广播转发到另一个网络","只有 C 收到","只有路由器会收到"],"a":1},"result":"只有 B 和路由器接口收到了","why":"路由器的每个接口都界定出一个独立的广播域。","more":"因此大型网络要用路由器（或 VLAN）来划分——否则 ARP/DHCP 广播会打扰到每一台设备。"}]
   </script></div>
@@ -842,7 +842,7 @@ for _ in range(n):
     port, manba, manzil = input().split()
     # 1) o‘rganish  2) qaror
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n1 A B\n2 B A\n3 C FF\n1 A C","out":"toshqin\nuzatish 1\ntoshqin\nuzatish 3\nA 1\nB 2\nC 3"},{"in":"3\n1 A B\n1 B A\n2 C B","out":"toshqin\nfiltr\nuzatish 1\nA 1\nB 1\nC 2","nom":"ikki qurilma bitta portda (hub orqali)"},{"in":"3\n1 A B\n2 A B\n3 B A","out":"toshqin\ntoshqin\nuzatish 2\nA 2\nB 3","nom":"A boshqa portga ko‘chdi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n1 A B\n2 B A\n3 C FF\n1 A C","out":"toshqin\nuzatish 1\ntoshqin\nuzatish 3\nA 1\nB 2\nC 3"},{"in":"3\n1 A B\n1 B A\n2 C B","out":"toshqin\nfiltr\nuzatish 1\nA 1\nB 1\nC 2","nom":"一个端口上两台设备（经集线器）"},{"in":"3\n1 A B\n2 A B\n3 B A","out":"toshqin\ntoshqin\nuzatish 2\nA 2\nB 3","nom":"A 换到了另一个端口"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 jadval = {}
@@ -974,7 +974,7 @@ def birlashtir(a, b):
 # 1) to‘qnashuv: har kabel — o‘z domeni, hubdagi kabellar birlashadi
 # 2) broadcast: router bo‘lmagan qurilmalarni kabellar bo‘yicha birlashtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nPA S1\nPB S1\nS1 R1\nR1 S2\nS2 PC\nS2 PD","out":"To‘qnashuv domenlari: 6\nBroadcast domenlari: 2","nom":"laboratoriyadagi router rejimi"},{"in":"4\nPA H1\nPB H1\nPC H1\nPD H1","out":"To‘qnashuv domenlari: 1\nBroadcast domenlari: 1","nom":"faqat hub"},{"in":"6\nH1 PA\nH1 PB\nH1 S1\nS1 PC\nS1 R1\nR1 PD","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 2","nom":"hub + kommutator + router"},{"in":"4\nPA S1\nPB S1\nS1 S2\nS2 PC","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 1","nom":"ikki kommutator kaskad"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nPA S1\nPB S1\nS1 R1\nR1 S2\nS2 PC\nS2 PD","out":"To‘qnashuv domenlari: 6\nBroadcast domenlari: 2","nom":"实验室中的路由器模式"},{"in":"4\nPA H1\nPB H1\nPC H1\nPD H1","out":"To‘qnashuv domenlari: 1\nBroadcast domenlari: 1","nom":"仅集线器"},{"in":"6\nH1 PA\nH1 PB\nH1 S1\nS1 PC\nS1 R1\nR1 PD","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 2","nom":"集线器 + 交换机 + 路由器"},{"in":"4\nPA S1\nPB S1\nS1 S2\nS2 PC","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 1","nom":"两台级联交换机"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 kabellar = [input().split() for _ in range(k)]
@@ -1046,7 +1046,7 @@ print("Broadcast domenlari:", bc)
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
-  [{"q":"交换机根据什么信息填充 MAC 地址表？","o":["收到帧的源 MAC 地址和接收端口","帧的目的 MAC 地址","IP manzildan","DHCP serverdan"],"a":0,"e":"源 MAC + 入端口 → 一条表项。"},
+  [{"q":"交换机根据什么信息填充 MAC 地址表？","o":["收到帧的源 MAC 地址和接收端口","帧的目的 MAC 地址","从 IP 地址","从 DHCP 服务器"],"a":0,"e":"源 MAC + 入端口 → 一条表项。"},
    {"q":"集线器工作在 OSI 的哪一层？","o":["1 — 物理层","2 — 数据链路层","3 — 网络层","7 — 应用层"],"a":0,"e":"集线器只是重复比特。"},
    {"q":"哪种设备可以分隔广播域？","o":["路由器","Hub","二层交换机（不使用 VLAN）","Repiter"],"a":0,"e":"路由器（或 VLAN）会限制广播的范围。"},
    {"q":"如果交换机在表中找不到目的 MAC，会怎么做？","o":["从除接收端口以外的所有端口发出","丢弃该帧","向路由器发送请求","向 DHCP 询问"],"a":0,"e":"泛洪（flooding）。"},
@@ -1055,7 +1055,7 @@ print("Broadcast domenlari:", bc)
    {"q":"4 台电脑连接到一台 4 口交换机。冲突域和广播域各有多少个？","o":["4 和 1","1 和 1","4 和 4","1 和 4"],"a":0,"e":"每个端口是一个冲突域；不使用 VLAN 时只有一个广播域。"},
    {"q":"数据包经过路由器时，IP 头部会发生什么变化？","o":["TTL 减 1","源 IP 变成路由器的 IP","目的 IP 变成路由器的 IP","什么都不变"],"a":0,"e":"TTL−1（没有 NAT 时，地址不会改变）。"},
    {"q":"在集线器网络中，如果两台电脑同时发送数据，会发生什么？","o":["发生冲突：信号被破坏，并按 CSMA/CD 重新发送","两个都会被送达","集线器把它们排成队列","由路由器决定"],"a":0,"e":"共享介质——发生冲突。"},
-   {"q":"在 WAN 中，用于连接分支机构并选择最佳路径的主要设备是什么？","o":["路由器","Hub","接入点","L2 kommutator"],"a":0,"e":"路由是第 3 层的工作。"}]
+   {"q":"在 WAN 中，用于连接分支机构并选择最佳路径的主要设备是什么？","o":["路由器","Hub","接入点","二层交换机"],"a":0,"e":"路由是第 3 层的工作。"}]
   </script></div>
 </section>
 
@@ -1287,7 +1287,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1301,7 +1301,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1433,7 +1433,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

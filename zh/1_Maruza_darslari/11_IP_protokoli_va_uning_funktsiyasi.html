@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "IP协议及其功能", "lead": "你从安集延发出的一张Instagram照片，要经过15–20台路由器才能到达法兰克福的服务器——而它们当中没有一台认识你。它们都只看一样东西：数据包“信封”上的<b>IP地址</b>。今天你将从内部了解IP协议——互联网的“邮政服务”：逐字节拼装数据包首部，计算TTL和校验和，并比较IPv4与IPv6。", "duration": "2 个学时（80 分钟）", "goals": ["解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则", "借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送", "解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用", "列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头", "计算报头校验和与分片", "比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址"], "plan": ["IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理", "IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "IP协议及其功能", "lead": "你从安集延发出的一张Instagram照片，要经过15–20台路由器才能到达法兰克福的服务器——而它们当中没有一台认识你。它们都只看一样东西：数据包“信封”上的<b>IP地址</b>。今天你将从内部了解IP协议——互联网的“邮政服务”：逐字节拼装数据包首部，计算TTL和校验和，并比较IPv4与IPv6。", "duration": "2课时（80分钟）", "goals": ["解释 IP 协议在 TCP/IP 体系结构中的位置以及“尽力而为”（best effort）的服务原则", "借助地址、网络部分、主机部分和掩码的概念，判断数据包是在本地发送还是经由网关发送", "解释数据包如何逐个路由器地传递（hop-by-hop）以及 TTL 的作用", "列出 IPv4 报头的字段，并读懂以 hex 形式给出的报头", "计算报头校验和与分片", "比较 IPv4 与 IPv6 的报头，并缩写 IPv6 地址"], "plan": ["IP 协议在 TCP/IP 体系结构中的功能，以及为数据包编址并在网络之间传送的原理", "IP 数据包的基本构成、它在路由选择过程中的作用，以及与 IPv4 和 IPv6 的关系"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -670,14 +670,14 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">先自己回忆这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"IP (Internet Protocol)","d":"TCP/IP 协议栈中网络层（网际层）的协议：为数据包编址，并尽力通过多个网络把它们送到目的地。"},
+   {"t":"网际协议（IP，Internet Protocol）","d":"TCP/IP 协议栈中网络层（网际层）的协议：为数据包编址，并尽力通过多个网络把它们送到目的地。"},
    {"t":"数据报（IP 数据包）","d":"IP 层的数据单元：报头（header）+ 有效载荷（payload，例如 TCP 段）。"},
-   {"t":"Best effort","d":"“尽我所能”的服务：IP 会努力送达，但不作保证——数据包可能丢失、延迟或乱序到达。"},
+   {"t":"尽力而为（Best effort）","d":"“尽我所能”的服务：IP 会努力送达，但不作保证——数据包可能丢失、延迟或乱序到达。"},
    {"t":"IPv4地址","d":"一个 32 位数字，用 4 个十进制数表示：<code>192.168.1.10</code>。总共约 43 亿个地址。"},
    {"t":"网络掩码 / 前缀","d":"指明地址中哪些位表示网络、哪些位表示主机：<code>255.255.255.0</code> = <code>/24</code>。"},
    {"t":"网关（default gateway）","d":"发往其他网络的数据包所要交给的路由器的地址。在家里通常就是你的 Wi-Fi 路由器。"},
    {"t":"跳（hop）","d":"数据包从一个路由器传到下一个路由器。traceroute 会显示每一跳。"},
-   {"t":"TTL (Time To Live)","d":"8 位计数器：每个路由器将其减 1；减到 0 时数据包被丢弃。在 IPv6 中是 Hop Limit。"},
+   {"t":"生存时间（TTL，Time To Live）","d":"8 位计数器：每个路由器将其减 1；减到 0 时数据包被丢弃。在 IPv6 中是 Hop Limit。"},
    {"t":"校验和（checksum）","d":"用于检测 IPv4 报头中错误的 16 位值。IPv6 中没有它。"},
    {"t":"MTU 与分片","d":"MTU 是链路所能传送的最大数据包（Ethernet 上为 1500 字节）。更大的 IPv4 数据包会被分成若干片（分片）。"}
   ]
@@ -740,7 +740,7 @@ manzil = ipaddress.ip_address(input())
 print("Mening tarmog‘im:", men.network)
 # manzil men.network ichidami? (in operatori)
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.200","out":"Mening tarmog‘im: 192.168.1.0/24\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"bitta /24"},{"in":"192.168.1.10/24\n192.168.2.5","out":"Mening tarmog‘im: 192.168.1.0/24\nShlyuz orqali: boshqa tarmoq","nom":"qo‘shni /24"},{"in":"10.20.30.40/16\n10.20.255.1","out":"Mening tarmog‘im: 10.20.0.0/16\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"/16"},{"in":"172.16.5.130/26\n172.16.5.60","out":"Mening tarmog‘im: 172.16.5.128/26\nShlyuz orqali: boshqa tarmoq","nom":"/26 — qiyin holat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.10/24\n192.168.1.200","out":"Mening tarmog‘im: 192.168.1.0/24\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"一个 /24"},{"in":"192.168.1.10/24\n192.168.2.5","out":"Mening tarmog‘im: 192.168.1.0/24\nShlyuz orqali: boshqa tarmoq","nom":"相邻的 /24"},{"in":"10.20.30.40/16\n10.20.255.1","out":"Mening tarmog‘im: 10.20.0.0/16\nLokal: to‘g‘ridan-to‘g‘ri yetkazish","nom":"/16"},{"in":"172.16.5.130/26\n172.16.5.60","out":"Mening tarmog‘im: 172.16.5.128/26\nShlyuz orqali: boshqa tarmoq","nom":"/26——较难的情形"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -933,7 +933,7 @@ s = sum(sozlar)
 # 1) ko‘chishni (s >> 16) pastki 16 bitga qo‘shing, toki s 16 bitga sig‘guncha
 # 2) invertlang va chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 0000 c0a8 0001 c0a8 00c7","out":"b861","nom":"darslik namunasi"},{"in":"4500 003c 1c46 4000 4006 0000 ac10 0a63 ac10 0a0c","out":"b1e6","nom":"TCP paket"},{"in":"4500 0014 0000 0000 ff01 0000 ffff ffff ffff ffff","out":"bbe9","nom":"ko‘p ko‘chish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 0000 c0a8 0001 c0a8 00c7","out":"b861","nom":"教材示例"},{"in":"4500 003c 1c46 4000 4006 0000 ac10 0a63 ac10 0a0c","out":"b1e6","nom":"TCP 数据包"},{"in":"4500 0014 0000 0000 ff01 0000 ffff ffff ffff ffff","out":"bbe9","nom":"多次进位"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = [int(x, 16) for x in input().split()]
 s = sum(sozlar)
@@ -980,7 +980,7 @@ max_data = (mtu - 20) // 8 * 8   # bitta bo‘lakka sig‘adigan ma’lumot (8 g
 offset = 0
 # data tugaguncha bo‘laklarni chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000\n1500","out":"1500 0 1\n1500 185 1\n1040 370 0","nom":"darslik namunasi"},{"in":"1200\n1500","out":"1200 0 0","nom":"sig‘adi"},{"in":"3000\n1000","out":"996 0 1\n996 122 1\n996 244 1\n72 366 0","nom":"MTU 1000 (976 bayt ma’lumot)"},{"in":"1500\n1500","out":"1500 0 0","nom":"aynan MTU"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000\n1500","out":"1500 0 1\n1500 185 1\n1040 370 0","nom":"教材示例"},{"in":"1200\n1500","out":"1200 0 0","nom":"放得下"},{"in":"3000\n1000","out":"996 0 1\n996 122 1\n996 244 1\n72 366 0","nom":"MTU 1000（976 字节数据）"},{"in":"1500\n1500","out":"1500 0 0","nom":"正好等于 MTU"}]</script>
   <script type="text/plain" class="yechim">
 jami = int(input())
 mtu = int(input())
@@ -1037,7 +1037,7 @@ while True:
     a = ipaddress.ip_address(x)
     # chiqaring: qisqa | to‘liq
   </script>
-  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1","out":"2001:db8::ff00:42:8329 | 2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1 | fe80:0000:0000:0000:0000:0000:0000:0001"},{"in":"2001:db8:0:0:1:0:0:1","out":"2001:db8::1:0:0:1 | 2001:0db8:0000:0000:0001:0000:0000:0001","nom":"birinchi uzun nol guruh qisqaradi"},{"in":"::1","out":"::1 | 0000:0000:0000:0000:0000:0000:0000:0001","nom":"loopback"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1","out":"2001:db8::ff00:42:8329 | 2001:0db8:0000:0000:0000:ff00:0042:8329\nfe80::1 | fe80:0000:0000:0000:0000:0000:0000:0001"},{"in":"2001:db8:0:0:1:0:0:1","out":"2001:db8::1:0:0:1 | 2001:0db8:0000:0000:0001:0000:0000:0001","nom":"压缩第一个长零段"},{"in":"::1","out":"::1 | 0000:0000:0000:0000:0000:0000:0000:0001","nom":"loopback"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1085,7 +1085,7 @@ if s == 0:
 else:
     print("Sarlavha buzilgan")
   </script>
-  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha butun"},{"in":"4500 0073 0000 4000 3f11 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha buzilgan","nom":"TTL o‘zgargan, checksum eski"},{"in":"4500 003c 1c46 4000 4006 b1e6 ac10 0a63 ac10 0a0c","out":"Sarlavha butun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4500 0073 0000 4000 4011 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha butun"},{"in":"4500 0073 0000 4000 3f11 b861 c0a8 0001 c0a8 00c7","out":"Sarlavha buzilgan","nom":"TTL 已改变，校验和未更新"},{"in":"4500 003c 1c46 4000 4006 b1e6 ac10 0a63 ac10 0a0c","out":"Sarlavha butun"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = [int(x, 16) for x in input().split()]
 s = sum(sozlar)
@@ -1126,7 +1126,7 @@ else:
   <div class="w-quiz" data-title="讲座 11 结业测试"><script type="application/json">
   [{"q":"IP 协议工作在 TCP/IP 模型的哪一层？","o":["网际层（网络层）","传输层","应用层","链路层"],"a":0,"e":"TCP/UDP 在它上面，Ethernet/Wi-Fi 在它下面。"},
    {"q":"“Best effort”服务是什么意思？","o":["会尽力送达，但没有保证","数据包走最快的路径","每个数据包发送两次","100% 保证送达"],"a":0,"e":"可能出现丢失、延迟和乱序。"},
-   {"q":"如果计算机判断目的 IP 不在自己的网络中，它会把数据包发给谁？","o":["默认网关","DNS serverga","所有设备（广播）","不发给任何人——报错"],"a":0,"e":"间接传送要经过网关。"},
+   {"q":"如果计算机判断目的 IP 不在自己的网络中，它会把数据包发给谁？","o":["默认网关","发给 DNS 服务器","所有设备（广播）","不发给任何人——报错"],"a":0,"e":"间接传送要经过网关。"},
    {"q":"TTL 的主要作用是什么？","o":["防止数据包在网络中无限循环","保存数据包的发送时间","显示数据包的长度","保存加密密钥"],"a":0,"e":"每个路由器将其减 1，减到 0 时丢弃数据包。"},
    {"q":"IPv4 报头的最小长度是多少？","o":["20 字节","40 字节","32 位","60 字节"],"a":0,"e":"无选项时——5 个 32 位的字。"},
    {"q":"Protocol 字段中的值 6 表示什么？","o":["TCP","UDP","ICMP","IPv6"],"a":0,"e":"6 — TCP，17 — UDP，1 — ICMP。"},
@@ -1372,7 +1372,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1386,7 +1386,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1518,7 +1518,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

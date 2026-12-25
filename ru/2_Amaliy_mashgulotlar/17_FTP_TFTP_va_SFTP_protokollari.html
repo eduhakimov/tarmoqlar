@@ -669,13 +669,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"FTP (File Transfer Protocol)","d":"Классический протокол передачи файлов поверх TCP (RFC 959). Два канала: управляющий — порт 21, данных — отдельное соединение. Пароль передаётся открытым текстом."},
+   {"t":"Протокол передачи файлов (FTP, File Transfer Protocol)","d":"Классический протокол передачи файлов поверх TCP (RFC 959). Два канала: управляющий — порт 21, данных — отдельное соединение. Пароль передаётся открытым текстом."},
    {"t":"Управляющий канал (control)","d":"Постоянное TCP-соединение, по которому обмениваются командами (USER, PASS, LIST, RETR…) и кодами ответов (220, 331, 230…); порт сервера 21."},
    {"t":"Канал данных (data)","d":"Отдельное TCP-соединение, открываемое для каждого файла или списка папок."},
    {"t":"Активный режим (active, PORT)","d":"Клиент сообщает свой IP и порт, а <b>сервер</b> подключается к клиенту со своего порта 20."},
-   {"t":"Пассивный режим (passive, PASV)","d":"Сервер открывает порт для данных и сообщает его, а <b>клиент</b> подключается к серверу. Удобно для клиентов за NAT/межсетевым экраном."},
-   {"t":"TFTP (Trivial FTP)","d":"Очень простой протокол поверх UDP 69: нет входа, нет списка папок, блоки по 512 байт, каждый блок подтверждается ACK."},
-   {"t":"SFTP (SSH File Transfer Protocol)","d":"Протокол передачи файлов, работающий внутри SSH (TCP 22): всё зашифровано, одно соединение. Это не версия FTP!"},
+   {"t":"Пассивный режим (passive, PASV)","d":"Сервер открывает порт для данных и сообщает его, а <b>клиент</b> подключается к серверу. Удобно для клиентов за NAT/firewall."},
+   {"t":"Простой протокол передачи файлов (TFTP, Trivial FTP)","d":"Очень простой протокол поверх UDP 69: нет входа, нет списка папок, блоки по 512 байт, каждый блок подтверждается ACK."},
+   {"t":"Протокол передачи файлов по SSH (SFTP, SSH File Transfer Protocol)","d":"Протокол передачи файлов, работающий внутри SSH (TCP 22): всё зашифровано, одно соединение. Это не версия FTP!"},
    {"t":"FTPS","d":"FTP + TLS (FTP over SSL/TLS). Два канала сохраняются, но шифруются. Не путайте с SFTP."}
   ]
   </script></div>
@@ -850,7 +850,7 @@ sftp&gt; bye</pre></div>
   <h3>Пробные запуски: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Предскажите результат"><script type="application/json">
   [{"t":"Порт из ответа PASV","task":"<p>Ответ сервера: <code>227 Entering Passive Mode (10,0,0,7,39,16)</code>.</p>","predict":{"q":"К какому адресу подключится клиент?","o":["10.0.0.7:3916","10.0.0.7:10000","10.0.0.7:55","39.16.0.0:21"],"a":1},"result":"<code>10.0.0.7:10000</code>","why":"Порт = p1 × 256 + p2 = 39 × 256 + 16 = 9984 + 16 = 10000.","more":"Первые четыре числа — IP, последние два — старший и младший байты порта."},
-   {"t":"TFTP bloklari","task":"<p>По TFTP передаётся файл ровно в 1024 байта.</p>","predict":{"q":"Сколько пакетов DATA будет отправлено?","o":["2","3","1","1024"],"a":1},"result":"3 пакета DATA (512 + 512 + 0 байт)","why":"Получатель считает файл завершённым, когда приходит блок меньше 512. Оба блока полные (512), поэтому нужен третий блок в 0 байт.","more":"Для файла в 1000 байт — 2 пакета: 512 + 488."},
+   {"t":"Блоки TFTP","task":"<p>По TFTP передаётся файл ровно в 1024 байта.</p>","predict":{"q":"Сколько пакетов DATA будет отправлено?","o":["2","3","1","1024"],"a":1},"result":"3 пакета DATA (512 + 512 + 0 байт)","why":"Получатель считает файл завершённым, когда приходит блок меньше 512. Оба блока полные (512), поэтому нужен третий блок в 0 байт.","more":"Для файла в 1000 байт — 2 пакета: 512 + 488."},
    {"t":"Пароль в Wireshark","task":"<p>Студент подключился к одному и тому же серверу с одним и тем же паролем по FTP (21) и SFTP (22). Wireshark запущен.</p>","predict":{"q":"В каком случае пароль виден открытым текстом?","o":["В обоих","Только в FTP","Только в SFTP","Ни в одном"],"a":1},"result":"Только в FTP: <code>PASS adu2026</code>","why":"Команды FTP — открытый текст. В SFTP всё зашифровано внутри SSH.","more":"Используйте SFTP или FTPS вместо FTP."},
    {"t":"Windows ftp и NAT","task":"<p>С домашнего компьютера Windows встроенной командой <code>ftp</code> подключились к серверу в Интернете, вход прошёл, выдана команда <code>ls</code>.</p>","predict":{"q":"Что вероятнее всего произойдёт?","o":["Список появится","ls зависнет или появится ошибка 425","Сервер возвращает 530","Переключится на TFTP"],"a":1},"result":"«425 Can't open data connection» или ожидание","why":"Windows ftp.exe поддерживает только активный режим; сервер не может подключиться к компьютеру за NAT.","more":"Используйте клиент с пассивным режимом (FileZilla, WinSCP, curl)."}]
   </script></div>
@@ -876,7 +876,7 @@ print(m.get(kod[0], "Noto‘g‘ri kod") if len(kod) == 3 and kod.isdigit() else
   <script type="text/plain" class="kod">
 javob = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"227 Entering Passive Mode (198,51,100,20,195,85)","out":"198.51.100.20:50005"},{"in":"227 Entering Passive Mode (10,0,0,7,39,16)","out":"10.0.0.7:10000"},{"in":"227 Entering Passive Mode (192,168,10,20,0,21).","out":"192.168.10.20:21","nom":"oxirida nuqta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"227 Entering Passive Mode (198,51,100,20,195,85)","out":"198.51.100.20:50005"},{"in":"227 Entering Passive Mode (10,0,0,7,39,16)","out":"10.0.0.7:10000"},{"in":"227 Entering Passive Mode (192,168,10,20,0,21).","out":"192.168.10.20:21","nom":"точка в конце"}]</script>
   <script type="text/plain" class="yechim">
 javob = input()
 ichi = javob[javob.index("(") + 1:javob.index(")")]
@@ -900,7 +900,7 @@ print("PORT " + ip.replace(".", ",") + f",{port // 256},{port % 256}")
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1300","out":"DATA: 3, ACK: 3, oxirgi blok: 276 bayt"},{"in":"1024","out":"DATA: 3, ACK: 3, oxirgi blok: 0 bayt","nom":"512 ga karrali"},{"in":"0","out":"DATA: 1, ACK: 1, oxirgi blok: 0 bayt","nom":"bo‘sh fayl"},{"in":"511","out":"DATA: 1, ACK: 1, oxirgi blok: 511 bayt"},{"in":"1432","out":"DATA: 3, ACK: 3, oxirgi blok: 408 bayt","nom":"router konfiguratsiyasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1300","out":"DATA: 3, ACK: 3, oxirgi blok: 276 bayt"},{"in":"1024","out":"DATA: 3, ACK: 3, oxirgi blok: 0 bayt","nom":"кратно 512"},{"in":"0","out":"DATA: 1, ACK: 1, oxirgi blok: 0 bayt","nom":"пустой файл"},{"in":"511","out":"DATA: 1, ACK: 1, oxirgi blok: 511 bayt"},{"in":"1432","out":"DATA: 3, ACK: 3, oxirgi blok: 408 bayt","nom":"конфигурация маршрутизатора"}]</script>
   <script type="text/plain" class="yechim">
 hajm = int(input())
 n = hajm // 512 + 1
@@ -947,7 +947,7 @@ else:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"9\n< 220 (vsFTPd 3.0.5)\n> USER aziz\n< 331 Please specify the password.\n> PASS adu2026\n< 230 Login successful.\n> RETR topologiya.pkt\n< 226 Transfer complete.\n> RETR yoq.txt\n< 550 Failed to open file.","out":"Login: muvaffaqiyatli\nYuklab olingan: topologiya.pkt\nXatolar: 1"},{"in":"5\n< 220 Salom\n> USER test\n< 331 Parol\n> PASS 123\n< 530 Login incorrect.","out":"Login: xato\nYuklab olingan: yo‘q\nXatolar: 1"},{"in":"8\n< 230 ok\n> RETR a.txt\n< 150 ochilmoqda\n< 226 ok\n> RETR b.txt\n< 425 no data\n> RETR c.txt\n< 226 ok","out":"Login: muvaffaqiyatli\nYuklab olingan: a.txt, c.txt\nXatolar: 1","nom":"150 oraliq javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"9\n< 220 (vsFTPd 3.0.5)\n> USER aziz\n< 331 Please specify the password.\n> PASS adu2026\n< 230 Login successful.\n> RETR topologiya.pkt\n< 226 Transfer complete.\n> RETR yoq.txt\n< 550 Failed to open file.","out":"Login: muvaffaqiyatli\nYuklab olingan: topologiya.pkt\nXatolar: 1"},{"in":"5\n< 220 Salom\n> USER test\n< 331 Parol\n> PASS 123\n< 530 Login incorrect.","out":"Login: xato\nYuklab olingan: yo‘q\nXatolar: 1"},{"in":"8\n< 230 ok\n> RETR a.txt\n< 150 ochilmoqda\n< 226 ok\n> RETR b.txt\n< 425 no data\n> RETR c.txt\n< 226 ok","out":"Login: muvaffaqiyatli\nYuklab olingan: a.txt, c.txt\nXatolar: 1","nom":"150 — промежуточный ответ"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 login = False
@@ -1009,7 +1009,7 @@ n = int(input())
 print("220 Xush kelibsiz")
 # sessiya holati: user, kirildi, joriy papka
     </script>
-    <script type="application/json" class="testlar">[{"in":"8\nLIST\nUSER aziz\nPASS adu2026\nPWD\nCWD lab\nLIST\nRETR topologiya.pkt\nQUIT","out":"220 Xush kelibsiz\n530 Avval kiring\n331 Parol kerak\n230 Kirildi\n257 \"/\"\n250 OK\n226 hisobot.docx, topologiya.pkt\n226 topologiya.pkt yuborildi\n221 Xayr"},{"in":"9\nUSER aziz\nPASS 123\nUSER aziz\nPASS adu2026\nCWD rasm\nRETR topologiya.pkt\nCWD lab\nCWD ..\nLIST","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n331 Parol kerak\n230 Kirildi\n550 Papka yo‘q\n550 Fayl yo‘q\n250 OK\n250 OK\n226 lab, readme.txt","nom":"xato parol, .. bilan qaytish"},{"in":"6\nUSER aziz\nPASS adu2026\nCWD lab\nPWD\nMKD yangi\nQUIT","out":"220 Xush kelibsiz\n331 Parol kerak\n230 Kirildi\n250 OK\n257 \"/lab\"\n502 Buyruq qo‘llanmaydi\n221 Xayr"},{"in":"3\nUSER malika\nPASS adu2026\nPWD","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n530 Avval kiring","nom":"boshqa foydalanuvchi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"8\nLIST\nUSER aziz\nPASS adu2026\nPWD\nCWD lab\nLIST\nRETR topologiya.pkt\nQUIT","out":"220 Xush kelibsiz\n530 Avval kiring\n331 Parol kerak\n230 Kirildi\n257 \"/\"\n250 OK\n226 hisobot.docx, topologiya.pkt\n226 topologiya.pkt yuborildi\n221 Xayr"},{"in":"9\nUSER aziz\nPASS 123\nUSER aziz\nPASS adu2026\nCWD rasm\nRETR topologiya.pkt\nCWD lab\nCWD ..\nLIST","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n331 Parol kerak\n230 Kirildi\n550 Papka yo‘q\n550 Fayl yo‘q\n250 OK\n250 OK\n226 lab, readme.txt","nom":"неверный пароль, возврат через .."},{"in":"6\nUSER aziz\nPASS adu2026\nCWD lab\nPWD\nMKD yangi\nQUIT","out":"220 Xush kelibsiz\n331 Parol kerak\n230 Kirildi\n250 OK\n257 \"/lab\"\n502 Buyruq qo‘llanmaydi\n221 Xayr"},{"in":"3\nUSER malika\nPASS adu2026\nPWD","out":"220 Xush kelibsiz\n331 Parol kerak\n530 Login xato\n530 Avval kiring","nom":"другой пользователь"}]</script>
     <script type="text/plain" class="yechim">
 fs = {"/": ["lab", "readme.txt"], "/lab": ["topologiya.pkt", "hisobot.docx"]}
 papkalar = {"/lab"}
@@ -1065,7 +1065,7 @@ for _ in range(n):
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"На каком порту находится управляющий канал в FTP?","o":["TCP 21","TCP 20","UDP 69","TCP 22"],"a":0,"e":"20 — канал данных в активном режиме, 69 — TFTP, 22 — SSH/SFTP."},
-   {"q":"Кто открывает соединение данных в пассивном режиме?","o":["Mijoz","Server","Маршрутизатор","DNS server"],"a":0,"e":"Сервер сообщает порт, клиент подключается — работает за NAT."},
+   {"q":"Кто открывает соединение данных в пассивном режиме?","o":["Клиент","Сервер","Маршрутизатор","DNS-сервер"],"a":0,"e":"Сервер сообщает порт, клиент подключается — работает за NAT."},
    {"q":"<code>227 Entering Passive Mode (10,1,1,5,4,0)</code> — чему равен порт?","o":["1024","40","400","4000"],"a":0,"e":"4 × 256 + 0 = 1024."},
    {"q":"Какое утверждение о TFTP верно?","o":["UDP 69, блоки по 512 байт, каждый подтверждается ACK","TCP 21, с логином и паролем","Зашифрован внутри SSH","Выдаёт список папок командой LIST"],"a":0,"e":"TFTP — самый простой: нет входа и нет списка."},
    {"q":"Какой протокол лучше всего подходит для безопасного обмена файлами с сервером?","o":["SFTP","FTP","TFTP","Telnet"],"a":0,"e":"SFTP — всё зашифровано через SSH."}]
@@ -1433,7 +1433,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

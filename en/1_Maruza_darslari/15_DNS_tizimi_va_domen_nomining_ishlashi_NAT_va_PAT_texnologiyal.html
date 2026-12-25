@@ -677,7 +677,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Authoritative server","d":"The “official” source of the records for a particular zone (for example, adu.uz)."},
    {"t":"TTL (DNS)","d":"How many seconds a response may be kept in the cache. When the TTL expires, the record is requested again."},
    {"t":"NAT (Network Address Translation)","d":"A technology that replaces IP addresses while a packet is passing through — usually a private address with a global one."},
-   {"t":"PAT (NAT overload)","d":"Many internal devices share <b>one</b> global IP, told apart by port numbers."},
+   {"t":"PAT (NAT overload)","d":"Letting many internal devices out through <b>one</b> global IP, telling them apart by port numbers."},
    {"t":"Private addresses (RFC 1918)","d":"10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 — not routed on the Internet and reusable in any local network."},
    {"t":"Port forwarding","d":"Directing a connection that arrives at an external IP:port to a specific device inside (static PAT)."}
   ]
@@ -950,7 +950,7 @@ Router# show ip nat translations</pre>
 import ipaddress
 ip = ipaddress.ip_address(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"172.20.5.1","out":"Xususiy"},{"in":"172.32.0.1","out":"Global","nom":"172.32 — oraliqdan tashqarida"},{"in":"10.255.0.9","out":"Xususiy"},{"in":"192.168.100.1","out":"Xususiy"},{"in":"100.72.1.5","out":"CGNAT"},{"in":"8.8.8.8","out":"Global"}]</script>
+  <script type="application/json" class="testlar">[{"in":"172.20.5.1","out":"Xususiy"},{"in":"172.32.0.1","out":"Global","nom":"172.32 — outside the range"},{"in":"10.255.0.9","out":"Xususiy"},{"in":"192.168.100.1","out":"Xususiy"},{"in":"100.72.1.5","out":"CGNAT"},{"in":"8.8.8.8","out":"Global"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 ip = ipaddress.ip_address(input())
@@ -967,7 +967,7 @@ else:
   <script type="text/plain" class="kod">
 nom = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"www.adu.uz","out":".\nuz.\nadu.uz.\nwww.adu.uz."},{"in":"my.gov.uz.","out":".\nuz.\ngov.uz.\nmy.gov.uz.","nom":"oxirida nuqta bilan"},{"in":"google.com","out":".\ncom.\ngoogle.com."}]</script>
+  <script type="application/json" class="testlar">[{"in":"www.adu.uz","out":".\nuz.\nadu.uz.\nwww.adu.uz."},{"in":"my.gov.uz.","out":".\nuz.\ngov.uz.\nmy.gov.uz.","nom":"with a trailing dot"},{"in":"google.com","out":".\ncom.\ngoogle.com."}]</script>
   <script type="text/plain" class="yechim">
 nom = input().rstrip(".")
 qism = nom.split(".")
@@ -985,7 +985,7 @@ for _ in range(n):
     zona[nom] = (tur, qiymat)
 q = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nwww.wikipedia.org CNAME dyna.wikimedia.org\ndyna.wikimedia.org A 185.15.59.224\nadu.uz A 195.158.31.100\nwww.wikipedia.org","out":"www.wikipedia.org → 185.15.59.224 (1 ta CNAME)"},{"in":"1\nadu.uz A 195.158.31.100\nadu.uz","out":"adu.uz → 195.158.31.100 (0 ta CNAME)"},{"in":"2\na.uz CNAME b.uz\nb.uz CNAME a.uz\na.uz","out":"Halqa"},{"in":"1\nadu.uz A 195.158.31.100\nyoq.uz","out":"NXDOMAIN"},{"in":"2\nm.uz CNAME x.uz\nk.uz A 1.2.3.4\nm.uz","out":"NXDOMAIN","nom":"CNAME manzili yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nwww.wikipedia.org CNAME dyna.wikimedia.org\ndyna.wikimedia.org A 185.15.59.224\nadu.uz A 195.158.31.100\nwww.wikipedia.org","out":"www.wikipedia.org → 185.15.59.224 (1 ta CNAME)"},{"in":"1\nadu.uz A 195.158.31.100\nadu.uz","out":"adu.uz → 195.158.31.100 (0 ta CNAME)"},{"in":"2\na.uz CNAME b.uz\nb.uz CNAME a.uz\na.uz","out":"Halqa"},{"in":"1\nadu.uz A 195.158.31.100\nyoq.uz","out":"NXDOMAIN"},{"in":"2\nm.uz CNAME x.uz\nk.uz A 1.2.3.4\nm.uz","out":"NXDOMAIN","nom":"CNAME has no address"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 zona = {}
@@ -1041,7 +1041,7 @@ n = int(input())
 jadval = {}      # (ichki_ip, ichki_port) -> global_port
 band = set()     # band global portlar
     </script>
-    <script type="application/json" class="testlar">[{"in":"203.0.113.5\n3\n192.168.1.10 51000\n192.168.1.11 51000\n192.168.1.12 1024\n1025","out":"192.168.1.10:51000 → 203.0.113.5:51000\n192.168.1.11:51000 → 203.0.113.5:1024\n192.168.1.12:1024 → 203.0.113.5:1025\n192.168.1.12:1024","nom":"to‘qnashuvlar zanjiri"},{"in":"198.51.100.7\n3\n10.0.0.5 40000\n10.0.0.5 40000\n10.0.0.6 40001\n5555","out":"10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.6:40001 → 198.51.100.7:40001\nDROP","nom":"takror va DROP"}]</script>
+    <script type="application/json" class="testlar">[{"in":"203.0.113.5\n3\n192.168.1.10 51000\n192.168.1.11 51000\n192.168.1.12 1024\n1025","out":"192.168.1.10:51000 → 203.0.113.5:51000\n192.168.1.11:51000 → 203.0.113.5:1024\n192.168.1.12:1024 → 203.0.113.5:1025\n192.168.1.12:1024","nom":"chain of collisions"},{"in":"198.51.100.7\n3\n10.0.0.5 40000\n10.0.0.5 40000\n10.0.0.6 40001\n5555","out":"10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.5:40000 → 198.51.100.7:40000\n10.0.0.6:40001 → 198.51.100.7:40001\nDROP","nom":"takror va DROP"}]</script>
     <script type="text/plain" class="yechim">
 g = input()
 n = int(input())
@@ -1104,13 +1104,13 @@ else:
   [{"q":"What is the main purpose of DNS?","o":["Mapping domain names to IP addresses","Distributing IP addresses automatically","Translating private addresses to a global address","Determining the packet’s path"],"a":0,"e":"Address distribution is DHCP, translation is NAT."},
    {"q":"Which port are DNS queries mainly sent through?","o":["UDP 53","TCP 80","UDP 67","TCP 443"],"a":0,"e":"TCP 53 is also used for large responses and zone transfers."},
    {"q":"What is the TLD in the name www.adu.uz?","o":["uz","adu","www","adu.uz"],"a":0,"e":"The rightmost level (the one after the root)."},
-   {"q":"A resolver received from a root server, instead of an answer, a referral: “ask the .uz servers”. What kind of query is this?","o":["Iterativ","Rekursiv","Reverse","Zone transfer"],"a":0,"e":"In an iterative query, the server only points to the next step."},
+   {"q":"A resolver received from a root server, instead of an answer, a referral: “ask the .uz servers”. What kind of query is this?","o":["Iterative","Recursive","Reverse","Zone transfer"],"a":0,"e":"In an iterative query, the server only points to the next step."},
    {"q":"Which record indicates the server that receives a domain’s mail?","o":["MX","A","PTR","CNAME"],"a":0,"e":"Mail eXchanger."},
    {"q":"Which record is used to find a domain name from an IP address?","o":["PTR","AAAA","NS","TXT"],"a":0,"e":"A PTR record in the reverse zone in-addr.arpa."},
    {"q":"Which of the following is a private (RFC 1918) address?","o":["172.31.200.1","172.32.0.1","11.0.0.1","192.169.1.1"],"a":0,"e":"172.16.0.0/12 → 172.16–172.31."},
-   {"q":"What is it called when many internal devices go out through one global IP, told apart by port numbers?","o":["PAT (NAT overload)","Static NAT","Dinamik NAT","CGNAT"],"a":0,"e":"PAT — Port Address Translation."},
+   {"q":"What is it called when many internal devices go out through one global IP, told apart by port numbers?","o":["PAT (NAT overload)","Static NAT","Dynamic NAT","CGNAT"],"a":0,"e":"PAT — Port Address Translation."},
    {"q":"In Cisco terms, what is the internal device’s private address called?","o":["Inside local","Inside global","Outside local","Outside global"],"a":0,"e":"Inside global is how it looks from the outside."},
-   {"q":"What do you configure on the router to expose a home web server to the Internet?","o":["Port forwarding (static PAT)","DHCP rezervatsiya","DNS kesh","A static ARP entry"],"a":0,"e":"The external port is redirected to the address and port of the internal server."}]
+   {"q":"What do you configure on the router to expose a home web server to the Internet?","o":["Port forwarding (static PAT)","DHCP reservation","DNS cache","A static ARP entry"],"a":0,"e":"The external port is redirected to the address and port of the internal server."}]
   </script></div>
 </section>
 
@@ -1483,7 +1483,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

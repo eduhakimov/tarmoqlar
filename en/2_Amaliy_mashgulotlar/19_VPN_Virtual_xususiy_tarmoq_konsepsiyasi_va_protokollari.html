@@ -671,7 +671,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"VPN (Virtual Private Network)","d":"A logical private network built over an open network (the Internet), encrypted and authenticated. In Russian: виртуальная частная сеть."},
    {"t":"Tunnel (tunnelling)","d":"Carrying the packets of one protocol inside the packets of another protocol. From outside only the “outer envelope” is visible."},
-   {"t":"Inkapsulyatsiya","d":"Wrapping the original (inner) packet by adding new headers. The receiving gateway decapsulates it — removes the headers."},
+   {"t":"Encapsulation","d":"Wrapping the original (inner) packet by adding new headers. The receiving gateway decapsulates it — removes the headers."},
    {"t":"Site-to-site VPN","d":"A tunnel that permanently connects the networks of two offices. It is built not by a user but by two gateways (a router/firewall)."},
    {"t":"Remote access VPN","d":"An individual user (laptop, phone) connects to the office network through client software."},
    {"t":"IPSec","d":"A suite of protocols that protect at the IP level: IKE (key negotiation), ESP (encryption + integrity), AH (integrity and authentication only)."},
@@ -966,7 +966,7 @@ PPP adapter Ofis-VPN:
   [{"t":"PPTP and the firewall","task":"<p>Only <code>TCP 1723</code> is open in the firewall. A user tries to connect with PPTP.</p>","predict":{"q":"What happens?","o":["Everything works","The control channel opens, but no data passes (usually 'Error 619/806')","The connection does not start at all","Only DNS works"],"a":1},"result":"The connection “hangs” or drops with an error.","why":"The data packets go not over TCP but over <b>GRE (IP protocol 47)</b>. If the firewall does not pass GRE, nothing moves inside the tunnel.","more":"That is why “TCP 1723 + GRE” are opened together for PPTP. For L2TP/IPSec, it is UDP 500, UDP 4500 and ESP."},
    {"t":"AH and NAT","task":"<p>The branch gateway is behind the provider’s NAT. The administrator set up IPSec with <b>AH</b> only.</p>","predict":{"q":"Will the tunnel work?","o":["Yes, AH is indifferent to NAT","No — NAT changes the IP address and the AH integrity check fails","Yes, but slowly","Only in IPv6"],"a":1},"result":"The packets are <b>dropped</b> at the receiver.","why":"AH also signs the outer IP header. After NAT replaces the source address, the signature no longer matches.","more":"The solution: ESP + NAT-T (UDP 4500). Modern IPSec almost always works with ESP."},
    {"t":"An MTU problem","task":"<p>The tunnel is up, <code>ping 10.2.0.10</code> works, but the internal web portal pages “freeze” and do not open.</p>","predict":{"q":"The most likely cause?","o":["DNS error","Large packets exceed 1500 with the tunnel overhead and are being dropped (MTU/MSS)","The server is switched off","The cable is cut"],"a":1},"result":"Small packets (ping) get through, large TCP segments do not.","why":"ESP adds ~60–70 bytes to an inner 1500-byte packet. If the DF flag is set and the ICMP “Fragmentation needed” messages are blocked, the packets silently disappear.","more":"The usual fix: reduce the MTU on the tunnel interface and apply TCP MSS clamping (for example, <code>ip tcp adjust-mss 1360</code>)."},
-   {"t":"Split tunneling","task":"<p>In the WireGuard configuration <code>AllowedIPs = 10.2.0.0/16</code>. The user opens YouTube.</p>","predict":{"q":"Where does the YouTube traffic go?","o":["Through the tunnel, via the office Internet","Directly through the user’s own Internet","It does not work at all","Both ways"],"a":1},"result":"Directly, without the tunnel.","why":"Only the addresses in AllowedIPs are routed into the tunnel. If <code>0.0.0.0/0</code> is written — a “full tunnel”, all traffic goes through the office.","more":"Split tunneling relieves the office link, but the user’s Internet traffic does not pass through the corporate filters — this is decided in the security policy."}]
+   {"t":"Split tunneling","task":"<p>In the WireGuard configuration <code>AllowedIPs = 10.2.0.0/16</code>. The user opens YouTube.</p>","predict":{"q":"Where does the YouTube traffic go?","o":["Through the tunnel, via the office Internet","Directly through the user’s own Internet","Does not work at all","Both ways"],"a":1},"result":"Directly, without the tunnel.","why":"Only the addresses in AllowedIPs are routed into the tunnel. If <code>0.0.0.0/0</code> is written — a “full tunnel”, all traffic goes through the office.","more":"Split tunneling relieves the office link, but the user’s Internet traffic does not pass through the corporate filters — this is decided in the security policy."}]
   </script></div>
 </section>
 
@@ -979,7 +979,7 @@ PPP adapter Ofis-VPN:
 nom = input().strip().lower()
 # pasport = {"pptp": "PPTP: TCP 1723 + GRE 47 | zaif", ...}
   </script>
-  <script type="application/json" class="testlar">[{"in":"PPTP","out":"PPTP: TCP 1723 + GRE 47 | zaif"},{"in":"l2tp","out":"L2TP: UDP 1701 | shifrsiz, IPSec bilan"},{"in":"  IPSec ","out":"IPSec: UDP 500/4500 + ESP 50 | ishonchli","nom":"bo‘shliq va aralash harf"},{"in":"WireGuard","out":"WireGuard: UDP 51820 | ishonchli"},{"in":"openvpn","out":"OpenVPN: UDP 1194 | ishonchli"},{"in":"sstp","out":"Noma’lum protokol"}]</script>
+  <script type="application/json" class="testlar">[{"in":"PPTP","out":"PPTP: TCP 1723 + GRE 47 | zaif"},{"in":"l2tp","out":"L2TP: UDP 1701 | shifrsiz, IPSec bilan"},{"in":"  IPSec ","out":"IPSec: UDP 500/4500 + ESP 50 | ishonchli","nom":"space and mixed case"},{"in":"WireGuard","out":"WireGuard: UDP 51820 | ishonchli"},{"in":"openvpn","out":"OpenVPN: UDP 1194 | ishonchli"},{"in":"sstp","out":"Noma’lum protokol"}]</script>
   <script type="text/plain" class="yechim">
 nom = input().strip().lower()
 pasport = {
@@ -997,7 +997,7 @@ print(pasport.get(nom, "Noma’lum protokol"))
 P = int(input())
 natt = input().strip().lower() == "ha"
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\nyo‘q","out":"Jami: 1064 bayt\nSarf: 64 bayt"},{"in":"1000\nha","out":"Jami: 1072 bayt\nSarf: 72 bayt"},{"in":"100\nyo‘q","out":"Jami: 168 bayt\nSarf: 68 bayt"},{"in":"14\nyo‘q","out":"Jami: 72 bayt\nSarf: 58 bayt","nom":"P+2 aynan 16"},{"in":"1438\nha","out":"Jami: 1504 bayt\nSarf: 66 bayt"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\nyo‘q","out":"Jami: 1064 bayt\nSarf: 64 bayt"},{"in":"1000\nha","out":"Jami: 1072 bayt\nSarf: 72 bayt"},{"in":"100\nyo‘q","out":"Jami: 168 bayt\nSarf: 68 bayt"},{"in":"14\nyo‘q","out":"Jami: 72 bayt\nSarf: 58 bayt","nom":"P+2 is exactly 16"},{"in":"1438\nha","out":"Jami: 1504 bayt\nSarf: 66 bayt"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 natt = input().strip().lower() == "ha"
@@ -1033,7 +1033,7 @@ import ipaddress
 n = int(input())
 tarmoqlar = [ipaddress.ip_network(input().strip()) for _ in range(n)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n10.2.0.0/16\n172.16.10.0/24\n3\n10.2.5.4\n8.8.8.8\n172.16.11.1","out":"10.2.5.4 -> TUNNEL\n8.8.8.8 -> DIRECT\n172.16.11.1 -> DIRECT"},{"in":"1\n10.0.0.0/8\n2\n10.255.255.254\n11.0.0.1","out":"10.255.255.254 -> TUNNEL\n11.0.0.1 -> DIRECT"},{"in":"3\n192.168.50.0/23\n10.2.0.0/16\n100.64.0.0/10\n4\n192.168.51.200\n100.127.0.1\n192.168.52.1\n10.2.255.255","out":"192.168.51.200 -> TUNNEL\n100.127.0.1 -> TUNNEL\n192.168.52.1 -> DIRECT\n10.2.255.255 -> TUNNEL","nom":"/23 va /10 chegaralari"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n10.2.0.0/16\n172.16.10.0/24\n3\n10.2.5.4\n8.8.8.8\n172.16.11.1","out":"10.2.5.4 -> TUNNEL\n8.8.8.8 -> DIRECT\n172.16.11.1 -> DIRECT"},{"in":"1\n10.0.0.0/8\n2\n10.255.255.254\n11.0.0.1","out":"10.255.255.254 -> TUNNEL\n11.0.0.1 -> DIRECT"},{"in":"3\n192.168.50.0/23\n10.2.0.0/16\n100.64.0.0/10\n4\n192.168.51.200\n100.127.0.1\n192.168.52.1\n10.2.255.255","out":"192.168.51.200 -> TUNNEL\n100.127.0.1 -> TUNNEL\n192.168.52.1 -> DIRECT\n10.2.255.255 -> TUNNEL","nom":"/23 and /10 boundaries"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1053,7 +1053,7 @@ W = 8
 top = 0
 korilgan = set()
   </script>
-  <script type="application/json" class="testlar">[{"in":"9\n1 2 3 5 4 4 12 3 10","out":"1 QABUL\n2 QABUL\n3 QABUL\n5 QABUL\n4 QABUL\n4 TAKROR\n12 QABUL\n3 ESKI\n10 QABUL\nQabul: 7, rad: 2"},{"in":"5\n20 13 12 20 13","out":"20 QABUL\n13 QABUL\n12 ESKI\n20 TAKROR\n13 TAKROR\nQabul: 2, rad: 3","nom":"oyna chegarasi: 20−8 = 12"},{"in":"3\n1 1 1","out":"1 QABUL\n1 TAKROR\n1 TAKROR\nQabul: 1, rad: 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"9\n1 2 3 5 4 4 12 3 10","out":"1 QABUL\n2 QABUL\n3 QABUL\n5 QABUL\n4 QABUL\n4 TAKROR\n12 QABUL\n3 ESKI\n10 QABUL\nQabul: 7, rad: 2"},{"in":"5\n20 13 12 20 13","out":"20 QABUL\n13 QABUL\n12 ESKI\n20 TAKROR\n13 TAKROR\nQabul: 2, rad: 3","nom":"window boundary: 20−8 = 12"},{"in":"3\n1 1 1","out":"1 QABUL\n1 TAKROR\n1 TAKROR\nQabul: 1, rad: 2"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 seqlar = list(map(int, input().split()))
@@ -1088,7 +1088,7 @@ xabar = input()
 teg = input().strip()
 # hmac.new(kalit.encode(), xabar.encode(), hashlib.sha256).hexdigest()
   </script>
-  <script type="application/json" class="testlar">[{"in":"kafedra-kalit\nTo‘lov: 450000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: d7b41b815c9fda84\nBUTUN","nom":"asl xabar"},{"in":"kafedra-kalit\nTo‘lov: 950000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: 69d740747bc6e5a3\nO‘ZGARTIRILGAN","nom":"summa o‘zgartirilgan"},{"in":"abc\nsalom\n0000000000000000","out":"Hisoblangan: 78d3ca8ec50e4c7d\nO‘ZGARTIRILGAN","nom":"noto‘g‘ri teg"}]</script>
+  <script type="application/json" class="testlar">[{"in":"kafedra-kalit\nTo‘lov: 450000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: d7b41b815c9fda84\nBUTUN","nom":"original message"},{"in":"kafedra-kalit\nTo‘lov: 950000 so‘m\nd7b41b815c9fda84","out":"Hisoblangan: 69d740747bc6e5a3\nO‘ZGARTIRILGAN","nom":"the amount was altered"},{"in":"abc\nsalom\n0000000000000000","out":"Hisoblangan: 78d3ca8ec50e4c7d\nO‘ZGARTIRILGAN","nom":"wrong tag"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -1103,7 +1103,7 @@ print("BUTUN" if hmac.compare_digest(h, teg) else "O‘ZGARTIRILGAN")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\naziz 08:30 10:15\nmalika 09:00 09:40\naziz 13:00 13:20\nbobur 07:55 12:05","out":"aziz: 125 daq\nbobur: 250 daq\nmalika: 40 daq\nEng uzun sessiya: bobur (250 daq)"},{"in":"3\nzarina 10:00 11:00\nanvar 12:00 13:00\nzarina 14:00 14:30","out":"anvar: 60 daq\nzarina: 90 daq\nEng uzun sessiya: zarina (60 daq)","nom":"teng sessiyalar"},{"in":"1\nadmin 00:00 23:59","out":"admin: 1439 daq\nEng uzun sessiya: admin (1439 daq)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\naziz 08:30 10:15\nmalika 09:00 09:40\naziz 13:00 13:20\nbobur 07:55 12:05","out":"aziz: 125 daq\nbobur: 250 daq\nmalika: 40 daq\nEng uzun sessiya: bobur (250 daq)"},{"in":"3\nzarina 10:00 11:00\nanvar 12:00 13:00\nzarina 14:00 14:30","out":"anvar: 60 daq\nzarina: 90 daq\nEng uzun sessiya: zarina (60 daq)","nom":"equal sessions"},{"in":"1\nadmin 00:00 23:59","out":"admin: 1439 daq\nEng uzun sessiya: admin (1439 daq)"}]</script>
   <script type="text/plain" class="yechim">
 def daq(t):
     h, m = map(int, t.split(":"))
@@ -1144,7 +1144,7 @@ if shifr % 16:
 jami = 20 + 8 + 16 + shifr
 print("Jami:", jami)
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000","out":"Jami: 1064"},{"in":"100","out":"Jami: 168"},{"in":"14","out":"Jami: 72","nom":"padding kerak emas"},{"in":"30","out":"Jami: 88"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000","out":"Jami: 1064"},{"in":"100","out":"Jami: 168"},{"in":"14","out":"Jami: 72","nom":"no padding needed"},{"in":"30","out":"Jami: 88"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 shifr = P + 2
@@ -1179,7 +1179,7 @@ def oqi(satr):
 A = oqi(input())
 B = oqi(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256","out":"Tunnel UP","nom":"hammasi mos"},{"in":"enc=aes256;hash=sha256;dh=14;psk=Abc;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes128;hash=sha256;dh=5;psk=Abd;local=10.2.0.0/16;remote=10.1.0.0/16","out":"IKE xato: enc mos emas (aes256 / aes128)\nIKE xato: dh mos emas (14 / 5)\nIKE xato: psk mos emas\nTunnel DOWN","nom":"1-faza xatolari"},{"in":"enc=aes256;hash=sha1;dh=2;psk=K;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes256;hash=sha1;dh=2;psk=K;local=10.2.0.0/16;remote=10.1.0.0/24","out":"Proxy-ID mos emas\nTunnel DOWN\nOgohlantirish: DH guruhi zaif","nom":"proxy-ID + zaif DH"},{"in":"enc=3des;hash=sha256;dh=14;psk=K;local=192.168.1.0/24;remote=192.168.0.0/16\nenc=3des;hash=sha256;dh=14;psk=K;local=192.168.0.0/16;remote=192.168.1.0/24","out":"Subnetlar ustma-ust\nTunnel DOWN\nOgohlantirish: shifr eskirgan","nom":"ustma-ust subnet"}]</script>
+    <script type="application/json" class="testlar">[{"in":"enc=aes256;hash=sha256;dh=14;psk=Andijon2026;local=10.1.0.0/16;remote=10.2.0.0/16\nremote=10.1.0.0/16;local=10.2.0.0/16;psk=Andijon2026;dh=14;hash=sha256;enc=aes256","out":"Tunnel UP","nom":"everything matches"},{"in":"enc=aes256;hash=sha256;dh=14;psk=Abc;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes128;hash=sha256;dh=5;psk=Abd;local=10.2.0.0/16;remote=10.1.0.0/16","out":"IKE xato: enc mos emas (aes256 / aes128)\nIKE xato: dh mos emas (14 / 5)\nIKE xato: psk mos emas\nTunnel DOWN","nom":"Phase 1 errors"},{"in":"enc=aes256;hash=sha1;dh=2;psk=K;local=10.1.0.0/16;remote=10.2.0.0/16\nenc=aes256;hash=sha1;dh=2;psk=K;local=10.2.0.0/16;remote=10.1.0.0/24","out":"Proxy-ID mos emas\nTunnel DOWN\nOgohlantirish: DH guruhi zaif","nom":"proxy-ID + weak DH"},{"in":"enc=3des;hash=sha256;dh=14;psk=K;local=192.168.1.0/24;remote=192.168.0.0/16\nenc=3des;hash=sha256;dh=14;psk=K;local=192.168.0.0/16;remote=192.168.1.0/24","out":"Subnetlar ustma-ust\nTunnel DOWN\nOgohlantirish: shifr eskirgan","nom":"overlapping subnet"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 
@@ -1221,11 +1221,11 @@ if A["enc"] in ("des", "3des"):
   [["PPTP","TCP 1723 + GRE (IP 47)"],["L2TP","UDP 1701, no encryption of its own"],["IKE","UDP 500, behind NAT UDP 4500"],["ESP","IP protocol 50: encryption + integrity"],["AH","IP protocol 51: integrity only, does not work with NAT"],["WireGuard","UDP 51820, ChaCha20-Poly1305"]]
   </script></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which solution is best for permanently connecting two offices?","o":["Site-to-site IPSec (tunnel mode)","PPTP for every employee","L2TP shifrlashsiz","AH in transport mode only"],"a":0,"e":"The gateways build the site-to-site tunnel, and nothing has to be installed on the internal computers."},
+  [{"q":"Which solution is best for permanently connecting two offices?","o":["Site-to-site IPSec (tunnel mode)","PPTP for every employee","L2TP without encryption","AH in transport mode only"],"a":0,"e":"The gateways build the site-to-site tunnel, and nothing has to be installed on the internal computers."},
    {"q":"In ESP tunnel mode the inner packet is 200 bytes. The model: 20+8+16+ceil16(P+2)+12. How many bytes is the outer packet?","o":["264","256","248","272"],"a":0,"e":"P+2 = 202 → 208; 20+8+16+208+12 = 264."},
    {"q":"Why is L2TP almost always used together with IPSec?","o":["L2TP does not encrypt on its own","L2TP works only over IPv6","IPSec speeds up L2TP","L2TP cannot open a port itself"],"a":0,"e":"L2TP is only a tunneling protocol. Confidentiality is provided by IPSec ESP."},
    {"q":"The tunnel is up, ping works, but large files do not download. What do you check first?","o":["The MTU and TCP MSS settings","The monitor brightness","Clearing the DNS cache","The cable color"],"a":0,"e":"Because of the tunnel overhead, large packets may exceed the MTU and get dropped."},
-   {"q":"What does the anti-replay mechanism protect against?","o":["Resending an intercepted packet","Password guessing","A virus-infected file","DNS xatosidan"],"a":0,"e":"The ESP sequence number and the window reject packets that were already received or are too old."}]
+   {"q":"What does the anti-replay mechanism protect against?","o":["Resending an intercepted packet","Password guessing","A virus-infected file","From a DNS error"],"a":0,"e":"The ESP sequence number and the window reject packets that were already received or are too old."}]
   </script></div>
 </section>
 
@@ -1604,7 +1604,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

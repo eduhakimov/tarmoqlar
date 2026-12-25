@@ -679,7 +679,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Collision domain","d":"A set of devices whose signals can collide with each other. A hub is one shared domain; each port of a switch is a separate domain."},
    {"t":"Broadcast domain","d":"The set of devices that a broadcast frame reaches. A router (and a VLAN) separates it."},
    {"t":"Full-duplex / half-duplex","d":"Transmitting in both directions at once (full) or taking turns (half). A hub is half; a switch port is full."},
-   {"t":"Modulyatsiya","d":"Changing the amplitude, frequency or phase of a carrier wave to match the bits (ASK, FSK, PSK, QAM)."}
+   {"t":"Modulation","d":"Changing the amplitude, frequency or phase of a carrier wave to match the bits (ASK, FSK, PSK, QAM)."}
   ]
   </script></div>
 </section>
@@ -773,7 +773,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         Object.keys(T).sort().forEach(function(k){ r.push('   1    '+MAC[k]+'    DYNAMIC     '+T[k]); }); r.push('Total Mac Addresses for this criterion: '+Object.keys(T).length); return r.join('\n'); }
       if(mode==='hub') o.textContent='The HUB has no MAC table:\nit does not read addresses, it just repeats the signal\nto all ports.';
       else if(mode==='sw') o.textContent=tbl('Switch',CAM);
-      else o.textContent=tbl('SW1',CAM1)+'\n\n'+tbl('SW2',CAM2)+'\n\nR1# show ip route (qisqa)\nC  192.168.1.0/24 is directly connected, G0/0\nC  192.168.2.0/24 is directly connected, G0/1';
+      else o.textContent=tbl('SW1',CAM1)+'\n\n'+tbl('SW2',CAM2)+'\n\nR1# show ip route (brief)\nC  192.168.1.0/24 is directly connected, G0/0\nC  192.168.2.0/24 is directly connected, G0/1';
     }
     function anim(legs,done){ // legs: [[fromKey,toKey,col,delay]]
       var t0=null, D=650, dots=legs.map(function(l){ var c=el('circle',{r:7,fill:l[2],opacity:0}); gp.appendChild(c); return c; }), end=Math.max.apply(null,legs.map(function(l){return l[3]+D;}));
@@ -827,7 +827,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   })();
   </script>
   <div class="w-trials" data-title="Check it in the lab"><script type="application/json">
-  [{"t":"The first frame","task":"<p>In switch mode, clear the table and send <b>A → B</b>.</p>","predict":{"q":"Who does the frame reach?","o":["Only to B","B, C and D (flooding)","Nobody","It only returns to A"],"a":1},"result":"Flooding: B, C, D. A appeared in the table.","why":"The switch does not yet know which port B is on. It learns only from the <b>source</b> MAC.","more":"Now send B → A: A is already known — the frame goes only to Fa0/1, and B is added to the table."},
+  [{"t":"The first frame","task":"<p>In switch mode, clear the table and send <b>A → B</b>.</p>","predict":{"q":"Who does the frame reach?","o":["Only to B","B, C and D (flooding)","Nobody","It only returns to A"],"a":1},"result":"Flooding: B, C, D. A appeared in the table.","why":"Switch B does not yet know which port it is on. It learns only from the <b>source</b> MAC.","more":"Now send B → A: A is already known — the frame goes only to Fa0/1, and B is added to the table."},
    {"t":"Two conversations on a hub","task":"<p>In hub mode, press “At once: A→B and C→D”.</p>","predict":{"q":"What happens?","o":["Both are delivered","A collision — both are corrupted and resent","Only A→B is delivered","The hub queues them"],"a":1},"result":"Collision, retry with CSMA/CD","why":"A hub is one shared collision domain; it does not buffer and does not form a queue.","more":"The same experiment on a switch goes through without a problem."},
    {"t":"Router and broadcast","task":"<p>In router mode, send <b>A → Broadcast</b>.</p>","predict":{"q":"Do C and D receive the broadcast?","o":["Yes, the router forwards it","No, the router does not pass a broadcast to another network","Only C receives it","Only the router receives it"],"a":1},"result":"Only B and the router interface received it","why":"With each interface a router limits a separate broadcast domain.","more":"That is why large networks are divided with routers (or VLANs) — otherwise ARP/DHCP broadcasts would disturb everyone."}]
   </script></div>
@@ -842,7 +842,7 @@ for _ in range(n):
     port, manba, manzil = input().split()
     # 1) o‘rganish  2) qaror
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n1 A B\n2 B A\n3 C FF\n1 A C","out":"toshqin\nuzatish 1\ntoshqin\nuzatish 3\nA 1\nB 2\nC 3"},{"in":"3\n1 A B\n1 B A\n2 C B","out":"toshqin\nfiltr\nuzatish 1\nA 1\nB 1\nC 2","nom":"ikki qurilma bitta portda (hub orqali)"},{"in":"3\n1 A B\n2 A B\n3 B A","out":"toshqin\ntoshqin\nuzatish 2\nA 2\nB 3","nom":"A boshqa portga ko‘chdi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n1 A B\n2 B A\n3 C FF\n1 A C","out":"toshqin\nuzatish 1\ntoshqin\nuzatish 3\nA 1\nB 2\nC 3"},{"in":"3\n1 A B\n1 B A\n2 C B","out":"toshqin\nfiltr\nuzatish 1\nA 1\nB 1\nC 2","nom":"two devices on one port (via a hub)"},{"in":"3\n1 A B\n2 A B\n3 B A","out":"toshqin\ntoshqin\nuzatish 2\nA 2\nB 3","nom":"A moved to another port"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 jadval = {}
@@ -974,7 +974,7 @@ def birlashtir(a, b):
 # 1) to‘qnashuv: har kabel — o‘z domeni, hubdagi kabellar birlashadi
 # 2) broadcast: router bo‘lmagan qurilmalarni kabellar bo‘yicha birlashtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nPA S1\nPB S1\nS1 R1\nR1 S2\nS2 PC\nS2 PD","out":"To‘qnashuv domenlari: 6\nBroadcast domenlari: 2","nom":"laboratoriyadagi router rejimi"},{"in":"4\nPA H1\nPB H1\nPC H1\nPD H1","out":"To‘qnashuv domenlari: 1\nBroadcast domenlari: 1","nom":"faqat hub"},{"in":"6\nH1 PA\nH1 PB\nH1 S1\nS1 PC\nS1 R1\nR1 PD","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 2","nom":"hub + kommutator + router"},{"in":"4\nPA S1\nPB S1\nS1 S2\nS2 PC","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 1","nom":"ikki kommutator kaskad"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nPA S1\nPB S1\nS1 R1\nR1 S2\nS2 PC\nS2 PD","out":"To‘qnashuv domenlari: 6\nBroadcast domenlari: 2","nom":"router mode in the lab"},{"in":"4\nPA H1\nPB H1\nPC H1\nPD H1","out":"To‘qnashuv domenlari: 1\nBroadcast domenlari: 1","nom":"hub only"},{"in":"6\nH1 PA\nH1 PB\nH1 S1\nS1 PC\nS1 R1\nR1 PD","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 2","nom":"hub + switch + router"},{"in":"4\nPA S1\nPB S1\nS1 S2\nS2 PC","out":"To‘qnashuv domenlari: 4\nBroadcast domenlari: 1","nom":"two cascaded switches"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 kabellar = [input().split() for _ in range(k)]
@@ -1046,7 +1046,7 @@ print("Broadcast domenlari:", bc)
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 6"><script type="application/json">
-  [{"q":"Which information does a switch use to fill its MAC table?","o":["The source MAC address and the port of the incoming frame","The destination MAC address of the frame","IP manzildan","DHCP serverdan"],"a":0,"e":"Source MAC + incoming port → a table entry."},
+  [{"q":"Which information does a switch use to fill its MAC table?","o":["The source MAC address and the port of the incoming frame","The destination MAC address of the frame","From the IP address","From a DHCP server"],"a":0,"e":"Source MAC + incoming port → a table entry."},
    {"q":"At which OSI layer does a hub work?","o":["1 — physical","2 — data link","3 — network","7 — application"],"a":0,"e":"A hub only repeats bits."},
    {"q":"Which device separates broadcast domains?","o":["Router","Hub","L2 switch (without VLANs)","Repiter"],"a":0,"e":"A router (or a VLAN) limits a broadcast."},
    {"q":"What does a switch do if it cannot find the destination MAC in its table?","o":["Sends it out of all ports except the one it arrived on","Drops the frame","Sends a request to the router","Asks DHCP"],"a":0,"e":"Flooding."},
@@ -1055,7 +1055,7 @@ print("Broadcast domenlari:", bc)
    {"q":"Four computers are connected to a 4-port switch. How many collision and broadcast domains are there?","o":["4 and 1","1 and 1","4 and 4","1 and 4"],"a":0,"e":"Each port is a collision domain; without VLANs — one broadcast domain."},
    {"q":"What changes in the IP header when a packet passes through a router?","o":["TTL decreases by one","The source IP becomes the router’s","The destination IP becomes the router’s","Nothing"],"a":0,"e":"TTL−1 (without NAT, the addresses do not change)."},
    {"q":"What happens in a hub network if two computers transmit at the same time?","o":["A collision: the signals are corrupted and retransmitted according to CSMA/CD","Both are delivered","The hub queues them","The router decides"],"a":0,"e":"A shared medium — a collision."},
-   {"q":"What is the main device for connecting branches and choosing the best path in a WAN?","o":["Router","Hub","Access point","L2 kommutator"],"a":0,"e":"Routing is a Layer 3 job."}]
+   {"q":"What is the main device for connecting branches and choosing the best path in a WAN?","o":["Router","Hub","Access point","L2 switch"],"a":0,"e":"Routing is a Layer 3 job."}]
   </script></div>
 </section>
 
@@ -1433,7 +1433,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

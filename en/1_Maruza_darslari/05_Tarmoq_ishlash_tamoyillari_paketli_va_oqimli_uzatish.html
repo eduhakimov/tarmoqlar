@@ -802,7 +802,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
         else { tok.setAttribute('opacity',0); if(!reserved){ reserve(path); stat(w.querySelector('.m05-st').innerHTML+'\n2) The channel is ready and <b>busy</b>: the whole session is only for Aziz–Malika.\n3) The characters flow at a uniform rate, in order…'); }
           var k2=Math.min(n,Math.floor((tm-setupT)/per)); w.querySelector('.m05-asm').textContent=msg.substr(0,k2);
           dots.forEach(function(d,i){ var u=((tm/900)+i/8)%1; var p=at(u); d.setAttribute('cx',p[0]); d.setAttribute('cy',p[1]); d.setAttribute('opacity',tm<setupT+n*per?1:0); }); }
-        if(tm<tot) raf=requestAnimationFrame(f); else { running=false; stat(w.querySelector('.m05-st').innerHTML+'\n\n<b>Result:</b> the order was not broken, the delay is constant, no header.\nBut even after sending is finished, the channel stays busy until the end of the conversation (even while silent).\nTo free the channel, switch to “Packet” mode.'); SC.c=1; upd(); } }
+        if(tm<tot) raf=requestAnimationFrame(f); else { running=false; stat(w.querySelector('.m05-st').innerHTML+'\n\n<b>Result:</b> the order was preserved, the delay is constant, there is no header.\nBut even after sending ends, the channel stays busy until the end of the conversation (even during silence).\nTo free the channel, switch to the “Packet” mode.'); SC.c=1; upd(); } }
       running=true; raf=requestAnimationFrame(f);
     }
     var SC={};
@@ -895,7 +895,7 @@ print(f"Uzatish: {uzatish:.3f} ms")
 print(f"Tarqalish: {tarqalish:.3f} ms")
 print(f"Jami: {uzatish + tarqalish:.3f} ms")
   </script>
-  <script type="application/json" class="testlar">[{"in":"1500\n100\n300\n3","out":"Uzatish: 0.360 ms\nTarqalish: 1.500 ms\nJami: 1.860 ms"},{"in":"1500\n1\n300\n3","out":"Uzatish: 36.000 ms\nTarqalish: 1.500 ms\nJami: 37.500 ms","nom":"sekin liniya (1 Mbit/s)"},{"in":"64\n1000\n10000\n10","out":"Uzatish: 0.005 ms\nTarqalish: 50.000 ms\nJami: 50.005 ms","nom":"kichik paket, uzoq masofa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1500\n100\n300\n3","out":"Uzatish: 0.360 ms\nTarqalish: 1.500 ms\nJami: 1.860 ms"},{"in":"1500\n1\n300\n3","out":"Uzatish: 36.000 ms\nTarqalish: 1.500 ms\nJami: 37.500 ms","nom":"slow line (1 Mbit/s)"},{"in":"64\n1000\n10000\n10","out":"Uzatish: 0.005 ms\nTarqalish: 50.000 ms\nJami: 50.005 ms","nom":"small packet, long distance"}]</script>
   <script type="text/plain" class="yechim">
 L = int(input())
 R = float(input())
@@ -926,7 +926,7 @@ for _ in range(n):
     paketlar[int(raqam)] = matn
 # xabarni yig‘ing yoki yetishmaganlarni ayting
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n3 laboratoriya\n1 Ertaga\n4 bor.\n2 214-xonada","out":"Ertaga 214-xonada laboratoriya bor."},{"in":"3\n2 B\n5 E\n1 A","out":"Yetishmaydi: 3, 4","nom":"ikkitasi yo‘qolgan"},{"in":"1\n1 Salom","out":"Salom"},{"in":"3\n3 uch\n2 ikki\n2 ikki","out":"Yetishmaydi: 1","nom":"dublikat paket"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n3 laboratoriya\n1 Ertaga\n4 bor.\n2 214-xonada","out":"Ertaga 214-xonada laboratoriya bor."},{"in":"3\n2 B\n5 E\n1 A","out":"Yetishmaydi: 3, 4","nom":"two were lost"},{"in":"1\n1 Salom","out":"Salom"},{"in":"3\n3 uch\n2 ikki\n2 ikki","out":"Yetishmaydi: 1","nom":"duplicate packet"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 paketlar = {}
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

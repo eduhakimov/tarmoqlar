@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "net", "title": "OSI模型的7个层次——概念与功能", "lead": "你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是<b>OSI 模型的 7 层</b>。本课你将了解每一层各做什么，通过动画一步步观察消息如何变成“套娃”（封装），并练习按层查找网络故障。", "duration": "2 个学时（80 分钟）", "goals": ["按顺序说出 OSI 模型的 7 层，并解释每一层的作用", "了解每一层数据单元（PDU）的名称——比特、帧、数据包、段、数据", "把协议和设备（Ethernet、IP、TCP、HTTP、集线器、交换机、路由器）对应到相应的层", "区分层与层之间的纵向（服务）通信和横向（协议）通信", "在头部层面描述封装与解封装的过程", "按层“自下而上”分析网络故障"], "plan": ["OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能", "层与层之间的相互作用，以及封装与解封装的过程"], "file": "08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "net", "title": "OSI模型的7个层次——概念与功能", "lead": "你在 Telegram 里输入“你好！”并点了发送。不到一秒，消息就到了朋友的手机上。一路上它经过了七位不同“工人”的手：每个人都给它套上或取下自己的信封。这些工人就是<b>OSI 模型的 7 层</b>。本课你将了解每一层各做什么，通过动画一步步观察消息如何变成“套娃”（封装），并练习按层查找网络故障。", "duration": "2课时（80分钟）", "goals": ["按顺序说出 OSI 模型的 7 层，并解释每一层的作用", "了解每一层数据单元（PDU）的名称——比特、帧、数据包、段、数据", "把协议和设备（Ethernet、IP、TCP、HTTP、集线器、交换机、路由器）对应到相应的层", "区分层与层之间的纵向（服务）通信和横向（协议）通信", "在头部层面描述封装与解封装的过程", "按层“自下而上”分析网络故障"], "plan": ["OSI 模型的物理层、数据链路层、网络层、传输层、会话层、表示层和应用层及其功能", "层与层之间的相互作用，以及封装与解封装的过程"], "file": "08_OSI_modelining_7_qatlami_tushunchalar_va_funktsiyalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -672,10 +672,10 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"OSI 模型","d":"ISO 于 1984 年采纳的 7 层参考模型（ISO 7498）。它把网络任务划分为若干逻辑部分。"},
    {"t":"层（layer）","d":"一组特定的任务。每一层使用下一层提供的服务，并向上一层提供服务。"},
-   {"t":"Protokol","d":"同一层上两端之间的通信规则：消息格式、顺序、对错误的处理方式。"},
+   {"t":"协议","d":"同一层上两端之间的通信规则：消息格式、顺序、对错误的处理方式。"},
    {"t":"PDU（Protocol Data Unit，协议数据单元）","d":"每一层的数据单元：比特（1）、帧（2）、数据包（3）、段或数据报（4）、数据（5–7）。"},
-   {"t":"Inkapsulyatsiya","d":"在发送方，数据每向下经过一层，该层就添加自己的头部（header），数据链路层还会再添加尾部（trailer）。"},
-   {"t":"Dekapsulyatsiya","d":"在接收方，数据每向上经过一层，该层就读取并移除自己的头部。"},
+   {"t":"封装","d":"在发送方，数据每向下经过一层，该层就添加自己的头部（header），数据链路层还会再添加尾部（trailer）。"},
+   {"t":"解封装","d":"在接收方，数据每向上经过一层，该层就读取并移除自己的头部。"},
    {"t":"头部（header）","d":"位于 PDU 开头的控制信息：地址、端口号、序号、校验和等。"},
    {"t":"MAC 地址","d":"网卡的 48 位物理地址，例如<code>3C:52:82:1A:7F:09</code>。用于第 2 层。"},
    {"t":"端口号","d":"用来标识计算机上某个具体程序（服务）的 16 位数字：HTTPS——443，DNS——53。属于第 4 层。"},
@@ -807,10 +807,10 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     ];
     var i=0,sc=0,ans=false,b=w.querySelector('.m08-b');
     b.innerHTML=[1,2,3,4,5,6,7].map(function(n){return '<button type="button" data-n="'+n+'">'+L[n]+'</button>';}).join('');
-    function show(){ans=false;w.querySelector('.m08-n').textContent='情形 '+(i+1)+' / '+Q.length;w.querySelector('.m08-s').textContent='得分：'+sc;w.querySelector('.m08-q').textContent=Q[i][0];w.querySelector('.m08-fb').textContent='请选择答案。';b.querySelectorAll('button').forEach(function(x){x.className='';});}
+    function show(){ans=false;w.querySelector('.m08-n').textContent='情境 '+(i+1)+' / '+Q.length;w.querySelector('.m08-s').textContent='得分： '+sc;w.querySelector('.m08-q').textContent=Q[i][0];w.querySelector('.m08-fb').textContent='请选择答案。';b.querySelectorAll('button').forEach(function(x){x.className='';});}
     b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||ans)return;ans=true;var n=+t.getAttribute('data-n'),q=Q[i];
       b.querySelector('[data-n="'+q[1]+'"]').className='ok';if(n!==q[1])t.className='no';else sc++;
-      w.querySelector('.m08-s').textContent='得分：'+sc;
+      w.querySelector('.m08-s').textContent='得分： '+sc;
       w.querySelector('.m08-fb').textContent=(n===q[1]?'✓ 正确！':'✗ 正确答案：'+L[q[1]]+'. ')+q[2];});
     w.querySelector('.m08-next').addEventListener('click',function(){if(i<Q.length-1){i++;show();}else{w.querySelector('.m08-q').textContent='完成！结果：'+sc+' / '+Q.length+(sc>=8?' ——你是一位真正的网络医生。':' ——再看看表格，然后再试一次。');}});
     w.querySelector('.m08-re').addEventListener('click',function(){i=0;sc=0;show();});
@@ -915,7 +915,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       {s:'A',n:7,h:[],t:'<b>7 · 应用层。</b>即时通讯程序把消息放进一个 HTTP 请求：“把这段文字发送给服务器”。此刻它还只是纯粹的<b>数据</b>。'},
       {s:'A',n:6,h:[],t:'<b>6 · 表示层。</b>文本被编码为 UTF-8 字节（字符“‘”占 3 个字节！），并用 TLS 加密。现在只有接收方才能读出里面的内容。',pre:1},
       {s:'A',n:5,h:[],t:'<b>5 · 会话层。</b>数据在一个已建立的会话中发送。在 TCP/IP 协议栈里，这项工作由应用程序和 TLS 完成——不会添加单独的头部。',pre:1},
-      {s:'A',n:4,h:['tcp'],t:'<b>4 · 传输层。</b>添加了 TCP 头部（20 字节）：源端口 51234（临时端口）、目的端口 443（HTTPS）、序号。现在它是一个<b>段</b>。',pre:1},
+      {s:'A',n:4,h:['tcp'],t:'<b>4 · 传输层。</b>添加了 TCP 首部（20 字节）：源端口 51234（临时端口），目的端口 443（HTTPS），序号。现在它是一个<b>报文段</b>。',pre:1},
       {s:'A',n:3,h:['ip','tcp'],t:'<b>3 · 网络层。</b>IP 头部（20 字节）：源 IP 和目的 IP 地址、TTL=64、协议=6（TCP）。现在它是一个<b>数据包</b>。路由器只看这个头部。',pre:1},
       {s:'A',n:2,h:['eth','ip','tcp'],f:1,t:'<b>2 · 数据链路层。</b>Ethernet 头部（14 字节：目的 MAC——是<i>路由器</i>的 MAC 地址！、源 MAC、类型=IPv4），末尾加上 FCS（4 字节 CRC）。现在它是一个<b>帧</b>。',pre:1},
       {s:'A',n:1,h:['eth','ip','tcp'],f:1,bits:1,t:'<b>1 · 物理层。</b>帧变成比特流，以电压变化（或 Wi-Fi 无线电信号）的形式进入线缆。',pre:1},
@@ -997,7 +997,7 @@ print("Yetib kelgan xabar:", qism[-2])
 data = int(input())
 # kadr hajmini va qadoq ulushini hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000","out":"Kadr: 1058 bayt, qadoq: 5.48%"},{"in":"1460","out":"Kadr: 1518 bayt, qadoq: 3.82%","nom":"maksimal foydali yuk"},{"in":"100","out":"Kadr: 158 bayt, qadoq: 36.71%","nom":"kichik xabar"},{"in":"58","out":"Kadr: 116 bayt, qadoq: 50.00%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000","out":"Kadr: 1058 bayt, qadoq: 5.48%"},{"in":"1460","out":"Kadr: 1518 bayt, qadoq: 3.82%","nom":"最大有效载荷"},{"in":"100","out":"Kadr: 158 bayt, qadoq: 36.71%","nom":"小消息"},{"in":"58","out":"Kadr: 116 bayt, qadoq: 50.00%"}]</script>
   <script type="text/plain" class="yechim">
 data = int(input())
 qadoq = 20 + 20 + 14 + 4
@@ -1054,16 +1054,16 @@ print(f"Kadr: {kadr} bayt, qadoq: {qadoq / kadr * 100:.2f}%")
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 8 结业测试"><script type="application/json">
-  [{"q":"OSI 模型的第 4 层是哪一层？","o":["Transport","Tarmoq","Seans","Kanal"],"a":0,"e":"1 物理层，2 数据链路层，3 网络层，4 传输层。"},
-   {"q":"数据链路层的 PDU 叫什么？","o":["帧（frame）","数据包","Segment","位数"],"a":0,"e":"帧是第 2 层的数据单元。"},
-   {"q":"路由和 IP 寻址是哪一层的工作？","o":["Tarmoq","Transport","Kanal","Amaliy"],"a":0,"e":"第 3 层——网络层。"},
-   {"q":"字符编码、压缩和加密属于哪一层？","o":["Taqdimot","Seans","Amaliy","Fizik"],"a":0,"e":"第 6 层——“翻译官”。"},
+  [{"q":"OSI 模型的第 4 层是哪一层？","o":["传输","网络","会话层","通道"],"a":0,"e":"1 物理层，2 数据链路层，3 网络层，4 传输层。"},
+   {"q":"数据链路层的 PDU 叫什么？","o":["帧（frame）","数据包","段","位数"],"a":0,"e":"帧是第 2 层的数据单元。"},
+   {"q":"路由和 IP 寻址是哪一层的工作？","o":["网络","传输","通道","应用层"],"a":0,"e":"第 3 层——网络层。"},
+   {"q":"字符编码、压缩和加密属于哪一层？","o":["表示","会话层","应用层","物理"],"a":0,"e":"第 6 层——“翻译官”。"},
    {"q":"哪种设备工作在第 1 层？","o":["Hub","交换机","路由器","防火墙"],"a":0,"e":"集线器把信号扩散到所有端口，不读取地址。"},
-   {"q":"封装时，哪一层会在数据末尾添加尾部（FCS）？","o":["Kanal","Tarmoq","Transport","Fizik"],"a":0,"e":"Ethernet 帧末尾的 4 字节 CRC。"},
+   {"q":"封装时，哪一层会在数据末尾添加尾部（FCS）？","o":["通道","网络","传输","物理"],"a":0,"e":"Ethernet 帧末尾的 4 字节 CRC。"},
    {"q":"在接收方电脑上，第 3 层把数据包交给哪一层？","o":["4 · 传输层","2 · 数据链路层","7 · 应用层","5 · 会话层"],"a":0,"e":"解封装时数据向上传递：3 → 4。"},
-   {"q":"两台电脑的 TCP 部分之间是哪种通信？","o":["横向（协议，虚拟）","纵向（服务）","Fizik","没有通信"],"a":0,"e":"对等层通过协议进行虚拟对话。"},
-   {"q":"长时间传输中会话中断时，从最后一个检查点继续——这是哪一层的思想？","o":["Seans","Transport","Taqdimot","Tarmoq"],"a":0,"e":"会话层管理对话并设置检查点（checkpoint）。"},
-   {"q":"数据包从一台路由器传到下一台时，通常哪个地址会改变？","o":["MAC 地址（Ethernet 头部）","目的 IP 地址","目的端口号","都不会变"],"a":0,"e":"每个网段都有新的帧：MAC 改变，IP 地址不变（没有 NAT 时）。"}]
+   {"q":"两台电脑的 TCP 部分之间是哪种通信？","o":["横向（协议，虚拟）","纵向（服务）","物理","没有通信"],"a":0,"e":"对等层通过协议进行虚拟对话。"},
+   {"q":"长时间传输中会话中断时，从最后一个检查点继续——这是哪一层的思想？","o":["会话层","传输","表示","网络"],"a":0,"e":"会话层管理对话并设置检查点（checkpoint）。"},
+   {"q":"数据包从一台路由器传到下一台时，通常哪个地址会改变？","o":["MAC 地址（Ethernet 头部）","目的 IP 地址","目的端口号","以上都不是"],"a":0,"e":"每个网段都有新的帧：MAC 改变，IP 地址不变（没有 NAT 时）。"}]
   </script></div>
 </section>
 
@@ -1301,7 +1301,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1315,7 +1315,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1447,7 +1447,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

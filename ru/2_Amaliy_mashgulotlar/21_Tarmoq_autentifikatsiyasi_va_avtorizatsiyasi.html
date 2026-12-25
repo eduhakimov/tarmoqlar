@@ -669,7 +669,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Identifikatsiya","d":"Пользователь представляется: логин, номер карты, имя в сертификате. Пока ничего не доказано."},
+   {"t":"Идентификация","d":"Пользователь представляется: логин, номер карты, имя в сертификате. Пока ничего не доказано."},
    {"t":"Аутентификация (authentication)","d":"Доказательство заявленного: «я действительно Малика». Пароль, код, сертификат, отпечаток пальца. По-английски: authentication."},
    {"t":"Авторизация (authorization)","d":"Определение того, что разрешено прошедшему аутентификацию пользователю: какой VLAN, какие команды, какие файлы."},
    {"t":"Учёт (accounting)","d":"Фиксация того, кто, когда, как долго и с каким объёмом трафика что делал. Для расследований, расчётов и аудита."},
@@ -904,7 +904,7 @@ interface GigabitEthernet1/0/5
     ];}
     var SC={
       ok:base('aziz').concat(okEnd('aziz',20,'talaba')),
-      t:base('malika').concat(okEnd('malika',10,'преподаватель')),
+      t:base('malika').concat(okEnd('malika',10,'o‘qituvchi')),
       bad:base('aziz').concat([
         [2,1,'Access-Reject','bad','Доказательство знания пароля не совпало. Сервер отказал и записал попытку в журнал (для контроля brute-force).'],
         [1,0,'EAP-Failure','bad','Порт остаётся закрытым. Многие коммутаторы после нескольких неудачных попыток временно «охлаждают» порт (quiet period).',{port:'unauthorized',c:''}]
@@ -977,7 +977,7 @@ for n in range(5):
 LUGAT = ["qwerty123456", "password1234", "123456789012", "admin1234567", "andijon2026!"]
 p = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Yetishmaydi: kamida 12 belgi, maxsus belgi"},{"in":"Choynak-Olma-Metro-42","out":"Parol siyosatga mos"},{"in":"Andijon2026!","out":"Yetishmaydi: mashhur parol emas","nom":"lug‘atda bor"},{"in":"salom","out":"Yetishmaydi: kamida 12 belgi, katta harf, raqam, maxsus belgi"},{"in":"QWERTY123456","out":"Yetishmaydi: kichik harf, maxsus belgi, mashhur parol emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Yetishmaydi: kamida 12 belgi, maxsus belgi"},{"in":"Choynak-Olma-Metro-42","out":"Parol siyosatga mos"},{"in":"Andijon2026!","out":"Yetishmaydi: mashhur parol emas","nom":"есть в словаре"},{"in":"salom","out":"Yetishmaydi: kamida 12 belgi, katta harf, raqam, maxsus belgi"},{"in":"QWERTY123456","out":"Yetishmaydi: kichik harf, maxsus belgi, mashhur parol emas"}]</script>
   <script type="text/plain" class="yechim">
 LUGAT = ["qwerty123456", "password1234", "123456789012", "admin1234567", "andijon2026!"]
 p = input()
@@ -1004,7 +1004,7 @@ BAZA = {
 login = input().strip()
 parol = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"Kirish ruxsat etildi"},{"in":"aziz\nandijon#2026","out":"Parol noto‘g‘ri","nom":"harf kattaligi"},{"in":"malika\nTarmoq!Kuch9","out":"Kirish ruxsat etildi"},{"in":"bobur\n12345","out":"Foydalanuvchi topilmadi"},{"in":"mehmon\nqwerty","out":"Kirish ruxsat etildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"Kirish ruxsat etildi"},{"in":"aziz\nandijon#2026","out":"Parol noto‘g‘ri","nom":"регистр букв"},{"in":"malika\nTarmoq!Kuch9","out":"Kirish ruxsat etildi"},{"in":"bobur\n12345","out":"Foydalanuvchi topilmadi"},{"in":"mehmon\nqwerty","out":"Kirish ruxsat etildi"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib, hmac
 BAZA = {
@@ -1078,7 +1078,7 @@ n = int(input())
 xato = {}     # login -> ketma-ket xatolar soni
 blok = {}     # login -> blok tugaydigan vaqt
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\n10 aziz FAIL\n20 aziz FAIL\n25 aziz OK\n30 aziz FAIL\n40 aziz FAIL\n50 aziz FAIL\n100 aziz OK\n350 aziz OK","out":"10 aziz: XATO (1/3)\n20 aziz: XATO (2/3)\n25 aziz: KIRDI\n30 aziz: XATO (1/3)\n40 aziz: XATO (2/3)\n50 aziz: BLOKLANDI (300 s)\n100 aziz: BLOKLANGAN (qoldi 250 s)\n350 aziz: KIRDI"},{"in":"6\n1 a FAIL\n2 b FAIL\n3 a FAIL\n4 a FAIL\n5 b OK\n6 a FAIL","out":"1 a: XATO (1/3)\n2 b: XATO (1/3)\n3 a: XATO (2/3)\n4 a: BLOKLANDI (300 s)\n5 b: KIRDI\n6 a: BLOKLANGAN (qoldi 298 s)","nom":"ikki foydalanuvchi alohida"},{"in":"4\n0 x FAIL\n1 x FAIL\n2 x FAIL\n302 x FAIL","out":"0 x: XATO (1/3)\n1 x: XATO (2/3)\n2 x: BLOKLANDI (300 s)\n302 x: XATO (1/3)","nom":"blok aynan tugaganda"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\n10 aziz FAIL\n20 aziz FAIL\n25 aziz OK\n30 aziz FAIL\n40 aziz FAIL\n50 aziz FAIL\n100 aziz OK\n350 aziz OK","out":"10 aziz: XATO (1/3)\n20 aziz: XATO (2/3)\n25 aziz: KIRDI\n30 aziz: XATO (1/3)\n40 aziz: XATO (2/3)\n50 aziz: BLOKLANDI (300 s)\n100 aziz: BLOKLANGAN (qoldi 250 s)\n350 aziz: KIRDI"},{"in":"6\n1 a FAIL\n2 b FAIL\n3 a FAIL\n4 a FAIL\n5 b OK\n6 a FAIL","out":"1 a: XATO (1/3)\n2 b: XATO (1/3)\n3 a: XATO (2/3)\n4 a: BLOKLANDI (300 s)\n5 b: KIRDI\n6 a: BLOKLANGAN (qoldi 298 s)","nom":"два пользователя по отдельности"},{"in":"4\n0 x FAIL\n1 x FAIL\n2 x FAIL\n302 x FAIL","out":"0 x: XATO (1/3)\n1 x: XATO (2/3)\n2 x: BLOKLANDI (300 s)\n302 x: XATO (1/3)","nom":"ровно в момент окончания блокировки"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 xato = {}
@@ -1179,7 +1179,7 @@ if h == saqlangan:
 else:
     print("Login yoki parol noto‘g‘ri")
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"OK"},{"in":"aziz\nandijon","out":"Login yoki parol noto‘g‘ri"},{"in":"bobur\nAndijon#2026","out":"Login yoki parol noto‘g‘ri","nom":"noma’lum login"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz\nAndijon#2026","out":"OK"},{"in":"aziz\nandijon","out":"Login yoki parol noto‘g‘ri"},{"in":"bobur\nAndijon#2026","out":"Login yoki parol noto‘g‘ri","nom":"неизвестный логин"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 BAZA = {"aziz": ("x7Qp", "df729a6e260314a0e9b926dfc602b7194cf886386f04cfb3770abc4efa0c1d71")}
@@ -1225,7 +1225,7 @@ def hotp(kalit, n):
 
 n = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508","out":"Access-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Reject: bobur (foydalanuvchi yo‘q)\nAccess-Accept: mehmon (rol=mehmon, VLAN=30)\nAccess-Reject: malika (parol xato)\nAccept: 4, Reject: 3"},{"in":"3\naziz Andijon#2026 338314\naziz Andijon#2026 287082\naziz Andijon#2026 755224","out":"Access-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccept: 1, Reject: 2","nom":"oynadan tashqari va eski kod"},{"in":"2\nmalika Tarmoq!Kuch9 762508\nmalika Tarmoq!Kuch9 815279","out":"Access-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccept: 2, Reject: 0","nom":"c+2 va keyingi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"7\naziz Andijon#2026 755224\naziz Andijon#2026 755224\naziz Andijon#2026 359152\nmalika Tarmoq!Kuch9 366815\nbobur x 000000\nmehmon qwerty -\nmalika tarmoq!kuch9 762508","out":"Access-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Reject: bobur (foydalanuvchi yo‘q)\nAccess-Accept: mehmon (rol=mehmon, VLAN=30)\nAccess-Reject: malika (parol xato)\nAccept: 4, Reject: 3"},{"in":"3\naziz Andijon#2026 338314\naziz Andijon#2026 287082\naziz Andijon#2026 755224","out":"Access-Reject: aziz (OTP xato)\nAccess-Accept: aziz (rol=talaba, VLAN=20)\nAccess-Reject: aziz (OTP xato)\nAccept: 1, Reject: 2","nom":"вне окна и старый код"},{"in":"2\nmalika Tarmoq!Kuch9 762508\nmalika Tarmoq!Kuch9 815279","out":"Access-Accept: malika (rol=oqituvchi, VLAN=10)\nAccess-Accept: malika (rol=oqituvchi, VLAN=10)\nAccept: 2, Reject: 0","nom":"c+2 и следующий"}]</script>
     <script type="text/plain" class="yechim">
 import hashlib, hmac, struct
 USERS = {
@@ -1319,7 +1319,7 @@ for _ in range(n):
     i = ipaddress.ip_interface(ip)     # i.ip, i.network
     x = xizmat.split(",")
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nR1 10.10.0.1/24 10.10.0.1 ssh\nSW1 10.10.20.5/24 10.10.20.1 ssh,snmp-public\nSRV 10.10.30.10/24 10.10.31.1 https,ssh\nCAM 10.10.40.255/24 10.10.40.1 http,telnet\nVPN 203.0.113.2/30 203.0.113.1 pptp,https","out":"R1: OK\nSW1: SNMP community public\nSRV: Shlyuz boshqa subnetda\nCAM: IP tarmoq/broadcast manzili; Telnet (SSH ishlating); HTTP (HTTPS qo‘shing)\nVPN: PPTP (IKEv2/WireGuard)\nMoslik: 1/5"},{"in":"3\nPC1 192.168.4.0/22 192.168.4.1 https\nPC2 192.168.7.254/22 192.168.4.1 ftp,http,https\nP2P 10.0.0.0/31 10.0.0.1 ssh","out":"PC1: IP tarmoq/broadcast manzili\nPC2: FTP (SFTP ishlating)\nP2P: OK\nMoslik: 1/3","nom":"/22 va /31"},{"in":"1\nAP 172.16.5.10/23 172.16.4.1 https,ssh","out":"AP: OK\nMoslik: 1/1","nom":"/23 shlyuzi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nR1 10.10.0.1/24 10.10.0.1 ssh\nSW1 10.10.20.5/24 10.10.20.1 ssh,snmp-public\nSRV 10.10.30.10/24 10.10.31.1 https,ssh\nCAM 10.10.40.255/24 10.10.40.1 http,telnet\nVPN 203.0.113.2/30 203.0.113.1 pptp,https","out":"R1: OK\nSW1: SNMP community public\nSRV: Shlyuz boshqa subnetda\nCAM: IP tarmoq/broadcast manzili; Telnet (SSH ishlating); HTTP (HTTPS qo‘shing)\nVPN: PPTP (IKEv2/WireGuard)\nMoslik: 1/5"},{"in":"3\nPC1 192.168.4.0/22 192.168.4.1 https\nPC2 192.168.7.254/22 192.168.4.1 ftp,http,https\nP2P 10.0.0.0/31 10.0.0.1 ssh","out":"PC1: IP tarmoq/broadcast manzili\nPC2: FTP (SFTP ishlating)\nP2P: OK\nMoslik: 1/3","nom":"/22 va /31"},{"in":"1\nAP 172.16.5.10/23 172.16.4.1 https,ssh","out":"AP: OK\nMoslik: 1/1","nom":"шлюз /23"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 n = int(input())
@@ -1366,7 +1366,7 @@ print(f"Moslik: {ok}/{n}")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-match" data-title="Понятие — пример"><script type="application/json">
-  [["Autentifikatsiya","Проверка пароля и кода в телефоне"],["Avtorizatsiya","Предоставление преподавателю VLAN 10 и права записывать оценки"],["Hisobdorlik","Зафиксированы сессия 09:02–10:47 и 312 МБ трафика"],["Supplicant","Noutbukdagi 802.1X mijozi"],["Authenticator","Коммутатор или точка доступа Wi-Fi"],["TACACS+","TCP 49, каждая команда авторизуется отдельно"]]
+  [["Аутентификация","Проверка пароля и кода в телефоне"],["Авторизация","Предоставление преподавателю VLAN 10 и права записывать оценки"],["Подотчётность","Зафиксированы сессия 09:02–10:47 и 312 МБ трафика"],["Supplicant","802.1X-клиент на ноутбуке"],["Authenticator","Коммутатор или точка доступа Wi-Fi"],["TACACS+","TCP 49, каждая команда авторизуется отдельно"]]
   </script></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Какая пара — настоящая двухфакторная аутентификация?","o":["Пароль + код в приложении-аутентификаторе","Пароль + секретный вопрос","PIN + пароль","Логин + пароль"],"a":0,"e":"Пароль — «вы знаете», код приложения — «у вас есть» (телефон). Остальные — факторы одного вида."},
@@ -1752,7 +1752,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

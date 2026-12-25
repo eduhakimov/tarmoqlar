@@ -631,7 +631,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
 </head>
 <body data-prog="net">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "网络安全基础与威胁类型", "lead": "Telegram 里的“Payme 奖金”链接、宿舍 Wi-Fi 中的伪造网关、让游戏服务器瘫痪的僵尸网络——这些都是网络威胁。今天我们<b>以防御者的视角</b>来研究它们：你将在安全的模拟器中看到威胁如何运作，然后用 Python 检查防火墙规则，从日志中找出暴力破解和端口扫描，并编写一个小型 IDS。", "duration": "2 个学时（80 分钟）", "goals": ["结合实例解释保密性、完整性和可用性（CIA）原则", "区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险", "按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类", "按“首次匹配”原则读取并检查防火墙规则", "编写 Python 程序，从日志记录中自动识别攻击迹象", "为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）"], "plan": ["网络安全基础与威胁类型"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "网络安全基础与威胁类型", "lead": "Telegram 里的“Payme 奖金”链接、宿舍 Wi-Fi 中的伪造网关、让游戏服务器瘫痪的僵尸网络——这些都是网络威胁。今天我们<b>以防御者的视角</b>来研究它们：你将在安全的模拟器中看到威胁如何运作，然后用 Python 检查防火墙规则，从日志中找出暴力破解和端口扫描，并编写一个小型 IDS。", "duration": "2课时（80分钟）", "goals": ["结合实例解释保密性、完整性和可用性（CIA）原则", "区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险", "按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类", "按“首次匹配”原则读取并检查防火墙规则", "编写 Python 程序，从日志记录中自动识别攻击迹象", "为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）"], "plan": ["网络安全基础与威胁类型"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⇄</span><span>计算机网络</span></a>
@@ -669,13 +669,13 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"CIA triadasi","d":"Confidentiality（保密性）、Integrity（完整性）、Availability（可用性）——信息安全的三大支柱。"},
+   {"t":"CIA 三要素","d":"Confidentiality（保密性）、Integrity（完整性）、Availability（可用性）——信息安全的三大支柱。"},
    {"t":"威胁（threat）","d":"可能对系统造成损害的事件或行为：攻击者、病毒、火灾、员工失误。英文：threat。"},
    {"t":"漏洞（vulnerability）","d":"威胁可以利用的缺陷：未更新的软件、默认密码、开放的端口。"},
-   {"t":"Risk","d":"造成损害的可能性及其后果。简单的评估方法：风险 = 可能性 × 影响。"},
+   {"t":"风险","d":"造成损害的可能性及其后果。简单的评估方法：风险 = 可能性 × 影响。"},
    {"t":"DoS / DDoS","d":"旨在使服务瘫痪的攻击。DDoS 同时来自众多来源（僵尸网络）。针对 Availability 的打击。"},
    {"t":"MITM（中间人攻击）","d":"攻击者“潜入”通信双方之间，读取或篡改流量。针对 Confidentiality 和 Integrity 的打击。"},
-   {"t":"ARP spoofing","d":"在局域网中发送伪造的 ARP 应答，宣称其他设备（通常是网关）的 IP 地址“归我所有”。实施 MITM 的常见手段。"},
+   {"t":"ARP 欺骗","d":"在局域网中发送伪造的 ARP 应答，宣称其他设备（通常是网关）的 IP 地址“归我所有”。实施 MITM 的常见手段。"},
    {"t":"网络钓鱼（phishing）","d":"冒充可信机构，通过伪造的消息或网站骗取密码、银行卡信息或短信验证码。社会工程学的一种。"},
    {"t":"防火墙（Firewall）","d":"按规则放行或阻止流量的设备或程序。规则通常自上而下检查，首次匹配的规则生效。"},
    {"t":"IDS / IPS","d":"Intrusion Detection / Prevention System（入侵检测/防御系统）——能发现攻击迹象并告警（IDS），或进一步阻断攻击（IPS）的系统。"}
@@ -981,7 +981,7 @@ Status for the jail: sshd
 e = int(input())
 t = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Risk: 12 (Yuqori)"},{"in":"1\n4","out":"Risk: 4 (Past)","nom":"chegara 4"},{"in":"3\n3","out":"Risk: 9 (O‘rta)","nom":"chegara 9"},{"in":"4\n4","out":"Risk: 16 (Yuqori)","nom":"chegara 16"},{"in":"5\n4","out":"Risk: 20 (Kritik)"},{"in":"6\n2","out":"Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak"},{"in":"3\n0","out":"Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Risk: 12 (Yuqori)"},{"in":"1\n4","out":"Risk: 4 (Past)","nom":"阈值 4"},{"in":"3\n3","out":"Risk: 9 (O‘rta)","nom":"阈值 9"},{"in":"4\n4","out":"Risk: 16 (Yuqori)","nom":"边界值 16"},{"in":"5\n4","out":"Risk: 20 (Kritik)"},{"in":"6\n2","out":"Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak"},{"in":"3\n0","out":"Xato: qiymatlar 1..5 oralig‘ida bo‘lishi kerak"}]</script>
   <script type="text/plain" class="yechim">
 e = int(input())
 t = int(input())
@@ -1012,7 +1012,7 @@ QOIDALAR = [
 ]
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n198.51.100.5 10.2.0.10 tcp 443\n203.0.113.9 10.2.0.10 tcp 443\n10.3.0.1 10.2.7.7 tcp 22","out":"ALLOW (2-qoida)\nDENY (1-qoida)\nDENY (standart)"},{"in":"3\n10.1.3.4 10.2.7.7 tcp 22\n8.8.8.8 10.2.0.53 udp 53\n10.1.0.5 10.2.0.10 tcp 23","out":"ALLOW (3-qoida)\nALLOW (4-qoida)\nDENY (5-qoida)"},{"in":"2\n8.8.8.8 10.2.0.53 tcp 53\n10.1.255.255 10.2.0.10 udp 443","out":"DENY (standart)\nDENY (standart)","nom":"protokol mos emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n198.51.100.5 10.2.0.10 tcp 443\n203.0.113.9 10.2.0.10 tcp 443\n10.3.0.1 10.2.7.7 tcp 22","out":"ALLOW (2-qoida)\nDENY (1-qoida)\nDENY (standart)"},{"in":"3\n10.1.3.4 10.2.7.7 tcp 22\n8.8.8.8 10.2.0.53 udp 53\n10.1.0.5 10.2.0.10 tcp 23","out":"ALLOW (3-qoida)\nALLOW (4-qoida)\nDENY (5-qoida)"},{"in":"2\n8.8.8.8 10.2.0.53 tcp 53\n10.1.255.255 10.2.0.10 udp 443","out":"DENY (standart)\nDENY (standart)","nom":"协议不匹配"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 QOIDALAR = [
@@ -1045,7 +1045,7 @@ def soniya(t):
 
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n10:00:01 198.51.100.23 admin FAIL\n10:00:05 198.51.100.23 root FAIL\n10:00:09 198.51.100.23 user FAIL\n10:00:20 10.1.5.23 aziz FAIL\n10:00:25 10.1.5.23 aziz OK\n10:00:30 198.51.100.23 test FAIL\n10:00:41 198.51.100.23 admin FAIL","out":"BLOKLASH: 198.51.100.23 (5 ta xato)"},{"in":"5\n09:00:00 192.0.2.7 a FAIL\n09:00:20 192.0.2.7 a FAIL\n09:00:40 192.0.2.7 a FAIL\n09:01:00 192.0.2.7 a FAIL\n09:01:01 192.0.2.7 a FAIL","out":"Hujum aniqlanmadi","nom":"61 soniya — sekin"},{"in":"12\n11:00:00 192.0.2.7 a FAIL\n11:00:10 192.0.2.7 b FAIL\n11:00:20 192.0.2.7 c FAIL\n11:00:30 192.0.2.7 d FAIL\n11:01:00 192.0.2.7 e FAIL\n11:00:01 192.0.2.140 x FAIL\n11:00:02 192.0.2.140 x FAIL\n11:00:03 192.0.2.140 x FAIL\n11:00:04 192.0.2.140 x FAIL\n11:00:05 192.0.2.140 x FAIL\n11:00:06 192.0.2.140 x FAIL\n11:05:00 10.1.1.1 y FAIL","out":"BLOKLASH: 192.0.2.140 (6 ta xato)\nBLOKLASH: 192.0.2.7 (5 ta xato)","nom":"aynan 60 s va ikki IP"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n10:00:01 198.51.100.23 admin FAIL\n10:00:05 198.51.100.23 root FAIL\n10:00:09 198.51.100.23 user FAIL\n10:00:20 10.1.5.23 aziz FAIL\n10:00:25 10.1.5.23 aziz OK\n10:00:30 198.51.100.23 test FAIL\n10:00:41 198.51.100.23 admin FAIL","out":"BLOKLASH: 198.51.100.23 (5 ta xato)"},{"in":"5\n09:00:00 192.0.2.7 a FAIL\n09:00:20 192.0.2.7 a FAIL\n09:00:40 192.0.2.7 a FAIL\n09:01:00 192.0.2.7 a FAIL\n09:01:01 192.0.2.7 a FAIL","out":"Hujum aniqlanmadi","nom":"61 秒——慢速"},{"in":"12\n11:00:00 192.0.2.7 a FAIL\n11:00:10 192.0.2.7 b FAIL\n11:00:20 192.0.2.7 c FAIL\n11:00:30 192.0.2.7 d FAIL\n11:01:00 192.0.2.7 e FAIL\n11:00:01 192.0.2.140 x FAIL\n11:00:02 192.0.2.140 x FAIL\n11:00:03 192.0.2.140 x FAIL\n11:00:04 192.0.2.140 x FAIL\n11:00:05 192.0.2.140 x FAIL\n11:00:06 192.0.2.140 x FAIL\n11:05:00 10.1.1.1 y FAIL","out":"BLOKLASH: 192.0.2.140 (6 ta xato)\nBLOKLASH: 192.0.2.7 (5 ta xato)","nom":"正好 60 秒且两个 IP"}]</script>
   <script type="text/plain" class="yechim">
 def soniya(t):
     h, m, s = map(int, t.split(":"))
@@ -1073,7 +1073,7 @@ if not topildi:
 n = int(input())
 portlar = {}   # ip -> to‘plam (set)
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n192.0.2.50 21\n192.0.2.50 22\n192.0.2.50 23\n192.0.2.50 25\n192.0.2.50 53\n192.0.2.50 80\n192.0.2.50 110\n192.0.2.50 143\n192.0.2.50 443\n192.0.2.50 3389\n10.1.5.23 443\n10.1.5.23 443","out":"SKANER: 192.0.2.50 (10 port)"},{"in":"11\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 80","out":"Skanerlash aniqlanmadi","nom":"ko‘p urinish, lekin 2 ta port"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n192.0.2.50 21\n192.0.2.50 22\n192.0.2.50 23\n192.0.2.50 25\n192.0.2.50 53\n192.0.2.50 80\n192.0.2.50 110\n192.0.2.50 143\n192.0.2.50 443\n192.0.2.50 3389\n10.1.5.23 443\n10.1.5.23 443","out":"SKANER: 192.0.2.50 (10 port)"},{"in":"11\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 22\n203.0.113.5 80","out":"Skanerlash aniqlanmadi","nom":"尝试很多，但只有 2 个端口"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 portlar = {}
@@ -1093,7 +1093,7 @@ n = int(input())
 ip_mac = {}   # ip -> [mac, ...]
 mac_ip = {}   # mac -> [ip, ...]
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n192.168.1.1 aa:aa:aa:00:00:01\n192.168.1.10 aa:aa:aa:00:00:10\n192.168.1.1 ee:ee:ee:00:00:66\n192.168.1.66 ee:ee:ee:00:00:66","out":"IP konflikt: 192.168.1.1 -> aa:aa:aa:00:00:01, ee:ee:ee:00:00:66\nBir MAC ko‘p IP: ee:ee:ee:00:00:66 -> 192.168.1.1, 192.168.1.66"},{"in":"3\n10.0.0.1 aa:00:00:00:00:01\n10.0.0.2 aa:00:00:00:00:02\n10.0.0.1 aa:00:00:00:00:01","out":"ARP jadvali toza","nom":"takroriy, lekin bir xil yozuv"},{"in":"3\n10.0.0.5 bb:00:00:00:00:05\n10.0.0.6 bb:00:00:00:00:05\n10.0.0.7 aa:00:00:00:00:07","out":"Bir MAC ko‘p IP: bb:00:00:00:00:05 -> 10.0.0.5, 10.0.0.6"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n192.168.1.1 aa:aa:aa:00:00:01\n192.168.1.10 aa:aa:aa:00:00:10\n192.168.1.1 ee:ee:ee:00:00:66\n192.168.1.66 ee:ee:ee:00:00:66","out":"IP konflikt: 192.168.1.1 -> aa:aa:aa:00:00:01, ee:ee:ee:00:00:66\nBir MAC ko‘p IP: ee:ee:ee:00:00:66 -> 192.168.1.1, 192.168.1.66"},{"in":"3\n10.0.0.1 aa:00:00:00:00:01\n10.0.0.2 aa:00:00:00:00:02\n10.0.0.1 aa:00:00:00:00:01","out":"ARP jadvali toza","nom":"重复但内容相同的记录"},{"in":"3\n10.0.0.5 bb:00:00:00:00:05\n10.0.0.6 bb:00:00:00:00:05\n10.0.0.7 aa:00:00:00:00:07","out":"Bir MAC ko‘p IP: bb:00:00:00:00:05 -> 10.0.0.5, 10.0.0.6"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ip_mac = {}
@@ -1123,7 +1123,7 @@ C, r = map(int, input().split())
 n = int(input())
 vaqtlar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 1\n8\n0 0 0 0 0 1 2 2","out":"Qabul: 5, tashlandi: 3"},{"in":"5 2\n6\n0 1 2 3 4 5","out":"Qabul: 6, tashlandi: 0","nom":"sekin oqim"},{"in":"2 1\n10\n0 0 0 0 0 0 0 0 0 0","out":"Qabul: 2, tashlandi: 8","nom":"bir lahzada hujum"},{"in":"10 5\n4\n0 100 100 100","out":"Qabul: 4, tashlandi: 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 1\n8\n0 0 0 0 0 1 2 2","out":"Qabul: 5, tashlandi: 3"},{"in":"5 2\n6\n0 1 2 3 4 5","out":"Qabul: 6, tashlandi: 0","nom":"慢速流量"},{"in":"2 1\n10\n0 0 0 0 0 0 0 0 0 0","out":"Qabul: 2, tashlandi: 8","nom":"瞬间发起的攻击"},{"in":"10 5\n4\n0 100 100 100","out":"Qabul: 4, tashlandi: 0"}]</script>
   <script type="text/plain" class="yechim">
 C, r = map(int, input().split())
 n = int(input())
@@ -1150,7 +1150,7 @@ url = input().strip()
 host = urlparse(url).hostname or ""
 RASMIY = ["payme.uz", "click.uz", "uzum.uz", "my.gov.uz"]
   </script>
-  <script type="application/json" class="testlar">[{"in":"http://payme-uz-bonus.com/karta","out":"Ball: 5\nXAVFLI"},{"in":"https://payme.uz/","out":"Ball: 0\nXAVF BELGISI YO‘Q","nom":"rasmiy sayt"},{"in":"https://checkout.click.uz/pay","out":"Ball: 0\nXAVF BELGISI YO‘Q","nom":"rasmiy subdomen"},{"in":"https://my.gov.uz@203.0.113.7/login","out":"Ball: 4\nXAVFLI","nom":"@ va IP"},{"in":"https://xn--pyme-7na.uz/","out":"Ball: 3\nSHUBHALI","nom":"punycode va defislar"},{"in":"http://kutubxona.adu.uz","out":"Ball: 1\nXAVF BELGISI YO‘Q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"http://payme-uz-bonus.com/karta","out":"Ball: 5\nXAVFLI"},{"in":"https://payme.uz/","out":"Ball: 0\nXAVF BELGISI YO‘Q","nom":"官方网站"},{"in":"https://checkout.click.uz/pay","out":"Ball: 0\nXAVF BELGISI YO‘Q","nom":"官方子域名"},{"in":"https://my.gov.uz@203.0.113.7/login","out":"Ball: 4\nXAVFLI","nom":"@ va IP"},{"in":"https://xn--pyme-7na.uz/","out":"Ball: 3\nSHUBHALI","nom":"punycode 与连字符"},{"in":"http://kutubxona.adu.uz","out":"Ball: 1\nXAVF BELGISI YO‘Q"}]</script>
   <script type="text/plain" class="yechim">
 from urllib.parse import urlparse
 import ipaddress
@@ -1208,7 +1208,7 @@ for m, p, amal in QOIDALAR:
         natija = amal
 print(natija)
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.1.1.1 22","out":"ALLOW","nom":"ichki SSH"},{"in":"8.8.8.8 22","out":"DENY","nom":"tashqi SSH"},{"in":"8.8.8.8 443","out":"ALLOW"},{"in":"8.8.8.8 80","out":"DENY","nom":"standart siyosat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.1.1.1 22","out":"ALLOW","nom":"内部 SSH"},{"in":"8.8.8.8 22","out":"DENY","nom":"外部 SSH"},{"in":"8.8.8.8 443","out":"ALLOW"},{"in":"8.8.8.8 80","out":"DENY","nom":"默认策略"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 QOIDALAR = [("10.0.0.0/8", "22", "ALLOW"), ("any", "22", "DENY"), ("any", "443", "ALLOW")]
@@ -1241,7 +1241,7 @@ yo‘q
 == Xulosa ==
 Xavf darajasi: YUQORI</pre>
     <p>风险等级：YUQORI（高）——在 brute-force 之后出现成功登录，或存在 ARP 冲突；O‘RTA（中）——有其他任何发现；PAST（低）——什么也没发现。请严格按所写输出这些单词。</p>
-    <div class="w-py" id="py-10" data-title="迷你 IDS" data-stdin="9\nAUTH 10:00:01 198.51.100.23 admin FAIL\nAUTH 10:00:05 198.51.100.23 root FAIL\nAUTH 10:00:09 198.51.100.23 user FAIL\nAUTH 10:00:12 198.51.100.23 admin FAIL\nAUTH 10:00:15 198.51.100.23 admin FAIL\nAUTH 10:00:19 198.51.100.23 admin OK\nARP 192.168.1.1 aa:aa:aa:00:00:01\nARP 192.168.1.1 ee:ee:ee:00:00:66\nCONN 192.0.2.50 22" data-rows="18">
+    <div class="w-py" id="py-10" data-title="Mini-IDS" data-stdin="9\nAUTH 10:00:01 198.51.100.23 admin FAIL\nAUTH 10:00:05 198.51.100.23 root FAIL\nAUTH 10:00:09 198.51.100.23 user FAIL\nAUTH 10:00:12 198.51.100.23 admin FAIL\nAUTH 10:00:15 198.51.100.23 admin FAIL\nAUTH 10:00:19 198.51.100.23 admin OK\nARP 192.168.1.1 aa:aa:aa:00:00:01\nARP 192.168.1.1 ee:ee:ee:00:00:66\nCONN 192.0.2.50 22" data-rows="18">
     <script type="text/plain" class="kod">
 def soniya(t):
     h, m, s = map(int, t.split(":"))
@@ -1252,7 +1252,7 @@ for _ in range(n):
     q = input().split()
     # q[0] == "AUTH" / "CONN" / "ARP"
     </script>
-    <script type="application/json" class="testlar">[{"in":"9\nAUTH 10:00:01 198.51.100.23 admin FAIL\nAUTH 10:00:05 198.51.100.23 root FAIL\nAUTH 10:00:09 198.51.100.23 user FAIL\nAUTH 10:00:12 198.51.100.23 admin FAIL\nAUTH 10:00:15 198.51.100.23 admin FAIL\nAUTH 10:00:19 198.51.100.23 admin OK\nARP 192.168.1.1 aa:aa:aa:00:00:01\nARP 192.168.1.1 ee:ee:ee:00:00:66\nCONN 192.0.2.50 22","out":"== Brute-force ==\n198.51.100.23 (5 ta xato)\n  ! keyin muvaffaqiyatli kirish: admin\n== Skanerlash ==\nyo‘q\n== ARP ==\n192.168.1.1 -> aa:aa:aa:00:00:01, ee:ee:ee:00:00:66\n== Xulosa ==\nXavf darajasi: YUQORI"},{"in":"12\nCONN 192.0.2.50 21\nCONN 192.0.2.50 22\nCONN 192.0.2.50 23\nCONN 192.0.2.50 25\nCONN 192.0.2.50 53\nCONN 192.0.2.50 80\nCONN 192.0.2.50 110\nCONN 192.0.2.50 143\nCONN 192.0.2.50 443\nCONN 192.0.2.50 3389\nAUTH 08:00:00 10.1.5.23 aziz FAIL\nAUTH 08:00:10 10.1.5.23 aziz OK","out":"== Brute-force ==\nyo‘q\n== Skanerlash ==\n192.0.2.50 (10 port)\n== ARP ==\nyo‘q\n== Xulosa ==\nXavf darajasi: O‘RTA","nom":"faqat skaner"},{"in":"3\nAUTH 08:00:00 10.1.5.23 aziz OK\nARP 10.1.0.1 aa:00:00:00:00:01\nCONN 10.1.5.23 443","out":"== Brute-force ==\nyo‘q\n== Skanerlash ==\nyo‘q\n== ARP ==\nyo‘q\n== Xulosa ==\nXavf darajasi: PAST","nom":"toza jurnal"},{"in":"6\nAUTH 09:00:00 203.0.113.9 a FAIL\nAUTH 09:00:01 203.0.113.9 b FAIL\nAUTH 09:00:02 203.0.113.9 c FAIL\nAUTH 09:00:03 203.0.113.9 d FAIL\nAUTH 09:00:04 203.0.113.9 e FAIL\nAUTH 08:59:00 203.0.113.9 a OK","out":"== Brute-force ==\n203.0.113.9 (5 ta xato)\n== Skanerlash ==\nyo‘q\n== ARP ==\nyo‘q\n== Xulosa ==\nXavf darajasi: O‘RTA","nom":"OK hujumdan oldin"}]</script>
+    <script type="application/json" class="testlar">[{"in":"9\nAUTH 10:00:01 198.51.100.23 admin FAIL\nAUTH 10:00:05 198.51.100.23 root FAIL\nAUTH 10:00:09 198.51.100.23 user FAIL\nAUTH 10:00:12 198.51.100.23 admin FAIL\nAUTH 10:00:15 198.51.100.23 admin FAIL\nAUTH 10:00:19 198.51.100.23 admin OK\nARP 192.168.1.1 aa:aa:aa:00:00:01\nARP 192.168.1.1 ee:ee:ee:00:00:66\nCONN 192.0.2.50 22","out":"== Brute-force ==\n198.51.100.23 (5 ta xato)\n  ! keyin muvaffaqiyatli kirish: admin\n== Skanerlash ==\nyo‘q\n== ARP ==\n192.168.1.1 -> aa:aa:aa:00:00:01, ee:ee:ee:00:00:66\n== Xulosa ==\nXavf darajasi: YUQORI"},{"in":"12\nCONN 192.0.2.50 21\nCONN 192.0.2.50 22\nCONN 192.0.2.50 23\nCONN 192.0.2.50 25\nCONN 192.0.2.50 53\nCONN 192.0.2.50 80\nCONN 192.0.2.50 110\nCONN 192.0.2.50 143\nCONN 192.0.2.50 443\nCONN 192.0.2.50 3389\nAUTH 08:00:00 10.1.5.23 aziz FAIL\nAUTH 08:00:10 10.1.5.23 aziz OK","out":"== Brute-force ==\nyo‘q\n== Skanerlash ==\n192.0.2.50 (10 port)\n== ARP ==\nyo‘q\n== Xulosa ==\nXavf darajasi: O‘RTA","nom":"仅扫描器"},{"in":"3\nAUTH 08:00:00 10.1.5.23 aziz OK\nARP 10.1.0.1 aa:00:00:00:00:01\nCONN 10.1.5.23 443","out":"== Brute-force ==\nyo‘q\n== Skanerlash ==\nyo‘q\n== ARP ==\nyo‘q\n== Xulosa ==\nXavf darajasi: PAST","nom":"无违规日志"},{"in":"6\nAUTH 09:00:00 203.0.113.9 a FAIL\nAUTH 09:00:01 203.0.113.9 b FAIL\nAUTH 09:00:02 203.0.113.9 c FAIL\nAUTH 09:00:03 203.0.113.9 d FAIL\nAUTH 09:00:04 203.0.113.9 e FAIL\nAUTH 08:59:00 203.0.113.9 a OK","out":"== Brute-force ==\n203.0.113.9 (5 ta xato)\n== Skanerlash ==\nyo‘q\n== ARP ==\nyo‘q\n== Xulosa ==\nXavf darajasi: O‘RTA","nom":"攻击前的 OK"}]</script>
     <script type="text/plain" class="yechim">
 def soniya(t):
     h, m, s = map(int, t.split(":"))
@@ -1314,12 +1314,12 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-match" data-title="威胁——防护"><script type="application/json">
-  [["ARP spoofing","Dynamic ARP Inspection + DHCP snooping"],["SYN flood","SYN cookies"],["Brute-force","限制尝试次数、封禁和 MFA"],["Fishing","培训用户和 MFA"],["端口扫描","防火墙和关闭不需要的服务"],["Ransomware","系统更新和离线备份"]]
+  [["ARP 欺骗","Dynamic ARP Inspection + DHCP snooping"],["SYN flood","SYN cookies"],["Brute-force","限制尝试次数、封禁和 MFA"],["钓鱼","培训用户和 MFA"],["端口扫描","防火墙和关闭不需要的服务"],["勒索软件（Ransomware）","系统更新和离线备份"]]
   </script></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"DDoS 攻击打击的是 CIA 三要素中的哪一项？","o":["可用性（Availability）","机密性（Confidentiality）","完整性（Integrity）","都不是"],"a":0,"e":"DDoS 会使服务瘫痪——用户无法访问。"},
    {"q":"可能性 3，影响 5。风险分数和等级是什么（按教材的等级划分）？","o":["15——高","8——中","15——严重","35——严重"],"a":0,"e":"3 × 5 = 15；10–16 的区间为“高”。"},
-   {"q":"在 arp -a 中，网关（192.168.1.1）和 192.168.1.66 的 MAC 相同。这是什么的迹象？","o":["ARP 欺骗 / MITM","DHCP ishlamayapti","DNS 缓存过期","正常情况"],"a":0,"e":"网关的 MAC 地址可能已被陌生设备的地址替换。"},
+   {"q":"在 arp -a 中，网关（192.168.1.1）和 192.168.1.66 的 MAC 相同。这是什么的迹象？","o":["ARP 欺骗 / MITM","DHCP 未工作","DNS 缓存过期","正常情况"],"a":0,"e":"网关的 MAC 地址可能已被陌生设备的地址替换。"},
    {"q":"防火墙上规则 1 是“DENY any any”，规则 2 是“ALLOW any 10.2.0.10 tcp 443”。HTTPS 请求会怎样？","o":["被拦截——规则 1 先匹配","放行——规则 2 更具体","放行——ALLOW 优先","随机"],"a":0,"e":"首次匹配原则：起决定作用的是规则的顺序，而不是“具体程度”。"},
    {"q":"IDS 和 IPS 的主要区别是什么？","o":["IDS 只告警，IPS 还可以阻断流量","IDS 更快","IPS 只是一种杀毒软件","没有区别"],"a":0,"e":"IPS 位于流量路径上并阻断攻击；IDS 只负责监测和报告。"}]
   </script></div>
@@ -1554,7 +1554,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1568,7 +1568,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1700,7 +1700,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -671,10 +671,10 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   [
    {"t":"HTTP (HyperText Transfer Protocol)","d":"Протокол «запрос — ответ» между веб-браузером и сервером. Прикладной уровень, по умолчанию TCP-порт 80. Сам по себе не хранит состояния (stateless)."},
    {"t":"HTTPS","d":"HTTP внутри зашифрованного канала TLS. По умолчанию TCP-порт 443. Обеспечивает конфиденциальность, целостность и подлинность сервера."},
-   {"t":"Metod","d":"Цель запроса: GET (получить), POST (отправить/создать), PUT (заменить), DELETE (удалить), HEAD (только заголовки)."},
+   {"t":"Метод","d":"Цель запроса: GET (получить), POST (отправить/создать), PUT (заменить), DELETE (удалить), HEAD (только заголовки)."},
    {"t":"Код состояния (status code)","d":"Результат ответа: 2xx — успех, 3xx — перенаправление, 4xx — ошибка клиента, 5xx — ошибка сервера."},
    {"t":"Заголовок (header)","d":"Дополнительная информация вида «Имя: значение»: Host, User-Agent, Content-Type, Content-Length, Cookie, Set-Cookie."},
-   {"t":"Cookie","d":"Небольшие данные, которые сервер через <code>Set-Cookie</code> заставляет браузер сохранить; в последующих запросах браузер возвращает их в заголовке <code>Cookie</code>. Способ запоминать сессию в HTTP без состояния."},
+   {"t":"Cookie","d":"Небольшие данные, которые сервер через <code>Set-Cookie</code> просит браузер сохранить; в следующих запросах браузер возвращает их в заголовке <code>Cookie</code>. Способ запоминать сессию в HTTP без сохранения состояния."},
    {"t":"TLS (Transport Layer Security)","d":"Протокол шифрования поверх TCP. Основные современные версии — TLS 1.2 и TLS 1.3. Старое название — SSL."},
    {"t":"Сертификат (X.509)","d":"Цифровой документ, связывающий доменное имя с открытым ключом и подписанный доверенным центром (CA). Браузер проверяет его по цепочке."}
   ]
@@ -878,8 +878,8 @@ Set-Cookie: sessiya=a8f3; HttpOnly; Secure
 
   <h3>Пробные запуски: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Предскажите результат"><script type="application/json">
-  [{"t":"Уходит ли фрагмент на сервер?","task":"<p>В браузере открыли <code>https://uzum.uz/katalog?sahifa=2#filtr</code>.</p>","predict":{"q":"Каким будет путь в строке запроса?","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"Часть после # (фрагмент) используется только в браузере и на сервер не отправляется. Имя хоста передаётся в заголовке Host.","more":"Фрагмент используется для перехода к разделу на одной странице."},
-   {"t":"Content-Length и узбекские буквы","task":"<p>Тело ответа сервера: <code>Salom, o‘quvchi!</code> (UTF-8). В нём 16 символов, а символ «‘» в UTF-8 занимает 3 байта.</p>","predict":{"q":"Чему равен Content-Length?","o":["16","17","18","32"],"a":2},"result":"<code>Content-Length: 18</code>","why":"Content-Length показывает число <b>байтов</b>, а не символов: 15 символов ASCII × 1 + «‘» × 3 = 18.","more":"В Python: <code>len(matn.encode(\"utf-8\"))</code>."},
+  [{"t":"Уходит ли фрагмент на сервер?","task":"<p>В браузере открыт адрес <code>https://uzum.uz/katalog?sahifa=2#filtr</code>.</p>","predict":{"q":"Каким будет путь в строке запроса?","o":["/katalog?sahifa=2#filtr","/katalog?sahifa=2","/katalog","uzum.uz/katalog"],"a":1},"result":"<code>GET /katalog?sahifa=2 HTTP/1.1</code>","why":"Часть после # (фрагмент) используется только в браузере и на сервер не отправляется. Имя хоста передаётся в заголовке Host.","more":"Фрагмент используется для перехода к разделу на одной странице."},
+   {"t":"Content-Length и узбекские буквы","task":"<p>Тело ответа сервера: <code>Salom, o‘quvchi!</code> (UTF-8). В нём 16 символов, а символ «‘» в UTF-8 занимает 3 байта.</p>","predict":{"q":"Чему равен Content-Length?","o":["16","17","18","32"],"a":2},"result":"<code>Content-Length: 18</code>","why":"Content-Length показывает число <b>байтов</b>, а не символов: 15 ASCII-символов × 1 + «‘» × 3 = 18.","more":"В Python: <code>len(matn.encode(\"utf-8\"))</code>."},
    {"t":"HTTP → HTTPS","task":"<p>Студент написал <code>http://hemis.adu.uz</code>, а сервер вернул <code>301 Moved Permanently</code> с <code>Location: https://hemis.adu.uz/</code>.</p>","predict":{"q":"Зашифрован ли первый запрос?","o":["Да, потому что сервер вернул 301","Нет — он ушёл по обычному HTTP","Зашифрован только cookie","Зашифрован только Host"],"a":1},"result":"Нет, первый запрос ушёл открытым","why":"Перенаправление защищает только <b>следующий</b> запрос. Поэтому сайты отправляют заголовок HSTS (<code>Strict-Transport-Security</code>) — в следующий раз браузер сразу использует HTTPS.","more":"Хорошая привычка — всегда писать в адресной строке https://."},
    {"t":"Что видно при HTTPS?","task":"<p>Владелец Wi-Fi в кафе наблюдает за трафиком. Вы открыли <code>https://bank.uz/hisob?id=77</code> по HTTPS.</p>","predict":{"q":"Что может увидеть наблюдатель?","o":["Полный URL и пароль","Только IP-адрес сервера, порт 443 и (через SNI) доменное имя","Ничего, даже IP","Только cookie"],"a":1},"result":"IP, порт, доменное имя (SNI) и объём трафика","why":"Путь (<code>/hisob?id=77</code>), заголовки, cookie и тело зашифрованы внутри TLS.","more":"Если DNS-запросы отдельно не защищены (DoH/DoT), доменное имя видно и через DNS."}]
   </script></div>
@@ -907,7 +907,7 @@ else:
   <script type="text/plain" class="kod">
 q = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"GET /katalog?q=telefon HTTP/1.1","out":"Metod: GET | Yo‘l: /katalog?q=telefon | Versiya: HTTP/1.1"},{"in":"POST /login HTTP/2","out":"Metod: POST | Yo‘l: /login | Versiya: HTTP/2"},{"in":"OLISH / HTTP/1.1","out":"400 Bad Request","nom":"noma’lum metod"},{"in":"GET /","out":"400 Bad Request","nom":"versiya yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"GET /katalog?q=telefon HTTP/1.1","out":"Metod: GET | Yo‘l: /katalog?q=telefon | Versiya: HTTP/1.1"},{"in":"POST /login HTTP/2","out":"Metod: POST | Yo‘l: /login | Versiya: HTTP/2"},{"in":"OLISH / HTTP/1.1","out":"400 Bad Request","nom":"неизвестный метод"},{"in":"GET /","out":"400 Bad Request","nom":"нет версии"}]</script>
   <script type="text/plain" class="yechim">
 q = input().split()
 metodlar = {"GET", "POST", "PUT", "DELETE", "HEAD", "PATCH", "OPTIONS"}
@@ -926,7 +926,7 @@ while True:
         break
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"Host: uzum.uz\nUser-Agent: Mozilla/5.0\ncontent-length: 27\nReferer: https://uzum.uz/\n","out":"Host: uzum.uz\nSarlavhalar soni: 4\nTana: 27 bayt","nom":"kichik harfli nom, qiymatda «:»"},{"in":"HOST: hemis.adu.uz\nAccept: */*\n","out":"Host: hemis.adu.uz\nSarlavhalar soni: 2\nTana: yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Host: uzum.uz\nUser-Agent: Mozilla/5.0\ncontent-length: 27\nReferer: https://uzum.uz/\n","out":"Host: uzum.uz\nSarlavhalar soni: 4\nTana: 27 bayt","nom":"имя строчными буквами, «:» в значении"},{"in":"HOST: hemis.adu.uz\nAccept: */*\n","out":"Host: hemis.adu.uz\nSarlavhalar soni: 2\nTana: yo‘q"}]</script>
   <script type="text/plain" class="yechim">
 sarlavha = {}
 while True:
@@ -948,7 +948,7 @@ else:
 from urllib.parse import urlsplit
 u = urlsplit(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"https://hemis.adu.uz/dashboard?semestr=3#baholar","out":"Sxema: https\nXost: hemis.adu.uz\nPort: 443\nSo‘rov qatori: /dashboard?semestr=3"},{"in":"http://example.com","out":"Sxema: http\nXost: example.com\nPort: 80\nSo‘rov qatori: /","nom":"yo‘l bo‘sh"},{"in":"http://localhost:8770/tarmoqlar/index.html","out":"Sxema: http\nXost: localhost\nPort: 8770\nSo‘rov qatori: /tarmoqlar/index.html","nom":"aniq port"}]</script>
+  <script type="application/json" class="testlar">[{"in":"https://hemis.adu.uz/dashboard?semestr=3#baholar","out":"Sxema: https\nXost: hemis.adu.uz\nPort: 443\nSo‘rov qatori: /dashboard?semestr=3"},{"in":"http://example.com","out":"Sxema: http\nXost: example.com\nPort: 80\nSo‘rov qatori: /","nom":"пустой путь"},{"in":"http://localhost:8770/tarmoqlar/index.html","out":"Sxema: http\nXost: localhost\nPort: 8770\nSo‘rov qatori: /tarmoqlar/index.html","nom":"явный порт"}]</script>
   <script type="text/plain" class="yechim">
 from urllib.parse import urlsplit
 u = urlsplit(input())
@@ -967,7 +967,7 @@ print("So‘rov qatori:", yol)
 kod = int(input())
 tana = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"200\nSalom, o‘quvchi!","out":"HTTP/1.1 200 OK\nContent-Type: text/plain; charset=utf-8\nContent-Length: 18\n\nSalom, o‘quvchi!","nom":"UTF-8 baytlar"},{"in":"404\nTopilmadi","out":"HTTP/1.1 404 Not Found\nContent-Type: text/plain; charset=utf-8\nContent-Length: 9\n\nTopilmadi"},{"in":"500\nXato","out":"HTTP/1.1 500 Internal Server Error\nContent-Type: text/plain; charset=utf-8\nContent-Length: 4\n\nXato"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200\nSalom, o‘quvchi!","out":"HTTP/1.1 200 OK\nContent-Type: text/plain; charset=utf-8\nContent-Length: 18\n\nSalom, o‘quvchi!","nom":"байты UTF-8"},{"in":"404\nTopilmadi","out":"HTTP/1.1 404 Not Found\nContent-Type: text/plain; charset=utf-8\nContent-Length: 9\n\nTopilmadi"},{"in":"500\nXato","out":"HTTP/1.1 500 Internal Server Error\nContent-Type: text/plain; charset=utf-8\nContent-Length: 4\n\nXato"}]</script>
   <script type="text/plain" class="yechim">
 kod = int(input())
 tana = input()
@@ -983,7 +983,7 @@ print(tana)
   <script type="text/plain" class="kod">
 matn = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"til=uz; sessiya=a8f3; tema=dark","out":"sessiya = a8f3\ntema = dark\ntil = uz\nJami: 3"},{"in":"token=x=y; a=1;","out":"a = 1\ntoken = x=y\nJami: 2","nom":"qiymatda «=», oxirida «;»"}]</script>
+  <script type="application/json" class="testlar">[{"in":"til=uz; sessiya=a8f3; tema=dark","out":"sessiya = a8f3\ntema = dark\ntil = uz\nJami: 3"},{"in":"token=x=y; a=1;","out":"a = 1\ntoken = x=y\nJami: 2","nom":"«=» в значении, «;» в конце"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 ck = {}
@@ -1002,7 +1002,7 @@ print("Jami:", len(ck))
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nTCP 192.168.1.105:52114 149.154.167.50:443 ESTABLISHED\nTCP 192.168.1.105:52130 142.250.185.78:443 ESTABLISHED\nTCP 192.168.1.105:52131 142.250.185.78:443 TIME_WAIT\nTCP 192.168.1.105:52140 195.158.31.100:80 ESTABLISHED\nTCP 0.0.0.0:135 0.0.0.0:0 LISTENING","out":"ESTABLISHED: 2\nTIME_WAIT: 1\nHTTP (80): 1"},{"in":"2\nTCP 10.0.0.5:50000 1.1.1.1:443 SYN_SENT\nTCP 10.0.0.5:50001 10.0.0.9:8443 ESTABLISHED","out":"SYN_SENT: 1\nHTTP (80): 0","nom":"8443 — 443 emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nTCP 192.168.1.105:52114 149.154.167.50:443 ESTABLISHED\nTCP 192.168.1.105:52130 142.250.185.78:443 ESTABLISHED\nTCP 192.168.1.105:52131 142.250.185.78:443 TIME_WAIT\nTCP 192.168.1.105:52140 195.158.31.100:80 ESTABLISHED\nTCP 0.0.0.0:135 0.0.0.0:0 LISTENING","out":"ESTABLISHED: 2\nTIME_WAIT: 1\nHTTP (80): 1"},{"in":"2\nTCP 10.0.0.5:50000 1.1.1.1:443 SYN_SENT\nTCP 10.0.0.5:50001 10.0.0.9:8443 ESTABLISHED","out":"SYN_SENT: 1\nHTTP (80): 0","nom":"8443 — не 443"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 son = {}
@@ -1044,7 +1044,7 @@ while True:
         host = qiymat.strip()
 print(host, yol)
   </script>
-  <script type="application/json" class="testlar">[{"in":"GET /talabalar HTTP/1.1\nhost: demo.adu.uz\nAccept: */*\n","out":"demo.adu.uz /talabalar"},{"in":"POST /login HTTP/1.1\nHost: localhost:8770\n","out":"localhost:8770 /login","nom":"Host qiymatida «:»"}]</script>
+  <script type="application/json" class="testlar">[{"in":"GET /talabalar HTTP/1.1\nhost: demo.adu.uz\nAccept: */*\n","out":"demo.adu.uz /talabalar"},{"in":"POST /login HTTP/1.1\nHost: localhost:8770\n","out":"localhost:8770 /login","nom":"«:» в значении Host"}]</script>
   <script type="text/plain" class="yechim">
 birinchi = input().split()
 yol = birinchi[1]
@@ -1087,7 +1087,7 @@ while True:
     sarlavha[nom.strip().lower()] = qiymat.strip()
 # marshrutlash mantiqini yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"GET /talaba?id=2 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 6\n\nMalika"},{"in":"GET / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 11\n\nBosh sahifa"},{"in":"GET /talaba?id=9 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nTalaba topilmadi"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\nContent-Length: 13\n\nparol=adu2026","out":"HTTP/1.1 200 OK\nContent-Length: 13\n\nXush kelibsiz"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\n\nparol=123","out":"HTTP/1.1 401 Unauthorized\nContent-Length: 19\n\nParol noto‘g‘ri","nom":"noto‘g‘ri parol (UTF-8)"},{"in":"DELETE / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 405 Method Not Allowed\nContent-Length: 17\n\nMetod mumkin emas"},{"in":"GET /admin HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nSahifa topilmadi"},{"in":"GET / HTTP/1.1\nAccept: */*\n","out":"HTTP/1.1 400 Bad Request\nContent-Length: 13\n\nXato so‘rov","nom":"Host yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"GET /talaba?id=2 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 6\n\nMalika"},{"in":"GET / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 200 OK\nContent-Length: 11\n\nBosh sahifa"},{"in":"GET /talaba?id=9 HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nTalaba topilmadi"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\nContent-Length: 13\n\nparol=adu2026","out":"HTTP/1.1 200 OK\nContent-Length: 13\n\nXush kelibsiz"},{"in":"POST /login HTTP/1.1\nHost: demo.adu.uz\n\nparol=123","out":"HTTP/1.1 401 Unauthorized\nContent-Length: 19\n\nParol noto‘g‘ri","nom":"неверный пароль (UTF-8)"},{"in":"DELETE / HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 405 Method Not Allowed\nContent-Length: 17\n\nMetod mumkin emas"},{"in":"GET /admin HTTP/1.1\nHost: demo.adu.uz\n","out":"HTTP/1.1 404 Not Found\nContent-Length: 16\n\nSahifa topilmadi"},{"in":"GET / HTTP/1.1\nAccept: */*\n","out":"HTTP/1.1 400 Bad Request\nContent-Length: 13\n\nXato so‘rov","nom":"нет Host"}]</script>
     <script type="text/plain" class="yechim">
 from urllib.parse import urlsplit, parse_qs
 qator = input().split()
@@ -1513,7 +1513,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

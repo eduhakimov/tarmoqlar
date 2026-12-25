@@ -672,7 +672,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"Subnetting (splitting into subnetworks)","d":"Splitting one IP network into several smaller networks (subnets) by “borrowing” part of the host bits."},
    {"t":"Subnet mask","d":"A 32-bit number: consecutive 1s on the left (the network part), 0s on the right (the host part). For example, 255.255.255.192."},
    {"t":"Prefix (/n)","d":"The number of 1s in the mask: 255.255.255.192 = /26. A short and convenient notation (CIDR notation)."},
-   {"t":"AND amali","d":"Bit-by-bit “and”: 1 AND 1 = 1, everything else 0. IP AND mask = network address."},
+   {"t":"AND operation","d":"Bit-by-bit “and”: 1 AND 1 = 1, everything else 0. IP AND mask = network address."},
    {"t":"Borrowed bits","d":"Bits moved from the host part to the network part to create subnets. s bits → 2<sup>s</sup> subnets."},
    {"t":"Magic number (block size)","d":"256 − the last “incomplete” octet of the mask. For /26: 256 − 192 = 64: subnets start at 0, 64, 128, 192."},
    {"t":"Network and broadcast address","d":"The first address of a subnet (host bits 0) and the last address (host bits 1). They are not assigned to hosts."},
@@ -873,7 +873,7 @@ print(".".join(str((m >> s) & 255) for s in (24, 16, 8, 0)))
   <script type="text/plain" class="kod">
 s = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"255.255.255.224","out":"/27"},{"in":"255.255.0.0","out":"/16"},{"in":"255.255.248.0","out":"/21"},{"in":"255.0.255.0","out":"Noto‘g‘ri niqob","nom":"uzilgan birlar"},{"in":"255.255.255.250","out":"Noto‘g‘ri niqob"},{"in":"0.0.0.0","out":"/0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"255.255.255.224","out":"/27"},{"in":"255.255.0.0","out":"/16"},{"in":"255.255.248.0","out":"/21"},{"in":"255.0.255.0","out":"Noto‘g‘ri niqob","nom":"non-contiguous ones"},{"in":"255.255.255.250","out":"Noto‘g‘ri niqob"},{"in":"0.0.0.0","out":"/0"}]</script>
   <script type="text/plain" class="yechim">
 s = input().strip()
 b = "".join(format(int(o), "08b") for o in s.split("."))
@@ -887,7 +887,7 @@ else:
   <script type="text/plain" class="kod">
 H = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50","out":"Prefiks: /26, xostlar: 62"},{"in":"62","out":"Prefiks: /26, xostlar: 62","nom":"aynan 62"},{"in":"63","out":"Prefiks: /25, xostlar: 126","nom":"63 — sig‘maydi"},{"in":"2","out":"Prefiks: /30, xostlar: 2"},{"in":"254","out":"Prefiks: /24, xostlar: 254"},{"in":"1000","out":"Prefiks: /22, xostlar: 1022"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50","out":"Prefiks: /26, xostlar: 62"},{"in":"62","out":"Prefiks: /26, xostlar: 62","nom":"exactly 62"},{"in":"63","out":"Prefiks: /25, xostlar: 126","nom":"63 — does not fit"},{"in":"2","out":"Prefiks: /30, xostlar: 2"},{"in":"254","out":"Prefiks: /24, xostlar: 254"},{"in":"1000","out":"Prefiks: /22, xostlar: 1022"}]</script>
   <script type="text/plain" class="yechim">
 H = int(input())
 h = 2
@@ -938,7 +938,7 @@ a = input().strip()
 b = input().strip()
 p = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.5.62\n192.168.5.65\n26","out":"Turli subnetlarda"},{"in":"192.168.5.62\n192.168.5.1\n26","out":"Bir subnetda"},{"in":"10.0.15.1\n10.0.8.200\n21","out":"Bir subnetda","nom":"3-oktetda"},{"in":"10.0.16.1\n10.0.15.255\n21","out":"Turli subnetlarda"},{"in":"172.16.0.1\n172.31.0.1\n12","out":"Bir subnetda"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.5.62\n192.168.5.65\n26","out":"Turli subnetlarda"},{"in":"192.168.5.62\n192.168.5.1\n26","out":"Bir subnetda"},{"in":"10.0.15.1\n10.0.8.200\n21","out":"Bir subnetda","nom":"in the 3rd octet"},{"in":"10.0.16.1\n10.0.15.255\n21","out":"Turli subnetlarda"},{"in":"172.16.0.1\n172.31.0.1\n12","out":"Bir subnetda"}]</script>
   <script type="text/plain" class="yechim">
 import ipaddress
 a = input().strip()
@@ -1021,7 +1021,7 @@ import ipaddress
 net = ipaddress.ip_network(input().strip())
 H = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n50","out":"Prefiks: /26, subnetlar: 4, xost/subnet: 62\n1 192.168.10.0 192.168.10.1 192.168.10.62 192.168.10.63\n2 192.168.10.64 192.168.10.65 192.168.10.126 192.168.10.127\n3 192.168.10.128 192.168.10.129 192.168.10.190 192.168.10.191\n4 192.168.10.192 192.168.10.193 192.168.10.254 192.168.10.255"},{"in":"10.5.0.0/23\n200","out":"Prefiks: /24, subnetlar: 2, xost/subnet: 254\n1 10.5.0.0 10.5.0.1 10.5.0.254 10.5.0.255\n2 10.5.1.0 10.5.1.1 10.5.1.254 10.5.1.255"},{"in":"192.168.1.0/24\n300","out":"Sig‘maydi"},{"in":"172.16.0.0/16\n1000","out":"Prefiks: /22, subnetlar: 64, xost/subnet: 1022\n1 172.16.0.0 172.16.0.1 172.16.3.254 172.16.3.255\n2 172.16.4.0 172.16.4.1 172.16.7.254 172.16.7.255\n3 172.16.8.0 172.16.8.1 172.16.11.254 172.16.11.255\n4 172.16.12.0 172.16.12.1 172.16.15.254 172.16.15.255\n5 172.16.16.0 172.16.16.1 172.16.19.254 172.16.19.255\n6 172.16.20.0 172.16.20.1 172.16.23.254 172.16.23.255\n7 172.16.24.0 172.16.24.1 172.16.27.254 172.16.27.255\n8 172.16.28.0 172.16.28.1 172.16.31.254 172.16.31.255\n9 172.16.32.0 172.16.32.1 172.16.35.254 172.16.35.255\n10 172.16.36.0 172.16.36.1 172.16.39.254 172.16.39.255\n11 172.16.40.0 172.16.40.1 172.16.43.254 172.16.43.255\n12 172.16.44.0 172.16.44.1 172.16.47.254 172.16.47.255\n13 172.16.48.0 172.16.48.1 172.16.51.254 172.16.51.255\n14 172.16.52.0 172.16.52.1 172.16.55.254 172.16.55.255\n15 172.16.56.0 172.16.56.1 172.16.59.254 172.16.59.255\n16 172.16.60.0 172.16.60.1 172.16.63.254 172.16.63.255\n... jami 64 ta","nom":"ko‘p subnet"}]</script>
+    <script type="application/json" class="testlar">[{"in":"192.168.10.0/24\n50","out":"Prefiks: /26, subnetlar: 4, xost/subnet: 62\n1 192.168.10.0 192.168.10.1 192.168.10.62 192.168.10.63\n2 192.168.10.64 192.168.10.65 192.168.10.126 192.168.10.127\n3 192.168.10.128 192.168.10.129 192.168.10.190 192.168.10.191\n4 192.168.10.192 192.168.10.193 192.168.10.254 192.168.10.255"},{"in":"10.5.0.0/23\n200","out":"Prefiks: /24, subnetlar: 2, xost/subnet: 254\n1 10.5.0.0 10.5.0.1 10.5.0.254 10.5.0.255\n2 10.5.1.0 10.5.1.1 10.5.1.254 10.5.1.255"},{"in":"192.168.1.0/24\n300","out":"Sig‘maydi"},{"in":"172.16.0.0/16\n1000","out":"Prefiks: /22, subnetlar: 64, xost/subnet: 1022\n1 172.16.0.0 172.16.0.1 172.16.3.254 172.16.3.255\n2 172.16.4.0 172.16.4.1 172.16.7.254 172.16.7.255\n3 172.16.8.0 172.16.8.1 172.16.11.254 172.16.11.255\n4 172.16.12.0 172.16.12.1 172.16.15.254 172.16.15.255\n5 172.16.16.0 172.16.16.1 172.16.19.254 172.16.19.255\n6 172.16.20.0 172.16.20.1 172.16.23.254 172.16.23.255\n7 172.16.24.0 172.16.24.1 172.16.27.254 172.16.27.255\n8 172.16.28.0 172.16.28.1 172.16.31.254 172.16.31.255\n9 172.16.32.0 172.16.32.1 172.16.35.254 172.16.35.255\n10 172.16.36.0 172.16.36.1 172.16.39.254 172.16.39.255\n11 172.16.40.0 172.16.40.1 172.16.43.254 172.16.43.255\n12 172.16.44.0 172.16.44.1 172.16.47.254 172.16.47.255\n13 172.16.48.0 172.16.48.1 172.16.51.254 172.16.51.255\n14 172.16.52.0 172.16.52.1 172.16.55.254 172.16.55.255\n15 172.16.56.0 172.16.56.1 172.16.59.254 172.16.59.255\n16 172.16.60.0 172.16.60.1 172.16.63.254 172.16.63.255\n... jami 64 ta","nom":"many subnets"}]</script>
     <script type="text/plain" class="yechim">
 import ipaddress
 net = ipaddress.ip_network(input().strip())
@@ -1421,7 +1421,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

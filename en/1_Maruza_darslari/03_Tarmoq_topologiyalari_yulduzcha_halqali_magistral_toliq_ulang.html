@@ -963,7 +963,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   </script>
 
   <div class="w-trials" data-title="Check in the simulator: predict first"><script type="application/json">
-  [{"t":"Center of the star","task":"<p>Choose “Star” and click the central <b>SW</b> to turn it off.</p>","predict":{"q":"How many pairs stay connected?","o":["All of them","Half","None","Only neighbors"],"a":2},"result":"0 / 15 (with 6 computers)","why":"In a star, the path between any two computers goes through the center — the center is the single point of failure (SPOF).","more":"That is why in practice two central switches are installed in important networks."},
+  [{"t":"Star centre","task":"<p>Choose “Star” and click the central <b>SW</b> to turn it off.</p>","predict":{"q":"How many pairs stay connected?","o":["All of them","Half","None","Only neighbors"],"a":2},"result":"0 / 15 (with 6 computers)","why":"In a star, the path between any two computers goes through the center — the center is the single point of failure (SPOF).","more":"That is why in practice two central switches are installed in important networks."},
    {"t":"Edge cable in a star","task":"<p>Click “↺ Repair everything”, then cut the cable going to PC3.</p>","predict":{"q":"What happens?","o":["The whole network stops","Only PC3 is cut off","Nothing changes","PC3 and its neighbors are cut off"],"a":1},"result":"Only PC3 is cut off: 10 / 15 pairs work","why":"Each computer has its own cable — the fault is “isolated”.","more":"That is why finding the fault is easy too: whichever computer has no network, that is the cable or port."},
    {"t":"Bus cable","task":"<p>Choose “Bus” and cut any piece of the thick bus cable.</p>","predict":{"q":"Result?","o":["Only those next to the cut are cut off","The network splits in two and each part works","The whole segment stops working","Nothing happens"],"a":2},"result":"0 pairs connected","why":"There is no terminator at the cut end — the signal is reflected and corrupts all transmissions.","more":"This is one of the main reasons the bus topology was abandoned."},
    {"t":"Resilience of a mesh","task":"<p>In “Full mesh” (6 computers) cut any 4 cables.</p>","predict":{"q":"Do all pairs stay connected?","o":["Yes, almost always","No, the network stops","Only half works","You cannot cut cables in a mesh"],"a":0},"result":"Usually 15 / 15","why":"Even if 4 of the 15 cables are cut, other paths remain for every pair.","more":"The price: 15 cables and 5 ports on each device for 6 computers. For 10 computers — 45 cables!"}]
@@ -983,7 +983,7 @@ nom = input().strip().lower()
 n = int(input())
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"mesh\n6","out":"Kabellar: 15\nPort/kompyuter: 5"},{"in":"yulduz\n24","out":"Kabellar: 24\nPort/kompyuter: 1"},{"in":"halqa\n8","out":"Kabellar: 8\nPort/kompyuter: 2"},{"in":"shina\n5","out":"Kabellar: 6\nPort/kompyuter: 1"},{"in":"Mesh\n10","out":"Kabellar: 45\nPort/kompyuter: 9","nom":"katta harf bilan"},{"in":"daraxt\n7","out":"Noma’lum topologiya"}]</script>
+  <script type="application/json" class="testlar">[{"in":"mesh\n6","out":"Kabellar: 15\nPort/kompyuter: 5"},{"in":"yulduz\n24","out":"Kabellar: 24\nPort/kompyuter: 1"},{"in":"halqa\n8","out":"Kabellar: 8\nPort/kompyuter: 2"},{"in":"shina\n5","out":"Kabellar: 6\nPort/kompyuter: 1"},{"in":"Mesh\n10","out":"Kabellar: 45\nPort/kompyuter: 9","nom":"with a capital letter"},{"in":"daraxt\n7","out":"Noma’lum topologiya"}]</script>
   <script type="text/plain" class="yechim">
 nom = input().strip().lower()
 n = int(input())
@@ -1022,7 +1022,7 @@ else:
   </div>
 
   <div class="w-match" data-title="Topology and its sign"><script type="application/json">
-  [["Yulduz","The central switch — the single point of failure"],["Halqa","Data goes from node to node in one direction, with a token"],["Magistral","One shared cable and a terminator at both ends"],["Full mesh","The number of cables is n·(n−1)/2"],["Hybrid (tree)","Floor switches connect to the building switch"]]
+  [["Star","The central switch — the single point of failure"],["Ring","Data goes from node to node in one direction, with a token"],["Backbone","One shared cable and a terminator at both ends"],["Full mesh","The number of cables is n·(n−1)/2"],["Hybrid (tree)","Floor switches connect to the building switch"]]
   </script></div>
 </section>
 
@@ -1060,14 +1060,14 @@ else:
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
-  [{"q":"What is network topology?","o":["The scheme of connecting nodes and communication channels","The number of computers in the network","The type of cable","The network speed"],"a":0,"e":"Topology is the “shape” of the network."},
-   {"q":"What is the logical topology of a hub-based Ethernet network?","o":["Shina","Yulduz","Halqa","Mesh"],"a":0,"e":"The hub repeats the signal to all ports — a shared medium."},
-   {"q":"In which topology is the central device the single point of failure?","o":["Yulduz","Full mesh","Dual ring","Partial mesh"],"a":0,"e":"If the center goes down, all paths are cut."},
+  [{"q":"What is network topology?","o":["The scheme of connecting nodes and communication channels","The number of computers in the network","The type of cable","Network speed"],"a":0,"e":"Topology is the “shape” of the network."},
+   {"q":"What is the logical topology of a hub-based Ethernet network?","o":["Bus","Star","Ring","Mesh"],"a":0,"e":"The hub repeats the signal to all ports — a shared medium."},
+   {"q":"In which topology is the central device the single point of failure?","o":["Star","Full mesh","Dual ring","Partial mesh"],"a":0,"e":"If the center goes down, all paths are cut."},
    {"q":"How many channels are needed for a full mesh of 12 nodes?","o":["66","132","144","12"],"a":0,"e":"12·11/2 = 66."},
-   {"q":"What is installed at the ends of the cable in a bus topology?","o":["Terminatorlar","Kommutatorlar","Routerlar","Antennalar"],"a":0,"e":"The terminator prevents the signal from being reflected."},
-   {"q":"Which topology is characterized by taking turns to access the medium using a token?","o":["Halqa","Star (with a switch)","Mesh","Tree"],"a":0,"e":"Token Ring is the classic example."},
+   {"q":"What is installed at the ends of the cable in a bus topology?","o":["Terminators","Switches","Routers","Antennas"],"a":0,"e":"The terminator prevents the signal from being reflected."},
+   {"q":"Which topology is characterized by taking turns to access the medium using a token?","o":["Ring","Star (with a switch)","Mesh","Tree"],"a":0,"e":"Token Ring is the classic example."},
    {"q":"How many network ports does each computer in a full mesh need (n nodes)?","o":["n−1","1","2","n·(n−1)/2"],"a":0,"e":"One to each of the remaining nodes."},
-   {"q":"Which topology is a network where floor switches are connected to the building’s central switch?","o":["Hybrid (tree)","Halqa","Magistral","Full mesh"],"a":0,"e":"Hierarchical star — a tree."},
+   {"q":"Which topology is a network where floor switches are connected to the building’s central switch?","o":["Hybrid (tree)","Ring","Backbone","Full mesh"],"a":0,"e":"Hierarchical star — a tree."},
    {"q":"Which topology is the Internet backbone mostly close to?","o":["Partial mesh","Simple ring","A single star","Bus"],"a":0,"e":"There are many alternative paths between routers, but not all of them are connected to each other."},
    {"q":"What is the most common physical topology for today’s office LANs?","o":["Star (with a switch)","Bus (coaxial)","Simple ring","Full mesh"],"a":0,"e":"It is cheap, easy to expand, and faults are isolated."}]
   </script></div>
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

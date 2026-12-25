@@ -676,7 +676,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
    {"t":"End device","d":"A source or receiver of data: a computer, phone, printer, server, IP camera."},
    {"t":"Intermediary device","d":"A device that directs data: a switch, router, access point, firewall."},
    {"t":"Structured cabling system","d":"The standard structure of a building’s cable network (TIA-568, ISO/IEC 11801): work area, horizontal cable, backbone, wiring cabinets."},
-   {"t":"Patch-panel","d":"The connection panel in the cabinet: the cables coming from the wall outlets are “terminated” here, and it is connected to the switch with a short patch cord."},
+   {"t":"Patch panel","d":"The connection panel in the cabinet: the cables coming from the wall outlets are “terminated” here, and it is connected to the switch with a short patch cord."},
    {"t":"VLAN","d":"Virtual LAN — a technology for creating several separate logical networks inside one physical switch (IEEE 802.1Q)."},
    {"t":"Broadcast domain","d":"The set of devices that a single broadcast message reaches. Each VLAN/subnet is a separate broadcast domain; a router separates them."},
    {"t":"Physical / logical topology","d":"Physical — the shape of the cables (for example, a star). Logical — how the signal or data circulates (for example, a shared bus on a hub)."}
@@ -702,7 +702,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <table><thead><tr><th>Medium</th><th>Signal</th><th>Interface / connector</th><th>Typical distance</th><th>Where it is used</th></tr></thead><tbody>
     <tr><td>Twisted pair (Cat5e/Cat6)</td><td>electrical</td><td>RJ-45 port</td><td>up to 100 m</td><td>From the work area to the cabinet</td></tr>
     <tr><td>Optical fiber (multimode)</td><td>light</td><td>SFP/SFP+ module, LC connector</td><td>hundreds of meters</td><td>Between floors and buildings (backbone)</td></tr>
-    <tr><td>Optical fiber (single-mode)</td><td>light</td><td>SFP module, LC/SC</td><td>kilometers</td><td>Between buildings and cities, provider lines</td></tr>
+    <tr><td>Optical fiber (single-mode)</td><td>light</td><td>SFP module, LC/SC</td><td>kilometres</td><td>Between buildings and cities, provider lines</td></tr>
     <tr><td>Radio (Wi-Fi)</td><td>electromagnetic wave</td><td>antenna, Wi-Fi module</td><td>room/floor</td><td>Laptops, phones; mobile users</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Did you know?</span><p>Many modern access points and IP cameras also receive electric power <b>over the network cable</b> — this is PoE (Power over Ethernet, IEEE 802.3af/at) technology. So when planning the physical architecture, not only the number of switch ports but also the power budget is taken into account.</p></div>
@@ -747,7 +747,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
     <div><span class="e">:ik-savat:</span><b>Supermarket</b>Cash registers over copper cable, warehouse cameras over PoE, branches through a provider.</div>
   </div>
   <div class="w-match" data-title="Part and its role"><script type="application/json">
-  [["Patch-panel","The panel in the cabinet where the permanent cables coming from the outlets are terminated"],["SFP module","A replaceable module for connecting optical fiber to a switch"],["Backbone cable","Connects the floor cabinets to the main cabinet"],["Horizontal cable","From the outlet in the work area to the floor cabinet, ≤ 90 m"],["NIC","The network interface of an end device"]]
+  [["Patch panel","The panel in the cabinet where the permanent cables coming from the outlets are terminated"],["SFP module","A replaceable module for connecting optical fiber to a switch"],["Backbone cable","Connects the floor cabinets to the main cabinet"],["Horizontal cable","From the outlet in the work area to the floor cabinet, ≤ 90 m"],["NIC","The network interface of an end device"]]
   </script></div>
 </section>
 
@@ -825,7 +825,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       SW1:{n:'SW-1',p:[360,205],l:[680,262],v:1,ph:'Location: floor 1 cabinet (IDF-1)\nUplink: fiber → R1\n24 RJ-45 ports (PoE)',lg:'L2 device, trunk → R1\nPorts of VLAN 10, 20, 30'},
       B1:{n:'Buxgalter-1',p:[110,115],l:[90,140],v:10,ph:'Location: floor 2, room 205, outlet 2-205-03\nConnection: SW-2 Gi1/0/3, Cat6, 34 m',lg:'VLAN 10 (accounting)\nIP 10.10.10.21/24, gateway 10.10.10.1'},
       S3:{n:'Sinf PC-3',p:[230,115],l:[600,110],v:20,ph:'Location: floor 2, room 214, outlet 2-214-07\nConnection: SW-2 Gi1/0/7, Cat6, 41 m',lg:'VLAN 20 (students)\nIP 10.10.20.37/24, gateway 10.10.20.1'},
-      B3:{n:'Kassir',p:[110,205],l:[180,140],v:10,ph:'Location: floor 1, room 104, outlet 1-104-01\nConnection: SW-1 Gi1/0/1, Cat6, 18 m',lg:'VLAN 10 (accounting)\nIP 10.10.10.35/24, gateway 10.10.10.1'},
+      B3:{n:'Cashier',p:[110,205],l:[180,140],v:10,ph:'Location: floor 1, room 104, outlet 1-104-01\nConnection: SW-1 Gi1/0/1, Cat6, 18 m',lg:'VLAN 10 (accounting)\nIP 10.10.10.35/24, gateway 10.10.10.1'},
       S1:{n:'Sinf PC-1',p:[560,205],l:[600,170],v:20,ph:'Location: floor 1, room 112, outlet 1-112-05\nConnection: SW-1 Gi1/0/12, Cat6, 52 m',lg:'VLAN 20 (students)\nIP 10.10.20.11/24, gateway 10.10.20.1'},
       AP:{n:'Wi-Fi AP',p:[230,205],l:[360,262],v:30,ph:'Location: floor 1 corridor ceiling\nConnection: SW-1 Gi1/0/20 (PoE), Cat6, 47 m',lg:'Two SSIDs: “ADU-Staff” → VLAN 10, “ADU-Guest” → VLAN 30\nThe access point itself is an L2 “bridge”'},
       PH:{n:'Guest phone',p:[230,272],l:[270,262],v:30,ph:'Location: floor 1 corridor\nConnection: radio (Wi-Fi 5 GHz) → AP',lg:'VLAN 30 (guest)\nIP 10.10.30.104/24 (DHCP)\nInternet only, internal servers closed'}
@@ -866,7 +866,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       var same=D[a].v===D[b].v, phys, logi, note;
       if(same){ phys=bfs(a,b); logi=[a,b]; note='One VLAN (one broadcast domain): the router does <b>not route</b>. '+(phys.indexOf('R1')>=0?'The packet does pass physically through R1, but it acts here as an ordinary switch (L2).':'The packet circulates only inside the switch.'); }
       else { var p1=bfs(a,'R1'), p2=bfs('R1',b); phys=p1.concat(p2.slice(1)); logi=[a,'R1',b];
-        note='Different VLANs: the packet <b>necessarily</b> goes through R1 (L3).';
+        note='Different VLANs: the packet <b>necessarily</b> passes through R1 (L3).';
         if(a!=='SRV'&&b!=='SRV'&&p1[1]===p2[p2.length-2]) note+=' Note: both devices are on the same switch, but the packet goes out to R1 and <b>comes back to the same switch again</b> (a “hairpin”).';
         if(D[a].v===20&&D[b].v===10) note+='\n<b>R1 rule: VLAN 20 → VLAN 10 forbidden — the packet was dropped!</b> The physical path exists, the logical permission does not.';
         if(D[a].v===30&&b!=='PH') note+='\n<b>Access from the guest VLAN to the internal network is closed — the packet was dropped.</b>'; }
@@ -882,7 +882,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <div class="w-trials" data-title="Check in the simulator"><script type="application/json">
   [{"t":"One switch, two VLANs","task":"<p>In the physical view, send <b>Buxgalter-1 → Sinf PC-3</b> (both are on SW-2).</p>","predict":{"q":"What will the physical path be?","o":["Buxgalter-1 → SW-2 → Sinf PC-3","Buxgalter-1 → SW-2 → R1 → SW-2 → Sinf PC-3","Directly, without a cable","There is no path at all"],"a":1},"result":"SW-2 → R1 → SW-2 (hairpin)","why":"Different VLANs — different logical networks. Only an L3 device links them, so the packet goes “around” to the neighboring port.","more":"That is why, if there is a lot of traffic between VLANs, the uplink cable becomes a bottleneck — physical and logical design are thought through together."},
    {"t":"Different floors, one VLAN","task":"<p><b>Buxgalter-1</b> (floor 2) → <b>Kassir</b> (floor 1).</p>","predict":{"q":"How many hops (transitions from device to device) are there on the logical path?","o":["1 — directly (no router)","2","3","4"],"a":0},"result":"1: Buxgalter-1 → Kassir","why":"Both are in VLAN 10 — one broadcast domain. The physical path has 4 segments (through R1), but logically they are “neighbors”.","more":"Physical distance does not determine logical closeness."},
-   {"t":"A physical path exists, permission does not","task":"<p><b>Sinf PC-1 → Buxgalter-1</b>.</p>","predict":{"q":"What will happen?","o":["Yetkaziladi","R1 drops it according to the rule","The cable is not long enough","SW-1 drops it"],"a":1},"result":"R1: VLAN 20 → VLAN 10 forbidden","why":"The logical architecture also includes security rules. In terms of cables everyone is connected, but permission is granted at the logical level.","more":"This is the secret of the computers that “cannot see each other” in the hook question."}]
+   {"t":"A physical path exists, permission does not","task":"<p><b>Sinf PC-1 → Buxgalter-1</b>.</p>","predict":{"q":"What will happen?","o":["It is delivered","R1 drops it according to the rule","The cable is not long enough","SW-1 drops it"],"a":1},"result":"R1: VLAN 20 → VLAN 10 forbidden","why":"The logical architecture also includes security rules. In terms of cables everyone is connected, but permission is granted at the logical level.","more":"This is the secret of the computers that “cannot see each other” in the hook question."}]
   </script></div>
 
   <h3>How the two architectures affect each other</h3>
@@ -911,7 +911,7 @@ for v in sorted(sanoq):
     print(f"VLAN {v}: {sanoq[v]} ta qurilma")
 print("Broadcast domenlari:", len(sanoq))
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nbuxgalter1 10\nkassir 10\nsinf1 20\nsinf3 20\nmehmon 30\nserver 99","out":"VLAN 10: 2 ta qurilma\nVLAN 20: 2 ta qurilma\nVLAN 30: 1 ta qurilma\nVLAN 99: 1 ta qurilma\nBroadcast domenlari: 4"},{"in":"3\na 1\nb 1\nc 1","out":"VLAN 1: 3 ta qurilma\nBroadcast domenlari: 1","nom":"VLAN’siz tarmoq (hammasi VLAN 1)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nbuxgalter1 10\nkassir 10\nsinf1 20\nsinf3 20\nmehmon 30\nserver 99","out":"VLAN 10: 2 ta qurilma\nVLAN 20: 2 ta qurilma\nVLAN 30: 1 ta qurilma\nVLAN 99: 1 ta qurilma\nBroadcast domenlari: 4"},{"in":"3\na 1\nb 1\nc 1","out":"VLAN 1: 3 ta qurilma\nBroadcast domenlari: 1","nom":"network without VLANs (all in VLAN 1)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 sanoq = {}
@@ -967,9 +967,9 @@ print("Broadcast domenlari:", len(sanoq))
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
   [{"q":"Which of the following belongs to the physical architecture?","o":["A Cat6 cable connected to a switch port","The IP addressing scheme","VLAN 20","An access rule"],"a":0,"e":"Cable and port are material elements. The rest are logical."},
    {"q":"What is the maximum length of a horizontal cable in a structured cabling system?","o":["90 m","100 m","50 m","300 m"],"a":0,"e":"The horizontal (permanent) part is 90 m; with patch cords the total channel is 100 m."},
-   {"q":"What is the cable that connects the floor cabinets to the main cabinet called?","o":["Backbone","Patch-kord","Horizontal cable","Krossover"],"a":0,"e":"The backbone is the “main road” of the network."},
+   {"q":"What is the cable that connects the floor cabinets to the main cabinet called?","o":["Backbone","Patch cord","Horizontal cable","Krossover"],"a":0,"e":"The backbone is the “main road” of the network."},
    {"q":"What is usually used to connect optical fiber to a switch?","o":["SFP module","RJ-45 port","An RJ-11 connector","A USB adapter"],"a":0,"e":"SFP — a replaceable optical (or copper) module."},
-   {"q":"Which is an element of the logical architecture?","o":["Broadcast domain","Patch-panel","A 19-inch rack","A cable tray"],"a":0,"e":"The broadcast domain is a logical concept defined by configuration."},
+   {"q":"Which is an element of the logical architecture?","o":["Broadcast domain","Patch panel","A 19-inch rack","A cable tray"],"a":0,"e":"The broadcast domain is a logical concept defined by configuration."},
    {"q":"How does a packet travel between two computers on the same switch but in different VLANs?","o":["Through an L3 device (a router)","Directly inside the switch","It does not and cannot pass at all","Only over Wi-Fi"],"a":0,"e":"Different VLANs — different networks; they are linked at the router."},
    {"q":"Which pair is correct for a network built with a hub?","o":["Physical — star, logical — shared bus","Physical — bus, logical — star","Both are a ring","Both are a mesh"],"a":0,"e":"The cables come to the center, but the signal spreads to everyone."},
    {"q":"Which change is usually the cheapest and fastest?","o":["Assigning a port to another VLAN","Pulling cable to a new floor","Replacing a copper backbone with fiber","Installing a new cabinet"],"a":0,"e":"A logical change is configuration only."},
@@ -1352,7 +1352,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
