@@ -720,33 +720,33 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>逐层讲解：自下而上</h3>
   <div class="tabs">
-    <div class="tab" data-label="1 · Fizik">
+    <div class="tab" data-label="1 · 物理层">
       <p><b>作用：</b>把比特（0 和 1）转换成物理信号并通过介质传送。电压电平、光脉冲、无线电频率、连接器形状、引脚数、线缆长度、速率（bit/s）——这些都在这一层规定。</p>
       <p><b>示例：</b>UTP网线、光纤、RJ-45（第7讲）、1000BASE-T、Wi-Fi无线电、<b>集线器</b>和<b>中继器（repeater）</b>——它们不认识地址，只是把收到的信号放大后发给所有端口。</p>
       <p><b>PDU：</b>比特。</p>
     </div>
-    <div class="tab" data-label="2 · Kanal">
+    <div class="tab" data-label="2 · 数据链路层">
       <p><b>作用：</b>在同一个网络段（一间“屋子”）内，把数据可靠地从一个节点送到另一个节点。它把比特组装成<b>帧</b>，在帧中写入发送方和接收方的<b>MAC 地址</b>，在末尾添加<b>FCS</b>（CRC）以检测错误，并控制对共享介质的访问（MAC——Media Access Control）。</p>
       <p>IEEE 把它分成两个子层：<b>LLC</b>（Logical Link Control，逻辑链路控制）——向上的接口；<b>MAC</b>——介质访问和寻址。</p>
       <p><b>示例：</b>Ethernet（IEEE 802.3）、Wi-Fi（802.11）、PPP、<b>交换机（switch）</b>、网卡。<b>PDU：</b>帧（frame）。</p>
     </div>
-    <div class="tab" data-label="3 · Tarmoq">
+    <div class="tab" data-label="3 · 网络层">
       <p><b>作用：</b>跨越不同的网络，把数据从源送到目的地——<b>逻辑寻址</b>（IP 地址）和<b>路由选择</b>（选择最佳路径）。如果说数据链路层在“同一间屋子里”工作，那么网络层就在“城市之间”工作。</p>
       <p><b>示例：</b>IPv4、IPv6、ICMP（ping）、<b>路由器（router）</b>。<b>PDU：</b>数据包。这一层你将在第11讲和实践课10–15中深入学习。</p>
     </div>
-    <div class="tab" data-label="4 · Transport">
+    <div class="tab" data-label="4 · 传输层">
       <p><b>功能：</b>在两个<b>程序</b>（进程）之间实现端到端传送。把大数据分成小块（分段），用<b>端口号</b>识别程序，必要时还进行确认、重传、恢复顺序和流量控制。</p>
       <p><b>示例：</b>TCP（可靠、面向连接），UDP（快速、无连接）。<b>PDU：</b>报文段（TCP）或数据报（UDP）。详见第12讲。</p>
     </div>
-    <div class="tab" data-label="5 · Seans">
+    <div class="tab" data-label="5 · 会话层">
       <p><b>作用：</b><b>建立、维持和关闭</b>两个程序之间的通信会话；规定对话的次序（谁在什么时候说话）；在长时间传输中设置“检查点”（checkpoint）——一旦中断，就从最后一个检查点继续，而不是从头再来。</p>
       <p><b>示例：</b>NetBIOS会话、RPC、视频会议中的会话管理。在现代互联网中，这些任务往往由应用程序自己完成。</p>
     </div>
-    <div class="tab" data-label="6 · Taqdimot">
+    <div class="tab" data-label="6 · 表示层">
       <p><b>作用：</b>把数据转换成双方都能理解的<b>通用形式</b>——“翻译官”。字符编码（ASCII、UTF-8）、压缩（JPEG、MP3、ZIP）、加密与解密。</p>
       <p><b>示例：</b>UTF-8编码的乌兹别克语字母“o‘”、JPEG图片和MP4视频格式；TLS加密常常被解释为这一层的任务。</p>
     </div>
-    <div class="tab" data-label="7 · Amaliy">
+    <div class="tab" data-label="7 · 应用层">
       <p><b>功能：</b>向用户程序提供网络服务。注意：应用层<b>并不是浏览器本身</b>，而是浏览器所使用的<b>协议</b>。</p>
       <p><b>示例：</b>HTTP/HTTPS（网页）、DNS（域名 → IP）、SMTP/IMAP（邮件）、FTP（文件）、DHCP（获取地址）。<b>PDU：</b>数据（data，报文）。</p>
     </div>

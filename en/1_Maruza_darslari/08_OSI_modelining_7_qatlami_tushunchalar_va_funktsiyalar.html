@@ -720,17 +720,17 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 
   <h3>The layers one by one: from the bottom up</h3>
   <div class="tabs">
-    <div class="tab" data-label="1 · Fizik">
+    <div class="tab" data-label="1 · Physical">
       <p><b>Job:</b> to turn bits (0 and 1) into a physical signal and carry it over the medium. Voltage levels, light pulses, radio frequency, connector shape, number of pins, cable length, speed (bit/s) — all are defined at this layer.</p>
       <p><b>Examples:</b> UTP cable, optical fibre, RJ-45 (Lecture 7), 1000BASE-T, Wi-Fi radio, <b>hub</b> and <b>repeater</b>: they know nothing about addresses, they simply amplify the incoming signal and send it to everyone.</p>
       <p><b>PDU:</b> bit.</p>
     </div>
-    <div class="tab" data-label="2 · Kanal">
+    <div class="tab" data-label="2 · Data link">
       <p><b>Job:</b> reliable delivery from node to node within one network segment (one “room”). It assembles bits into a <b>frame</b>, writes the sender’s and receiver’s <b>MAC addresses</b> into the frame, adds an <b>FCS</b> (CRC) at the end to detect errors, and controls access to the shared medium (MAC — Media Access Control).</p>
       <p>IEEE splits it into two sublayers: <b>LLC</b> (Logical Link Control) — the interface upward, and <b>MAC</b> — medium access and addressing.</p>
       <p><b>Examples:</b> Ethernet (IEEE 802.3), Wi-Fi (802.11), PPP, <b>switch</b>, network card. <b>PDU:</b> frame.</p>
     </div>
-    <div class="tab" data-label="3 · Tarmoq">
+    <div class="tab" data-label="3 · Network">
       <p><b>Job:</b> delivery from source to destination across different networks — <b>logical addressing</b> (IP address) and <b>routing</b> (choosing the best path). If the data link layer works “inside one room”, the network layer works “between cities”.</p>
       <p><b>Examples:</b> IPv4, IPv6, ICMP (ping), <b>router</b>. <b>PDU:</b> packet. You will study this layer in depth in Lecture 11 and Practical classes 10–15.</p>
     </div>
@@ -738,15 +738,15 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <p><b>Function:</b> end-to-end delivery between two <b>programs</b> (processes). Splitting large data into pieces (segmentation), identifying the program by <b>port numbers</b> and, when needed, acknowledgement, retransmission, restoring order and flow control.</p>
       <p><b>Examples:</b> TCP (reliable, connection-oriented), UDP (fast, connectionless). <b>PDU:</b> segment (TCP) or datagram (UDP). More details in Lecture 12.</p>
     </div>
-    <div class="tab" data-label="5 · Seans">
+    <div class="tab" data-label="5 · Session">
       <p><b>Job:</b> to <b>open, maintain and close</b> a communication session between two programs; the order of the dialogue (who speaks when); and, in a long transfer, to set “checkpoints” — if it breaks, to continue from the last point rather than from the start.</p>
       <p><b>Examples:</b> NetBIOS sessions, RPC, session control in videoconferencing. In today’s Internet these tasks are often handled by the application itself.</p>
     </div>
-    <div class="tab" data-label="6 · Taqdimot">
+    <div class="tab" data-label="6 · Presentation">
       <p><b>Job:</b> to bring data into a <b>common form</b> that both sides understand — the “interpreter”. Character encoding (ASCII, UTF-8), compression (JPEG, MP3, ZIP), encryption and decryption.</p>
       <p><b>Examples:</b> the Uzbek letter “o‘” in UTF-8, the JPEG image and MP4 video formats; TLS encryption is often explained as a task of this layer.</p>
     </div>
-    <div class="tab" data-label="7 · Amaliy">
+    <div class="tab" data-label="7 · Application">
       <p><b>Function:</b> providing network services to user programs. Note: the application layer is <b>not the browser itself</b> but the <b>protocols</b> the browser uses.</p>
       <p><b>Examples:</b> HTTP/HTTPS (web), DNS (name → IP), SMTP/IMAP (mail), FTP (files), DHCP (obtaining an address). <b>PDU:</b> data (message).</p>
     </div>

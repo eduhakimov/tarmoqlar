@@ -745,19 +745,19 @@ h2{text-transform:uppercase;letter-spacing:.02em}
   <p class="lead-p">We will look at five basic shapes. Read about each one first, then build and “break” it in the simulator below — draw the conclusion yourself.</p>
 
   <div class="tabs">
-    <div class="tab" data-label="Yulduz">
+    <div class="tab" data-label="Star">
       <p><b>How it works:</b> each computer is connected by its own cable to a central device (today — a <b>switch</b>). Any data between two computers passes through the center.</p>
       <p><b>Advantages:</b> if one cable is cut, only one computer is cut off; it is easy to add a new device (plug into a free port); faults are easy to find; traffic can be managed at the center.</p>
       <p><b>Disadvantages:</b> the central device is a <b>single point of failure</b> (SPOF): if it goes down, everyone is cut off; it uses more cable than a bus; the number of ports is limited.</p>
       <p><b>Where:</b> almost all modern LANs, the home Wi-Fi network (a radio star).</p>
     </div>
-    <div class="tab" data-label="Halqa">
+    <div class="tab" data-label="Ring">
       <p><b>How it works:</b> each node is connected to its two neighbors, forming a closed ring. Data is passed in one direction from node to node; each node receives the signal, amplifies it and passes it on. Access to the medium is often by a <b>token</b>: whoever holds the token transmits.</p>
       <p><b>Advantages:</b> no collisions; predictable performance even under heavy load; little cable.</p>
       <p><b>Disadvantages:</b> in a simple (single) ring, if one cable or node fails, the ring breaks; adding a new node requires temporarily breaking the ring. The solution is a <b>dual ring</b> (for example, FDDI): the second ring serves as a backup.</p>
       <p><b>Where:</b> providers’ city optical rings (MAN), industrial networks; classic Token Ring is now history.</p>
     </div>
-    <div class="tab" data-label="Magistral (shina)">
+    <div class="tab" data-label="Bus">
       <p><b>How it works:</b> all nodes are connected to one shared cable (the bus). A signal sent by one node spreads along the cable to everyone, and only the addressee accepts it. <b>Terminators</b> are placed at the ends of the cable so that the signal is not reflected back.</p>
       <p><b>Advantages:</b> the least cable, simple and cheap, quick to install for a small network.</p>
       <p><b>Disadvantages:</b> if the bus breaks or a terminator is missing, the signal is reflected and <b>the whole segment stops working</b>; only one node can transmit at a time (collisions); speed drops sharply as nodes are added; faults are hard to locate.</p>
@@ -769,7 +769,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
       <p><b>Disadvantages:</b> very expensive: in a full mesh the number of cables is <code>n·(n−1)/2</code>, and each device needs <code>n−1</code> ports; setup and management are complex.</p>
       <p><b>Where:</b> the Internet backbone and providers’ routers (partial mesh), data centers, “Wi-Fi mesh” systems for the home, military and emergency communication networks.</p>
     </div>
-    <div class="tab" data-label="Gibrid">
+    <div class="tab" data-label="Hybrid">
       <p><b>How it works:</b> several topologies are combined. The most common is the <b>tree</b> (hierarchical star): a star on each floor (floor switch), with the floor switches connected to the building’s central switch. Another example is a star inside each branch, with a ring or partial mesh between branches.</p>
       <p><b>Advantages:</b> the best-suited solution for each part; a large network is easy to expand step by step; a balance of reliability and cost.</p>
       <p><b>Disadvantages:</b> complex to design and document; if a higher-level switch fails, the whole “branch” is cut off (so a backup is placed at the upper level).</p>
