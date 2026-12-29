@@ -6,7 +6,7 @@
 <title>实践课 15. 路由表分析 — 计算机网络</title>
 <meta name="description" content="在之前的实践课中，你手动（静态）以及借助协议（RIP、OSPF、BGP）添加过路由。今天是“侦探”日：你要阅读现成的路由表，判断数据包会走哪条路径。你将分析 Windows 中 route print、Linux 中 ip route 和 Cisco 中 show ip route…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/15_Marshrutizatsiya_jadvali_tahlili.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "net", "title": "路由表分析", "lead": "在之前的实践课中，你手动（静态）以及借助协议（RIP、OSPF、BGP）添加过路由。今天是“侦探”日：你要阅读现成的路由表，判断数据包会走哪条路径。你将分析 Windows 中 <code>route print</code>、Linux 中 <code>ip route</code> 和 Cisco 中 <code>show ip route</code> 的输出，在实践中应用<b>最长前缀</b>规则、<b>管理距离</b>和<b>度量值</b>，并用 Python 将这一切自动化。", "duration": "2课时（80分钟）", "goals": ["读懂 show ip route、route print 和 ip route 输出中的每一列和每个代码", "用最长前缀匹配（longest prefix match）规则确定数据包的下一跳", "在来自多个来源、指向同一网络的路由中，按管理距离（AD）和度量值选出最佳路由", "解释默认路由（0.0.0.0/0）和直连路由（C、L）的作用", "找出路由表中的错误（缺失路由、错误的 next-hop、环路）", "编写分析路由表的 Python 程序（解析器、LPM、AD 选择）"], "plan": ["路由表分析"], "file": "15_Marshrutizatsiya_jadvali_tahlili.html"}</script>
@@ -1122,7 +1122,7 @@ for _ in range(k):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← 上一课</small><b>实践课 14. 动态路由：RIP、OSPF、BGP协议</b></a><a class="next" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>下一课 →</small><b>实践课 16. HTTP、HTTPS及其工作机制</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

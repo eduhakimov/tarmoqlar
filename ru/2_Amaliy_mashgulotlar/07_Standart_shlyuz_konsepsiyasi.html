@@ -6,7 +6,7 @@
 <title>Практическое занятие 7. Концепция шлюза по умолчанию — Компьютерные сети</title>
 <meta name="description" content="На практических занятиях 5–6 вы заполняли строку «Default Gateway» и получали её через DHCP. Сегодня мы разберём внутреннюю механику этой строки: как компьютер решает, отправить ли пакет соседу напрямую или передать шлюзу, почему по пути меняется MAC-адрес, а IP — нет, и как «говорит» Windows, когда шлюз указан неверно…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "Концепция шлюза по умолчанию", "lead": "На практических занятиях 5–6 вы заполняли строку «Default Gateway» и получали её через DHCP. Сегодня мы разберём <b>внутреннюю механику</b> этой строки: как компьютер решает, отправить ли пакет соседу напрямую или передать шлюзу, почему <b>по пути меняется MAC-адрес, а IP — нет</b>, и как «говорит» Windows, когда шлюз указан неверно. Маршрутизатор вы исправите сами в консоли Cisco.", "duration": "2 академических часа (80 минут)", "goals": ["объяснять понятие основного шлюза и его роль в локальной сети", "определять, локальный адрес или удалённый, побитовым AND IP и маски", "показывать, как меняются кадр Ethernet (MAC) и IP-заголовок, когда пакет проходит через шлюз", "находить шлюз в выводе route print, arp -a, tracert и Cisco show ip route", "диагностировать по признакам случаи, когда шлюза нет, он находится в другой сети или интерфейс маршрутизатора выключен", "моделировать на Python с ipaddress решение «локально/удалённо» и выбор маршрута по самому длинному префиксу"], "plan": ["Концепция шлюза по умолчанию"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
@@ -1286,7 +1286,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← Предыдущее занятие</small><b>Практическое занятие 6. Назначение IP-адресов вручную и их автоматическое получение (DHCP)</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>Следующее занятие →</small><b>Практическое занятие 8. Концепция CIDR (Classless Inter-Domain Routing)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.uz/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

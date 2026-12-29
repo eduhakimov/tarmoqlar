@@ -6,7 +6,7 @@
 <title>实践课 10. 什么是路由以及它如何工作 — 计算机网络</title>
 <meta name="description" content="在第 8–9 次课中你学会了测量、划分和合并网络。现在的核心问题是：数据包如何找到从一个网络到另一个网络的路？本次课你将认识路由器的“大脑”——路由表，手工以及用 Python 应用最长前缀规则，并在虚拟 Cisco 路由器的命令行中">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "net", "title": "什么是路由以及它如何工作", "lead": "在第 8–9 次课中你学会了测量、划分和合并网络。现在的核心问题是：数据包如何找到从一个网络到另一个网络的路？本次课你将认识路由器的“大脑”——<b>路由表</b>，手工以及用 Python 应用<b>最长前缀</b>规则，并在虚拟 Cisco 路由器的命令行中输入 <code>show ip route</code>、<code>ping</code> 和 <code>traceroute</code> 命令，跟踪数据包从安集延到撒马尔罕的路径——甚至还能“抓住”一次路由环路。", "duration": "2课时（80分钟）", "goals": ["区分路由（选择路径）与转发（传送数据包）这两个概念", "逐步说明路由器如何处理每个数据包（TTL、查表、ARP、新帧）", "读懂路由表中的 C、L、S、O、R 表项，以及管理距离和度量值", "用最长前缀匹配（LPM）规则找出出站路由", "解释默认路由（0.0.0.0/0）和“gateway of last resort”的作用", "根据 show ip route、ping、traceroute 的输出判断路由问题（无路由、环路）"], "plan": ["什么是路由以及它如何工作"], "file": "10_Marshrutizatsiya_nima_va_u_qanday_ishlaydi.html"}</script>
@@ -1240,7 +1240,7 @@ for _ in range(q):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>← 上一课</small><b>实践课 9. CIDR（Classless Inter-Domain Routing）概念</b></a><a class="next" href="11_Statik_marshrutizatsiya_va_konfiguratsiya.html"><small>下一课 →</small><b>实践课 11. 静态路由与配置</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

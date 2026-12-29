@@ -6,7 +6,7 @@
 <title>实践课 6. 手动分配IP地址与自动获取IP地址（DHCP） — 计算机网络</title>
 <meta name="description" content="这是一组两节课中的第 2 节。在实践课 5 中，你手动填写了地址，并用 ipconfig /renew 获取了地址。今天我们来“掀开盖子”：DHCP 客户端与服务器之间的四条消息的对话（DORA）、租约计时器、通往另一网络中服务器的中继、在 Cisco 路由器上配置 DHCP 服务器，以及最重要的 —— 真实的故障……">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是两次连续课中的<b>第2次</b>。在实践课5中你手动填写过地址，也用<code>ipconfig /renew</code>获取过地址。今天我们“掀开盖子”看一看：DHCP客户端与服务器之间由四条报文组成的对话（<b>DORA</b>）、租约定时器、通过<b>中继</b>访问其他网络中的服务器、在Cisco路由器上配置DHCP服务器，以及最重要的——真实故障：169.254.x.x、地址池耗尽、假冒DHCP服务器。", "duration": "2课时（80分钟）", "goals": ["说明 DORA 每个阶段中的源/目的 IP、MAC 和 UDP 端口（67/68）", "计算租约时长以及 T1（50%）和 T2（87.5%）计时器", "用 excluded-address、pool、network、default-router、dns-server、lease 命令在 Cisco IOS 路由器上配置 DHCP 服务器", "说明为什么需要 ip helper-address（DHCP 中继）以及 giaddr 字段的作用", "根据表现识别 169.254.x.x、地址池耗尽、非法（rogue）DHCP 服务器和 IP 冲突", "用 Python 模拟 DHCP 服务器的逻辑（分配、保留、释放）"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
@@ -1395,7 +1395,7 @@ for _ in range(e):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← 上一课</small><b>实践课 5. 手动分配IP地址与自动获取IP地址（DHCP）</b></a><a class="next" href="07_Standart_shlyuz_konsepsiyasi.html"><small>下一课 →</small><b>实践课 7. 默认网关的概念</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

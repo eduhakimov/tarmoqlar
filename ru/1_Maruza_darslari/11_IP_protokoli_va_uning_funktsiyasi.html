@@ -6,7 +6,7 @@
 <title>Лекция 11. Протокол IP и его функции — Компьютерные сети</title>
 <meta name="description" content="Фото в Instagram, отправленное из Андижана, добирается до сервера во Франкфурте через 15–20 маршрутизаторов — и ни один из них вас не знает. Все они смотрят только на одно: на IP-адрес на «конверте» пакета. Сегодня вы заглянете внутрь протокола IP — «почтовой службы» Интернета: ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/11_IP_protokoli_va_uning_funktsiyasi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "net", "title": "Протокол IP и его функции", "lead": "Отправленная из Андижана фотография в Instagram доходит до сервера во Франкфурте через 15–20 маршрутизаторов — и ни один из них вас не знает. Все они смотрят только на одно: на <b>IP-адрес</b> на «конверте» пакета. Сегодня вы увидите изнутри протокол IP — «почтовую службу» Интернета: соберёте заголовок пакета байт за байтом, вычислите TTL и контрольную сумму, сравните IPv4 и IPv6.", "duration": "2 академических часа (80 минут)", "goals": ["объяснить место протокола IP в архитектуре TCP/IP и принцип обслуживания «best effort»", "определить, используя понятия адреса, сетевой части, части хоста и маски, отправляется ли пакет локально или через шлюз", "объяснить передачу пакета от маршрутизатора к маршрутизатору (hop-by-hop) и назначение TTL", "перечислить поля заголовка IPv4 и прочитать заголовок, заданный в hex", "рассчитать контрольную сумму заголовка и фрагментацию", "сравнить заголовки IPv4 и IPv6 и сокращать адреса IPv6"], "plan": ["Функция протокола IP в архитектуре TCP/IP, принципы адресации пакетов и их доставки между сетями", "Основное содержимое IP-пакета, его роль в процессе маршрутизации и связь с IPv4 и IPv6"], "file": "11_IP_protokoli_va_uning_funktsiyasi.html"}</script>
@@ -1208,7 +1208,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="10_Mijoz_server_va_tengdosh_arxitekturasi.html"><small>← Предыдущее занятие</small><b>Лекция 10. Архитектура клиент-сервер и одноранговая архитектура</b></a><a class="next" href="12_TCP_va_UDP_protokollari_ortasidagi_farqlar.html"><small>Следующее занятие →</small><b>Лекция 12. Различия между протоколами TCP и UDP</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.uz/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

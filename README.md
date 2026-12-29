@@ -2,7 +2,7 @@
 
 Kompyuter tarmoqlari – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/tarmoqlar/
+**Ochish:** https://eduhakimov.uz/tarmoqlar/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

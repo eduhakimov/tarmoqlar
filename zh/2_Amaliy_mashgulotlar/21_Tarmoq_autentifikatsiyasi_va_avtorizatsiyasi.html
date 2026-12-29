@@ -6,7 +6,7 @@
 <title>实践课 21. 网络身份验证与授权 — 计算机网络</title>
 <meta name="description" content="为什么大学 Wi-Fi 要登录，而访客网络不用？为什么银行应用明明知道密码，还要等短信验证码？在本课程的最后一次实践课上，我们来搭建 AAA 系统，管理谁在进入网络（身份认证）、能做什么（授权）以及做了什么（审计）。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "net", "title": "网络身份验证与授权", "lead": "为什么大学 Wi-Fi 要登录，而访客网络不用？为什么银行应用明明知道密码，还要等短信验证码？在本课程的最后一次实践课上，我们来搭建 AAA 系统，管理<b>谁在进入</b>网络（身份认证）、<b>能做什么</b>（授权）以及<b>做了什么</b>（审计）：RADIUS 与 TACACS+、802.1X、加盐哈希和一次性验证码——最后是贯穿整门课程的 capstone 综合审计。", "duration": "2课时（80分钟）", "goals": ["区分标识、身份认证、授权和审计（AAA）这几个阶段", "解释认证因素和 MFA，并用 Python 计算 HOTP/TOTP 验证码", "论证为什么密码不能明文保存，而要使用盐（salt）和慢速哈希", "从端口、加密和功能方面比较 RADIUS 与 TACACS+", "逐步说明 802.1X 中 supplicant、authenticator 与认证服务器之间的交互过程", "在程序中模拟基于角色的访问控制（RBAC）、账号锁定策略和审计（accounting）记录", "综合课程中学到的全部内容，对校园网络进行自动审计"], "plan": ["网络身份验证与授权"], "file": "21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"}</script>
@@ -1442,7 +1442,7 @@ print(f"Moslik: {ok}/{n}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>← 上一课</small><b>实践课 20. 网络安全基础与威胁类型</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

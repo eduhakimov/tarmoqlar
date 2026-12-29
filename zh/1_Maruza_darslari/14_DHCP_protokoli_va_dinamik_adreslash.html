@@ -6,7 +6,7 @@
 <title>讲座 14. DHCP协议与动态寻址 — 计算机网络</title>
 <meta name="description" content="你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 DHCP 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，并了解 IP 地址的“租约”是如何">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/14_DHCP_protokoli_va_dinamik_adreslash.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "net", "title": "DHCP协议与动态寻址", "lead": "你连上了宿舍的 Wi-Fi——什么都没设置，Instagram 就打开了。是谁给了你 IP 地址、掩码、网关和 DNS 服务器？这一切是 <b>DHCP</b> 在几毫秒内完成的。今天你将在模拟器中观察被称为“Discover → Offer → Request → Acknowledge”的四步“协商”，了解 IP 地址的“租约”是如何续订的，并弄清为什么计算机有时会得到 169.254.x.x 这样的怪地址。", "duration": "2课时（80分钟）", "goals": ["解释 DHCP 的作用、客户端-服务器模型及其使用的 UDP 67/68 端口", "说出 DHCP 服务器的主要设置（地址池、排除、预留、选项、租期）", "描述 DORA 过程中的每条消息（源/目的 IP 与 MAC，广播/单播）", "计算租期以及 T1（续订）和 T2（重新绑定）计时器", "读懂 ipconfig /all、/release、/renew 的结果，并识别 DHCP 问题（APIPA、NAK、地址池耗尽）", "解释为什么需要 DHCP relay agent", "用 Python 为 DHCP 的逻辑（地址池分配、租约状态）建模"], "plan": ["DHCP 协议在自动分配 IP 地址中的作用及其基于客户端-服务器的工作原理", "DHCP 的 Discover、Offer、Request 和 Acknowledge 阶段，以及 IP 地址租约的管理过程"], "file": "14_DHCP_protokoli_va_dinamik_adreslash.html"}</script>
@@ -1158,7 +1158,7 @@ for _ in range(n):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="13_ICMP_va_ARP_protokollarining_ishlash_tamoyillari.html"><small>← 上一课</small><b>讲座 13. ICMP和ARP协议的工作原理</b></a><a class="next" href="15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><small>下一课 →</small><b>讲座 15. DNS系统与域名的工作原理。NAT与PAT技术</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

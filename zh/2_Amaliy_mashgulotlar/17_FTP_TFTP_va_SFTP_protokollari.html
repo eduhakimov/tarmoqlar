@@ -6,7 +6,7 @@
 <title>实践课 17. FTP、TFTP和SFTP协议 — 计算机网络</title>
 <meta name="description" content="把实验报告上传到教研室服务器、备份路由器的配置文件、把网站迁移到主机托管——这些都是文件传输协议的工作。今天你将认识三位“兄弟”：经典的 FTP（双通道，主动和被动模式）、非常简单的 TFTP（基于 UDP，用于…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "net", "title": "FTP、TFTP和SFTP协议", "lead": "把实验报告上传到教研室服务器、备份路由器的配置文件、把网站迁移到主机托管——这些都是<b>文件传输协议</b>的工作。今天你将认识三位“兄弟”：经典的<b>FTP</b>（双通道，主动和被动模式）、非常简单的<b>TFTP</b>（基于 UDP，用于网络设备）和安全的<b>SFTP</b>（在 SSH 内部）。你将在模拟器中演练一次 FTP 会话，并用 Python 分析协议命令。", "duration": "2课时（80分钟）", "goals": ["说明 FTP 的控制通道（21）和数据通道（20 或动态端口）及其主要命令", "说明主动（active）与被动（passive）模式的区别，以及它们与防火墙/NAT 相关的问题", "从 PORT 和 PASV 的响应中计算出 IP 地址和端口号", "读懂 FTP 响应码（1xx–5xx）", "说明 TFTP 的 UDP 69 端口、512 字节数据块和停止等待（lock-step）机制", "从安全性角度比较 SFTP、FTPS 和 FTP，并为具体任务选出合适的协议"], "plan": ["FTP、TFTP和SFTP协议"], "file": "17_FTP_TFTP_va_SFTP_protokollari.html"}</script>
@@ -1123,7 +1123,7 @@ for _ in range(n):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>← 上一课</small><b>实践课 16. HTTP、HTTPS及其工作机制</b></a><a class="next" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>下一课 →</small><b>实践课 18. SNMP——网络监控协议</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

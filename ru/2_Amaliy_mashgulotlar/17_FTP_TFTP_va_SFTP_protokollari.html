@@ -6,7 +6,7 @@
 <title>Практическое занятие 17. Протоколы FTP, TFTP и SFTP — Компьютерные сети</title>
 <meta name="description" content="Загрузить лабораторный отчёт на сервер кафедры, сделать резервную копию файла конфигурации маршрутизатора, перенести сайт на хостинг — всё это работа протоколов передачи файлов. Сегодня вы познакомитесь с тремя «братьями»: классическим FTP (два канала, активный и пассивный режимы), очень простым TFTP (поверх UDP, для…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/17_FTP_TFTP_va_SFTP_protokollari.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "net", "title": "Протоколы FTP, TFTP и SFTP", "lead": "Загрузить лабораторный отчёт на сервер кафедры, сделать резервную копию файла конфигурации маршрутизатора, перенести сайт на хостинг — всё это работа <b>протоколов передачи файлов</b>. Сегодня вы познакомитесь с тремя «братьями»: классическим <b>FTP</b> (два канала, активный и пассивный режимы), очень простым <b>TFTP</b> (поверх UDP, для сетевых устройств) и безопасным <b>SFTP</b> (внутри SSH). Вы проиграете сеанс FTP в симуляторе и разберёте команды протокола на Python.", "duration": "2 академических часа (80 минут)", "goals": ["объяснить управляющий (21) и информационный (20 или динамический) каналы FTP и его основные команды", "объяснить различие между активным (active) и пассивным (passive) режимами и их проблемы с межсетевыми экранами и NAT", "вычислять IP-адрес и номер порта из ответов PORT и PASV", "читать коды ответов FTP (1xx–5xx)", "объяснить UDP 69 в TFTP, 512-байтовые блоки и механизм «остановка и ожидание» (lock-step)", "сравнить SFTP, FTPS и FTP по безопасности и выбрать подходящий для задачи"], "plan": ["Протоколы FTP, TFTP и SFTP"], "file": "17_FTP_TFTP_va_SFTP_protokollari.html"}</script>
@@ -1123,7 +1123,7 @@ for _ in range(n):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="16_HTTP_HTTPS_va_ularning_ishlash_mexanizmi.html"><small>← Предыдущее занятие</small><b>Практическое занятие 16. HTTP, HTTPS и механизм их работы</b></a><a class="next" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>Следующее занятие →</small><b>Практическое занятие 18. SNMP — протокол мониторинга сети</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Компьютерные сети» (KOT1306) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.uz/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

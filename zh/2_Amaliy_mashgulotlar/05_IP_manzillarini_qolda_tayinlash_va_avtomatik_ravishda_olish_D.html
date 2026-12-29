@@ -6,7 +6,7 @@
 <title>实践课 5. 手动分配IP地址与自动获取IP地址（DHCP） — 计算机网络</title>
 <meta name="description" content="这是一组两节课中的第 1 节：你将亲手手动填写 IP 地址（静态），并自动获取 IP 地址（DHCP）。你会在 Windows 适配器窗口和 ipconfig 终端模拟器中完成配置，用 ping 检查，并用 Python 的 ipaddress 模块制定地址规划。DHCP 内部的“对话”（DORA）、故障排查以及在 Cisco 上配置 DHCP 服务器，将在实践课 6 中学习。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "net", "title": "手动分配IP地址与自动获取IP地址（DHCP）", "lead": "这是两次连续课中的<b>第1次</b>：你将亲手<b>手动</b>（静态）填写IP地址，并<b>自动</b>（DHCP）获取地址。在Windows适配器窗口和<code>ipconfig</code>终端的模拟器中进行配置，用<code>ping</code>检验，并用Python的<code>ipaddress</code>模块制定地址规划。DHCP内部的“对话”（DORA）、故障排查以及在Cisco上配置DHCP服务器，见实践课6。", "duration": "2课时（80分钟）", "goals": ["说明四个基本参数的作用：IP 地址、子网掩码、默认网关和 DNS 服务器", "在 Windows 中通过图形窗口和 netsh 命令手动设置静态 IP", "把适配器切回 DHCP 模式，并用 ipconfig /release 和 /renew 获取新地址", "读懂 ipconfig /all 的输出，判断适配器是静态还是动态", "根据 ping 结果找出配置中的错误（掩码、网关、DNS、IP 冲突）", "用 Python 的 ipaddress 模块编写检查配置、制定地址规划的程序"], "plan": ["手动分配IP地址与自动获取IP地址（DHCP）"], "file": "05_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"}</script>
@@ -1328,7 +1328,7 @@ if not xato:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="04_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>← 上一课</small><b>实践课 4. 子网划分（Subnetting）——将网络划分为较小的网段</b></a><a class="next" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>下一课 →</small><b>实践课 6. 手动分配IP地址与自动获取IP地址（DHCP）</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

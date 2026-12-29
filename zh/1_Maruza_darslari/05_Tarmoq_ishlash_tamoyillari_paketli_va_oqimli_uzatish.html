@@ -6,7 +6,7 @@
 <title>讲座 5. 网络工作原理：分组传输与流式传输 — 计算机网络</title>
 <meta name="description" content="当你在 Telegram 上发送一个 2 GB 的视频时，它不是作为一整“块”飞过去的——它会被拆成成千上万个小数据包，经由不同的路线传输，并在目的地重新拼装起来。而普通电话通话在历史上的工作方式则完全不同：整个通话期间会为你分配一条专用信道，声音作为不间断的 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "net", "title": "网络工作原理：分组传输与流式传输", "lead": "当你在 Telegram 上发送一个 2 GB 的视频时，它不是作为一整“块”飞过去的——它会被拆成成千上万个小<b>数据包</b>，经由不同的路线传输，并在目的地重新拼装起来。而普通电话通话在历史上的工作方式则完全不同：整个通话期间会为你分配一条<b>专用信道</b>，声音作为不间断的<b>流</b>传送。本课你将在模拟器中比较这两种原理，并一步步看到一个数据包如何诞生、编址、上路和被接收。", "duration": "2课时（80分钟）", "goals": ["解释分组传输（分组交换）和流式传输（电路交换）的原理", "从资源利用、延迟、可靠性和成本方面比较这两种方式", "说明数据包的组成（首部、有效载荷、校验部分）以及封装的思想", "区分 MAC 地址、IP 地址和端口地址在数据包中的作用", "计算传输延迟、传播延迟、排队延迟和处理延迟", "为各类流量（语音、视频、文件、Web）论证合适的传输方式和协议"], "plan": ["把数据拆分成数据包在网络中传输的原理，以及流式传输的原理", "数据包的形成、编址、传输和接收，以及适合不同类型流量的传输方式的特点"], "file": "05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"}</script>
@@ -1077,7 +1077,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="04_Tarmoqning_fizik_va_mantiqiy_arxitekturasi.html"><small>← 上一课</small><b>讲座 4. 网络的物理与逻辑架构</b></a><a class="next" href="06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><small>下一课 →</small><b>讲座 6. 网络设备：交换机、路由器、集线器、调制解调器</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

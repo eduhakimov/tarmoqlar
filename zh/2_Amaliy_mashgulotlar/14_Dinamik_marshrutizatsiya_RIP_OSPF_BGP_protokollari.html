@@ -6,7 +6,7 @@
 <title>实践课 14. 动态路由：RIP、OSPF、BGP协议 — 计算机网络</title>
 <meta name="description" content="这是动态路由的第 2 次课（复杂情况与故障）。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略改变整个…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "net", "title": "动态路由：RIP、OSPF、BGP协议", "lead": "这是动态路由的<b>第 2 次课（复杂情况与故障）</b>。在实践课 13 中，你看到了协议在“好日子”里如何工作。今天是“坏日子”：链路中断，RIP 路由器数到 16，OSPF 邻居彼此“不认识”，一条 BGP 策略就会改变整个互联网流量的走向。你将在模拟器中观察每个问题，并用 Python 建模。", "duration": "2课时（80分钟）", "goals": ["解释“数到无穷”问题，并说明水平分割、毒性逆转和抑制计时器如何克服它", "找出 OSPF 参考带宽问题并重新计算 cost", "用 Dijkstra 算法计算链路中断后哪些路由会改变（重新收敛）", "找出 OSPF 邻接关系建立不起来的原因（区域、计时器、子网、MTU、认证、router ID）", "应用 BGP 最佳路径选择规则（LOCAL_PREF、AS_PATH、ORIGIN、MED…），并在模拟器中展示策略的效果", "在来自多个协议的路由中做出最终选择（AD + LPM）"], "plan": ["动态路由：RIP、OSPF、BGP协议"], "file": "14_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"}</script>
@@ -1318,7 +1318,7 @@ for a in sorted(qoshni):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="13_Dinamik_marshrutizatsiya_RIP_OSPF_BGP_protokollari.html"><small>← 上一课</small><b>实践课 13. 动态路由：RIP、OSPF、BGP协议</b></a><a class="next" href="15_Marshrutizatsiya_jadvali_tahlili.html"><small>下一课 →</small><b>实践课 15. 路由表分析</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

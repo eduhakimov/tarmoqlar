@@ -6,7 +6,7 @@
 <title>讲座 10. 客户端-服务器与对等架构 — 计算机网络</title>
 <meta name="description" content="当你在 Telegram 上发送消息时，它先发往服务器；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个对等节点（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/10_Mijoz_server_va_tengdosh_arxitekturasi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "net", "title": "客户端-服务器与对等架构", "lead": "当你在 Telegram 上发送消息时，它先发往<b>服务器</b>；而当你通过 torrent 下载游戏时，文件的各个分块会同时从数百个<b>对等节点</b>（peer）传来。这两条路径——客户机/服务器和 P2P——是 Internet 上几乎所有服务的基础。今天你将在模拟器中测量它们是如何构成的，以及各自在什么情况下占优。", "duration": "2课时（80分钟）", "goals": ["解释客户机/服务器体系结构的组成部分以及“请求 → 响应”的循环", "举例说明套接字（IP:端口）、服务器程序和服务端口的概念", "解释纯 P2P 与混合 P2P 网络，以及 BitTorrent 的工作原理（分块、做种者、tracker）", "从资源管理、可扩展性、安全性和应用领域等方面比较这两种体系结构", "用公式计算文件分发时间（D<sub>cs</sub> 和 D<sub>P2P</sub>）并解释结果", "为实际服务（Telegram、Zoom、Steam、my.gov.uz……）论证选择合适的体系结构"], "plan": ["客户机/服务器和对等（Peer-to-Peer）网络体系结构的构成与工作原理", "从资源管理、可扩展性、安全性和应用领域对两种体系结构进行比较"], "file": "10_Mijoz_server_va_tengdosh_arxitekturasi.html"}</script>
@@ -1202,7 +1202,7 @@ for i in range(n):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_TCP_IP_modeli_va_uni_OSI_bilan_taqqoslash.html"><small>← 上一课</small><b>讲座 9. TCP/IP模型及其与OSI的比较</b></a><a class="next" href="11_IP_protokoli_va_uning_funktsiyasi.html"><small>下一课 →</small><b>讲座 11. IP协议及其功能</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -6,7 +6,7 @@
 <title>实践课 7. 默认网关的概念 — 计算机网络</title>
 <meta name="description" content="在实践课 5–6 中，你填写过“Default Gateway”一行，并通过 DHCP 获取过它。今天我们来看这一行背后的内部机制：计算机如何决定是把数据包直接发给邻居，还是交给网关；为什么沿途 MAC 地址会变而 IP 不变；以及网关出错时 Windows 会怎样“说话”……">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/07_Standart_shlyuz_konsepsiyasi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "net", "title": "默认网关的概念", "lead": "在实践课 5–6 中，你填写过“Default Gateway”一行，并通过 DHCP 获取过它。今天我们来看这一行的<b>内部机制</b>：计算机如何决定是把数据包直接发给邻居，还是交给网关；为什么<b>沿途 MAC 地址会变而 IP 不变</b>；以及网关出错时 Windows 会怎样“说话”。你将在 Cisco 控制台中亲自修复路由器。", "duration": "2课时（80分钟）", "goals": ["说明默认网关的概念及其在局域网中的作用", "通过对 IP 和掩码按位 AND，判断地址是本地还是远程", "说明数据包经过网关时，以太网帧（MAC）和 IP 头部如何变化", "在 route print、arp -a、tracert 以及 Cisco show ip route 的输出中找到网关", "根据表现诊断网关缺失、网关位于另一个网络，或路由器接口关闭的情况", "用 Python 的 ipaddress 模拟“本地/远程”判断以及按最长前缀选择路由"], "plan": ["默认网关的概念"], "file": "07_Standart_shlyuz_konsepsiyasi.html"}</script>
@@ -1286,7 +1286,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_IP_manzillarini_qolda_tayinlash_va_avtomatik_ravishda_olish_D.html"><small>← 上一课</small><b>实践课 6. 手动分配IP地址与自动获取IP地址（DHCP）</b></a><a class="next" href="08_CIDR_Classless_Inter_Domain_Routing_konsepsiyasi.html"><small>下一课 →</small><b>实践课 8. CIDR（Classless Inter-Domain Routing）概念</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -6,7 +6,7 @@
 <title>实践课 20. 网络安全基础与威胁类型 — 计算机网络</title>
 <meta name="description" content="Telegram 里的“Payme 奖金”链接、宿舍 Wi-Fi 中的伪造网关、让游戏服务器瘫痪的僵尸网络——这些都是网络威胁。今天我们以防御者的视角来研究它们：在安全的模拟器中观察威胁如何运作，再用 Python 检查防火墙规则，从日志中找出暴力破解和端口扫描，并编写一个小型 IDS。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "net", "title": "网络安全基础与威胁类型", "lead": "Telegram 里的“Payme 奖金”链接、宿舍 Wi-Fi 中的伪造网关、让游戏服务器瘫痪的僵尸网络——这些都是网络威胁。今天我们<b>以防御者的视角</b>来研究它们：你将在安全的模拟器中看到威胁如何运作，然后用 Python 检查防火墙规则，从日志中找出暴力破解和端口扫描，并编写一个小型 IDS。", "duration": "2课时（80分钟）", "goals": ["结合实例解释保密性、完整性和可用性（CIA）原则", "区分威胁、漏洞和风险，并按“可能性 × 影响”评估风险", "按 OSI 层次对主要威胁类型（网络钓鱼、DoS/DDoS、MITM、ARP 欺骗、暴力破解、端口扫描、恶意软件）进行分类", "按“首次匹配”原则读取并检查防火墙规则", "编写 Python 程序，从日志记录中自动识别攻击迹象", "为每种威胁选择合适的防护措施（DAI、rate limiting、IDS/IPS、MFA、网络分段）"], "plan": ["网络安全基础与威胁类型"], "file": "20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"}</script>
@@ -1390,7 +1390,7 @@ print("Xavf darajasi:", "YUQORI" if yuqori else "O‘RTA" if topilma else "PAST"
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><small>← 上一课</small><b>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）</b></a><a class="next" href="21_Tarmoq_autentifikatsiyasi_va_avtorizatsiyasi.html"><small>下一课 →</small><b>实践课 21. 网络身份验证与授权</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

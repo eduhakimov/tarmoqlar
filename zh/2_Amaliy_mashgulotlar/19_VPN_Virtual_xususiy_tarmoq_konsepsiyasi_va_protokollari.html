@@ -6,7 +6,7 @@
 <title>实践课 19. VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec） — 计算机网络</title>
 <meta name="description" content="在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被封装进隧道（封装）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "net", "title": "VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）", "lead": "在咖啡馆的 Wi-Fi 下登录大学内部门户，或者让安集延分部与塔什干总部“变成一个网络”——这就是 VPN 的工作。今天你将亲手计算数据包如何被<b>封装</b>进隧道（封装/encapsulation）、每种协议会“吃掉”多少字节、PPTP 为什么成了历史，以及 IPSec 隧道是如何协商的，然后在模拟器中观察，并用 Python 验证。", "duration": "2课时（80分钟）", "goals": ["区分 VPN 的类型（远程访问和站点到站点），并为具体情况选出合适的类型", "从端口、加密和安全性方面比较 PPTP、L2TP/IPSec、IPSec（ESP、AH、IKE）、OpenVPN 和 WireGuard", "计算封装后的数据包大小、开销（overhead）、MTU 和 MSS", "用 Python 模拟 split tunneling、anti-replay 窗口和完整性（HMAC）校验", "比较两个 IPSec 网关的配置，找出隧道无法建立的原因"], "plan": ["VPN——虚拟专用网络的概念与协议（PPTP、L2TP、IPSec）"], "file": "19_VPN_Virtual_xususiy_tarmoq_konsepsiyasi_va_protokollari.html"}</script>
@@ -1294,7 +1294,7 @@ if A["enc"] in ("des", "3des"):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="18_SNMP_Tarmoq_monitoringi_protokoli.html"><small>← 上一课</small><b>实践课 18. SNMP——网络监控协议</b></a><a class="next" href="20_Tarmoq_xavfsizligi_asoslari_va_tahdidlar_turlari.html"><small>下一课 →</small><b>实践课 20. 网络安全基础与威胁类型</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

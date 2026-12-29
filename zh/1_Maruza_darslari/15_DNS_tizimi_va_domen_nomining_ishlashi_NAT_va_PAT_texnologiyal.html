@@ -6,7 +6,7 @@
 <title>讲座 15. DNS系统与域名的工作原理。NAT与PAT技术 — 计算机网络</title>
 <meta name="description" content="你在浏览器里输入 my.gov.uz——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是DNS——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由NAT和PAT完成的……">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "net", "title": "DNS系统与域名的工作原理。NAT与PAT技术", "lead": "你在浏览器里输入<code>my.gov.uz</code>——但网络并不认识字母，只认识数字（IP地址）。是谁把名称转换成地址的？是<b>DNS</b>——互联网的“电话簿”。还有另一个秘密：你家里的10台设备只用一个外部IP地址就能访问互联网。这是由<b>NAT</b>和<b>PAT</b>完成的。今天我们将借助模拟器和Python代码揭开这两种机制。", "duration": "2课时（80分钟）", "goals": ["解释DNS的作用以及域名的层级结构（根、顶级域、二级域、子域名）", "逐步描述递归DNS查询与迭代DNS查询的区别", "解释主要的DNS记录类型（A、AAAA、CNAME、MX、NS、TXT、PTR、SOA）和TTL", "读懂nslookup的输出并发现DNS问题", "区分私有（RFC 1918）和全局IP地址", "解释静态NAT、动态NAT和PAT（NAT overload）的原理以及转换表", "用Python模拟DNS查询和PAT转换"], "plan": ["DNS系统把域名映射到IP地址的机制、DNS层级结构以及主要的记录类型", "NAT和PAT技术在私有IP地址与全局IP地址之间进行转换的原理，以及它们在网络中的实际意义"], "file": "15_DNS_tizimi_va_domen_nomining_ishlashi_NAT_va_PAT_texnologiyal.html"}</script>
@@ -1173,7 +1173,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="14_DHCP_protokoli_va_dinamik_adreslash.html"><small>← 上一课</small><b>讲座 14. DHCP协议与动态寻址</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

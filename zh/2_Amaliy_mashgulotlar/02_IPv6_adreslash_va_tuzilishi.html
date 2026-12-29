@@ -6,7 +6,7 @@
 <title>实践课 2. IPv6寻址及其结构 — 计算机网络</title>
 <meta name="description" content="IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 IPv6：128 位地址，约 3.4·10^38 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 2001:0db8:0000:0000:0000:ff00:0042:8329 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 ipaddress 模块检验一切">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/2_Amaliy_mashgulotlar/02_IPv6_adreslash_va_tuzilishi.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "net", "title": "IPv6寻址及其结构", "lead": "IPv4 的 43 亿个地址如今连全世界的智能手机都不够用。解决办法是 <b>IPv6</b>：128 位地址，约 3.4·10<sup>38</sup> 个——足够给地球上的每一粒沙子都分配一个。今天你将学习缩写和完整书写 <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> 这类又长又“吓人”的地址的规则，区分地址类型，根据 MAC 地址生成接口标识符，并用 Python 的 <code>ipaddress</code> 模块检验一切。", "duration": "2课时（80分钟）", "goals": ["解释 IPv6 地址的结构（128 位、8 个 16 位组、十六进制书写）", "运用零压缩和“::”规则（RFC 5952）缩写地址并完整写出地址", "根据前缀区分全局单播、链路本地、ULA、组播和环回地址", "把地址拆分为前缀（/64）和接口标识符", "用 EUI-64 方法根据 MAC 地址生成接口标识符", "根据主要特征比较 IPv4 和 IPv6"], "plan": ["IPv6寻址及其结构"], "file": "02_IPv6_adreslash_va_tuzilishi.html"}</script>
@@ -1165,7 +1165,7 @@ print("Subnetlar soni (/64):", 2 ** (64 - p) if p <= 64 else 0)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="01_IPv4_adreslash_va_manzil_sinflari.html"><small>← 上一课</small><b>实践课 1. IPv4寻址与地址类别</b></a><a class="next" href="03_Subnetting_tarmoqlarni_kichik_segmentlarga_ajratish.html"><small>下一课 →</small><b>实践课 3. 子网划分（Subnetting）——将网络划分为较小的网段</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

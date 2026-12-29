@@ -6,7 +6,7 @@
 <title>讲座 6. 网络设备：交换机、路由器、集线器、调制解调器 — 计算机网络</title>
 <meta name="description" content="家里被称为“路由器”的小盒子里其实藏着四种设备：调制解调器、路由器、交换机和 Wi-Fi 接入点。而在大学机房里，它们是各自独立的，各干各的活。本课你将在实验模拟器中亲自试验集线器、交换机、路由器和调制解调器是如何工作的">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
+<link rel="canonical" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('kt26:theme')||'light')}catch(e){}</script>
@@ -628,7 +628,7 @@ h2{text-transform:uppercase;letter-spacing:.02em}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/tarmoqlar/en/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/tarmoqlar/ru/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/tarmoqlar/en/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/tarmoqlar/ru/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/tarmoqlar/zh/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/tarmoqlar/1_Maruza_darslari/06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html">
 </head>
 <body data-prog="net">
 <script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "net", "title": "网络设备：交换机、路由器、集线器、调制解调器", "lead": "家里被称为“路由器”的小盒子里其实藏着四种设备：调制解调器、路由器、交换机和 Wi-Fi 接入点。而在大学机房里，它们是各自独立的，各干各的活。本课你将在实验模拟器中亲自试验<b>集线器</b>、<b>交换机</b>、<b>路由器</b>和<b>调制解调器</b>是如何工作的：帧会到达哪些设备，交换机怎样“学习”地址，路由器会拦住什么，调制解调器怎样把比特变成波形。", "duration": "2课时（80分钟）", "goals": ["解释集线器、交换机、路由器和调制解调器的功能与工作原理", "演示交换机如何学习 MAC 地址表，以及过滤、转发和泛洪（flooding）的过程", "区分冲突域与广播域，并在给定的拓扑图中数出它们", "说明路由器如何分隔网络并把数据包转发到另一个网络", "说明调制解调器的类型（DSL、有线电视电缆、光纤 ONT、移动）以及调制的基本思想", "把设备对应到 OSI 各层，并比较它们在局域网和广域网中的作用"], "plan": ["交换机、路由器、集线器和调制解调器的功能与工作原理", "按 OSI 各层划分网络设备，并比较它们在局域网和广域网中的作用"], "file": "06_Tarmoq_qurilmalari_kommutator_router_markaz_modem.html"}</script>
@@ -1123,7 +1123,7 @@ print("Broadcast domenlari:", bc)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Tarmoq_ishlash_tamoyillari_paketli_va_oqimli_uzatish.html"><small>← 上一课</small><b>讲座 5. 网络工作原理：分组传输与流式传输</b></a><a class="next" href="07_Tarmoq_kabellari_va_ulanish_vositalari_oralgan_juftlik_koaksi.html"><small>下一课 →</small><b>讲座 7. 网络电缆与连接介质：双绞线、同轴电缆、光纤等</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机网络》课程大纲（KOT1306） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
